@@ -1,0 +1,68 @@
+<figure id="arp-walkthrough" markdown="0" hidden>
+  <style>
+    #arp-walkthrough { margin: 1.5rem 0; }
+    #arp-walkthrough .arp-map { display: grid; grid-template-columns: auto minmax(1rem, 1fr) auto minmax(1rem, 1fr) auto; grid-template-rows: auto 2rem auto; gap: .35rem; align-items: center; text-align: center; margin: 1rem 0; }
+    #arp-walkthrough .arp-node { padding: .25em; border: 1px solid currentColor; border-radius: .35em; }
+    #arp-walkthrough .arp-link { position: relative; border-top: 2px solid currentColor; opacity: .23; }
+    #arp-walkthrough .arp-vertical { grid-area: 2 / 3; justify-self: center; height: 100%; border-top: 0; border-left: 2px solid currentColor; }
+    #arp-walkthrough [data-direction] { opacity: 1; }
+    #arp-walkthrough [data-direction]::after { content: ''; position: absolute; height: .42rem; width: .42rem; border-top: 2px solid currentColor; border-right: 2px solid currentColor; }
+    #arp-walkthrough .arp-link[data-direction="forward"]::after { right: 0; top: -1px; transform: translateY(-50%) rotate(45deg); }
+    #arp-walkthrough .arp-link[data-direction="reverse"]::after { left: 0; top: -1px; transform: translateY(-50%) rotate(-135deg); }
+    #arp-walkthrough .arp-vertical[data-direction="forward"]::after { top: auto; right: auto; bottom: 0; left: -1px; transform: translateX(-50%) rotate(135deg); }
+    #arp-walkthrough .arp-vertical[data-direction="reverse"]::after { top: 0; bottom: auto; left: -1px; transform: translateX(-50%) rotate(-45deg); }
+    #arp-walkthrough select, #arp-walkthrough button { font: inherit; }
+    #arp-walkthrough label { display: inline-flex; flex-wrap: wrap; align-items: center; gap: .5em; }
+    #arp-walkthrough figcaption { margin: .75em 0; }
+  </style>
+  <label>电脑 A 的访问目标 <select data-target><option value="remote">另一子网的服务器 C</option><option value="local">同一子网的打印机 B</option></select></label>
+  <div class="arp-map" role="img" aria-label="A、B 和网关 R 连接同一交换机 S，R 的另一接口连接服务器 C。箭头表示当前帧的传播方向。">
+    <span class="arp-node">电脑 A</span><span class="arp-link" data-wire="as"></span>
+    <span class="arp-node">交换机 S</span><span class="arp-link" data-wire="sb"></span><span class="arp-node">打印机 B</span>
+    <span class="arp-link arp-vertical" data-wire="sr"></span>
+    <span class="arp-node" style="grid-area:3 / 3">网关 R</span><span class="arp-link" data-wire="rc" style="grid-area:3 / 4"></span><span class="arp-node" style="grid-area:3 / 5">服务器 C</span>
+  </div>
+  <figcaption aria-live="polite"></figcaption>
+  <button type="button" data-prev>上一步</button> <button type="button" data-next>下一步</button>
+</figure>
+<script>
+(function () {
+  const figure = document.getElementById('arp-walkthrough');
+  const target = figure.querySelector('[data-target]');
+  const previous = figure.querySelector('[data-prev]');
+  const next = figure.querySelector('[data-next]');
+  const caption = figure.querySelector('figcaption');
+  const wires = figure.querySelectorAll('[data-wire]');
+  const stages = {
+    remote: [
+      ['A 广播询问网关的 IP 属于谁。S 把请求转发给 B 和 R。', {as: 'forward', sb: 'forward', sr: 'forward'}],
+      ['R 单播应答，把左侧接口的 MAC 经 S 回复给 A。', {sr: 'reverse', as: 'reverse'}],
+      ['A 把数据帧经 S 交给 R。帧内 IP 包的目的地是 C。', {as: 'forward', sr: 'forward'}],
+      ['R 从右侧接口给 C 发出新帧。帧内的目的 IP 仍是 C。', {rc: 'forward'}]
+    ],
+    local: [
+      ['A 广播询问打印机的 IP 属于谁。S 把请求转发给 B 和 R。', {as: 'forward', sb: 'forward', sr: 'forward'}],
+      ['B 单播应答，把打印机的 MAC 经 S 回复给 A。', {sb: 'reverse', as: 'reverse'}],
+      ['A 把数据帧经 S 交给 B。目的 MAC 和目的 IP 都属于 B。', {as: 'forward', sb: 'forward'}]
+    ]
+  };
+  let step = 0;
+  function render() {
+    const route = stages[target.value];
+    const [description, directions] = route[step];
+    wires.forEach(function (wire) {
+      const direction = directions[wire.dataset.wire];
+      if (direction) wire.dataset.direction = direction;
+      else delete wire.dataset.direction;
+    });
+    caption.textContent = '第 ' + (step + 1) + ' 步，共 ' + route.length + ' 步。' + description;
+    previous.disabled = step === 0;
+    next.disabled = step === route.length - 1;
+  }
+  target.addEventListener('change', function () { step = 0; render(); });
+  previous.addEventListener('click', function () { step--; render(); });
+  next.addEventListener('click', function () { step++; render(); });
+  render();
+  figure.hidden = false;
+})();
+</script>

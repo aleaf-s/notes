@@ -26,8 +26,8 @@ theme_config:
   appearance: "light" # 默认外观可以是 "light" (亮色), "dark" (暗黑) 或 "auto" (跟随系统)
   appearance_toggle: true # 是否允许用户在右上角切换亮色/暗黑模式
 
-  # 文章页面返回主页的链接文字
-  back_home_text: "返回主页" # <-- 您可以修改成 "Home" 或其他
+  # 返回上一级页面的链接文字
+  back_parent_text: "返回上一层"
 
   # 日期格式
   date_format: "%Y-%m-%d" # 年-月-日

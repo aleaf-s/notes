@@ -31,7 +31,7 @@ title: 学习笔记
     </section>
   {% endfor %}
 
-  <a href="{{ '/' | relative_url }}" class="back-link">&larr; 返回主页</a>
+  <a href="{{ '/' | relative_url }}" class="back-link">&larr; {{ site.theme_config.back_parent_text }}</a>
 </div>
 
 <script src="{{ "/assets/js/blog.js" | relative_url }}" defer></script>

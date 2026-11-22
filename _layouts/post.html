@@ -6,7 +6,12 @@ layout: default
   <div class="reading-progress-bar" data-reading-progress></div>
 </div>
 
-<a href="{{ "/" | relative_url }}">{{ site.theme_config.back_home_text }}</a>
+{% if page.collection == "posts" %}
+  {% assign parent_url = "/blog.html" %}
+{% else %}
+  {% assign parent_url = "/" %}
+{% endif %}
+<a href="{{ parent_url | relative_url }}">{{ site.theme_config.back_parent_text }}</a>
 <h1 class="post-title" tabindex="-1">{{ page.title }}</h1>
 
 {% include date_and_social_share.html %}
