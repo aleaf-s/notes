@@ -61,6 +61,26 @@ category: 分类名称
 pwsh -NoProfile -File ./bin/normalize-image-markdown.ps1
 ```
 
+### 图注与双图并排
+
+在文章中使用 `figure.html` 可以给图片加居中的小字图注。`src` 填站内图片路径，`alt` 描述图像内容，`caption` 填读者看到的图题。点击图片即可查看原图。
+
+```liquid
+{% include figure.html src="/assets/ISP/ccm-matrix-tuning/green-response.png"
+   alt="调节矩阵前后的绿色响应曲线" caption="图 3　绿色通道的等效响应" %}
+```
+
+需要左右对照时，将两个 `figure.html` 放在同一个 `post-figure-pair` 容器中。手机上也会保持两列，各自的图注在图片下方换行。
+
+```liquid
+<div class="post-figure-pair" markdown="0">
+{% include figure.html src="/assets/ISP/ccm-matrix-tuning/reference-chart.png"
+   alt="红框标出参考色卡的红色块" caption="图 2a　参考色卡" %}
+{% include figure.html src="/assets/ISP/ccm-matrix-tuning/awb-chart.png"
+   alt="白平衡后的同一色块偏橙" caption="图 2b　白平衡后的色卡" %}
+</div>
+```
+
 ## 压缩图片
 
 压缩工具需要 Python 和 Pillow。建议先预览处理结果：

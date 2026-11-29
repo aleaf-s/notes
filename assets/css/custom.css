@@ -401,27 +401,58 @@ img {
   margin: 1.5rem auto;
 }
 
-.post-figure-pair {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
-  gap: 1rem;
+.post-figure {
+  min-width: 0;
   margin: 1.5rem 0;
 }
 
-.post-figure-pair figure {
+.post-figure > a {
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+  margin-inline: auto;
+}
+
+.post-figure img {
+  height: auto;
+  margin: 0 auto;
+}
+
+.post-figure figcaption {
+  margin-top: 0.4rem;
+  color: var(--text-secondary);
+  font-size: 0.875rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+  text-align: center;
+}
+
+.post-figure figcaption p {
   margin: 0;
-  min-width: 0;
+  color: inherit;
+}
+
+.post-figure-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 clamp(0.5rem, 2vw, 1.25rem);
+  margin: 1.5rem 0;
+}
+
+.post-figure-pair > .post-figure {
+  display: grid;
+  grid-row: span 2;
+  grid-template-rows: subgrid;
+  margin: 0;
+}
+
+.post-figure-pair > .post-figure > a {
+  align-self: end;
+  width: 100%;
 }
 
 .post-figure-pair img {
   width: 100%;
-  height: auto;
-  margin: 0 0 0.5rem;
-}
-
-.post-figure-pair figcaption {
-  font-size: 0.9em;
-  line-height: 1.55;
 }
 
 .post-body .MathJax_Display,

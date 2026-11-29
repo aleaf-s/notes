@@ -1,0 +1,7 @@
+{%- assign figure_url = include.src | asset_url -%}
+<figure class="post-figure" markdown="0">
+  <a href="{{ figure_url }}">
+    <img src="{{ figure_url }}" alt="{{ include.alt | escape }}"{% if include.width and include.height %} width="{{ include.width }}" height="{{ include.height }}"{% endif %}>
+  </a>
+  {% if include.caption %}<figcaption>{{ include.caption | markdownify | strip }}</figcaption>{% endif %}
+</figure>
