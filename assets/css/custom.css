@@ -401,6 +401,29 @@ img {
   margin: 1.5rem auto;
 }
 
+.post-figure-pair {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: 1rem;
+  margin: 1.5rem 0;
+}
+
+.post-figure-pair figure {
+  margin: 0;
+  min-width: 0;
+}
+
+.post-figure-pair img {
+  width: 100%;
+  height: auto;
+  margin: 0 0 0.5rem;
+}
+
+.post-figure-pair figcaption {
+  font-size: 0.9em;
+  line-height: 1.55;
+}
+
 .post-body .MathJax_Display,
 .post-body mjx-container[display="true"] {
   box-sizing: border-box;
