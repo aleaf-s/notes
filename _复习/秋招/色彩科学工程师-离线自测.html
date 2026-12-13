@@ -6,22 +6,56 @@
 @media(max-width:560px){main{padding:12px 11px 40px}header{padding:20px 17px}details{padding:0 13px}summary{gap:8px}.row{gap:5px}.row>*{padding:6px 7px}input[type=search]{font-size:16px}select{max-width:38%}.sub{font-size:12px}.sub button{font-size:13px}b{min-width:28px}}
 @media print{body{background:white;font-size:11pt}header{background:white;color:#122;padding:0}header p,header small{color:#234}nav,.hint,button,.end,summary:after{display:none}main{padding:0}details{break-inside:avoid;border:0;padding:0}details .answer{display:block!important}h2{break-after:avoid}}
 </style></head><body><main>
-<header><small>博冠光电　/　广州黄埔　·　12 月 15 日 周二</small><h1>色彩科学工程师</h1><p>现岗位 ISP 16 题　·　秋招复盘与博冠岗位 34 题</p></header>
-<p class="hint">先练 35–50 的现岗位追问，点题目核对答案。只剩 20 分钟就选「考前 8 题」。</p>
-<nav><div class="row"><select id="group" aria-label="选择题组"><option value="all">全部 50 题</option><option value="5">现岗位 ISP 16 题</option><option value="fast">考前 8 题</option><option value="1">重点 12 题</option><option value="2">追问与基础</option><option value="3">岗位补题</option><option value="4">综合面</option><option value="weak">只看薄弱题</option></select><input type="search" id="query" placeholder="搜公司、关键词" aria-label="搜索问答"><button id="pick">抽一题</button></div>
+<header><small>博冠光电　/　广州黄埔　·　12 月 15 日 周二</small><h1>色彩科学工程师</h1><p>8K 与 HDR 8 题　·　现岗位 ISP 16 题　·　秋招与岗位 34 题</p></header>
+<p class="hint">先练 51–58 的广色域和 HDR 模拟题，点题目核对答案。只剩 20 分钟就选「考前 8 题」。</p>
+<nav><div class="row"><select id="group" aria-label="选择题组"><option value="all">全部 58 题</option><option value="6">8K 与 HDR 8 题</option><option value="5">现岗位 ISP 16 题</option><option value="fast">考前 8 题</option><option value="1">重点 12 题</option><option value="2">追问与基础</option><option value="3">岗位补题</option><option value="4">综合面</option><option value="weak">只看薄弱题</option></select><input type="search" id="query" placeholder="搜公司、关键词" aria-label="搜索问答"><button id="pick">抽一题</button></div>
 <div class="sub"><span id="count" aria-live="polite"></span><div><button id="toggle">展开答案</button> <button id="reset">看全部</button></div></div></nav>
 <noscript>点题目即可看答案。筛选、抽题和标记功能需要在浏览器启用 JavaScript。</noscript>
 <p id="empty" hidden>没有匹配的题。点「看全部」返回，展开答案后可以标记薄弱题。</p>
-<details class="meta"><summary>复习顺序与题目来源</summary><div class="answer"><p><strong>只剩 20 分钟</strong>　优先讲 35、39、45、47、48、50 六道现岗位题，再练 02 的设备特征化和 04 的矩阵推导。每题给自己 60 秒，答完必须说出一个能验证判断的实验。</p>
+<details class="meta"><summary>复习顺序与题目来源</summary><div class="answer"><p><strong>只剩 20 分钟</strong>　先练 51、53、54、55、56，串起双路交付、PQ 与 HLG、色域映射、参数复用和监看排查。再讲 35 的现岗位、02 的特征化和 04 的矩阵推导。每题给自己 60 秒，答完必须说出一个能验证判断的实验。</p>
 <p><strong>最值得补的地方</strong>　小米显示算法和寻影都记下了项目没讲明白。练习时先让对方听见一个现象，比如“广色域红花放到小色域屏幕，花瓣层次没了”。然后讲你测了什么、改了哪一步、凭什么判定有效。</p>
-<p><strong>来源</strong>　35–50 是针对当前工作的模拟追问，排在最前。01–24 从秋招实问延伸，保留公司和追问。25–30 根据截图职责补充。31–34 是动机和综合面。答法是复习建议，个人经历和实验数据以原始记录为准。末尾有逐篇索引。</p></div></details>
+<p><strong>来源</strong>　51–58 结合博冠公开产品与岗位职责设计，属于模拟题。35–50 是现岗位追问。01–24 从秋招实问延伸，保留公司和追问。25–30 根据截图职责补充。31–34 是动机和综合面。答法是复习建议，个人经历和实验数据以原始记录为准。末尾有逐篇索引。</p></div></details>
 <details class="meta"><summary>面试前核对与复习节奏</summary><div class="answer"><p><strong>测量数量</strong>　9 月 13 日《自我介绍》写每台四千多个，9 月 30 日《自我介绍2》和 10 月 10 日模拟写每台五百多个，朗国稿写数千。查原始测量文件的设备 ID、唯一 RGB 组合与批次。没核实前说“逐台测量多组 RGB 色块，建立并验证 LUT”，别从 LUT 规格倒推测量数。</p>
 <p><strong>指标口径</strong>　旧稿写 GOG 最大 ΔE 约 10、后续降到 1 以内。没有确认两者的公式、统计量、验证集与设备范围相同。找不到原表时可说“在当时测试的设备上，换用 LUT 后误差减小。我记得改善趋势，具体最大值和平均值要以测试报告为准”。不要把个人视觉比较包装成多人盲测。</p>
 <p><strong>周六 12/12 · 45 分钟</strong>　讲 01–04、08、10，找原始数据，练一次 90 秒项目复盘。强制用一句话说结论，再展开一处技术细节。</p>
-<p><strong>周日 12/13 · 75 分钟</strong>　手写 04、06、07、09、22、29，口答 05、11–15、19。最后关掉答案，画一张 RAW 到屏幕的流程图，标出哪一步是线性域。</p>
-<p><strong>周一 12/14 · 60 分钟</strong>　练 35–50。再按 35 → 39 → 41 → 45 → 47 → 48 → 50 → 02 → 04 → 34 走一次模拟面试，每题 1 分钟，补一次追问。只重练卡住的题。</p>
+<p><strong>周日 12/13 · 75 分钟</strong>　先用 30 分钟练 51–54，手画同源 HDR 与 SDR 输出。再用 25 分钟讲 55–58，最后 20 分钟复盘 02、04、07、09。</p>
+<p><strong>周一 12/14 · 60 分钟</strong>　先讲一个真实调试案例。再按 35 → 51 → 53 → 54 → 55 → 56 → 58 → 02 → 04 → 34 走一次模拟面试，每题 1 分钟，补一次追问。只重练卡住的题。</p>
 <p><strong>周二 12/15 · 15 分钟</strong>　复述现岗位分工、一个真实调试案例、矩阵、色差口径和两句反问。检查当前简历中的角色、时间、仪器名称与实验数字。</p></div></details>
 <details class="meta"><summary>自研笔记与补充内容</summary><div class="answer"><p><strong>现岗位依据</strong>　秋招自我介绍2 列出四个模块。MTK_AWB：理论学习 第三至五章明确对照了自研差异，第八、九章含校准和收敛笔记。理解 CCM 矩阵调试 有具体色卡数据。相机特征化 和 Beyond CCT 是理论延伸。CLUT 和 CA 的工作方式来自本人本次说明，未找到单独调试文章。</p></div></details>
+<section><h2>8K 摄像机 · 广色域与 HDR</h2>
+<details class="card extra" data-n="51" data-g="6"><summary><b>51</b><span>拍一场舞台演出，要求同时交付 HDR 和 SDR。你怎么设计颜色处理流程？<small>模拟设计题 · 用这道题串起相机与显示项目</small></span></summary>
+<div class="answer"><div class="body"><p><strong>一分钟口述</strong>　我会先确定两路交付规格，假设主路是 BT.2020 基色的 HLG，另一路是 BT.709 SDR。前端尽量共用高精度的场景线性数据，完成传感器校正、必要的高动态范围融合、白平衡、去马赛克和相机颜色校正。保留高光余量，让两条输出链路从同一个颜色基准出发。</p>
+<p><strong>画两个分支</strong>　HDR 路在约定的曝光和参考白下保留高光，做目标色域处理和 HLG 编码。SDR 路要单独确定中灰、人脸和白色服装的亮度，平滑压缩舞台灯高光，把目标色域装不下的颜色映射到 709，再按 SDR 规格编码。两端都核对基色、传递特性、矩阵和范围。若输入已经是 HLG 成片，要从正确解码和确定转换意图开始。</p>
+<p><strong>怎么验收</strong>　看同一个人走过追光灯时脸色是否稳定、白衣是否有纹理、红灯和蓝灯是否糊成一块。用两台分别校准的监视器和波形图检查，转场时注意亮度和饱和度有没有突然变化。这个双路场景是设计练习，不能据此认定某型号支持同步双路输出。<a href="https://www.itu.int/pub/R-REP-BT.2446" target="_blank" rel="noopener">ITU-R BT.2446</a></p></div><button class="mark" aria-pressed="false">标记为薄弱题</button></div></details>
+<details class="card extra" data-n="52" data-g="6"><summary><b>52</b><span>8K、10 bit、BT.2020 和 HDR 是什么关系？支持 2020 就代表相机能准确还原所有颜色吗？<small>产品规格解读 · 先分清四个维度</small></span></summary>
+<div class="answer"><div class="body"><p><strong>一句话</strong>　8K UHD 说的是空间采样，通常为 7680×4320。10 bit 说的是每分量可用的编码精度。BT.2020 在这里指宽色域基色。HDR 关注更大的亮度动态范围及其表示方式。四者可以组合，不能从其中一项推出其余三项。</p>
+<p><strong>标准关系</strong>　BT.709、BT.2020 都是电视系统标准，后者的基色三角形更大，两者采用 D65 白点。BT.2100 规定 HDR 电视系统参数，采用与 BT.2020 相同的基色色度，包含 PQ 和 HLG 两套系统。HDR10 使用 PQ。只看“2020”标签无法判断传递曲线。<a href="https://www.itu.int/rec/R-REC-BT.2020/en" target="_blank" rel="noopener">BT.2020</a> 与 <a href="https://www.itu.int/rec/R-REC-BT.2100/en" target="_blank" rel="noopener">BT.2100</a></p>
+<p><strong>追问相机色域</strong>　输出坐标系描述能用什么数字表达颜色。还原是否准确，要用不同光谱光源、已知反射率样本、肤色和高饱和物测试传感器与渲染链路。相机没有显示器那样直接用三发光基色围出的覆盖率。面试官说“测色域”时，先问测的是输出信号、相机还原能力还是监视器。</p></div><button class="mark" aria-pressed="false">标记为薄弱题</button></div></details>
+<details class="card extra" data-n="53" data-g="6"><summary><b>53</b><span>PQ 和 HLG 有什么区别？摄像机端的 OETF、显示端的 EOTF、系统的 OOTF 怎么联系？<small>视频基础 · 荣耀 HDR 追问的延伸</small></span></summary>
+<div class="answer"><div class="body"><p><strong>先画箭头</strong>　OETF 把场景光信号变成非线性电信号。EOTF 把电信号变成显示光。OOTF 描述场景光到显示光的总体关系。按参考系统，OOTF = EOTF ∘ OETF，两段不一定互为逆函数。</p>
+<p><strong>两条路线</strong>　PQ 的参考 EOTF 把信号映射到绝对显示亮度，定义上限 10,000 cd/m²，实际内容与屏幕峰值可以低得多。把场景线性 RAW 做成 PQ 信号，还要决定如何渲染到显示亮度。HLG 的参考 OETF 对相对场景光编码，暗段平方根、高段对数，显示端结合峰值亮度和观看条件做系统映射。直播可采用 HLG，但普通 SDR 屏直接接收时不能保证亮度和颜色准确。<a href="https://www.itu.int/dms_pubrec/itu-r/rec/bt/R-REC-BT.2100-3-202502-I%21%21PDF-E.pdf#page=7" target="_blank" rel="noopener">BT.2100 表 4</a></p>
+<p><strong>加分数值</strong>　按 ITU 的制作示例，在 PQ 参考显示器或 1,000 cd/m² 的参考 HLG 显示器条件下，203 cd/m² 的 HDR 参考白约对应 58% PQ 或 75% HLG 信号。参考白上方要给镜面高光留余量。别把 75% 当成所有人脸的固定曝光。<a href="https://www.itu.int/dms_pub/itu-r/opb/rep/R-REP-BT.2408-8-2024-PDF-E.pdf#page=9" target="_blank" rel="noopener">BT.2408 表 2</a></p></div><button class="mark" aria-pressed="false">标记为薄弱题</button></div></details>
+<details class="card extra" data-n="54" data-g="6"><summary><b>54</b><span>从 BT.2020 转 BT.709，能否只乘一个矩阵？为什么高光容易偏色？<small>白板题 · 对应你的色域映射研究和 TCL 项目</small></span></summary>
+<div class="answer"><div class="body"><p><strong>把问题拆开</strong>　同白点、相同线性光域和尺度下，RGB709 = M709⁻¹·M2020·RGB2020。矩阵解决坐标转换。用标准基色计算，2020 线性纯红 (1,0,0) 转到 709 约为 (1.6605,−0.1246,−0.0182)。这说明它在目标色域外。直接裁成 (1,0,0) 会改变原色度，还可能让多个输入得到相同结果。</p>
+<p><strong>如果同时从 HDR 转 SDR</strong>　先按正确传递特性解释信号，明确场景或显示参照、参考白和目标峰值。Tone Mapping 处理亮度范围，Gamut Mapping 处理目标设备能够再现的颜色。两步可以联合设计。只压亮度保留 xy，目标 RGB 仍可能越界。逐通道独立压高光也可能改变通道比例，造成偏色。</p>
+<p><strong>用自己的项目答</strong>　用天空渐变、舞台灯和人脸对比硬裁剪、加权裁剪、平滑压缩。给出愿意牺牲多少彩度来保色相和层次的判断依据。旧笔记中的 HDR 方案按实际验证阶段讲，不把离线方案说成已经部署到 8K 硬件。</p></div><button class="mark" aria-pressed="false">标记为薄弱题</button></div></details>
+<details class="card extra" data-n="55" data-g="6"><summary><b>55</b><span>换到 HDR 模式，原来 SDR 调好的 CCM、CLUT、CA 哪些能复用？<small>现岗位迁移 · 建议重点练</small></span></summary>
+<div class="answer"><div class="body"><p><strong>CCM</strong>　先问矩阵输出到哪个线性空间。若传感器模式、前端处理和白平衡一致，映射到共同线性工作空间的基础校正有机会复用。若矩阵已包含 709 目标或风格，则需拆分或换算。HDR 读出模式变化还要重测黑电平、饱和点与各通道响应。</p>
+<p><strong>CLUT</strong>　先核对输入基色、线性或非线性编码、数值范围和输出定义。相同 RGB 数字在 709 SDR 与 2020 HLG 下可能代表不同颜色。把旧表直接套在 HDR 上可能剪掉高光或改坏肤色。可在共同工作域重建风格，再为两种输出生成并验证对应的 LUT。</p>
+<p><strong>CA</strong>　你们按 Y′ 控制色度增益。换传递曲线和矩阵后，同一张脸可能落入完全不同的 Y′ 段。先把 CA 设成单位增益，拍灰阶、不同曝光肤色和彩色渐变，重新找中间调与高光所在区间。再分段恢复增益，检查暗部彩噪、肤色色相和转回 RGB 后的越界。可接第 48、49 题。</p></div><button class="mark" aria-pressed="false">标记为薄弱题</button></div></details>
+<details class="card extra" data-n="56" data-g="6"><summary><b>56</b><span>同一台相机，SDI 监看好看，录制文件回放却发灰、偏色。你先查哪一步？<small>博冠产品场景 · 视频链路定位</small></span></summary>
+<div class="answer"><div class="body"><p><strong>先验证比较条件</strong>　博冠 B1 规格列出 H.265 10-bit 4:2:0 录制与 12G-SDI 10-bit 4:2:2 输出。先核实当下两路模式、是否应用监看 LUT、是否有一端做了 HDR 转 SDR。用同一帧、同一台校准监视器或同一解码环境，避免把显示器差异归给相机。<a href="https://www.bosma.com.cn/b1" target="_blank" rel="noopener">博冠 B1 规格</a></p>
+<p><strong>按现象排查</strong>　先看灰阶、黑白电平和波形图。10 bit 视频窄范围 Y′ 标称 64–940，全范围为 0–1023。窄范围被当全范围读取，黑位可能抬升、白位压低。接着查 PQ、HLG、SDR 的识别与重复映射，再查 709/2020 基色和 Y′CbCr 矩阵。用彩条和矢量示波器复核。</p>
+<p><strong>为什么不先怪 4:2:0</strong>　4:2:2 在水平方向减半色度采样，4:2:0 通常在水平和垂直方向都减半。优先检查彩色小字、边缘渗色和色度重建。整幅灰阶发灰时，应优先验证量化范围、传递函数和监看设置。</p></div><button class="mark" aria-pressed="false">标记为薄弱题</button></div></details>
+<details class="card extra" data-n="57" data-g="6"><summary><b>57</b><span>传感器 HDR 和输出 HLG 是一回事吗？双增益或多曝光融合会怎样影响颜色？<small>采集端 · 接你写过的 DCG、DGO 和 PQ</small></span></summary>
+<div class="answer"><div class="body"><p><strong>先分采集与交付</strong>　高动态采集要保留更多高光和暗部信息，PQ、HLG 解决的是如何表示和再现这些信息。若 RAW 红通道已经饱和，改输出曲线也恢复不了丢失的值。</p>
+<p><strong>举两个问题</strong>　长短曝光融合遇到运动或闪烁灯光可能错位。单次曝光双增益读出可以避免两次曝光之间的运动错位，但两路仍有黑位、增益比例、噪声和饱和点差异。DCG 描述转换增益的切换，能否一帧融合两路要看读出设计。不能从产品标有 HDR 推断具体架构。</p>
+<p><strong>怎么测</strong>　锁白平衡和矩阵，拍递增曝光的灰阶与彩色色块，画各路及融合后 R/G、B/G 随曝光的曲线。若切换区比值跳变，检查扣黑、归一化、单通道剪切和融合权重连续性。再用运动物体、LED 灯与逆光人像验证。回看 双增益输出与双转换增益 和 HDR-PQ 编码原理。</p></div><button class="mark" aria-pressed="false">标记为薄弱题</button></div></details>
+<details class="card extra" data-n="58" data-g="6"><summary><b>58</b><span>8K60 多机位直播怎么保证切机不跳色？算法实时性怎么算？<small>工程综合题 · 一致性、评价与吞吐量</small></span></summary>
+<div class="answer"><div class="body"><p><strong>校准与验证</strong>　同光源下用同一目标，统一曝光基准、白平衡目标、输出规格、监看变换和镜头条件。先匹配黑白场、灰阶、矩阵和肤色，再让多机位拍同一人物走过不同灯区。分别测参考准确度与机间一致性。重点看切机前后的面部亮度、色相、背景中性和自动控制收敛时间，不能只看静态色卡均值。</p>
+<p><strong>HDR 色差</strong>　若比较的是约定显示条件下两路 HDR 输出的可见色差，可考虑 BT.2124 的 ΔEITP。先统一显示光解释与绝对亮度，再按标准计算。不能把 HLG 码值直接当 PQ，也不能用单个色差数字替代高光层次、肤色偏好和时间稳定性检查。<a href="https://www.itu.int/rec/R-REC-BT.2124/en" target="_blank" rel="noopener">ITU-R BT.2124</a></p>
+<p><strong>算一笔账</strong>　7680×4320×60 约 19.91 亿像素/秒。10 bit 4:2:2 按平均每像素 20 bit 紧密打包，仅有效像素约 39.8 Gbit/s，未计消隐、协议和对齐开销。每帧间隔约 16.7 ms，端到端延时还要单独量。可把可合并的固定颜色变换离线生成 LUT，在线验证插值精度、存储带宽和动态参数切换。</p></div><button class="mark" aria-pressed="false">标记为薄弱题</button></div></details>
+</section>
 <section><h2>现岗位深挖 · ISP 色彩调校</h2>
 <details class="card" data-n="35" data-g="5"><summary><b>35</b><span>你现在主要负责什么？自研算法里，哪些工作是你做的？<small>现岗位口述 · 本人确认的模块分工</small></span></summary>
 <div class="answer"><div class="body"><p><strong>开场 45 秒</strong>　我现在做 ISP 色彩调校，主要负责 AWB、CCM、CLUT 和 CA。前两个是团队自研的，思路和我学习过的 MTK 方案有相似之处。AWB 处理不同光照下的白平衡，CCM 负责把相机通道响应校正到目标颜色空间。我们还用 RGB 三维查找表调特定颜色和整体风格，在 YUV 域按亮度提升饱和度。举个调试时要判断的问题，同样是人脸偏红，我会先看同光源下灰卡有没有一起偏，再看是整类颜色偏，还是只在某个亮度段出现。</p>
@@ -211,7 +245,7 @@
 <p><strong>沟通与综合面</strong>　擎剑、极感科技、朗国。朗国主管面含模板化准备内容，单独标注，未当作确认实问。</p>
 <p><strong>项目材料</strong>　自我介绍、自我介绍2、面试模拟 用于核对项目。另参考专栏外的 CCM 调试 和 AWB 学习。</p>
 <p><strong>其余 8 篇</strong>　两篇豪威分别标注小红书与朋友经历。中科创达为模拟，联想为笔试，华为文件仅有笔试标题。C++、问答准备、图像处理用作知识复习。上述内容不计入本人技术面实问。</p></div></details>
-<p class="end" id="note">离线自测 · 标记仅存于当前浏览器，部分本地预览环境不保留。原文链接见配套 Markdown。</p></main><script>const $=id=>document.getElementById(id), cards=Array.from(document.querySelectorAll('.card')), groups=Array.from(document.querySelectorAll('section')), group=$('group'), query=$('query'), fast=[35,39,45,47,48,50,2,4], key='color-review-20261215';
+<p class="end" id="note">离线自测 · 标记仅存于当前浏览器，部分本地预览环境不保留。原文链接见配套 Markdown。</p></main><script>const $=id=>document.getElementById(id), cards=Array.from(document.querySelectorAll('.card')), groups=Array.from(document.querySelectorAll('section')), group=$('group'), query=$('query'), fast=[51,53,54,55,56,35,2,4], key='color-review-20261215';
 let weak=new Set(),solo=null;
 try{weak=new Set(JSON.parse(localStorage.getItem(key)||'[]'));}catch(e){$('note').textContent='当前环境仅在本次打开时保留标记。'}
 function mark(c){const yes=weak.has(+c.dataset.n),btn=c.querySelector('button');c.classList.toggle('weak',yes);btn.textContent=yes?'取消薄弱标记':'标记为薄弱题';btn.setAttribute('aria-pressed',String(yes));}
