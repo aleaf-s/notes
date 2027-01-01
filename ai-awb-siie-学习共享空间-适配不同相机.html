@@ -111,7 +111,7 @@
   })();
 </script>
 
-  <link rel="stylesheet" href="/notes/assets/css/custom.css">
+  <link rel="stylesheet" href="/notes/assets/css/custom.css?v=32c97590d179">
 
 
 
@@ -230,8 +230,9 @@
     <nav class="post-toc-nav" id="post-toc-nav" data-post-toc></nav>
   </aside>
 
-  <article class="post-body" data-post-body>
-    <h1 id="概述">概述</h1>
+  <div class="post-main">
+    <article class="post-body" data-post-body>
+      <h1 id="概述">概述</h1>
 <p>2019 年的一篇文章，思路很直接：<strong>在光源估计前，加一个预测颜色变换矩阵的网络，希望减少不同相机之间的颜色响应差异。</strong></p>
 
 <p>公众号第一篇帖子说过，同一个场景和光源，换一颗 Sensor，RAW RGB 和对应的光源 GT 都可能变化。以往在 Sensor A 上训练的网络，换到 Sensor B 上就可能失效。</p>
@@ -281,76 +282,77 @@
 <p>文章最后和FC4的对比很奇怪，不应该在FC4前加一个矩阵预测网络，然后再对比性能吗？看看效果到底是不是这个矩阵导致的。</p>
 
 
-  </article>
+    </article>
 
-
-  
-  
-    
     
       
-    
-      
-    
-      
-    
-      
-    
-      
-    
-      
-    
-      
-    
-      
-    
-      
-    
-      
-    
-      
-    
-      
-    
       
         
         
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+            
+            
+        
+          
+          
+          
+          
+          
+          
+          
+            <nav class="post-series-nav" aria-label="同分类连读">
+              <div class="post-series-header">
+                <span class="post-series-title">同分类：公众号</span>
+                <a class="post-series-all" href="/notes/blog.html#%E5%85%AC%E4%BC%97%E5%8F%B7">查看全部 14 篇 &rarr;</a>
+              </div>
+              <div class="post-series-grid">
+                
+                  <a class="post-series-card post-series-prev" href="/notes/ai-awb-clcc-%E7%94%A8%E5%AF%B9%E6%AF%94%E5%AD%A6%E4%B9%A0%E5%87%8F%E5%B0%91%E5%9C%BA%E6%99%AF%E6%8D%B7%E5%BE%84">
+                    <span class="post-series-label">&larr; 上一篇</span>
+                    <span class="post-series-post-title">AI AWB-CLCC：按光源定义相似</span>
+                  </a>
+                
+                
+                  <a class="post-series-card post-series-next" href="/notes/hdr-pq-%E9%AB%98%E5%8A%A8%E6%80%81%E8%8C%83%E5%9B%B4%E7%BC%96%E7%A0%81%E5%8E%9F%E7%90%86">
+                    <span class="post-series-label">下一篇 &rarr;</span>
+                    <span class="post-series-post-title">HDR-PQ：PQ编码原理</span>
+                  </a>
+                
+              </div>
+            </nav>
+          
+        
+      
     
-      
-      
-      
-      
-      
-      
-      
-        <nav class="post-series-nav" aria-label="同分类连读">
-          <div class="post-series-header">
-            <span class="post-series-title">同分类：公众号</span>
-            <a class="post-series-all" href="/notes/blog.html#%E5%85%AC%E4%BC%97%E5%8F%B7">查看全部 14 篇 &rarr;</a>
-          </div>
-          <div class="post-series-grid">
-            
-              <a class="post-series-card post-series-prev" href="/notes/ai-awb-clcc-%E7%94%A8%E5%AF%B9%E6%AF%94%E5%AD%A6%E4%B9%A0%E5%87%8F%E5%B0%91%E5%9C%BA%E6%99%AF%E6%8D%B7%E5%BE%84">
-                <span class="post-series-label">&larr; 上一篇</span>
-                <span class="post-series-post-title">AI AWB-CLCC：按光源定义相似</span>
-              </a>
-            
-            
-              <a class="post-series-card post-series-next" href="/notes/hdr-pq-%E9%AB%98%E5%8A%A8%E6%80%81%E8%8C%83%E5%9B%B4%E7%BC%96%E7%A0%81%E5%8E%9F%E7%90%86">
-                <span class="post-series-label">下一篇 &rarr;</span>
-                <span class="post-series-post-title">HDR-PQ：PQ编码原理</span>
-              </a>
-            
-          </div>
-        </nav>
-      
-    
-  
 
-
-  <section class="post-comments" aria-label="评论区">
-    <div data-giscus-container></div>
-  </section>
+    <section class="post-comments" aria-label="评论区">
+      <div data-giscus-container></div>
+    </section>
+  </div>
 </div>
 
 <button class="back-to-top" type="button" data-back-to-top aria-label="返回页面顶部" aria-hidden="true" tabindex="-1">

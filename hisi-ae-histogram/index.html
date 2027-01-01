@@ -111,7 +111,7 @@
   })();
 </script>
 
-  <link rel="stylesheet" href="/notes/assets/css/custom.css">
+  <link rel="stylesheet" href="/notes/assets/css/custom.css?v=32c97590d179">
 
 
 
@@ -244,8 +244,9 @@
     <nav class="post-toc-nav" id="post-toc-nav" data-post-toc></nav>
   </aside>
 
-  <article class="post-body" data-post-body>
-    <p>逆光拍摄时，人脸和窗外往往很难同时照顾：人脸亮了，窗外容易变白；窗外层次保住了，人脸又可能太暗。海思 AE 中的高光优先、低光优先，就是在这种矛盾中选择更重视哪一端。</p>
+  <div class="post-main">
+    <article class="post-body" data-post-body>
+      <p>逆光拍摄时，人脸和窗外往往很难同时照顾：人脸亮了，窗外容易变白；窗外层次保住了，人脸又可能太暗。海思 AE 中的高光优先、低光优先，就是在这种矛盾中选择更重视哪一端。</p>
 
 <p>理解这个机制，需要分清三个问题：<strong>如何评价当前画面的亮度，允许亮暗区域对评价产生多大影响，以及曝光如何随时间调整。</strong> 直方图权重、<code class="language-plaintext highlighter-rouge">max_hist_offset</code> 和收敛速度，分别涉及这些不同维度。</p>
 
@@ -581,62 +582,63 @@ T_0+\Delta, &amp; \text{低光优先的教学表达}
 
 <p>五张配图均为本文原创绘制，图 3 使用合成场景，图 4、图 5 使用明确标注的教学模型。配图同时保存 PNG 与 SVG；生成脚本位于仓库的 <code class="language-plaintext highlighter-rouge">bin/illustrations/hisi-ae-histogram.js</code>，便于后续修改和复现。</p>
 
-  </article>
+    </article>
 
-
-  
-  
-    
     
       
-    
-      
-    
-      
-    
-      
-    
-      
-    
       
         
         
+          
+        
+          
+        
+          
+        
+          
+        
+          
+        
+          
+            
+            
+        
+          
+          
+          
+          
+          
+          
+          
+            <nav class="post-series-nav" aria-label="同分类连读">
+              <div class="post-series-header">
+                <span class="post-series-title">同分类：ISP</span>
+                <a class="post-series-all" href="/notes/blog.html#ISP">查看全部 8 篇 &rarr;</a>
+              </div>
+              <div class="post-series-grid">
+                
+                  <a class="post-series-card post-series-prev" href="/notes/isp%E5%9F%BA%E7%A1%80">
+                    <span class="post-series-label">&larr; 上一篇</span>
+                    <span class="post-series-post-title">ISP基础</span>
+                  </a>
+                
+                
+                  <a class="post-series-card post-series-next" href="/notes/mtk-awb-%E7%90%86%E8%AE%BA%E5%AD%A6%E4%B9%A0">
+                    <span class="post-series-label">下一篇 &rarr;</span>
+                    <span class="post-series-post-title">MTK_AWB：理论学习</span>
+                  </a>
+                
+              </div>
+            </nav>
+          
+        
+      
     
-      
-      
-      
-      
-      
-      
-      
-        <nav class="post-series-nav" aria-label="同分类连读">
-          <div class="post-series-header">
-            <span class="post-series-title">同分类：ISP</span>
-            <a class="post-series-all" href="/notes/blog.html#ISP">查看全部 8 篇 &rarr;</a>
-          </div>
-          <div class="post-series-grid">
-            
-              <a class="post-series-card post-series-prev" href="/notes/isp%E5%9F%BA%E7%A1%80">
-                <span class="post-series-label">&larr; 上一篇</span>
-                <span class="post-series-post-title">ISP基础</span>
-              </a>
-            
-            
-              <a class="post-series-card post-series-next" href="/notes/mtk-awb-%E7%90%86%E8%AE%BA%E5%AD%A6%E4%B9%A0">
-                <span class="post-series-label">下一篇 &rarr;</span>
-                <span class="post-series-post-title">MTK_AWB：理论学习</span>
-              </a>
-            
-          </div>
-        </nav>
-      
-    
-  
 
-
-  <section class="post-comments" aria-label="评论区">
-    <div data-giscus-container></div>
-  </section>
+    <section class="post-comments" aria-label="评论区">
+      <div data-giscus-container></div>
+    </section>
+  </div>
 </div>
 
 <button class="back-to-top" type="button" data-back-to-top aria-label="返回页面顶部" aria-hidden="true" tabindex="-1">

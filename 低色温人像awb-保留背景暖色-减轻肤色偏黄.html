@@ -111,7 +111,7 @@
   })();
 </script>
 
-  <link rel="stylesheet" href="/notes/assets/css/custom.css">
+  <link rel="stylesheet" href="/notes/assets/css/custom.css?v=32c97590d179">
 
 
 
@@ -244,8 +244,9 @@
     <nav class="post-toc-nav" id="post-toc-nav" data-post-toc></nav>
   </aside>
 
-  <article class="post-body" data-post-body>
-    <p>餐厅里，人脸和背景都由同一盏 2800 K 暖灯照亮。相机已经找准白点，但为了保留灯光氛围，AWB 又给整张画面加回了一些暖色。木桌和墙面看起来自然了，人脸却显得偏黄。此时如果检测到人脸就降低全局保留色，人物一入画，整间餐厅都会跟着变冷。</p>
+  <div class="post-main">
+    <article class="post-body" data-post-body>
+      <p>餐厅里，人脸和背景都由同一盏 2800 K 暖灯照亮。相机已经找准白点，但为了保留灯光氛围，AWB 又给整张画面加回了一些暖色。木桌和墙面看起来自然了，人脸却显得偏黄。此时如果检测到人脸就降低全局保留色，人物一入画，整间餐厅都会跟着变冷。</p>
 
 <p><strong>让全局 AWB 继续保留原有暖色，只在可信的皮肤区域撤回一部分人为加上的暖色。</strong> 补偿量可以从同一次 AWB 计算中得到，无需再用肤色独立估一次光源。</p>
 
@@ -425,54 +426,55 @@
 
 <p>第一轮只调一个量，即可信皮肤区域的撤回比例。若不同场景的偏好差异稳定存在，再按色温与场景亮度建立插值表。可参考 <a href="https://library.imaging.org/admin/apis/public/api/ist/website/downloadArticle/cic/33/1/5">CIC 2025 的混合光照肤色偏好研究</a> 设计主观实验，文中的色适应系数与这里的增益插值权重含义不同，不能直接换算。</p>
 
-  </article>
+    </article>
 
-
-  
-  
-    
     
       
-    
       
         
         
+          
+        
+          
+            
+            
+        
+          
+          
+          
+          
+          
+          
+          
+            <nav class="post-series-nav" aria-label="同分类连读">
+              <div class="post-series-header">
+                <span class="post-series-title">同分类：ISP</span>
+                <a class="post-series-all" href="/notes/blog.html#ISP">查看全部 8 篇 &rarr;</a>
+              </div>
+              <div class="post-series-grid">
+                
+                  <a class="post-series-card post-series-prev" href="/notes/isp%E5%9F%BA%E7%A1%80%E7%90%86%E8%AE%BA">
+                    <span class="post-series-label">&larr; 上一篇</span>
+                    <span class="post-series-post-title">ISP 基础理论</span>
+                  </a>
+                
+                
+                  <a class="post-series-card post-series-next" href="/notes/%E5%8F%8C%E5%A2%9E%E7%9B%8A%E8%BE%93%E5%87%BA%E4%B8%8E%E5%8F%8C%E8%BD%AC%E6%8D%A2%E5%A2%9E%E7%9B%8A">
+                    <span class="post-series-label">下一篇 &rarr;</span>
+                    <span class="post-series-post-title">相机 ISO：双增益输出（DGO）与双转换增益（DCG）</span>
+                  </a>
+                
+              </div>
+            </nav>
+          
+        
+      
     
-      
-      
-      
-      
-      
-      
-      
-        <nav class="post-series-nav" aria-label="同分类连读">
-          <div class="post-series-header">
-            <span class="post-series-title">同分类：ISP</span>
-            <a class="post-series-all" href="/notes/blog.html#ISP">查看全部 8 篇 &rarr;</a>
-          </div>
-          <div class="post-series-grid">
-            
-              <a class="post-series-card post-series-prev" href="/notes/isp%E5%9F%BA%E7%A1%80%E7%90%86%E8%AE%BA">
-                <span class="post-series-label">&larr; 上一篇</span>
-                <span class="post-series-post-title">ISP 基础理论</span>
-              </a>
-            
-            
-              <a class="post-series-card post-series-next" href="/notes/%E5%8F%8C%E5%A2%9E%E7%9B%8A%E8%BE%93%E5%87%BA%E4%B8%8E%E5%8F%8C%E8%BD%AC%E6%8D%A2%E5%A2%9E%E7%9B%8A">
-                <span class="post-series-label">下一篇 &rarr;</span>
-                <span class="post-series-post-title">相机 ISO：双增益输出（DGO）与双转换增益（DCG）</span>
-              </a>
-            
-          </div>
-        </nav>
-      
-    
-  
 
-
-  <section class="post-comments" aria-label="评论区">
-    <div data-giscus-container></div>
-  </section>
+    <section class="post-comments" aria-label="评论区">
+      <div data-giscus-container></div>
+    </section>
+  </div>
 </div>
 
 <button class="back-to-top" type="button" data-back-to-top aria-label="返回页面顶部" aria-hidden="true" tabindex="-1">

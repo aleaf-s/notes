@@ -111,7 +111,7 @@
   })();
 </script>
 
-  <link rel="stylesheet" href="/notes/assets/css/custom.css">
+  <link rel="stylesheet" href="/notes/assets/css/custom.css?v=32c97590d179">
 
 
 
@@ -230,8 +230,9 @@
     <nav class="post-toc-nav" id="post-toc-nav" data-post-toc></nav>
   </aside>
 
-  <article class="post-body" data-post-body>
-    <h1 id="一前言">一、前言</h1>
+  <div class="post-main">
+    <article class="post-body" data-post-body>
+      <h1 id="一前言">一、前言</h1>
 
 <p>在低色温或特殊光源下计算色差（$\Delta E$）时，直接用 D50/D65 当白点往往不准——算出的色差偏大，与人眼实际观感有偏差。原因在于人眼存在<strong>色适应（Chromatic Adaptation）</strong>, 且在强偏色环境下通常是<strong>不完全色适应</strong>。</p>
 
@@ -287,60 +288,61 @@
   <li><strong>更严谨的做法</strong>：先经带 $D$ 因子的色适应变换，或直接用 <strong>CIECAM16-UCS</strong> 算色差，等效于将白点锚定在场景光源与参考白点之间的折中位置。</li>
 </ul>
 
-  </article>
+    </article>
 
-
-  
-  
-    
     
       
-    
-      
-    
-      
-    
-      
-    
       
         
         
+          
+        
+          
+        
+          
+        
+          
+        
+          
+            
+            
+        
+          
+          
+          
+          
+          
+          
+          
+            <nav class="post-series-nav" aria-label="同分类连读">
+              <div class="post-series-header">
+                <span class="post-series-title">同分类：公众号</span>
+                <a class="post-series-all" href="/notes/blog.html#%E5%85%AC%E4%BC%97%E5%8F%B7">查看全部 14 篇 &rarr;</a>
+              </div>
+              <div class="post-series-grid">
+                
+                  <a class="post-series-card post-series-prev" href="/notes/ai-awb-%E4%BF%9D%E7%95%99%E5%9C%BA%E6%99%AF%E5%85%89%E6%BA%90%E5%81%8F%E5%A5%BD">
+                    <span class="post-series-label">&larr; 上一篇</span>
+                    <span class="post-series-post-title">AI AWB：保留场景光源偏好</span>
+                  </a>
+                
+                
+                  <a class="post-series-card post-series-next" href="/notes/%E9%A2%9C%E8%89%B2%E7%AE%A1%E7%90%86-%E8%89%B2%E9%80%82%E5%BA%94%E4%B8%8E%E5%B8%B8%E7%94%A8%E8%89%B2%E5%BD%A9%E7%A9%BA%E9%97%B4">
+                    <span class="post-series-label">下一篇 &rarr;</span>
+                    <span class="post-series-post-title">颜色管理：色彩空间与色适应</span>
+                  </a>
+                
+              </div>
+            </nav>
+          
+        
+      
     
-      
-      
-      
-      
-      
-      
-      
-        <nav class="post-series-nav" aria-label="同分类连读">
-          <div class="post-series-header">
-            <span class="post-series-title">同分类：公众号</span>
-            <a class="post-series-all" href="/notes/blog.html#%E5%85%AC%E4%BC%97%E5%8F%B7">查看全部 14 篇 &rarr;</a>
-          </div>
-          <div class="post-series-grid">
-            
-              <a class="post-series-card post-series-prev" href="/notes/ai-awb-%E4%BF%9D%E7%95%99%E5%9C%BA%E6%99%AF%E5%85%89%E6%BA%90%E5%81%8F%E5%A5%BD">
-                <span class="post-series-label">&larr; 上一篇</span>
-                <span class="post-series-post-title">AI AWB：保留场景光源偏好</span>
-              </a>
-            
-            
-              <a class="post-series-card post-series-next" href="/notes/%E9%A2%9C%E8%89%B2%E7%AE%A1%E7%90%86-%E8%89%B2%E9%80%82%E5%BA%94%E4%B8%8E%E5%B8%B8%E7%94%A8%E8%89%B2%E5%BD%A9%E7%A9%BA%E9%97%B4">
-                <span class="post-series-label">下一篇 &rarr;</span>
-                <span class="post-series-post-title">颜色管理：色彩空间与色适应</span>
-              </a>
-            
-          </div>
-        </nav>
-      
-    
-  
 
-
-  <section class="post-comments" aria-label="评论区">
-    <div data-giscus-container></div>
-  </section>
+    <section class="post-comments" aria-label="评论区">
+      <div data-giscus-container></div>
+    </section>
+  </div>
 </div>
 
 <button class="back-to-top" type="button" data-back-to-top aria-label="返回页面顶部" aria-hidden="true" tabindex="-1">
