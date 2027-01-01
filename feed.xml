@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom" ><generator uri="https://jekyllrb.com/" version="4.2.2">Jekyll</generator><link href="https://aleaf-s.github.io/notes/feed.xml" rel="self" type="application/atom+xml" /><link href="https://aleaf-s.github.io/notes/" rel="alternate" type="text/html" /><updated>2027-01-01T13:58:53+08:00</updated><id>https://aleaf-s.github.io/notes/feed.xml</id><title type="html">光色手记</title><subtitle>记录每一次的探索，静待知识生根发芽。</subtitle><author><name>aleaf</name></author><entry><title type="html">SVD：从几何变换到图像压缩</title><link href="https://aleaf-s.github.io/notes/svd-%E4%BB%8E%E5%87%A0%E4%BD%95%E5%8F%98%E6%8D%A2%E5%88%B0%E5%9B%BE%E5%83%8F%E5%8E%8B%E7%BC%A9" rel="alternate" type="text/html" title="SVD：从几何变换到图像压缩" /><published>2027-01-01T00:00:00+08:00</published><updated>2027-01-01T00:00:00+08:00</updated><id>https://aleaf-s.github.io/notes/SVD:%E4%BB%8E%E5%87%A0%E4%BD%95%E5%8F%98%E6%8D%A2%E5%88%B0%E5%9B%BE%E5%83%8F%E5%8E%8B%E7%BC%A9</id><content type="html" xml:base="https://aleaf-s.github.io/notes/svd-%E4%BB%8E%E5%87%A0%E4%BD%95%E5%8F%98%E6%8D%A2%E5%88%B0%E5%9B%BE%E5%83%8F%E5%8E%8B%E7%BC%A9">&lt;h1 id=&quot;一前言&quot;&gt;一、前言&lt;/h1&gt;
+<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom" ><generator uri="https://jekyllrb.com/" version="4.2.2">Jekyll</generator><link href="https://aleaf-s.github.io/notes/feed.xml" rel="self" type="application/atom+xml" /><link href="https://aleaf-s.github.io/notes/" rel="alternate" type="text/html" /><updated>2027-01-01T10:44:06+00:00</updated><id>https://aleaf-s.github.io/notes/feed.xml</id><title type="html">光色手记</title><subtitle>记录每一次的探索，静待知识生根发芽。</subtitle><author><name>aleaf</name></author><entry><title type="html">SVD：从几何变换到图像压缩</title><link href="https://aleaf-s.github.io/notes/svd-%E4%BB%8E%E5%87%A0%E4%BD%95%E5%8F%98%E6%8D%A2%E5%88%B0%E5%9B%BE%E5%83%8F%E5%8E%8B%E7%BC%A9" rel="alternate" type="text/html" title="SVD：从几何变换到图像压缩" /><published>2027-01-01T00:00:00+00:00</published><updated>2027-01-01T00:00:00+00:00</updated><id>https://aleaf-s.github.io/notes/SVD:%E4%BB%8E%E5%87%A0%E4%BD%95%E5%8F%98%E6%8D%A2%E5%88%B0%E5%9B%BE%E5%83%8F%E5%8E%8B%E7%BC%A9</id><content type="html" xml:base="https://aleaf-s.github.io/notes/svd-%E4%BB%8E%E5%87%A0%E4%BD%95%E5%8F%98%E6%8D%A2%E5%88%B0%E5%9B%BE%E5%83%8F%E5%8E%8B%E7%BC%A9">&lt;h1 id=&quot;一前言&quot;&gt;一、前言&lt;/h1&gt;
 
 &lt;p&gt;用奇异值分解（Singular Value Decomposition，SVD）压缩一张猫的照片，只保留第一项就能保留原图 94.59% 的能量，结果连猫脸都很难看清。这里的「能量」到底衡量了什么？&lt;/p&gt;
 
@@ -166,7 +166,7 @@ u_i=\frac{Av_i}{\sigma_i}\]
   &lt;li&gt;Library of Congress, &lt;a href=&quot;https://www.loc.gov/preservation/digital/formats/fdd/fdd000149.shtml&quot;&gt;JPEG DCT Compression Encoding, Baseline&lt;/a&gt;.&lt;/li&gt;
   &lt;li&gt;York University, &lt;a href=&quot;https://www.cs.yorku.ca/~kosta/CompVis_Notes/2D_Separable_SVD.pdf&quot;&gt;Approximate Two-Dimensional Separable Digital Filtering&lt;/a&gt;.&lt;/li&gt;
   &lt;li&gt;International Brain Laboratory, &lt;a href=&quot;https://docs.internationalbrainlab.org/notebooks_external/loading_widefield_data.html&quot;&gt;Loading Widefield Imaging Data&lt;/a&gt;.&lt;/li&gt;
-&lt;/ol&gt;</content><author><name>aleaf</name></author><category term="基础学习" /><summary type="html">一、前言</summary></entry><entry><title type="html">AI AWB：用单像素平均光谱做白平衡</title><link href="https://aleaf-s.github.io/notes/ai-awb-%E7%94%A8%E5%8D%95%E5%83%8F%E7%B4%A0%E5%B9%B3%E5%9D%87%E5%85%89%E8%B0%B1%E5%81%9A%E7%99%BD%E5%B9%B3%E8%A1%A1" rel="alternate" type="text/html" title="AI AWB：用单像素平均光谱做白平衡" /><published>2026-12-27T00:00:00+08:00</published><updated>2026-12-27T00:00:00+08:00</updated><id>https://aleaf-s.github.io/notes/AI%20AWB:%E7%94%A8%E5%8D%95%E5%83%8F%E7%B4%A0%E5%B9%B3%E5%9D%87%E5%85%89%E8%B0%B1%E5%81%9A%E7%99%BD%E5%B9%B3%E8%A1%A1</id><content type="html" xml:base="https://aleaf-s.github.io/notes/ai-awb-%E7%94%A8%E5%8D%95%E5%83%8F%E7%B4%A0%E5%B9%B3%E5%9D%87%E5%85%89%E8%B0%B1%E5%81%9A%E7%99%BD%E5%B9%B3%E8%A1%A1">&lt;h1 id=&quot;一前言&quot;&gt;一、前言&lt;/h1&gt;
+&lt;/ol&gt;</content><author><name>aleaf</name></author><category term="基础学习" /><summary type="html">一、前言</summary></entry><entry><title type="html">AI AWB：用单像素平均光谱做白平衡</title><link href="https://aleaf-s.github.io/notes/ai-awb-%E7%94%A8%E5%8D%95%E5%83%8F%E7%B4%A0%E5%B9%B3%E5%9D%87%E5%85%89%E8%B0%B1%E5%81%9A%E7%99%BD%E5%B9%B3%E8%A1%A1" rel="alternate" type="text/html" title="AI AWB：用单像素平均光谱做白平衡" /><published>2026-12-27T00:00:00+00:00</published><updated>2026-12-27T00:00:00+00:00</updated><id>https://aleaf-s.github.io/notes/AI%20AWB:%E7%94%A8%E5%8D%95%E5%83%8F%E7%B4%A0%E5%B9%B3%E5%9D%87%E5%85%89%E8%B0%B1%E5%81%9A%E7%99%BD%E5%B9%B3%E8%A1%A1</id><content type="html" xml:base="https://aleaf-s.github.io/notes/ai-awb-%E7%94%A8%E5%8D%95%E5%83%8F%E7%B4%A0%E5%B9%B3%E5%9D%87%E5%85%89%E8%B0%B1%E5%81%9A%E7%99%BD%E5%B9%B3%E8%A1%A1">&lt;h1 id=&quot;一前言&quot;&gt;一、前言&lt;/h1&gt;
 
 &lt;p&gt;常规计算色彩恒常性（AWB）算法都以 RAW RGB 图像作为输入。但宽带 RGB 只有红、绿、蓝三个通道，成像时把一整段可见光光谱压成三个数，光源颜色和物体本色很容易耦合在一起。一旦遇到大面积纯色、缺少中性灰参考区的场景（如红墙、蓝车、铺满黄叶的地面），无论是传统统计方法还是深度网络都容易猜偏。&lt;/p&gt;
 
@@ -348,7 +348,7 @@ u_i=\frac{Av_i}{\sigma_i}\]
 
 &lt;ul&gt;
   &lt;li&gt;Samu Koskinen, Erman Acar, Joni-Kristian Kämäräinen, BMVC 2021. &lt;a href=&quot;https://www.bmva.org/bmvc/2021/papers/326.pdf&quot;&gt;Single Pixel Spectral Color Constancy&lt;/a&gt;&lt;/li&gt;
-&lt;/ul&gt;</content><author><name>aleaf</name></author><category term="公众号" /><summary type="html">一、前言</summary></entry><entry><title type="html">光谱 AWB：在对数域解析分离光源与反射率</title><link href="https://aleaf-s.github.io/notes/%E5%85%89%E8%B0%B1-awb-%E5%9C%A8%E5%AF%B9%E6%95%B0%E5%9F%9F%E8%A7%A3%E6%9E%90%E5%88%86%E7%A6%BB%E5%85%89%E6%BA%90%E4%B8%8E%E5%8F%8D%E5%B0%84%E7%8E%87" rel="alternate" type="text/html" title="光谱 AWB：在对数域解析分离光源与反射率" /><published>2026-12-27T00:00:00+08:00</published><updated>2026-12-27T00:00:00+08:00</updated><id>https://aleaf-s.github.io/notes/%E5%85%89%E8%B0%B1%20AWB:%E5%9C%A8%E5%AF%B9%E6%95%B0%E5%9F%9F%E8%A7%A3%E6%9E%90%E5%88%86%E7%A6%BB%E5%85%89%E6%BA%90%E4%B8%8E%E5%8F%8D%E5%B0%84%E7%8E%87</id><content type="html" xml:base="https://aleaf-s.github.io/notes/%E5%85%89%E8%B0%B1-awb-%E5%9C%A8%E5%AF%B9%E6%95%B0%E5%9F%9F%E8%A7%A3%E6%9E%90%E5%88%86%E7%A6%BB%E5%85%89%E6%BA%90%E4%B8%8E%E5%8F%8D%E5%B0%84%E7%8E%87">&lt;h1 id=&quot;一前言&quot;&gt;一、前言&lt;/h1&gt;
+&lt;/ul&gt;</content><author><name>aleaf</name></author><category term="公众号" /><summary type="html">一、前言</summary></entry><entry><title type="html">光谱 AWB：在对数域解析分离光源与反射率</title><link href="https://aleaf-s.github.io/notes/%E5%85%89%E8%B0%B1-awb-%E5%9C%A8%E5%AF%B9%E6%95%B0%E5%9F%9F%E8%A7%A3%E6%9E%90%E5%88%86%E7%A6%BB%E5%85%89%E6%BA%90%E4%B8%8E%E5%8F%8D%E5%B0%84%E7%8E%87" rel="alternate" type="text/html" title="光谱 AWB：在对数域解析分离光源与反射率" /><published>2026-12-27T00:00:00+00:00</published><updated>2026-12-27T00:00:00+00:00</updated><id>https://aleaf-s.github.io/notes/%E5%85%89%E8%B0%B1%20AWB:%E5%9C%A8%E5%AF%B9%E6%95%B0%E5%9F%9F%E8%A7%A3%E6%9E%90%E5%88%86%E7%A6%BB%E5%85%89%E6%BA%90%E4%B8%8E%E5%8F%8D%E5%B0%84%E7%8E%87</id><content type="html" xml:base="https://aleaf-s.github.io/notes/%E5%85%89%E8%B0%B1-awb-%E5%9C%A8%E5%AF%B9%E6%95%B0%E5%9F%9F%E8%A7%A3%E6%9E%90%E5%88%86%E7%A6%BB%E5%85%89%E6%BA%90%E4%B8%8E%E5%8F%8D%E5%B0%84%E7%8E%87">&lt;h1 id=&quot;一前言&quot;&gt;一、前言&lt;/h1&gt;
 
 &lt;p&gt;上一篇聊了单像素多光谱白平衡（BMVC 2021），它直接用 10–14 通道的平均反射光光谱回归 RGB 白点。顺着“利用光源光谱形态解耦光源与物体颜色”这条脉络往前翻，绕不开一篇更早的理论代表作——Mark S. Drew 与 Graham D. Finlayson 发在 JOSA A 2007 的 &lt;strong&gt;《Analytic Solution for Separating Spectra into Illumination and Surface Reflectance Components》&lt;/strong&gt;。&lt;/p&gt;
 
@@ -499,7 +499,7 @@ u_i=\frac{Av_i}{\sigma_i}\]
 &lt;ul&gt;
   &lt;li&gt;Mark S. Drew, Graham D. Finlayson, &lt;em&gt;J. Opt. Soc. Am. A&lt;/em&gt; (JOSA A), Vol. 24, No. 2, pp. 294–303, 2007. &lt;a href=&quot;https://doi.org/10.1364/JOSAA.24.000294&quot;&gt;Analytic Solution for Separating Spectra into Illumination and Surface Reflectance Components&lt;/a&gt;（&lt;a href=&quot;https://www.cs.sfu.ca/~mark/ftp/Josa07/josa07.pdf&quot;&gt;作者公开 PDF&lt;/a&gt;）&lt;/li&gt;
   &lt;li&gt;前作参考：Jian Ho, Brian V. Funt, Mark S. Drew, &lt;em&gt;IEEE TPAMI&lt;/em&gt;, Vol. 12, No. 10, pp. 966–977, 1990. &lt;em&gt;Separating a Color Signal into Illumination and Surface Reflectance Components: Theory and Applications&lt;/em&gt;&lt;/li&gt;
-&lt;/ul&gt;</content><author><name>aleaf</name></author><category term="公众号" /><summary type="html">一、前言</summary></entry><entry><title type="html">AI AWB：结合拍摄时间与位置做白平衡</title><link href="https://aleaf-s.github.io/notes/ai-awb-%E7%BB%93%E5%90%88%E6%8B%8D%E6%91%84%E6%97%B6%E9%97%B4%E4%B8%8E%E4%BD%8D%E7%BD%AE%E5%81%9A%E7%99%BD%E5%B9%B3%E8%A1%A1" rel="alternate" type="text/html" title="AI AWB：结合拍摄时间与位置做白平衡" /><published>2026-12-26T00:00:00+08:00</published><updated>2026-12-26T00:00:00+08:00</updated><id>https://aleaf-s.github.io/notes/AI%20AWB:%E7%BB%93%E5%90%88%E6%8B%8D%E6%91%84%E6%97%B6%E9%97%B4%E4%B8%8E%E4%BD%8D%E7%BD%AE%E5%81%9A%E7%99%BD%E5%B9%B3%E8%A1%A1</id><content type="html" xml:base="https://aleaf-s.github.io/notes/ai-awb-%E7%BB%93%E5%90%88%E6%8B%8D%E6%91%84%E6%97%B6%E9%97%B4%E4%B8%8E%E4%BD%8D%E7%BD%AE%E5%81%9A%E7%99%BD%E5%B9%B3%E8%A1%A1">&lt;h1 id=&quot;一前言&quot;&gt;一、前言&lt;/h1&gt;
+&lt;/ul&gt;</content><author><name>aleaf</name></author><category term="公众号" /><summary type="html">一、前言</summary></entry><entry><title type="html">AI AWB：结合拍摄时间与位置做白平衡</title><link href="https://aleaf-s.github.io/notes/ai-awb-%E7%BB%93%E5%90%88%E6%8B%8D%E6%91%84%E6%97%B6%E9%97%B4%E4%B8%8E%E4%BD%8D%E7%BD%AE%E5%81%9A%E7%99%BD%E5%B9%B3%E8%A1%A1" rel="alternate" type="text/html" title="AI AWB：结合拍摄时间与位置做白平衡" /><published>2026-12-26T00:00:00+00:00</published><updated>2026-12-26T00:00:00+00:00</updated><id>https://aleaf-s.github.io/notes/AI%20AWB:%E7%BB%93%E5%90%88%E6%8B%8D%E6%91%84%E6%97%B6%E9%97%B4%E4%B8%8E%E4%BD%8D%E7%BD%AE%E5%81%9A%E7%99%BD%E5%B9%B3%E8%A1%A1</id><content type="html" xml:base="https://aleaf-s.github.io/notes/ai-awb-%E7%BB%93%E5%90%88%E6%8B%8D%E6%91%84%E6%97%B6%E9%97%B4%E4%B8%8E%E4%BD%8D%E7%BD%AE%E5%81%9A%E7%99%BD%E5%B9%B3%E8%A1%A1">&lt;h1 id=&quot;一前言&quot;&gt;一、前言&lt;/h1&gt;
 
 &lt;p&gt;前阵子写过三星多伦多团队的跨相机白平衡偏好论文（&lt;em&gt;Learning Camera-Agnostic White-Balance Preferences&lt;/em&gt;），这次来看同一团队发在 ICCV 2025 的前作 &lt;strong&gt;《Time-Aware Auto White Balance in Mobile Photography》&lt;/strong&gt;，两篇共用同一套 3,224 张 Galaxy S24 Ultra 数据集。&lt;/p&gt;
 
@@ -618,7 +618,7 @@ u_i=\frac{Av_i}{\sigma_i}\]
 &lt;ul&gt;
   &lt;li&gt;Mahmoud Afifi, Luxi Zhao, Abhijith Punnappurath, Mohammed A. Abdelsalam, Ran Zhang, Michael S. Brown, ICCV 2025. &lt;a href=&quot;https://arxiv.org/abs/2504.05623&quot;&gt;Time-Aware Auto White Balance in Mobile Photography&lt;/a&gt;&lt;/li&gt;
   &lt;li&gt;官方代码仓库：&lt;a href=&quot;https://github.com/SamsungLabs/time-aware-awb&quot;&gt;SamsungLabs/time-aware-awb&lt;/a&gt;&lt;/li&gt;
-&lt;/ul&gt;</content><author><name>aleaf</name></author><category term="公众号" /><summary type="html">一、前言</summary></entry><entry><title type="html">博冠光学一面｜色彩科学工程师</title><link href="https://aleaf-s.github.io/notes/%E5%8D%9A%E5%86%A0%E5%85%89%E5%AD%A6%E4%B8%80%E9%9D%A2" rel="alternate" type="text/html" title="博冠光学一面｜色彩科学工程师" /><published>2026-12-16T00:00:00+08:00</published><updated>2026-12-16T00:00:00+08:00</updated><id>https://aleaf-s.github.io/notes/%E5%8D%9A%E5%86%A0%E5%85%89%E5%AD%A6%E4%B8%80%E9%9D%A2</id><content type="html" xml:base="https://aleaf-s.github.io/notes/%E5%8D%9A%E5%86%A0%E5%85%89%E5%AD%A6%E4%B8%80%E9%9D%A2">&lt;p&gt;下面按回忆整理了六道原题，回答是面试后补充的复习笔记。前两题还需要核对项目细节。&lt;/p&gt;
+&lt;/ul&gt;</content><author><name>aleaf</name></author><category term="公众号" /><summary type="html">一、前言</summary></entry><entry><title type="html">博冠光学一面｜色彩科学工程师</title><link href="https://aleaf-s.github.io/notes/%E5%8D%9A%E5%86%A0%E5%85%89%E5%AD%A6%E4%B8%80%E9%9D%A2" rel="alternate" type="text/html" title="博冠光学一面｜色彩科学工程师" /><published>2026-12-16T00:00:00+00:00</published><updated>2026-12-16T00:00:00+00:00</updated><id>https://aleaf-s.github.io/notes/%E5%8D%9A%E5%86%A0%E5%85%89%E5%AD%A6%E4%B8%80%E9%9D%A2</id><content type="html" xml:base="https://aleaf-s.github.io/notes/%E5%8D%9A%E5%86%A0%E5%85%89%E5%AD%A6%E4%B8%80%E9%9D%A2">&lt;p&gt;下面按回忆整理了六道原题，回答是面试后补充的复习笔记。前两题还需要核对项目细节。&lt;/p&gt;
 
 &lt;h2 id=&quot;1-你们用的是什么-soc&quot;&gt;1. 你们用的是什么 SoC？&lt;/h2&gt;
 
@@ -747,7 +747,371 @@ u_i=\frac{Av_i}{\sigma_i}\]
 
 &lt;p&gt;&lt;strong&gt;多机位追问&lt;/strong&gt;　如果两台机器都拍 Log，先确认各自的曲线、色域、码值范围和曝光基准。用同场灰卡对齐曝光与白平衡，再比较色卡和真人肤色，最后在同一监看条件下判断机位间的差异。&lt;/p&gt;
 
-&lt;p&gt;参考 &lt;a href=&quot;https://www.sony.com/electronics/support/business-professional-professional-cameras/articles/00258100&quot;&gt;Sony 的 S-Gamut3 与 S-Log3 技术资料&lt;/a&gt; 和 &lt;a href=&quot;https://www.dji.com/downloads/products/zenmuse-x7&quot;&gt;DJI Zenmuse X7 下载页中的 D-Log / D-Gamut 白皮书&lt;/a&gt;。&lt;/p&gt;</content><author><name>aleaf</name></author><category term="秋招" /><summary type="html">下面按回忆整理了六道原题，回答是面试后补充的复习笔记。前两题还需要核对项目细节。</summary></entry><entry><title type="html">面试复习-博冠广电</title><link href="https://aleaf-s.github.io/notes/%E9%9D%A2%E8%AF%95%E5%A4%8D%E4%B9%A0-%E5%8D%9A%E5%86%A0%E5%B9%BF%E7%94%B5" rel="alternate" type="text/html" title="面试复习-博冠广电" /><published>2026-12-13T00:00:00+08:00</published><updated>2026-12-13T00:00:00+08:00</updated><id>https://aleaf-s.github.io/notes/%E9%9D%A2%E8%AF%95%E5%A4%8D%E4%B9%A0-%E5%8D%9A%E5%86%A0%E5%B9%BF%E7%94%B5</id><content type="html" xml:base="https://aleaf-s.github.io/notes/%E9%9D%A2%E8%AF%95%E5%A4%8D%E4%B9%A0-%E5%8D%9A%E5%86%A0%E5%B9%BF%E7%94%B5">&lt;ol&gt;
+&lt;p&gt;参考 &lt;a href=&quot;https://www.sony.com/electronics/support/business-professional-professional-cameras/articles/00258100&quot;&gt;Sony 的 S-Gamut3 与 S-Log3 技术资料&lt;/a&gt; 和 &lt;a href=&quot;https://www.dji.com/downloads/products/zenmuse-x7&quot;&gt;DJI Zenmuse X7 下载页中的 D-Log / D-Gamut 白皮书&lt;/a&gt;。&lt;/p&gt;</content><author><name>aleaf</name></author><category term="秋招" /><summary type="html">下面按回忆整理了六道原题，回答是面试后补充的复习笔记。前两题还需要核对项目细节。</summary></entry><entry><title type="html">低色温人像 AWB：保留背景暖色，减轻肤色偏黄</title><link href="https://aleaf-s.github.io/notes/%E4%BD%8E%E8%89%B2%E6%B8%A9%E4%BA%BA%E5%83%8Fawb-%E4%BF%9D%E7%95%99%E8%83%8C%E6%99%AF%E6%9A%96%E8%89%B2-%E5%87%8F%E8%BD%BB%E8%82%A4%E8%89%B2%E5%81%8F%E9%BB%84" rel="alternate" type="text/html" title="低色温人像 AWB：保留背景暖色，减轻肤色偏黄" /><published>2026-12-13T00:00:00+00:00</published><updated>2026-12-13T00:00:00+00:00</updated><id>https://aleaf-s.github.io/notes/%E4%BD%8E%E8%89%B2%E6%B8%A9%E4%BA%BA%E5%83%8FAWB:%E4%BF%9D%E7%95%99%E8%83%8C%E6%99%AF%E6%9A%96%E8%89%B2,%E5%87%8F%E8%BD%BB%E8%82%A4%E8%89%B2%E5%81%8F%E9%BB%84</id><content type="html" xml:base="https://aleaf-s.github.io/notes/%E4%BD%8E%E8%89%B2%E6%B8%A9%E4%BA%BA%E5%83%8Fawb-%E4%BF%9D%E7%95%99%E8%83%8C%E6%99%AF%E6%9A%96%E8%89%B2-%E5%87%8F%E8%BD%BB%E8%82%A4%E8%89%B2%E5%81%8F%E9%BB%84">&lt;p&gt;餐厅里，人脸和背景都由同一盏 2800 K 暖灯照亮。相机已经找准白点，但为了保留灯光氛围，AWB 又给整张画面加回了一些暖色。木桌和墙面看起来自然了，人脸却显得偏黄。此时如果检测到人脸就降低全局保留色，人物一入画，整间餐厅都会跟着变冷。&lt;/p&gt;
+
+&lt;p&gt;&lt;strong&gt;让全局 AWB 继续保留原有暖色，只在可信的皮肤区域撤回一部分人为加上的暖色。&lt;/strong&gt; 补偿量可以从同一次 AWB 计算中得到，无需再用肤色独立估一次光源。&lt;/p&gt;
+
+&lt;blockquote&gt;
+  &lt;p&gt;这是一份待验证的 ISP 设计方案。下文的 Gain 和补偿强度用于演示计算，尚未经过实机调参。&lt;/p&gt;
+&lt;/blockquote&gt;
+
+&lt;h2 id=&quot;一先判断偏黄从哪里来&quot;&gt;一、先判断偏黄从哪里来&lt;/h2&gt;
+
+&lt;p&gt;固定同一帧 RAW、同一份光源预测和后续 ISP 参数，只切换低色温保留色，比较两张输出。&lt;/p&gt;
+
+&lt;table&gt;
+  &lt;thead&gt;
+    &lt;tr&gt;
+      &lt;th&gt;对照结果&lt;/th&gt;
+      &lt;th&gt;建议处理&lt;/th&gt;
+    &lt;/tr&gt;
+  &lt;/thead&gt;
+  &lt;tbody&gt;
+    &lt;tr&gt;
+      &lt;td&gt;关闭保留色后肤色自然，开启后肤色偏黄&lt;/td&gt;
+      &lt;td&gt;适合尝试局部撤回保留色&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td&gt;关闭后人脸和灰卡仍然一起偏黄&lt;/td&gt;
+      &lt;td&gt;先检查白点预测、标定和颜色校正&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td&gt;一侧脸偏黄，另一侧正常，或脸与背景受不同灯光照射&lt;/td&gt;
+      &lt;td&gt;先判断是否存在混合光源，单组偏好增益无法解释区域差异&lt;/td&gt;
+    &lt;/tr&gt;
+  &lt;/tbody&gt;
+&lt;/table&gt;
+
+&lt;p&gt;人脸旁放一张灰卡、背景再放一张，有助于判断两处是否受同种光源照射。灰卡用于核对光源，肤色是否自然仍需单独评价。&lt;/p&gt;
+
+&lt;h2 id=&quot;二从同一份光源预测得到两组-gain&quot;&gt;二、从同一份光源预测得到两组 Gain&lt;/h2&gt;
+
+&lt;p&gt;假设两组增益都在相同的线性 RGB 域，以 G 通道归一化。下文的乘除均按通道计算。&lt;/p&gt;
+
+&lt;ul&gt;
+  &lt;li&gt;\(G_0\) 为仅关闭目标暖色偏好后得到的参考增益。保留传感器校准、光源判断和其他必要校正。&lt;/li&gt;
+  &lt;li&gt;\(G_p\) 为开启暖色偏好后实际用于整幅画面的增益。&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;div class=&quot;language-text highlighter-rouge&quot;&gt;&lt;div class=&quot;highlight&quot;&gt;&lt;pre class=&quot;highlight&quot;&gt;&lt;code&gt;固定当前帧的光源预测、候选权重和历史状态
+  ├─ 关闭目标暖色偏好 → G₀ ──┐
+  └─ 保留正常暖色偏好 → Gₚ ──┴─→ 计算补偿比例 G₀ / Gₚ
+                       │                  ↓
+                       │          皮肤掩码 × 补偿强度
+                       ↓                  ↓
+                   全局白平衡    ×    局部增益图
+                                ↓
+                            输出图像
+&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;/div&gt;
+
+&lt;p&gt;接入 &lt;a href=&quot;/notes/mtk-awb-%E7%90%86%E8%AE%BA%E5%AD%A6%E4%B9%A0&quot;&gt;MTK AWB 流程笔记&lt;/a&gt; 时，先确认低色温保留色加在哪一步。如果各候选光源先乘各自的 Preference Gain，再按概率混合，直接把最终增益除以某一个候选的偏好系数就会出错。可以复用同一组候选和权重，分别计算开启、关闭目标偏好时的输出。两路共用同一帧的历史状态，只让正式输出更新一次时域状态。&lt;/p&gt;
+
+&lt;h2 id=&quot;三用皮肤掩码控制撤回多少&quot;&gt;三、用皮肤掩码控制撤回多少&lt;/h2&gt;
+
+&lt;p&gt;设 \(M(x,y)\) 为皮肤软掩码，\(c\) 为本帧皮肤区域的可靠程度，\(\alpha\) 为希望撤回的暖色增益比例。三者都在 0 到 1 之间。&lt;/p&gt;
+
+\[w(x,y)=M(x,y)\,c\,\alpha\]
+
+&lt;p&gt;若全局已经应用了 \(G_p\)，局部模块只需再乘一个补偿系数：&lt;/p&gt;
+
+\[C(x,y)=1+w(x,y)\left(\frac{G_0}{G_p}-1\right)\]
+
+&lt;p&gt;将两步合并，就能看出该像素最终使用的增益：&lt;/p&gt;
+
+\[G_{\mathrm{final}}(x,y)=G_p\,C(x,y)=(1-w)G_p+wG_0\]
+
+&lt;p&gt;背景处 \(w=0\)，局部系数为 1，保留原始全局效果。皮肤处 \(w=1\)，恢复到关闭暖色偏好时的结果。若原本就没有暖色偏好，\(G_0=G_p\)，整幅画面保持不变。&lt;/p&gt;
+
+&lt;h3 id=&quot;2800-k-算例&quot;&gt;2800 K 算例&lt;/h3&gt;
+
+&lt;p&gt;假设 \(G_0=(1.20,1.00,2.80)\)，\(G_p=(1.32,1.00,2.52)\)。完整撤回时，R 通道需要乘约 0.909，B 通道需要乘约 1.111。先试着在脸颊中心撤回一半，边缘再衰减。&lt;/p&gt;
+
+&lt;table&gt;
+  &lt;thead&gt;
+    &lt;tr&gt;
+      &lt;th&gt;位置或对照&lt;/th&gt;
+      &lt;th style=&quot;text-align: right&quot;&gt;有效权重 w&lt;/th&gt;
+      &lt;th style=&quot;text-align: right&quot;&gt;最终 R Gain&lt;/th&gt;
+      &lt;th style=&quot;text-align: right&quot;&gt;最终 G Gain&lt;/th&gt;
+      &lt;th style=&quot;text-align: right&quot;&gt;最终 B Gain&lt;/th&gt;
+    &lt;/tr&gt;
+  &lt;/thead&gt;
+  &lt;tbody&gt;
+    &lt;tr&gt;
+      &lt;td&gt;背景&lt;/td&gt;
+      &lt;td style=&quot;text-align: right&quot;&gt;0&lt;/td&gt;
+      &lt;td style=&quot;text-align: right&quot;&gt;1.32&lt;/td&gt;
+      &lt;td style=&quot;text-align: right&quot;&gt;1.00&lt;/td&gt;
+      &lt;td style=&quot;text-align: right&quot;&gt;2.52&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td&gt;皮肤边缘&lt;/td&gt;
+      &lt;td style=&quot;text-align: right&quot;&gt;0.25&lt;/td&gt;
+      &lt;td style=&quot;text-align: right&quot;&gt;1.29&lt;/td&gt;
+      &lt;td style=&quot;text-align: right&quot;&gt;1.00&lt;/td&gt;
+      &lt;td style=&quot;text-align: right&quot;&gt;2.59&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td&gt;脸颊中心&lt;/td&gt;
+      &lt;td style=&quot;text-align: right&quot;&gt;0.50&lt;/td&gt;
+      &lt;td style=&quot;text-align: right&quot;&gt;1.26&lt;/td&gt;
+      &lt;td style=&quot;text-align: right&quot;&gt;1.00&lt;/td&gt;
+      &lt;td style=&quot;text-align: right&quot;&gt;2.66&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td&gt;完整撤回对照&lt;/td&gt;
+      &lt;td style=&quot;text-align: right&quot;&gt;1.00&lt;/td&gt;
+      &lt;td style=&quot;text-align: right&quot;&gt;1.20&lt;/td&gt;
+      &lt;td style=&quot;text-align: right&quot;&gt;1.00&lt;/td&gt;
+      &lt;td style=&quot;text-align: right&quot;&gt;2.80&lt;/td&gt;
+    &lt;/tr&gt;
+  &lt;/tbody&gt;
+&lt;/table&gt;
+
+&lt;p&gt;&lt;strong&gt;撤回一半指增益差值减半。&lt;/strong&gt; 人眼感受到的暖色变化还取决于 CCM、色调映射和显示环境。调参时要看整幅人像，避免单独看脸很自然，放回暖光环境却显得过冷。&lt;/p&gt;
+
+&lt;h2 id=&quot;四在-isp-里怎么做&quot;&gt;四、在 ISP 里怎么做&lt;/h2&gt;
+
+&lt;ol&gt;
+  &lt;li&gt;&lt;strong&gt;先做离线验证。&lt;/strong&gt; 对同一帧线性图像使用手工皮肤掩码，固定全局结果，扫描补偿强度。先确认画质收益，再引入自动分割和跟踪。&lt;/li&gt;
+  &lt;li&gt;&lt;strong&gt;让补偿跟随皮肤。&lt;/strong&gt; 在人脸框内筛除头发、眼睛、嘴唇和背景。对同一光照下的耳朵、脖子、手臂检查肤色连续性。低照度、过曝、遮挡或掩码不稳时降低可靠度，失去可信区域时让补偿平滑回到 1。&lt;/li&gt;
+  &lt;li&gt;&lt;strong&gt;选择空间增益的落点。&lt;/strong&gt; 若 ISP 支持动态网格白平衡或 LSC，可将补偿图按覆盖率缩小到硬件网格，再与当前帧原始校准表逐通道相乘。每帧都从原始表计算，避免反复累乘。应核对增益上限、定点精度、裁切坐标和生效帧。小脸只占少数网格时，优先检查背景串色。&lt;/li&gt;
+  &lt;li&gt;&lt;strong&gt;保持时域一致。&lt;/strong&gt; 平滑补偿强度，跟踪掩码位置，检查快移和人脸进出画面时的拖影。若开启 Face Assist 后全局 Gain 也在变化，要单独排查全局分支。局部权重为零只能保证该模块不改背景。&lt;/li&gt;
+&lt;/ol&gt;
+
+&lt;p&gt;&lt;a href=&quot;https://patents.google.com/patent/US20230017498A1/en&quot;&gt;高通公开专利的图 9～11&lt;/a&gt; 展示了全局白平衡、肤色区域局部调整和 LSC 网格过渡。这里借鉴其空间补偿方式，局部调整量取自同一光源估计下两套偏好输出的比值。具体平台能否复用 LSC 仍需确认。&lt;/p&gt;
+
+&lt;h2 id=&quot;五怎么验证值得做&quot;&gt;五、怎么验证值得做&lt;/h2&gt;
+
+&lt;p&gt;先拍一组低色温、均匀照明的人像，保持曝光、白点预测和后续处理一致。用同一帧 RAW 输出四个版本。&lt;/p&gt;
+
+&lt;table&gt;
+  &lt;thead&gt;
+    &lt;tr&gt;
+      &lt;th&gt;版本&lt;/th&gt;
+      &lt;th&gt;处理方式&lt;/th&gt;
+      &lt;th&gt;主要观察&lt;/th&gt;
+    &lt;/tr&gt;
+  &lt;/thead&gt;
+  &lt;tbody&gt;
+    &lt;tr&gt;
+      &lt;td&gt;A&lt;/td&gt;
+      &lt;td&gt;全局关闭暖色偏好&lt;/td&gt;
+      &lt;td&gt;肤色参考，背景损失了多少暖意&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td&gt;B&lt;/td&gt;
+      &lt;td&gt;全局保留暖色&lt;/td&gt;
+      &lt;td&gt;背景参考，肤色偏黄程度&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td&gt;C&lt;/td&gt;
+      &lt;td&gt;全局撤回一半&lt;/td&gt;
+      &lt;td&gt;传统折中方案对背景的影响&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td&gt;D&lt;/td&gt;
+      &lt;td&gt;背景沿用 B，皮肤局部撤回一半&lt;/td&gt;
+      &lt;td&gt;脸颊能否接近 C，同时背景保持 B&lt;/td&gt;
+    &lt;/tr&gt;
+  &lt;/tbody&gt;
+&lt;/table&gt;
+
+&lt;p&gt;&lt;strong&gt;最有用的对照是 C 和 D。&lt;/strong&gt; 在皮肤中心有效权重同为 0.5 时，两者应得到相同的线性增益。此时只看背景，就能判断局部方案带来了多少额外收益。&lt;/p&gt;
+
+&lt;ul&gt;
+  &lt;li&gt;&lt;strong&gt;数值检查&lt;/strong&gt;　在局部补偿模块输出端比较 D 和 B。掩码外、远离网格插值边界的固定背景应一致，允许硬件量化误差。再检查最终成片是否因后续自适应处理发生变化。&lt;/li&gt;
+  &lt;li&gt;&lt;strong&gt;主观检查&lt;/strong&gt;　将完整人像随机并排，分别评价肤色自然度、背景暖意和人物与环境的协调感。覆盖不同肤色、脸部大小、妆容和光照强度。&lt;/li&gt;
+  &lt;li&gt;&lt;strong&gt;视频检查&lt;/strong&gt;　让人物入画、转头、遮挡再离开。跟踪固定背景区域的 R/G、B/G，观察是否随人脸检测跳变，并回看脸颈交界和轮廓附近有无色斑。&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;p&gt;第一轮只调一个量，即可信皮肤区域的撤回比例。若不同场景的偏好差异稳定存在，再按色温与场景亮度建立插值表。可参考 &lt;a href=&quot;https://library.imaging.org/admin/apis/public/api/ist/website/downloadArticle/cic/33/1/5&quot;&gt;CIC 2025 的混合光照肤色偏好研究&lt;/a&gt; 设计主观实验，文中的色适应系数与这里的增益插值权重含义不同，不能直接换算。&lt;/p&gt;</content><author><name>aleaf</name></author><category term="ISP" /><category term="ISP" /><category term="AWB" /><category term="Face Assist" /><category term="肤色" /><category term="低色温" /><summary type="html">餐厅里，人脸和背景都由同一盏 2800 K 暖灯照亮。相机已经找准白点，但为了保留灯光氛围，AWB 又给整张画面加回了一些暖色。木桌和墙面看起来自然了，人脸却显得偏黄。此时如果检测到人脸就降低全局保留色，人物一入画，整间餐厅都会跟着变冷。</summary></entry><entry><title type="html">相机 ISO：双增益输出（DGO）与双转换增益（DCG）</title><link href="https://aleaf-s.github.io/notes/%E5%8F%8C%E5%A2%9E%E7%9B%8A%E8%BE%93%E5%87%BA%E4%B8%8E%E5%8F%8C%E8%BD%AC%E6%8D%A2%E5%A2%9E%E7%9B%8A" rel="alternate" type="text/html" title="相机 ISO：双增益输出（DGO）与双转换增益（DCG）" /><published>2026-12-13T00:00:00+00:00</published><updated>2026-12-13T00:00:00+00:00</updated><id>https://aleaf-s.github.io/notes/%E5%8F%8C%E5%A2%9E%E7%9B%8A%E8%BE%93%E5%87%BA%E4%B8%8E%E5%8F%8C%E8%BD%AC%E6%8D%A2%E5%A2%9E%E7%9B%8A</id><content type="html" xml:base="https://aleaf-s.github.io/notes/%E5%8F%8C%E5%A2%9E%E7%9B%8A%E8%BE%93%E5%87%BA%E4%B8%8E%E5%8F%8C%E8%BD%AC%E6%8D%A2%E5%A2%9E%E7%9B%8A">&lt;blockquote&gt;
+  &lt;p&gt;视频笔记 · 范金子、致远 Neon &lt;a href=&quot;https://www.bilibili.com/video/BV1CK7pzbEpM/?t=495&quot;&gt;《相机 ISO，从 CMOS 结构到双增益技术原理》&lt;/a&gt;。从约 08:15 回看双增益部分。ISO 800 的例子来自视频，噪声计算和具体电路实现为补充。&lt;/p&gt;
+&lt;/blockquote&gt;
+
+&lt;p&gt;同一个像素收集到相同数量的电子，为什么有的相机调高一档 ISO，暗部反而更干净？又为什么有些相机拍一次，就能同时保住窗外的云和室内的人脸？&lt;/p&gt;
+
+&lt;p&gt;看懂这两个问题，先找出增益发生在读出链路的哪一步。&lt;/p&gt;
+
+&lt;p&gt;&lt;strong&gt;光电二极管积累电子 → 浮动扩散节点（FD）把电荷转成电压 → 模拟放大 → 模数转换（ADC）→ RAW 码值&lt;/strong&gt;&lt;/p&gt;
+
+&lt;table&gt;
+  &lt;thead&gt;
+    &lt;tr&gt;
+      &lt;th&gt;对比项&lt;/th&gt;
+      &lt;th&gt;双转换增益 DCG&lt;/th&gt;
+      &lt;th&gt;双增益输出 DGO&lt;/th&gt;
+    &lt;/tr&gt;
+  &lt;/thead&gt;
+  &lt;tbody&gt;
+    &lt;tr&gt;
+      &lt;td&gt;英文&lt;/td&gt;
+      &lt;td&gt;Dual Conversion Gain&lt;/td&gt;
+      &lt;td&gt;Dual Gain Output&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td&gt;改变哪一步&lt;/td&gt;
+      &lt;td&gt;电荷转电压时，每个电子产生多少电压&lt;/td&gt;
+      &lt;td&gt;电压读出时，同一信号用高、低两种增益分别放大&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td&gt;视频中的典型用法&lt;/td&gt;
+      &lt;td&gt;随 ISO 档位切换高、低转换增益&lt;/td&gt;
+      &lt;td&gt;同一次曝光取得两路读数，再合成一帧&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td&gt;主要取舍&lt;/td&gt;
+      &lt;td&gt;弱信号分辨能力与饱和电荷量&lt;/td&gt;
+      &lt;td&gt;用高增益读暗部，用低增益保高光&lt;/td&gt;
+    &lt;/tr&gt;
+  &lt;/tbody&gt;
+&lt;/table&gt;
+
+&lt;p&gt;光线充足时：保证动态范围、提升画质&lt;/p&gt;
+
+&lt;h2 id=&quot;一双转换增益-dcg&quot;&gt;一、双转换增益 DCG&lt;/h2&gt;
+
+&lt;h3 id=&quot;为什么小电容更适合读暗部&quot;&gt;为什么小电容更适合读暗部？&lt;/h3&gt;
+
+&lt;p&gt;曝光结束后，像素把收集到的电子转移到 FD。若电子数为 \(N_e\)，元电荷为 \(q\)，FD 节点的有效电容为 \(C_{\mathrm{FD}}\)，则电压变化量的绝对值为&lt;/p&gt;
+
+\[\lvert\Delta V\rvert=\frac{N_e q}{C_{\mathrm{FD}}},\qquad
+\mathrm{CG}=\frac{\lvert\Delta V\rvert}{N_e}=\frac{q}{C_{\mathrm{FD}}}.\]
+
+&lt;p&gt;转换增益 CG 的常用单位是微伏每电子（μV/e⁻）。可以把电容想象成量筒的横截面积。同样一滴水落进细量筒，水位变化更明显，但量筒也更容易装满。&lt;/p&gt;
+
+&lt;p&gt;常见的 &lt;a href=&quot;https://wandell.github.io/FISE-git/chapters/sensors-03-parameters.html&quot;&gt;DCG 像素&lt;/a&gt; 用开关控制一只附加电容。&lt;/p&gt;
+
+&lt;table&gt;
+  &lt;thead&gt;
+    &lt;tr&gt;
+      &lt;th&gt;开关状态&lt;/th&gt;
+      &lt;th&gt;转换增益&lt;/th&gt;
+      &lt;th&gt;同样数量的电子&lt;/th&gt;
+      &lt;th&gt;在相同可用电压摆幅下&lt;/th&gt;
+    &lt;/tr&gt;
+  &lt;/thead&gt;
+  &lt;tbody&gt;
+    &lt;tr&gt;
+      &lt;td&gt;接入附加电容&lt;/td&gt;
+      &lt;td&gt;低转换增益 LCG&lt;/td&gt;
+      &lt;td&gt;电压变化小&lt;/td&gt;
+      &lt;td&gt;FD 可容纳更多电子，高光余量大&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td&gt;断开附加电容&lt;/td&gt;
+      &lt;td&gt;高转换增益 HCG&lt;/td&gt;
+      &lt;td&gt;电压变化大&lt;/td&gt;
+      &lt;td&gt;微弱信号更容易读出，FD 更早饱和&lt;/td&gt;
+    &lt;/tr&gt;
+  &lt;/tbody&gt;
+&lt;/table&gt;
+
+&lt;p&gt;若 FD 可用的电压摆幅是 \(V_{\max}\)，它能表示的最大电子数约为 \(V_{\max}/\mathrm{CG}\)。这里说的是 &lt;strong&gt;FD 的读出上限&lt;/strong&gt;。整颗像素何时饱和，还要看光电二极管的满阱容量和后级电路的量程。&lt;/p&gt;
+
+&lt;h3 id=&quot;视频里的-iso-800为什么同样放大-8-倍噪声却不同&quot;&gt;视频里的 ISO 800，为什么同样放大 8 倍，噪声却不同？&lt;/h3&gt;
+
+&lt;p&gt;沿用视频的简化例子，假设第一档基准 ISO 为 100，转换增益为 10 μV/e⁻。到 ISO 800 时，希望每个电子在可编程增益放大器（PGA）输出端对应 80 μV。两种方案都能做到。&lt;/p&gt;
+
+&lt;table&gt;
+  &lt;thead&gt;
+    &lt;tr&gt;
+      &lt;th&gt;方案&lt;/th&gt;
+      &lt;th style=&quot;text-align: right&quot;&gt;FD 转换增益&lt;/th&gt;
+      &lt;th style=&quot;text-align: right&quot;&gt;PGA 倍率&lt;/th&gt;
+      &lt;th style=&quot;text-align: right&quot;&gt;10 个电子在 PGA 输出端产生的信号&lt;/th&gt;
+    &lt;/tr&gt;
+  &lt;/thead&gt;
+  &lt;tbody&gt;
+    &lt;tr&gt;
+      &lt;td&gt;保持 LCG，靠 PGA 放大&lt;/td&gt;
+      &lt;td style=&quot;text-align: right&quot;&gt;10 μV/e⁻&lt;/td&gt;
+      &lt;td style=&quot;text-align: right&quot;&gt;8×&lt;/td&gt;
+      &lt;td style=&quot;text-align: right&quot;&gt;800 μV&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td&gt;切到 HCG，PGA 保持单位增益&lt;/td&gt;
+      &lt;td style=&quot;text-align: right&quot;&gt;80 μV/e⁻&lt;/td&gt;
+      &lt;td style=&quot;text-align: right&quot;&gt;1×&lt;/td&gt;
+      &lt;td style=&quot;text-align: right&quot;&gt;800 μV&lt;/td&gt;
+    &lt;/tr&gt;
+  &lt;/tbody&gt;
+&lt;/table&gt;
+
+&lt;p&gt;&lt;strong&gt;差别出在噪声加入的位置。&lt;/strong&gt; 假设电荷转成电压之后、进入 PGA 之前，读出电路引入了均方根值为 40 μV 的电压噪声，且两种模式下这项噪声相同。&lt;/p&gt;
+
+&lt;ul&gt;
+  &lt;li&gt;&lt;strong&gt;LCG + 8×&lt;/strong&gt; 时，PGA 将这项噪声也放大到 320 μV。折算到输入端，相当于 320 ÷ 80 = &lt;strong&gt;4 个电子&lt;/strong&gt;。&lt;/li&gt;
+  &lt;li&gt;&lt;strong&gt;HCG + 1×&lt;/strong&gt; 时，这项噪声保持在 40 μV。折算到输入端，相当于 40 ÷ 80 = &lt;strong&gt;0.5 个电子&lt;/strong&gt;。&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;p&gt;两路的有用信号都是 800 μV，后者受这项噪声的影响更小。这解释了为什么固定光圈、快门和照明，把 RAW 调到相同亮度比较时，跨过第二档基准 ISO，暗部可能突然变干净。&lt;/p&gt;
+
+&lt;p&gt;40 μV 是为说明原理假设的数值。降低 8 倍的只是这一项等效读出噪声。光子散粒噪声仍然存在，整张照片的噪声也不会按同一比例下降。ISO 800 是示例，具体切换点取决于机型和拍摄模式。&lt;/p&gt;
+
+&lt;h2 id=&quot;二双增益输出-dgo&quot;&gt;二、双增益输出 DGO&lt;/h2&gt;
+
+&lt;h3 id=&quot;拍一次为什么能得到两路读数&quot;&gt;拍一次，为什么能得到两路读数？&lt;/h3&gt;
+
+&lt;p&gt;以窗边逆光人像为例。室内人脸偏暗，窗外云层很亮。像素完成一次曝光后，同一个像素的电压信号按两种增益读出。&lt;/p&gt;
+
+&lt;div class=&quot;language-plaintext highlighter-rouge&quot;&gt;&lt;div class=&quot;highlight&quot;&gt;&lt;pre class=&quot;highlight&quot;&gt;&lt;code&gt;                        ┌─ 高增益 → ADC → 暗部读数 ─┐
+同一次曝光 → 电荷转电压 ─┤                          ├→ 对齐亮度尺度 → 融合
+                        └─ 低增益 → ADC → 高光读数 ─┘
+&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;/div&gt;
+
+&lt;ul&gt;
+  &lt;li&gt;&lt;strong&gt;室内人脸&lt;/strong&gt;的信号很弱。高增益让它在进入 ADC 前占用更多码值，减小后级噪声和量化误差折算到输入端的影响。&lt;/li&gt;
+  &lt;li&gt;&lt;strong&gt;窗外云层&lt;/strong&gt;的信号很强。高增益一路可能已经到顶，低增益一路还保留着云层的明暗层次。&lt;/li&gt;
+  &lt;li&gt;&lt;strong&gt;亮暗交界&lt;/strong&gt;处，两路都有可用信息。先扣除各自的黑电平，再按增益比例换算到同一尺度，最后在重叠区平滑过渡。&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;p&gt;举个简化的融合例子。假设 ADC 上限为 4095，两路增益比为 8∶1，表中读数都已扣除黑电平。&lt;/p&gt;
+
+&lt;table&gt;
+  &lt;thead&gt;
+    &lt;tr&gt;
+      &lt;th&gt;场景&lt;/th&gt;
+      &lt;th style=&quot;text-align: right&quot;&gt;低增益读数&lt;/th&gt;
+      &lt;th style=&quot;text-align: right&quot;&gt;高增益读数&lt;/th&gt;
+      &lt;th&gt;换算到低增益尺度&lt;/th&gt;
+    &lt;/tr&gt;
+  &lt;/thead&gt;
+  &lt;tbody&gt;
+    &lt;tr&gt;
+      &lt;td&gt;暗处人脸&lt;/td&gt;
+      &lt;td style=&quot;text-align: right&quot;&gt;20&lt;/td&gt;
+      &lt;td style=&quot;text-align: right&quot;&gt;160&lt;/td&gt;
+      &lt;td&gt;取高增益路，160 ÷ 8 = 20&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td&gt;窗外云层&lt;/td&gt;
+      &lt;td style=&quot;text-align: right&quot;&gt;1000&lt;/td&gt;
+      &lt;td style=&quot;text-align: right&quot;&gt;4095（已截断）&lt;/td&gt;
+      &lt;td&gt;取低增益路，保留 1000&lt;/td&gt;
+    &lt;/tr&gt;
+  &lt;/tbody&gt;
+&lt;/table&gt;
+
+&lt;p&gt;若把云层的高增益读数直接除以 8，只能得到约 512。超过 4095 的那部分已经丢失，低增益路保留下来的 1000 才能反映原有亮度。反过来，如果光电二极管在曝光时就已饱和，两路都无法恢复云层纹理。&lt;/p&gt;
+
+&lt;h3 id=&quot;两路读数一定需要两套放大器吗&quot;&gt;两路读数一定需要两套放大器吗？&lt;/h3&gt;
+
+&lt;p&gt;上图表示信号如何处理。具体电路有不同做法。&lt;a href=&quot;https://downloads.canon.com/cinemaeos/DGO-Sensor-White-Paper.pdf#page=7&quot;&gt;佳能 C300 Mark III 的 DGO 白皮书，第 7 页图 5&lt;/a&gt; 展示了先在列存储器中保存像素信号，再用同一个放大器按两种增益读出的方案。&lt;a href=&quot;https://www.arri.com/en/learn/arri-camera-technology/alev-sensors&quot;&gt;ARRI ALEV 的双增益架构&lt;/a&gt; 则为每个像素提供两条并行读出路径。&lt;/p&gt;
+
+&lt;p&gt;两种做法都利用同一次曝光，因此没有长短两次曝光之间的运动错位。高、低增益两路共享这次曝光产生的光子散粒噪声，也无法靠融合消除它。&lt;/p&gt;
+
+&lt;h2 id=&quot;三双原生-isodcg-和-dgo-怎么区分&quot;&gt;三、双原生 ISO、DCG 和 DGO 怎么区分？&lt;/h2&gt;
+
+&lt;p&gt;读相机规格时，可以分开问三个问题。&lt;/p&gt;
+
+&lt;ol&gt;
+  &lt;li&gt;&lt;strong&gt;相机标了几个基准 ISO？&lt;/strong&gt; 双原生 ISO 描述机身提供的两档基准感光度。仅凭两个 ISO 数字，无法判断内部电路或是否有双路融合。&lt;/li&gt;
+  &lt;li&gt;&lt;strong&gt;每个电子产生的电压能不能变？&lt;/strong&gt; 如果通过改变 FD 有效电容来切换 μV/e⁻，这就是典型的 DCG。&lt;/li&gt;
+  &lt;li&gt;&lt;strong&gt;一帧里有没有同时利用两种增益的读数？&lt;/strong&gt; DGO 利用同一次曝光的两路读数做融合。部分 &lt;a href=&quot;https://oro.open.ac.uk/88670/1/88670AAM.pdf&quot;&gt;DCG 像素设计&lt;/a&gt; 也能在一次曝光后依次得到两种转换增益的读数，用于 HDR。&lt;/li&gt;
+&lt;/ol&gt;
+
+&lt;p&gt;因此，看到 ISO 曲线上的读出噪声突然下降，可以进一步检查转换增益的切换点。看到单曝光 HDR，则要再看高、低两路信号是怎样取得和融合的。&lt;/p&gt;</content><author><name>aleaf</name></author><category term="ISP" /><category term="ISP" /><category term="CMOS" /><category term="ISO" /><category term="DGO" /><category term="DCG" /><category term="动态范围" /><summary type="html">视频笔记 · 范金子、致远 Neon 《相机 ISO，从 CMOS 结构到双增益技术原理》。从约 08:15 回看双增益部分。ISO 800 的例子来自视频，噪声计算和具体电路实现为补充。</summary></entry><entry><title type="html">面试复习-博冠广电</title><link href="https://aleaf-s.github.io/notes/%E9%9D%A2%E8%AF%95%E5%A4%8D%E4%B9%A0-%E5%8D%9A%E5%86%A0%E5%B9%BF%E7%94%B5" rel="alternate" type="text/html" title="面试复习-博冠广电" /><published>2026-12-13T00:00:00+00:00</published><updated>2026-12-13T00:00:00+00:00</updated><id>https://aleaf-s.github.io/notes/%E9%9D%A2%E8%AF%95%E5%A4%8D%E4%B9%A0-%E5%8D%9A%E5%86%A0%E5%B9%BF%E7%94%B5</id><content type="html" xml:base="https://aleaf-s.github.io/notes/%E9%9D%A2%E8%AF%95%E5%A4%8D%E4%B9%A0-%E5%8D%9A%E5%86%A0%E5%B9%BF%E7%94%B5">&lt;ol&gt;
   &lt;li&gt;先简单介绍一下你自己。
 面试官您好，我的研究方向是颜色科学与颜色管理，比较熟悉色度学、色貌模型和色域映射。&lt;/li&gt;
 &lt;/ol&gt;
@@ -1057,371 +1421,7 @@ u_i=\frac{Av_i}{\sigma_i}\]
   &lt;p&gt;我对岗位挺有兴趣，还是希望优先按之前的预期谈。您看这个职级能争取到的完整方案是多少？我拿到方案后可以尽快给您明确回复。&lt;/p&gt;
 &lt;/blockquote&gt;
 
-&lt;p&gt;自己比较时，先算全年固定现金，再单列浮动奖金、单位公积金和一次性补贴。奖金没确定，就先算零奖金时能否接受。若月薪确实封顶，依次争取固定额外薪数、试用期全薪或一次性入职补贴。&lt;/p&gt;</content><author><name>aleaf</name></author><category term="秋招" /><summary type="html">先简单介绍一下你自己。 面试官您好，我的研究方向是颜色科学与颜色管理，比较熟悉色度学、色貌模型和色域映射。</summary></entry><entry><title type="html">相机 ISO：双增益输出（DGO）与双转换增益（DCG）</title><link href="https://aleaf-s.github.io/notes/%E5%8F%8C%E5%A2%9E%E7%9B%8A%E8%BE%93%E5%87%BA%E4%B8%8E%E5%8F%8C%E8%BD%AC%E6%8D%A2%E5%A2%9E%E7%9B%8A" rel="alternate" type="text/html" title="相机 ISO：双增益输出（DGO）与双转换增益（DCG）" /><published>2026-12-13T00:00:00+08:00</published><updated>2026-12-13T00:00:00+08:00</updated><id>https://aleaf-s.github.io/notes/%E5%8F%8C%E5%A2%9E%E7%9B%8A%E8%BE%93%E5%87%BA%E4%B8%8E%E5%8F%8C%E8%BD%AC%E6%8D%A2%E5%A2%9E%E7%9B%8A</id><content type="html" xml:base="https://aleaf-s.github.io/notes/%E5%8F%8C%E5%A2%9E%E7%9B%8A%E8%BE%93%E5%87%BA%E4%B8%8E%E5%8F%8C%E8%BD%AC%E6%8D%A2%E5%A2%9E%E7%9B%8A">&lt;blockquote&gt;
-  &lt;p&gt;视频笔记 · 范金子、致远 Neon &lt;a href=&quot;https://www.bilibili.com/video/BV1CK7pzbEpM/?t=495&quot;&gt;《相机 ISO，从 CMOS 结构到双增益技术原理》&lt;/a&gt;。从约 08:15 回看双增益部分。ISO 800 的例子来自视频，噪声计算和具体电路实现为补充。&lt;/p&gt;
-&lt;/blockquote&gt;
-
-&lt;p&gt;同一个像素收集到相同数量的电子，为什么有的相机调高一档 ISO，暗部反而更干净？又为什么有些相机拍一次，就能同时保住窗外的云和室内的人脸？&lt;/p&gt;
-
-&lt;p&gt;看懂这两个问题，先找出增益发生在读出链路的哪一步。&lt;/p&gt;
-
-&lt;p&gt;&lt;strong&gt;光电二极管积累电子 → 浮动扩散节点（FD）把电荷转成电压 → 模拟放大 → 模数转换（ADC）→ RAW 码值&lt;/strong&gt;&lt;/p&gt;
-
-&lt;table&gt;
-  &lt;thead&gt;
-    &lt;tr&gt;
-      &lt;th&gt;对比项&lt;/th&gt;
-      &lt;th&gt;双转换增益 DCG&lt;/th&gt;
-      &lt;th&gt;双增益输出 DGO&lt;/th&gt;
-    &lt;/tr&gt;
-  &lt;/thead&gt;
-  &lt;tbody&gt;
-    &lt;tr&gt;
-      &lt;td&gt;英文&lt;/td&gt;
-      &lt;td&gt;Dual Conversion Gain&lt;/td&gt;
-      &lt;td&gt;Dual Gain Output&lt;/td&gt;
-    &lt;/tr&gt;
-    &lt;tr&gt;
-      &lt;td&gt;改变哪一步&lt;/td&gt;
-      &lt;td&gt;电荷转电压时，每个电子产生多少电压&lt;/td&gt;
-      &lt;td&gt;电压读出时，同一信号用高、低两种增益分别放大&lt;/td&gt;
-    &lt;/tr&gt;
-    &lt;tr&gt;
-      &lt;td&gt;视频中的典型用法&lt;/td&gt;
-      &lt;td&gt;随 ISO 档位切换高、低转换增益&lt;/td&gt;
-      &lt;td&gt;同一次曝光取得两路读数，再合成一帧&lt;/td&gt;
-    &lt;/tr&gt;
-    &lt;tr&gt;
-      &lt;td&gt;主要取舍&lt;/td&gt;
-      &lt;td&gt;弱信号分辨能力与饱和电荷量&lt;/td&gt;
-      &lt;td&gt;用高增益读暗部，用低增益保高光&lt;/td&gt;
-    &lt;/tr&gt;
-  &lt;/tbody&gt;
-&lt;/table&gt;
-
-&lt;p&gt;光线充足时：保证动态范围、提升画质&lt;/p&gt;
-
-&lt;h2 id=&quot;一双转换增益-dcg&quot;&gt;一、双转换增益 DCG&lt;/h2&gt;
-
-&lt;h3 id=&quot;为什么小电容更适合读暗部&quot;&gt;为什么小电容更适合读暗部？&lt;/h3&gt;
-
-&lt;p&gt;曝光结束后，像素把收集到的电子转移到 FD。若电子数为 \(N_e\)，元电荷为 \(q\)，FD 节点的有效电容为 \(C_{\mathrm{FD}}\)，则电压变化量的绝对值为&lt;/p&gt;
-
-\[\lvert\Delta V\rvert=\frac{N_e q}{C_{\mathrm{FD}}},\qquad
-\mathrm{CG}=\frac{\lvert\Delta V\rvert}{N_e}=\frac{q}{C_{\mathrm{FD}}}.\]
-
-&lt;p&gt;转换增益 CG 的常用单位是微伏每电子（μV/e⁻）。可以把电容想象成量筒的横截面积。同样一滴水落进细量筒，水位变化更明显，但量筒也更容易装满。&lt;/p&gt;
-
-&lt;p&gt;常见的 &lt;a href=&quot;https://wandell.github.io/FISE-git/chapters/sensors-03-parameters.html&quot;&gt;DCG 像素&lt;/a&gt; 用开关控制一只附加电容。&lt;/p&gt;
-
-&lt;table&gt;
-  &lt;thead&gt;
-    &lt;tr&gt;
-      &lt;th&gt;开关状态&lt;/th&gt;
-      &lt;th&gt;转换增益&lt;/th&gt;
-      &lt;th&gt;同样数量的电子&lt;/th&gt;
-      &lt;th&gt;在相同可用电压摆幅下&lt;/th&gt;
-    &lt;/tr&gt;
-  &lt;/thead&gt;
-  &lt;tbody&gt;
-    &lt;tr&gt;
-      &lt;td&gt;接入附加电容&lt;/td&gt;
-      &lt;td&gt;低转换增益 LCG&lt;/td&gt;
-      &lt;td&gt;电压变化小&lt;/td&gt;
-      &lt;td&gt;FD 可容纳更多电子，高光余量大&lt;/td&gt;
-    &lt;/tr&gt;
-    &lt;tr&gt;
-      &lt;td&gt;断开附加电容&lt;/td&gt;
-      &lt;td&gt;高转换增益 HCG&lt;/td&gt;
-      &lt;td&gt;电压变化大&lt;/td&gt;
-      &lt;td&gt;微弱信号更容易读出，FD 更早饱和&lt;/td&gt;
-    &lt;/tr&gt;
-  &lt;/tbody&gt;
-&lt;/table&gt;
-
-&lt;p&gt;若 FD 可用的电压摆幅是 \(V_{\max}\)，它能表示的最大电子数约为 \(V_{\max}/\mathrm{CG}\)。这里说的是 &lt;strong&gt;FD 的读出上限&lt;/strong&gt;。整颗像素何时饱和，还要看光电二极管的满阱容量和后级电路的量程。&lt;/p&gt;
-
-&lt;h3 id=&quot;视频里的-iso-800为什么同样放大-8-倍噪声却不同&quot;&gt;视频里的 ISO 800，为什么同样放大 8 倍，噪声却不同？&lt;/h3&gt;
-
-&lt;p&gt;沿用视频的简化例子，假设第一档基准 ISO 为 100，转换增益为 10 μV/e⁻。到 ISO 800 时，希望每个电子在可编程增益放大器（PGA）输出端对应 80 μV。两种方案都能做到。&lt;/p&gt;
-
-&lt;table&gt;
-  &lt;thead&gt;
-    &lt;tr&gt;
-      &lt;th&gt;方案&lt;/th&gt;
-      &lt;th style=&quot;text-align: right&quot;&gt;FD 转换增益&lt;/th&gt;
-      &lt;th style=&quot;text-align: right&quot;&gt;PGA 倍率&lt;/th&gt;
-      &lt;th style=&quot;text-align: right&quot;&gt;10 个电子在 PGA 输出端产生的信号&lt;/th&gt;
-    &lt;/tr&gt;
-  &lt;/thead&gt;
-  &lt;tbody&gt;
-    &lt;tr&gt;
-      &lt;td&gt;保持 LCG，靠 PGA 放大&lt;/td&gt;
-      &lt;td style=&quot;text-align: right&quot;&gt;10 μV/e⁻&lt;/td&gt;
-      &lt;td style=&quot;text-align: right&quot;&gt;8×&lt;/td&gt;
-      &lt;td style=&quot;text-align: right&quot;&gt;800 μV&lt;/td&gt;
-    &lt;/tr&gt;
-    &lt;tr&gt;
-      &lt;td&gt;切到 HCG，PGA 保持单位增益&lt;/td&gt;
-      &lt;td style=&quot;text-align: right&quot;&gt;80 μV/e⁻&lt;/td&gt;
-      &lt;td style=&quot;text-align: right&quot;&gt;1×&lt;/td&gt;
-      &lt;td style=&quot;text-align: right&quot;&gt;800 μV&lt;/td&gt;
-    &lt;/tr&gt;
-  &lt;/tbody&gt;
-&lt;/table&gt;
-
-&lt;p&gt;&lt;strong&gt;差别出在噪声加入的位置。&lt;/strong&gt; 假设电荷转成电压之后、进入 PGA 之前，读出电路引入了均方根值为 40 μV 的电压噪声，且两种模式下这项噪声相同。&lt;/p&gt;
-
-&lt;ul&gt;
-  &lt;li&gt;&lt;strong&gt;LCG + 8×&lt;/strong&gt; 时，PGA 将这项噪声也放大到 320 μV。折算到输入端，相当于 320 ÷ 80 = &lt;strong&gt;4 个电子&lt;/strong&gt;。&lt;/li&gt;
-  &lt;li&gt;&lt;strong&gt;HCG + 1×&lt;/strong&gt; 时，这项噪声保持在 40 μV。折算到输入端，相当于 40 ÷ 80 = &lt;strong&gt;0.5 个电子&lt;/strong&gt;。&lt;/li&gt;
-&lt;/ul&gt;
-
-&lt;p&gt;两路的有用信号都是 800 μV，后者受这项噪声的影响更小。这解释了为什么固定光圈、快门和照明，把 RAW 调到相同亮度比较时，跨过第二档基准 ISO，暗部可能突然变干净。&lt;/p&gt;
-
-&lt;p&gt;40 μV 是为说明原理假设的数值。降低 8 倍的只是这一项等效读出噪声。光子散粒噪声仍然存在，整张照片的噪声也不会按同一比例下降。ISO 800 是示例，具体切换点取决于机型和拍摄模式。&lt;/p&gt;
-
-&lt;h2 id=&quot;二双增益输出-dgo&quot;&gt;二、双增益输出 DGO&lt;/h2&gt;
-
-&lt;h3 id=&quot;拍一次为什么能得到两路读数&quot;&gt;拍一次，为什么能得到两路读数？&lt;/h3&gt;
-
-&lt;p&gt;以窗边逆光人像为例。室内人脸偏暗，窗外云层很亮。像素完成一次曝光后，同一个像素的电压信号按两种增益读出。&lt;/p&gt;
-
-&lt;div class=&quot;language-plaintext highlighter-rouge&quot;&gt;&lt;div class=&quot;highlight&quot;&gt;&lt;pre class=&quot;highlight&quot;&gt;&lt;code&gt;                        ┌─ 高增益 → ADC → 暗部读数 ─┐
-同一次曝光 → 电荷转电压 ─┤                          ├→ 对齐亮度尺度 → 融合
-                        └─ 低增益 → ADC → 高光读数 ─┘
-&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;/div&gt;
-
-&lt;ul&gt;
-  &lt;li&gt;&lt;strong&gt;室内人脸&lt;/strong&gt;的信号很弱。高增益让它在进入 ADC 前占用更多码值，减小后级噪声和量化误差折算到输入端的影响。&lt;/li&gt;
-  &lt;li&gt;&lt;strong&gt;窗外云层&lt;/strong&gt;的信号很强。高增益一路可能已经到顶，低增益一路还保留着云层的明暗层次。&lt;/li&gt;
-  &lt;li&gt;&lt;strong&gt;亮暗交界&lt;/strong&gt;处，两路都有可用信息。先扣除各自的黑电平，再按增益比例换算到同一尺度，最后在重叠区平滑过渡。&lt;/li&gt;
-&lt;/ul&gt;
-
-&lt;p&gt;举个简化的融合例子。假设 ADC 上限为 4095，两路增益比为 8∶1，表中读数都已扣除黑电平。&lt;/p&gt;
-
-&lt;table&gt;
-  &lt;thead&gt;
-    &lt;tr&gt;
-      &lt;th&gt;场景&lt;/th&gt;
-      &lt;th style=&quot;text-align: right&quot;&gt;低增益读数&lt;/th&gt;
-      &lt;th style=&quot;text-align: right&quot;&gt;高增益读数&lt;/th&gt;
-      &lt;th&gt;换算到低增益尺度&lt;/th&gt;
-    &lt;/tr&gt;
-  &lt;/thead&gt;
-  &lt;tbody&gt;
-    &lt;tr&gt;
-      &lt;td&gt;暗处人脸&lt;/td&gt;
-      &lt;td style=&quot;text-align: right&quot;&gt;20&lt;/td&gt;
-      &lt;td style=&quot;text-align: right&quot;&gt;160&lt;/td&gt;
-      &lt;td&gt;取高增益路，160 ÷ 8 = 20&lt;/td&gt;
-    &lt;/tr&gt;
-    &lt;tr&gt;
-      &lt;td&gt;窗外云层&lt;/td&gt;
-      &lt;td style=&quot;text-align: right&quot;&gt;1000&lt;/td&gt;
-      &lt;td style=&quot;text-align: right&quot;&gt;4095（已截断）&lt;/td&gt;
-      &lt;td&gt;取低增益路，保留 1000&lt;/td&gt;
-    &lt;/tr&gt;
-  &lt;/tbody&gt;
-&lt;/table&gt;
-
-&lt;p&gt;若把云层的高增益读数直接除以 8，只能得到约 512。超过 4095 的那部分已经丢失，低增益路保留下来的 1000 才能反映原有亮度。反过来，如果光电二极管在曝光时就已饱和，两路都无法恢复云层纹理。&lt;/p&gt;
-
-&lt;h3 id=&quot;两路读数一定需要两套放大器吗&quot;&gt;两路读数一定需要两套放大器吗？&lt;/h3&gt;
-
-&lt;p&gt;上图表示信号如何处理。具体电路有不同做法。&lt;a href=&quot;https://downloads.canon.com/cinemaeos/DGO-Sensor-White-Paper.pdf#page=7&quot;&gt;佳能 C300 Mark III 的 DGO 白皮书，第 7 页图 5&lt;/a&gt; 展示了先在列存储器中保存像素信号，再用同一个放大器按两种增益读出的方案。&lt;a href=&quot;https://www.arri.com/en/learn/arri-camera-technology/alev-sensors&quot;&gt;ARRI ALEV 的双增益架构&lt;/a&gt; 则为每个像素提供两条并行读出路径。&lt;/p&gt;
-
-&lt;p&gt;两种做法都利用同一次曝光，因此没有长短两次曝光之间的运动错位。高、低增益两路共享这次曝光产生的光子散粒噪声，也无法靠融合消除它。&lt;/p&gt;
-
-&lt;h2 id=&quot;三双原生-isodcg-和-dgo-怎么区分&quot;&gt;三、双原生 ISO、DCG 和 DGO 怎么区分？&lt;/h2&gt;
-
-&lt;p&gt;读相机规格时，可以分开问三个问题。&lt;/p&gt;
-
-&lt;ol&gt;
-  &lt;li&gt;&lt;strong&gt;相机标了几个基准 ISO？&lt;/strong&gt; 双原生 ISO 描述机身提供的两档基准感光度。仅凭两个 ISO 数字，无法判断内部电路或是否有双路融合。&lt;/li&gt;
-  &lt;li&gt;&lt;strong&gt;每个电子产生的电压能不能变？&lt;/strong&gt; 如果通过改变 FD 有效电容来切换 μV/e⁻，这就是典型的 DCG。&lt;/li&gt;
-  &lt;li&gt;&lt;strong&gt;一帧里有没有同时利用两种增益的读数？&lt;/strong&gt; DGO 利用同一次曝光的两路读数做融合。部分 &lt;a href=&quot;https://oro.open.ac.uk/88670/1/88670AAM.pdf&quot;&gt;DCG 像素设计&lt;/a&gt; 也能在一次曝光后依次得到两种转换增益的读数，用于 HDR。&lt;/li&gt;
-&lt;/ol&gt;
-
-&lt;p&gt;因此，看到 ISO 曲线上的读出噪声突然下降，可以进一步检查转换增益的切换点。看到单曝光 HDR，则要再看高、低两路信号是怎样取得和融合的。&lt;/p&gt;</content><author><name>aleaf</name></author><category term="ISP" /><category term="ISP" /><category term="CMOS" /><category term="ISO" /><category term="DGO" /><category term="DCG" /><category term="动态范围" /><summary type="html">视频笔记 · 范金子、致远 Neon 《相机 ISO，从 CMOS 结构到双增益技术原理》。从约 08:15 回看双增益部分。ISO 800 的例子来自视频，噪声计算和具体电路实现为补充。</summary></entry><entry><title type="html">低色温人像 AWB：保留背景暖色，减轻肤色偏黄</title><link href="https://aleaf-s.github.io/notes/%E4%BD%8E%E8%89%B2%E6%B8%A9%E4%BA%BA%E5%83%8Fawb-%E4%BF%9D%E7%95%99%E8%83%8C%E6%99%AF%E6%9A%96%E8%89%B2-%E5%87%8F%E8%BD%BB%E8%82%A4%E8%89%B2%E5%81%8F%E9%BB%84" rel="alternate" type="text/html" title="低色温人像 AWB：保留背景暖色，减轻肤色偏黄" /><published>2026-12-13T00:00:00+08:00</published><updated>2026-12-13T00:00:00+08:00</updated><id>https://aleaf-s.github.io/notes/%E4%BD%8E%E8%89%B2%E6%B8%A9%E4%BA%BA%E5%83%8FAWB:%E4%BF%9D%E7%95%99%E8%83%8C%E6%99%AF%E6%9A%96%E8%89%B2,%E5%87%8F%E8%BD%BB%E8%82%A4%E8%89%B2%E5%81%8F%E9%BB%84</id><content type="html" xml:base="https://aleaf-s.github.io/notes/%E4%BD%8E%E8%89%B2%E6%B8%A9%E4%BA%BA%E5%83%8Fawb-%E4%BF%9D%E7%95%99%E8%83%8C%E6%99%AF%E6%9A%96%E8%89%B2-%E5%87%8F%E8%BD%BB%E8%82%A4%E8%89%B2%E5%81%8F%E9%BB%84">&lt;p&gt;餐厅里，人脸和背景都由同一盏 2800 K 暖灯照亮。相机已经找准白点，但为了保留灯光氛围，AWB 又给整张画面加回了一些暖色。木桌和墙面看起来自然了，人脸却显得偏黄。此时如果检测到人脸就降低全局保留色，人物一入画，整间餐厅都会跟着变冷。&lt;/p&gt;
-
-&lt;p&gt;&lt;strong&gt;让全局 AWB 继续保留原有暖色，只在可信的皮肤区域撤回一部分人为加上的暖色。&lt;/strong&gt; 补偿量可以从同一次 AWB 计算中得到，无需再用肤色独立估一次光源。&lt;/p&gt;
-
-&lt;blockquote&gt;
-  &lt;p&gt;这是一份待验证的 ISP 设计方案。下文的 Gain 和补偿强度用于演示计算，尚未经过实机调参。&lt;/p&gt;
-&lt;/blockquote&gt;
-
-&lt;h2 id=&quot;一先判断偏黄从哪里来&quot;&gt;一、先判断偏黄从哪里来&lt;/h2&gt;
-
-&lt;p&gt;固定同一帧 RAW、同一份光源预测和后续 ISP 参数，只切换低色温保留色，比较两张输出。&lt;/p&gt;
-
-&lt;table&gt;
-  &lt;thead&gt;
-    &lt;tr&gt;
-      &lt;th&gt;对照结果&lt;/th&gt;
-      &lt;th&gt;建议处理&lt;/th&gt;
-    &lt;/tr&gt;
-  &lt;/thead&gt;
-  &lt;tbody&gt;
-    &lt;tr&gt;
-      &lt;td&gt;关闭保留色后肤色自然，开启后肤色偏黄&lt;/td&gt;
-      &lt;td&gt;适合尝试局部撤回保留色&lt;/td&gt;
-    &lt;/tr&gt;
-    &lt;tr&gt;
-      &lt;td&gt;关闭后人脸和灰卡仍然一起偏黄&lt;/td&gt;
-      &lt;td&gt;先检查白点预测、标定和颜色校正&lt;/td&gt;
-    &lt;/tr&gt;
-    &lt;tr&gt;
-      &lt;td&gt;一侧脸偏黄，另一侧正常，或脸与背景受不同灯光照射&lt;/td&gt;
-      &lt;td&gt;先判断是否存在混合光源，单组偏好增益无法解释区域差异&lt;/td&gt;
-    &lt;/tr&gt;
-  &lt;/tbody&gt;
-&lt;/table&gt;
-
-&lt;p&gt;人脸旁放一张灰卡、背景再放一张，有助于判断两处是否受同种光源照射。灰卡用于核对光源，肤色是否自然仍需单独评价。&lt;/p&gt;
-
-&lt;h2 id=&quot;二从同一份光源预测得到两组-gain&quot;&gt;二、从同一份光源预测得到两组 Gain&lt;/h2&gt;
-
-&lt;p&gt;假设两组增益都在相同的线性 RGB 域，以 G 通道归一化。下文的乘除均按通道计算。&lt;/p&gt;
-
-&lt;ul&gt;
-  &lt;li&gt;\(G_0\) 为仅关闭目标暖色偏好后得到的参考增益。保留传感器校准、光源判断和其他必要校正。&lt;/li&gt;
-  &lt;li&gt;\(G_p\) 为开启暖色偏好后实际用于整幅画面的增益。&lt;/li&gt;
-&lt;/ul&gt;
-
-&lt;div class=&quot;language-text highlighter-rouge&quot;&gt;&lt;div class=&quot;highlight&quot;&gt;&lt;pre class=&quot;highlight&quot;&gt;&lt;code&gt;固定当前帧的光源预测、候选权重和历史状态
-  ├─ 关闭目标暖色偏好 → G₀ ──┐
-  └─ 保留正常暖色偏好 → Gₚ ──┴─→ 计算补偿比例 G₀ / Gₚ
-                       │                  ↓
-                       │          皮肤掩码 × 补偿强度
-                       ↓                  ↓
-                   全局白平衡    ×    局部增益图
-                                ↓
-                            输出图像
-&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;/div&gt;
-
-&lt;p&gt;接入 &lt;a href=&quot;/notes/mtk-awb-%E7%90%86%E8%AE%BA%E5%AD%A6%E4%B9%A0&quot;&gt;MTK AWB 流程笔记&lt;/a&gt; 时，先确认低色温保留色加在哪一步。如果各候选光源先乘各自的 Preference Gain，再按概率混合，直接把最终增益除以某一个候选的偏好系数就会出错。可以复用同一组候选和权重，分别计算开启、关闭目标偏好时的输出。两路共用同一帧的历史状态，只让正式输出更新一次时域状态。&lt;/p&gt;
-
-&lt;h2 id=&quot;三用皮肤掩码控制撤回多少&quot;&gt;三、用皮肤掩码控制撤回多少&lt;/h2&gt;
-
-&lt;p&gt;设 \(M(x,y)\) 为皮肤软掩码，\(c\) 为本帧皮肤区域的可靠程度，\(\alpha\) 为希望撤回的暖色增益比例。三者都在 0 到 1 之间。&lt;/p&gt;
-
-\[w(x,y)=M(x,y)\,c\,\alpha\]
-
-&lt;p&gt;若全局已经应用了 \(G_p\)，局部模块只需再乘一个补偿系数：&lt;/p&gt;
-
-\[C(x,y)=1+w(x,y)\left(\frac{G_0}{G_p}-1\right)\]
-
-&lt;p&gt;将两步合并，就能看出该像素最终使用的增益：&lt;/p&gt;
-
-\[G_{\mathrm{final}}(x,y)=G_p\,C(x,y)=(1-w)G_p+wG_0\]
-
-&lt;p&gt;背景处 \(w=0\)，局部系数为 1，保留原始全局效果。皮肤处 \(w=1\)，恢复到关闭暖色偏好时的结果。若原本就没有暖色偏好，\(G_0=G_p\)，整幅画面保持不变。&lt;/p&gt;
-
-&lt;h3 id=&quot;2800-k-算例&quot;&gt;2800 K 算例&lt;/h3&gt;
-
-&lt;p&gt;假设 \(G_0=(1.20,1.00,2.80)\)，\(G_p=(1.32,1.00,2.52)\)。完整撤回时，R 通道需要乘约 0.909，B 通道需要乘约 1.111。先试着在脸颊中心撤回一半，边缘再衰减。&lt;/p&gt;
-
-&lt;table&gt;
-  &lt;thead&gt;
-    &lt;tr&gt;
-      &lt;th&gt;位置或对照&lt;/th&gt;
-      &lt;th style=&quot;text-align: right&quot;&gt;有效权重 w&lt;/th&gt;
-      &lt;th style=&quot;text-align: right&quot;&gt;最终 R Gain&lt;/th&gt;
-      &lt;th style=&quot;text-align: right&quot;&gt;最终 G Gain&lt;/th&gt;
-      &lt;th style=&quot;text-align: right&quot;&gt;最终 B Gain&lt;/th&gt;
-    &lt;/tr&gt;
-  &lt;/thead&gt;
-  &lt;tbody&gt;
-    &lt;tr&gt;
-      &lt;td&gt;背景&lt;/td&gt;
-      &lt;td style=&quot;text-align: right&quot;&gt;0&lt;/td&gt;
-      &lt;td style=&quot;text-align: right&quot;&gt;1.32&lt;/td&gt;
-      &lt;td style=&quot;text-align: right&quot;&gt;1.00&lt;/td&gt;
-      &lt;td style=&quot;text-align: right&quot;&gt;2.52&lt;/td&gt;
-    &lt;/tr&gt;
-    &lt;tr&gt;
-      &lt;td&gt;皮肤边缘&lt;/td&gt;
-      &lt;td style=&quot;text-align: right&quot;&gt;0.25&lt;/td&gt;
-      &lt;td style=&quot;text-align: right&quot;&gt;1.29&lt;/td&gt;
-      &lt;td style=&quot;text-align: right&quot;&gt;1.00&lt;/td&gt;
-      &lt;td style=&quot;text-align: right&quot;&gt;2.59&lt;/td&gt;
-    &lt;/tr&gt;
-    &lt;tr&gt;
-      &lt;td&gt;脸颊中心&lt;/td&gt;
-      &lt;td style=&quot;text-align: right&quot;&gt;0.50&lt;/td&gt;
-      &lt;td style=&quot;text-align: right&quot;&gt;1.26&lt;/td&gt;
-      &lt;td style=&quot;text-align: right&quot;&gt;1.00&lt;/td&gt;
-      &lt;td style=&quot;text-align: right&quot;&gt;2.66&lt;/td&gt;
-    &lt;/tr&gt;
-    &lt;tr&gt;
-      &lt;td&gt;完整撤回对照&lt;/td&gt;
-      &lt;td style=&quot;text-align: right&quot;&gt;1.00&lt;/td&gt;
-      &lt;td style=&quot;text-align: right&quot;&gt;1.20&lt;/td&gt;
-      &lt;td style=&quot;text-align: right&quot;&gt;1.00&lt;/td&gt;
-      &lt;td style=&quot;text-align: right&quot;&gt;2.80&lt;/td&gt;
-    &lt;/tr&gt;
-  &lt;/tbody&gt;
-&lt;/table&gt;
-
-&lt;p&gt;&lt;strong&gt;撤回一半指增益差值减半。&lt;/strong&gt; 人眼感受到的暖色变化还取决于 CCM、色调映射和显示环境。调参时要看整幅人像，避免单独看脸很自然，放回暖光环境却显得过冷。&lt;/p&gt;
-
-&lt;h2 id=&quot;四在-isp-里怎么做&quot;&gt;四、在 ISP 里怎么做&lt;/h2&gt;
-
-&lt;ol&gt;
-  &lt;li&gt;&lt;strong&gt;先做离线验证。&lt;/strong&gt; 对同一帧线性图像使用手工皮肤掩码，固定全局结果，扫描补偿强度。先确认画质收益，再引入自动分割和跟踪。&lt;/li&gt;
-  &lt;li&gt;&lt;strong&gt;让补偿跟随皮肤。&lt;/strong&gt; 在人脸框内筛除头发、眼睛、嘴唇和背景。对同一光照下的耳朵、脖子、手臂检查肤色连续性。低照度、过曝、遮挡或掩码不稳时降低可靠度，失去可信区域时让补偿平滑回到 1。&lt;/li&gt;
-  &lt;li&gt;&lt;strong&gt;选择空间增益的落点。&lt;/strong&gt; 若 ISP 支持动态网格白平衡或 LSC，可将补偿图按覆盖率缩小到硬件网格，再与当前帧原始校准表逐通道相乘。每帧都从原始表计算，避免反复累乘。应核对增益上限、定点精度、裁切坐标和生效帧。小脸只占少数网格时，优先检查背景串色。&lt;/li&gt;
-  &lt;li&gt;&lt;strong&gt;保持时域一致。&lt;/strong&gt; 平滑补偿强度，跟踪掩码位置，检查快移和人脸进出画面时的拖影。若开启 Face Assist 后全局 Gain 也在变化，要单独排查全局分支。局部权重为零只能保证该模块不改背景。&lt;/li&gt;
-&lt;/ol&gt;
-
-&lt;p&gt;&lt;a href=&quot;https://patents.google.com/patent/US20230017498A1/en&quot;&gt;高通公开专利的图 9～11&lt;/a&gt; 展示了全局白平衡、肤色区域局部调整和 LSC 网格过渡。这里借鉴其空间补偿方式，局部调整量取自同一光源估计下两套偏好输出的比值。具体平台能否复用 LSC 仍需确认。&lt;/p&gt;
-
-&lt;h2 id=&quot;五怎么验证值得做&quot;&gt;五、怎么验证值得做&lt;/h2&gt;
-
-&lt;p&gt;先拍一组低色温、均匀照明的人像，保持曝光、白点预测和后续处理一致。用同一帧 RAW 输出四个版本。&lt;/p&gt;
-
-&lt;table&gt;
-  &lt;thead&gt;
-    &lt;tr&gt;
-      &lt;th&gt;版本&lt;/th&gt;
-      &lt;th&gt;处理方式&lt;/th&gt;
-      &lt;th&gt;主要观察&lt;/th&gt;
-    &lt;/tr&gt;
-  &lt;/thead&gt;
-  &lt;tbody&gt;
-    &lt;tr&gt;
-      &lt;td&gt;A&lt;/td&gt;
-      &lt;td&gt;全局关闭暖色偏好&lt;/td&gt;
-      &lt;td&gt;肤色参考，背景损失了多少暖意&lt;/td&gt;
-    &lt;/tr&gt;
-    &lt;tr&gt;
-      &lt;td&gt;B&lt;/td&gt;
-      &lt;td&gt;全局保留暖色&lt;/td&gt;
-      &lt;td&gt;背景参考，肤色偏黄程度&lt;/td&gt;
-    &lt;/tr&gt;
-    &lt;tr&gt;
-      &lt;td&gt;C&lt;/td&gt;
-      &lt;td&gt;全局撤回一半&lt;/td&gt;
-      &lt;td&gt;传统折中方案对背景的影响&lt;/td&gt;
-    &lt;/tr&gt;
-    &lt;tr&gt;
-      &lt;td&gt;D&lt;/td&gt;
-      &lt;td&gt;背景沿用 B，皮肤局部撤回一半&lt;/td&gt;
-      &lt;td&gt;脸颊能否接近 C，同时背景保持 B&lt;/td&gt;
-    &lt;/tr&gt;
-  &lt;/tbody&gt;
-&lt;/table&gt;
-
-&lt;p&gt;&lt;strong&gt;最有用的对照是 C 和 D。&lt;/strong&gt; 在皮肤中心有效权重同为 0.5 时，两者应得到相同的线性增益。此时只看背景，就能判断局部方案带来了多少额外收益。&lt;/p&gt;
-
-&lt;ul&gt;
-  &lt;li&gt;&lt;strong&gt;数值检查&lt;/strong&gt;　在局部补偿模块输出端比较 D 和 B。掩码外、远离网格插值边界的固定背景应一致，允许硬件量化误差。再检查最终成片是否因后续自适应处理发生变化。&lt;/li&gt;
-  &lt;li&gt;&lt;strong&gt;主观检查&lt;/strong&gt;　将完整人像随机并排，分别评价肤色自然度、背景暖意和人物与环境的协调感。覆盖不同肤色、脸部大小、妆容和光照强度。&lt;/li&gt;
-  &lt;li&gt;&lt;strong&gt;视频检查&lt;/strong&gt;　让人物入画、转头、遮挡再离开。跟踪固定背景区域的 R/G、B/G，观察是否随人脸检测跳变，并回看脸颈交界和轮廓附近有无色斑。&lt;/li&gt;
-&lt;/ul&gt;
-
-&lt;p&gt;第一轮只调一个量，即可信皮肤区域的撤回比例。若不同场景的偏好差异稳定存在，再按色温与场景亮度建立插值表。可参考 &lt;a href=&quot;https://library.imaging.org/admin/apis/public/api/ist/website/downloadArticle/cic/33/1/5&quot;&gt;CIC 2025 的混合光照肤色偏好研究&lt;/a&gt; 设计主观实验，文中的色适应系数与这里的增益插值权重含义不同，不能直接换算。&lt;/p&gt;</content><author><name>aleaf</name></author><category term="ISP" /><category term="ISP" /><category term="AWB" /><category term="Face Assist" /><category term="肤色" /><category term="低色温" /><summary type="html">餐厅里，人脸和背景都由同一盏 2800 K 暖灯照亮。相机已经找准白点，但为了保留灯光氛围，AWB 又给整张画面加回了一些暖色。木桌和墙面看起来自然了，人脸却显得偏黄。此时如果检测到人脸就降低全局保留色，人物一入画，整间餐厅都会跟着变冷。</summary></entry><entry><title type="html">ISP 基础理论</title><link href="https://aleaf-s.github.io/notes/isp%E5%9F%BA%E7%A1%80%E7%90%86%E8%AE%BA" rel="alternate" type="text/html" title="ISP 基础理论" /><published>2026-12-12T00:00:00+08:00</published><updated>2026-12-12T00:00:00+08:00</updated><id>https://aleaf-s.github.io/notes/ISP%E5%9F%BA%E7%A1%80%E7%90%86%E8%AE%BA</id><content type="html" xml:base="https://aleaf-s.github.io/notes/isp%E5%9F%BA%E7%A1%80%E7%90%86%E8%AE%BA">&lt;h2 id=&quot;一色彩科学&quot;&gt;一、色彩科学&lt;/h2&gt;
+&lt;p&gt;自己比较时，先算全年固定现金，再单列浮动奖金、单位公积金和一次性补贴。奖金没确定，就先算零奖金时能否接受。若月薪确实封顶，依次争取固定额外薪数、试用期全薪或一次性入职补贴。&lt;/p&gt;</content><author><name>aleaf</name></author><category term="秋招" /><summary type="html">先简单介绍一下你自己。 面试官您好，我的研究方向是颜色科学与颜色管理，比较熟悉色度学、色貌模型和色域映射。</summary></entry><entry><title type="html">ISP 基础理论</title><link href="https://aleaf-s.github.io/notes/isp%E5%9F%BA%E7%A1%80%E7%90%86%E8%AE%BA" rel="alternate" type="text/html" title="ISP 基础理论" /><published>2026-12-12T00:00:00+00:00</published><updated>2026-12-12T00:00:00+00:00</updated><id>https://aleaf-s.github.io/notes/ISP%E5%9F%BA%E7%A1%80%E7%90%86%E8%AE%BA</id><content type="html" xml:base="https://aleaf-s.github.io/notes/isp%E5%9F%BA%E7%A1%80%E7%90%86%E8%AE%BA">&lt;h2 id=&quot;一色彩科学&quot;&gt;一、色彩科学&lt;/h2&gt;
 
 &lt;h3 id=&quot;同色异谱&quot;&gt;同色异谱&lt;/h3&gt;
 
@@ -2647,7 +2647,7 @@ VPSS
 
 &lt;h3 id=&quot;ini-文件中的静态-clut-配置&quot;&gt;INI 文件中的静态 CLUT 配置&lt;/h3&gt;
 
-&lt;p&gt;原配置中，&lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;[static_clut]&lt;/code&gt; 段的 &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;enable=1&lt;/code&gt;。排查时需要区分 &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;bStaticClut&lt;/code&gt; 与 &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;Static&lt;/code&gt; 段中的 &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;enable&lt;/code&gt;。&lt;/p&gt;</content><author><name>aleaf</name></author><category term="ISP" /><category term="ISP" /><category term="色彩科学" /><category term="AWB" /><category term="CCM" /><category term="视频编码" /><summary type="html">一、色彩科学</summary></entry><entry><title type="html">颜色管理：色彩空间与色适应</title><link href="https://aleaf-s.github.io/notes/%E9%A2%9C%E8%89%B2%E7%AE%A1%E7%90%86-%E8%89%B2%E9%80%82%E5%BA%94%E4%B8%8E%E5%B8%B8%E7%94%A8%E8%89%B2%E5%BD%A9%E7%A9%BA%E9%97%B4" rel="alternate" type="text/html" title="颜色管理：色彩空间与色适应" /><published>2026-12-12T00:00:00+08:00</published><updated>2026-12-12T00:00:00+08:00</updated><id>https://aleaf-s.github.io/notes/%E9%A2%9C%E8%89%B2%E7%AE%A1%E7%90%86:%E8%89%B2%E9%80%82%E5%BA%94%E4%B8%8E%E5%B8%B8%E7%94%A8%E8%89%B2%E5%BD%A9%E7%A9%BA%E9%97%B4</id><content type="html" xml:base="https://aleaf-s.github.io/notes/%E9%A2%9C%E8%89%B2%E7%AE%A1%E7%90%86-%E8%89%B2%E9%80%82%E5%BA%94%E4%B8%8E%E5%B8%B8%E7%94%A8%E8%89%B2%E5%BD%A9%E7%A9%BA%E9%97%B4">&lt;h1 id=&quot;一前言&quot;&gt;一、前言&lt;/h1&gt;
+&lt;p&gt;原配置中，&lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;[static_clut]&lt;/code&gt; 段的 &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;enable=1&lt;/code&gt;。排查时需要区分 &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;bStaticClut&lt;/code&gt; 与 &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;Static&lt;/code&gt; 段中的 &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;enable&lt;/code&gt;。&lt;/p&gt;</content><author><name>aleaf</name></author><category term="ISP" /><category term="ISP" /><category term="色彩科学" /><category term="AWB" /><category term="CCM" /><category term="视频编码" /><summary type="html">一、色彩科学</summary></entry><entry><title type="html">颜色管理：色彩空间与色适应</title><link href="https://aleaf-s.github.io/notes/%E9%A2%9C%E8%89%B2%E7%AE%A1%E7%90%86-%E8%89%B2%E9%80%82%E5%BA%94%E4%B8%8E%E5%B8%B8%E7%94%A8%E8%89%B2%E5%BD%A9%E7%A9%BA%E9%97%B4" rel="alternate" type="text/html" title="颜色管理：色彩空间与色适应" /><published>2026-12-12T00:00:00+00:00</published><updated>2026-12-12T00:00:00+00:00</updated><id>https://aleaf-s.github.io/notes/%E9%A2%9C%E8%89%B2%E7%AE%A1%E7%90%86:%E8%89%B2%E9%80%82%E5%BA%94%E4%B8%8E%E5%B8%B8%E7%94%A8%E8%89%B2%E5%BD%A9%E7%A9%BA%E9%97%B4</id><content type="html" xml:base="https://aleaf-s.github.io/notes/%E9%A2%9C%E8%89%B2%E7%AE%A1%E7%90%86-%E8%89%B2%E9%80%82%E5%BA%94%E4%B8%8E%E5%B8%B8%E7%94%A8%E8%89%B2%E5%BD%A9%E7%A9%BA%E9%97%B4">&lt;h1 id=&quot;一前言&quot;&gt;一、前言&lt;/h1&gt;
 
 &lt;p&gt;上篇色域映射文章看的人还挺多的，接着上一篇继续聊聊颜色管理中的色彩空间和色适应是怎么个事。&lt;/p&gt;
 
