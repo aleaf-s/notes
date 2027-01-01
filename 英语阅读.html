@@ -45,55 +45,78 @@
   <link rel="stylesheet" href="/notes/assets/css/main.css" />
   
     <script type="text/javascript">
-  window.addEventListener('load', themeChange);
-  const currentTheme = localStorage.getItem('theme') ? localStorage.getItem('theme') : null;
-  if (currentTheme)
-    document.documentElement.setAttribute('data-theme', currentTheme);
+  (function () {
+    var savedTheme = null;
+    try {
+      savedTheme = localStorage.getItem('theme');
+    } catch (_) {}
+    if (savedTheme === 'dark' || savedTheme === 'light') {
+      document.documentElement.setAttribute('data-theme', savedTheme);
+    }
 
-  function themeChange() {
-    let button = document.querySelector('.theme-toggle');
-
-    button.addEventListener('click', function (e) {
-      let currentTheme = document.documentElement.getAttribute('data-theme');
-      if (currentTheme === 'dark') {
-        transition();
-        document.documentElement.setAttribute('data-theme', 'light');
-        localStorage.setItem('theme', 'light');
-      } else {
-        transition();
-        document.documentElement.setAttribute('data-theme', 'dark');
-        localStorage.setItem('theme', 'dark');
+    window.__getResolvedTheme = function () {
+      var attr = document.documentElement.getAttribute('data-theme');
+      if (attr === 'dark' || attr === 'light') {
+        return attr;
       }
-    });
+      if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        return 'dark';
+      }
+      return 'light';
+    };
 
-    let transition = () => {
-      document.documentElement.classList.add('transition');
-      window.setTimeout(() => {
-        document.documentElement.classList.remove('transition');
-      }, 1000);
+    window.__syncGiscusTheme = function (theme) {
+      var resolved = theme === 'dark' || theme === 'light' ? theme : window.__getResolvedTheme();
+      var giscusTheme = resolved === 'dark' ? 'dark_dimmed' : 'light';
+      var iframe = document.querySelector('iframe.giscus-frame');
+      if (iframe && iframe.contentWindow) {
+        iframe.contentWindow.postMessage(
+          { giscus: { setConfig: { theme: giscusTheme } } },
+          'https://giscus.app'
+        );
+      }
+    };
+
+    function bindThemeToggle() {
+      var buttons = document.querySelectorAll('.theme-toggle');
+      if (!buttons.length) {
+        return;
+      }
+
+      var transition = function () {
+        document.documentElement.classList.add('transition');
+        window.setTimeout(function () {
+          document.documentElement.classList.remove('transition');
+        }, 1000);
+      };
+
+      buttons.forEach(function (button) {
+        button.addEventListener('click', function () {
+          var nextTheme = window.__getResolvedTheme() === 'dark' ? 'light' : 'dark';
+          transition();
+          document.documentElement.setAttribute('data-theme', nextTheme);
+          try {
+            localStorage.setItem('theme', nextTheme);
+          } catch (_) {}
+          window.__syncGiscusTheme(nextTheme);
+        });
+      });
     }
-  }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', bindThemeToggle);
+    } else {
+      bindThemeToggle();
+    }
+  })();
 </script>
 
+  <link rel="stylesheet" href="/notes/assets/css/custom.css">
 
-  <script type="text/x-mathjax-config">
-  MathJax.Hub.Config({
-    messageStyle: "none",
-    tex2jax: {
-      inlineMath: [['$', '$'], ['\\(', '\\)']],
-      displayMath: [['$$', '$$'], ['\\[', '\\]']],
-      processEscapes: true,
-      processEnvironments: true,
-      skipTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
-    },
-    TeX: {
-      extensions: ["AMSmath.js", "AMSsymbols.js"]
-    }
-  });
-</script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.9/MathJax.js?config=TeX-AMS-MML_HTMLorMML" type="text/javascript"></script>
 
-<link rel="stylesheet" href="/notes/assets/css/custom.css">
+
+
+
 </head>
 <body>
     <div class="ambient-starfield" data-ambient-starfield aria-hidden="true">
@@ -101,40 +124,93 @@
     </div>
     <main class="page-content page-post" aria-label="Content">
       <div class="w">
+        <header class="site-header">
+  <nav class="site-nav" aria-label="主导航">
+    <a class="site-brand" href="/notes/">光色手记</a>
+
+    <div class="site-nav-links">
+      <a
+        href="/notes/"
+        
+      >首页</a>
+      <a
+        href="/notes/blog.html"
+        
+      >专栏</a>
+      <a
+        href="/notes/about"
+        
+      >关于我</a>
+    </div>
+
+    <div class="site-nav-actions">
+      <button type="button" class="nav-search-button" data-search-open aria-label="搜索笔记" title="搜索笔记 (/)">
+        <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false">
+          <circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"></circle>
+          <path d="m20 20-3.5-3.5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path>
+        </svg>
+        <span class="nav-search-label">搜索</span>
+        <kbd class="nav-search-kbd" aria-hidden="true">/</kbd>
+      </button>
+      
+        <button type="button" title="切换亮色或暗色主题" aria-label="切换亮色或暗色主题" class="theme-toggle">
+  <svg viewBox="0 0 32 32" width="20" height="20" fill="currentcolor" aria-hidden="true" focusable="false">
+    <circle cx="16" cy="16" r="14" fill="none" stroke="currentcolor" stroke-width="3.5"></circle>
+    <path d="M 16 0 A 16 16 0 0 0 16 32 z"></path>
+  </svg>
+</button>
+
+      
+    </div>
+  </nav>
+</header>
+
         <div class="reading-progress" aria-hidden="true">
   <div class="reading-progress-bar" data-reading-progress></div>
 </div>
 
+<nav class="post-breadcrumb" aria-label="位置">
+  <a href="/notes/">首页</a>
+  <span class="breadcrumb-sep" aria-hidden="true">/</span>
+  <a href="/notes/blog.html">专栏</a>
+  
+    <span class="breadcrumb-sep" aria-hidden="true">/</span>
+    <a href="/notes/blog.html#%E5%85%B6%E4%BB%96">其他</a>
+  
+</nav>
 
-<a href="/notes/blog.html">返回上一层</a>
 <h1 class="post-title" tabindex="-1">英语阅读</h1>
 
-<p class="post-date text-bold">
+<p class="post-meta">
   
   
-    <span class="text-upcase">2025-10-14</span>
-  
-
-
-  <span class="post-reading-time" data-post-reading-time data-post-body-reader>
-    <span data-post-reading-text>计算中…</span>
-    <span data-post-reading-count></span>
-  </span>
-
-</p>
-
-
-  <div class="">
     
-  </div>
+    <span class="post-meta-item post-date-value">2025-10-14</span>
+  
+  
+    <span class="meta-sep" aria-hidden="true">·</span>
+    <a class="post-meta-category" href="/notes/blog.html#%E5%85%B6%E4%BB%96">其他</a>
+  
+  
+    <span class="meta-sep" aria-hidden="true">·</span>
+    <span class="post-reading-time" data-post-reading-time data-post-body-reader>
+      <span data-post-reading-count>计算中…</span>
+      <span class="meta-sep" aria-hidden="true">·</span>
+      <span data-post-reading-text>预计 1 分钟</span>
+    </span>
+  
+</p>
 
 
 
 
 <div class="post-reading-layout">
   <aside class="post-toc" aria-label="本文目录">
-    <div class="post-toc-title">目录</div>
-    <nav class="post-toc-nav" data-post-toc></nav>
+    <button class="post-toc-toggle" type="button" data-post-toc-toggle aria-expanded="false" aria-controls="post-toc-nav">
+      <span class="post-toc-title">本文目录</span>
+      <span class="post-toc-count" data-post-toc-count></span>
+    </button>
+    <nav class="post-toc-nav" id="post-toc-nav" data-post-toc></nav>
   </aside>
 
   <article class="post-body" data-post-body>
@@ -173,6 +249,15 @@
   </article>
 </div>
 
+
+  
+  
+
+
+<section class="post-comments" aria-label="评论区">
+  <div data-giscus-container></div>
+</section>
+
 <button class="back-to-top" type="button" data-back-to-top aria-label="返回页面顶部" aria-hidden="true" tabindex="-1">
   <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false">
     <path d="M12 19V5m-6 6 6-6 6 6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
@@ -180,20 +265,48 @@
   <span class="back-to-top-label">顶部</span>
 </button>
 
-<script src="https://giscus.app/client.js"
-        data-repo="aleaf-s/notes"
-        data-repo-id="R_kgDOWpy_2A"
-        data-category="Announcements"
-        data-category-id="DIC_kwDOWpy_2M4DO5VZ"
-        data-mapping="pathname"
-        data-strict="0"
-        data-reactions-enabled="1"
-        data-emit-metadata="0"
-        data-input-position="top"
-        data-theme="preferred_color_scheme"
-        data-lang="zh-CN"
-        crossorigin="anonymous"
-        async>
+<script>
+(function () {
+  var container = document.querySelector("[data-giscus-container]");
+  if (!container) {
+    return;
+  }
+
+  function getGiscusTheme() {
+    var resolved = window.__getResolvedTheme ? window.__getResolvedTheme() : "light";
+    return resolved === "dark" ? "dark_dimmed" : "light";
+  }
+
+  var script = document.createElement("script");
+  script.src = "https://giscus.app/client.js";
+  script.setAttribute("data-repo", "aleaf-s/notes");
+  script.setAttribute("data-repo-id", "R_kgDOWpy_2A");
+  script.setAttribute("data-category", "Announcements");
+  script.setAttribute("data-category-id", "DIC_kwDOWpy_2M4DO5VZ");
+  script.setAttribute("data-mapping", "pathname");
+  script.setAttribute("data-strict", "0");
+  script.setAttribute("data-reactions-enabled", "1");
+  script.setAttribute("data-emit-metadata", "0");
+  script.setAttribute("data-input-position", "top");
+  script.setAttribute("data-theme", getGiscusTheme());
+  script.setAttribute("data-lang", "zh-CN");
+  script.crossOrigin = "anonymous";
+  script.async = true;
+  container.appendChild(script);
+
+  var syncedOnce = false;
+  window.addEventListener("message", function (event) {
+    if (event.origin !== "https://giscus.app" || syncedOnce) {
+      return;
+    }
+    if (event.data && event.data.giscus) {
+      syncedOnce = true;
+      if (window.__syncGiscusTheme) {
+        window.__syncGiscusTheme();
+      }
+    }
+  });
+})();
 </script>
 <script src="/notes/assets/js/post-toc.js" defer></script>
 <script src="/notes/assets/js/reading-tools.js" defer></script>
@@ -226,35 +339,55 @@
   var countEl = readingTime.querySelector("[data-post-reading-count]");
   var textEl = readingTime.querySelector("[data-post-reading-text]");
   if (countEl) {
-    countEl.textContent = "约 " + total + " 字, ";
+    countEl.textContent = "约 " + total.toLocaleString("zh-CN") + " 字";
   }
   if (textEl) {
     // 按每分钟 300 字估算阅读时间
     var minutes = Math.max(1, Math.round(total / 300));
-    textEl.textContent = minutes + " 分钟阅读，";
+    textEl.textContent = "预计 " + minutes + " 分钟";
   }
 })();
 </script>
 
-        
-          <button title="Toggle Theme" class="theme-toggle">
-  <svg viewBox="0 0 32 32" width="24" height="24" fill="currentcolor">
-    <circle cx="16" cy="16" r="14" fill="none" stroke="currentcolor" stroke-width="4"></circle>
-    <path d="
-             M 16 0
-             A 16 16 0 0 0 16 32
-             z">
-    </path>
-  </svg>
-</button>
-
-        
         <div class="credits">&copy;&nbsp;2027&nbsp;aleaf
             &nbsp;&middot;&nbsp;Theme&nbsp;<a href="https://github.com/abhinavs/moonwalk" target="_blank" rel="noreferrer">Moonwalk</a>
         </div>
       </div>
     </main>
+    <div
+  class="search-modal"
+  data-search-modal
+  data-search-url="/notes/assets/search.json"
+  hidden
+  role="dialog"
+  aria-modal="true"
+  aria-label="站内搜索"
+>
+  <div class="search-modal-backdrop" data-search-close></div>
+  <div class="search-modal-panel" role="document">
+    <div class="search-modal-header">
+      <svg class="search-modal-icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false">
+        <circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"></circle>
+        <path d="m20 20-3.5-3.5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path>
+      </svg>
+      <input
+        type="search"
+        class="search-modal-input"
+        data-search-input
+        placeholder="搜索标题、分类、标签或正文关键词…"
+        autocomplete="off"
+        spellcheck="false"
+        aria-label="输入搜索关键词"
+      >
+      <button type="button" class="search-modal-close" data-search-close aria-label="关闭搜索">Esc</button>
+    </div>
+    <div class="search-modal-status" data-search-status aria-live="polite">输入关键词开始检索笔记</div>
+    <ul class="search-modal-results" data-search-results role="listbox"></ul>
+  </div>
+</div>
+
     <script src="/notes/assets/js/tables.js" defer></script>
+    <script src="/notes/assets/js/site-search.js" defer></script>
     <script src="/notes/assets/js/ambient-starfield.js" defer></script>
   </body>
 </html>

@@ -3,12 +3,27 @@
   var nav = document.querySelector("[data-post-toc]");
   var toc = document.querySelector(".post-toc");
   var layout = document.querySelector(".post-reading-layout");
+  var toggle = document.querySelector("[data-post-toc-toggle]");
+  var countEl = document.querySelector("[data-post-toc-count]");
+  var pageTitle = document.querySelector(".post-title");
 
   if (!body || !nav || !toc) {
     return;
   }
 
-  var headings = Array.prototype.slice.call(body.querySelectorAll("h1"));
+  function normalizeHeadingText(value) {
+    return (value || "").replace(/\s+/g, "").toLowerCase();
+  }
+
+  var headings = Array.prototype.slice.call(body.querySelectorAll("h1, h2, h3"));
+
+  if (headings.length > 0 && headings[0].tagName === "H1" && pageTitle) {
+    var firstText = normalizeHeadingText(headings[0].textContent);
+    var titleText = normalizeHeadingText(pageTitle.textContent);
+    if (firstText && titleText && firstText === titleText) {
+      headings.shift();
+    }
+  }
 
   if (headings.length < 2) {
     toc.hidden = true;
@@ -17,6 +32,13 @@
     }
     return;
   }
+
+  var minLevel = Math.min.apply(
+    null,
+    headings.map(function (heading) {
+      return Number(heading.tagName.slice(1));
+    })
+  );
 
   var usedIds = new Set(
     Array.prototype.map.call(document.querySelectorAll("[id]"), function (node) {
@@ -55,12 +77,13 @@
       heading.id = uniqueId(slugify(heading.textContent));
     }
 
-    var level = Number(heading.tagName.slice(1));
+    var rawLevel = Number(heading.tagName.slice(1));
+    var relativeLevel = Math.min(6, Math.max(1, rawLevel - minLevel + 1));
     var item = document.createElement("li");
     var link = document.createElement("a");
 
     item.className = "post-toc-item";
-    link.className = "post-toc-link post-toc-level-" + level;
+    link.className = "post-toc-link post-toc-level-" + relativeLevel;
     link.href = "#" + encodeURIComponent(heading.id);
     link.textContent = heading.textContent.trim();
 
@@ -69,6 +92,24 @@
   });
 
   nav.appendChild(list);
+
+  if (countEl) {
+    countEl.textContent = headings.length + " 节";
+  }
+
+  function setTocOpen(open) {
+    toc.classList.toggle("is-open", open);
+    if (toggle) {
+      toggle.setAttribute("aria-expanded", String(open));
+    }
+  }
+
+  if (toggle) {
+    toggle.addEventListener("click", function () {
+      var isOpen = toggle.getAttribute("aria-expanded") === "true";
+      setTocOpen(!isOpen);
+    });
+  }
 
   var linksById = new Map(
     Array.prototype.map.call(nav.querySelectorAll(".post-toc-link"), function (link) {
@@ -114,6 +155,9 @@
   linksById.forEach(function (link, id) {
     link.addEventListener("click", function () {
       activate(id);
+      if (window.innerWidth <= 760) {
+        setTocOpen(false);
+      }
     });
   });
 

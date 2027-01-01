@@ -43,55 +43,78 @@
   <link rel="stylesheet" href="/notes/assets/css/main.css" />
   
     <script type="text/javascript">
-  window.addEventListener('load', themeChange);
-  const currentTheme = localStorage.getItem('theme') ? localStorage.getItem('theme') : null;
-  if (currentTheme)
-    document.documentElement.setAttribute('data-theme', currentTheme);
+  (function () {
+    var savedTheme = null;
+    try {
+      savedTheme = localStorage.getItem('theme');
+    } catch (_) {}
+    if (savedTheme === 'dark' || savedTheme === 'light') {
+      document.documentElement.setAttribute('data-theme', savedTheme);
+    }
 
-  function themeChange() {
-    let button = document.querySelector('.theme-toggle');
-
-    button.addEventListener('click', function (e) {
-      let currentTheme = document.documentElement.getAttribute('data-theme');
-      if (currentTheme === 'dark') {
-        transition();
-        document.documentElement.setAttribute('data-theme', 'light');
-        localStorage.setItem('theme', 'light');
-      } else {
-        transition();
-        document.documentElement.setAttribute('data-theme', 'dark');
-        localStorage.setItem('theme', 'dark');
+    window.__getResolvedTheme = function () {
+      var attr = document.documentElement.getAttribute('data-theme');
+      if (attr === 'dark' || attr === 'light') {
+        return attr;
       }
-    });
+      if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        return 'dark';
+      }
+      return 'light';
+    };
 
-    let transition = () => {
-      document.documentElement.classList.add('transition');
-      window.setTimeout(() => {
-        document.documentElement.classList.remove('transition');
-      }, 1000);
+    window.__syncGiscusTheme = function (theme) {
+      var resolved = theme === 'dark' || theme === 'light' ? theme : window.__getResolvedTheme();
+      var giscusTheme = resolved === 'dark' ? 'dark_dimmed' : 'light';
+      var iframe = document.querySelector('iframe.giscus-frame');
+      if (iframe && iframe.contentWindow) {
+        iframe.contentWindow.postMessage(
+          { giscus: { setConfig: { theme: giscusTheme } } },
+          'https://giscus.app'
+        );
+      }
+    };
+
+    function bindThemeToggle() {
+      var buttons = document.querySelectorAll('.theme-toggle');
+      if (!buttons.length) {
+        return;
+      }
+
+      var transition = function () {
+        document.documentElement.classList.add('transition');
+        window.setTimeout(function () {
+          document.documentElement.classList.remove('transition');
+        }, 1000);
+      };
+
+      buttons.forEach(function (button) {
+        button.addEventListener('click', function () {
+          var nextTheme = window.__getResolvedTheme() === 'dark' ? 'light' : 'dark';
+          transition();
+          document.documentElement.setAttribute('data-theme', nextTheme);
+          try {
+            localStorage.setItem('theme', nextTheme);
+          } catch (_) {}
+          window.__syncGiscusTheme(nextTheme);
+        });
+      });
     }
-  }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', bindThemeToggle);
+    } else {
+      bindThemeToggle();
+    }
+  })();
 </script>
 
+  <link rel="stylesheet" href="/notes/assets/css/custom.css">
 
-  <script type="text/x-mathjax-config">
-  MathJax.Hub.Config({
-    messageStyle: "none",
-    tex2jax: {
-      inlineMath: [['$', '$'], ['\\(', '\\)']],
-      displayMath: [['$$', '$$'], ['\\[', '\\]']],
-      processEscapes: true,
-      processEnvironments: true,
-      skipTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
-    },
-    TeX: {
-      extensions: ["AMSmath.js", "AMSsymbols.js"]
-    }
-  });
-</script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.9/MathJax.js?config=TeX-AMS-MML_HTMLorMML" type="text/javascript"></script>
 
-<link rel="stylesheet" href="/notes/assets/css/custom.css">
+
+
+
 </head>
 <body>
     <div class="ambient-starfield" data-ambient-starfield aria-hidden="true">
@@ -99,527 +122,1748 @@
     </div>
     <main class="page-content page-default" aria-label="Content">
       <div class="w">
-        <div class="accordion-container">
-  <h1>学习笔记</h1>
-  <p>所有笔记，转载请注明地址~</p>
-  <hr>
+        <header class="site-header">
+  <nav class="site-nav" aria-label="主导航">
+    <a class="site-brand" href="/notes/">光色手记</a>
+
+    <div class="site-nav-links">
+      <a
+        href="/notes/"
+        
+      >首页</a>
+      <a
+        href="/notes/blog.html"
+        aria-current="page"
+      >专栏</a>
+      <a
+        href="/notes/about"
+        
+      >关于我</a>
+    </div>
+
+    <div class="site-nav-actions">
+      <button type="button" class="nav-search-button" data-search-open aria-label="搜索笔记" title="搜索笔记 (/)">
+        <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false">
+          <circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"></circle>
+          <path d="m20 20-3.5-3.5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path>
+        </svg>
+        <span class="nav-search-label">搜索</span>
+        <kbd class="nav-search-kbd" aria-hidden="true">/</kbd>
+      </button>
+      
+        <button type="button" title="切换亮色或暗色主题" aria-label="切换亮色或暗色主题" class="theme-toggle">
+  <svg viewBox="0 0 32 32" width="20" height="20" fill="currentcolor" aria-hidden="true" focusable="false">
+    <circle cx="16" cy="16" r="14" fill="none" stroke="currentcolor" stroke-width="3.5"></circle>
+    <path d="M 16 0 A 16 16 0 0 0 16 32 z"></path>
+  </svg>
+</button>
+
+      
+    </div>
+  </nav>
+</header>
+
+        <div class="accordion-container" data-blog-root>
+  <header class="blog-header">
+    <h1>学习笔记</h1>
+    <p class="blog-subtitle">共 66 篇笔记，按专栏与标签整理，转载请注明地址。</p>
+  </header>
+
+  <div class="blog-toolbar" role="search" aria-label="筛选笔记">
+    <div class="blog-filter-input-wrap">
+      <svg class="blog-filter-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false">
+        <circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"></circle>
+        <path d="m20 20-3.5-3.5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path>
+      </svg>
+      <input
+        type="search"
+        class="blog-filter-input"
+        data-blog-filter
+        placeholder="按标题、分类或标签筛选…"
+        autocomplete="off"
+        aria-label="按标题、分类或标签筛选"
+      >
+    </div>
+    <button type="button" class="blog-toolbar-btn" data-blog-toggle-all>展开全部</button>
+    <span class="blog-count" data-blog-count aria-live="polite">共 66 篇</span>
+  </div>
 
   
-    <section class="accordion-section">
-      <button
-        class="accordion-header"
-        type="button"
-        aria-expanded="false"
-        aria-controls="category-panel-1"
-      >
-        秋招
-      </button>
-      <div class="accordion-panel" id="category-panel-1">
-        <ul class="post-list-in-accordion">
-          
-            <li>
-              <a href="/notes/%E5%8D%9A%E5%86%A0%E5%85%89%E5%AD%A6%E4%B8%80%E9%9D%A2">博冠光学一面｜色彩科学工程师</a>
-              <span class="post-date">2026-12-16</span>
-            </li>
-          
-            <li>
-              <a href="/notes/%E9%9D%A2%E8%AF%95%E5%A4%8D%E4%B9%A0-%E5%8D%9A%E5%86%A0%E5%B9%BF%E7%94%B5">面试复习-博冠广电</a>
-              <span class="post-date">2026-12-13</span>
-            </li>
-          
-            <li>
-              <a href="/notes/%E5%AF%BB%E5%BD%B1">寻影面经</a>
-              <span class="post-date">2025-11-12</span>
-            </li>
-          
-            <li>
-              <a href="/notes/%E5%B0%8F%E7%B1%B3%E6%98%BE%E7%A4%BA%E7%AE%97%E6%B3%95">小米显示算法面经</a>
-              <span class="post-date">2025-11-11</span>
-            </li>
-          
-            <li>
-              <a href="/notes/%E5%9B%BE%E5%83%8F%E5%A4%84%E7%90%86">图像处理</a>
-              <span class="post-date">2025-11-09</span>
-            </li>
-          
-            <li>
-              <a href="/notes/%E4%BC%A0%E9%9F%B3%E6%8E%A7%E8%82%A1">传音控股面经</a>
-              <span class="post-date">2025-11-07</span>
-            </li>
-          
-            <li>
-              <a href="/notes/%E4%B8%8A%E6%B5%B7%E9%BE%99%E6%97%97">上海龙旗面经</a>
-              <span class="post-date">2025-11-06</span>
-            </li>
-          
-            <li>
-              <a href="/notes/%E4%B8%AD%E7%A7%91%E5%88%9B%E8%BE%BE">中科创达面经</a>
-              <span class="post-date">2025-11-03</span>
-            </li>
-          
-            <li>
-              <a href="/notes/%E6%9C%97%E5%9B%BD">朗国</a>
-              <span class="post-date">2025-10-18</span>
-            </li>
-          
-            <li>
-              <a href="/notes/%E5%B0%8F%E7%B1%B3">小米面经</a>
-              <span class="post-date">2025-10-17</span>
-            </li>
-          
-            <li>
-              <a href="/notes/%E8%8D%A3%E8%80%80">荣耀面经</a>
-              <span class="post-date">2025-10-11</span>
-            </li>
-          
-            <li>
-              <a href="/notes/%E9%9D%A2%E8%AF%95%E6%A8%A1%E6%8B%9F">面试模拟</a>
-              <span class="post-date">2025-10-10</span>
-            </li>
-          
-            <li>
-              <a href="/notes/%E8%87%AA%E6%88%91%E4%BB%8B%E7%BB%8D2">自我介绍2</a>
-              <span class="post-date">2025-09-30</span>
-            </li>
-          
-            <li>
-              <a href="/notes/%E6%9E%81%E6%84%9F%E7%A7%91%E6%8A%80">极感科技</a>
-              <span class="post-date">2025-09-28</span>
-            </li>
-          
-            <li>
-              <a href="/notes/%E8%81%94%E6%83%B3">联想</a>
-              <span class="post-date">2025-09-23</span>
-            </li>
-          
-            <li>
-              <a href="/notes/%E9%97%AE%E7%AD%94%E5%87%86%E5%A4%87">问答准备</a>
-              <span class="post-date">2025-09-21</span>
-            </li>
-          
-            <li>
-              <a href="/notes/%E6%93%8E%E5%89%91">擎剑</a>
-              <span class="post-date">2025-09-17</span>
-            </li>
-          
-            <li>
-              <a href="/notes/c">C++</a>
-              <span class="post-date">2025-09-17</span>
-            </li>
-          
-            <li>
-              <a href="/notes/%E8%87%AA%E6%88%91%E4%BB%8B%E7%BB%8D">自我介绍</a>
-              <span class="post-date">2025-09-13</span>
-            </li>
-          
-            <li>
-              <a href="/notes/%E5%8D%8E%E4%B8%BA">豪威面经</a>
-              <span class="post-date">2025-09-12</span>
-            </li>
-          
-            <li>
-              <a href="/notes/%E8%B1%AA%E5%A8%81%E9%9D%A2%E7%BB%8F2">豪威面经2</a>
-              <span class="post-date">2025-09-12</span>
-            </li>
-          
-            <li>
-              <a href="/notes/%E8%B1%AA%E5%A8%81%E9%9D%A2%E7%BB%8F">豪威面经</a>
-              <span class="post-date">2025-09-12</span>
-            </li>
-          
-        </ul>
-      </div>
-    </section>
+    <div class="blog-tag-bar" role="group" aria-label="按标签筛选">
+      <button type="button" class="blog-tag-pill is-active" data-tag-filter="">全部</button>
+      
+      
+        
+        
+        <button type="button" class="blog-tag-pill" data-tag-filter="AE">
+          #AE
+          <span class="blog-tag-count">1</span>
+        </button>
+      
+        
+        
+        <button type="button" class="blog-tag-pill" data-tag-filter="AI">
+          #AI
+          <span class="blog-tag-count">1</span>
+        </button>
+      
+        
+        
+        <button type="button" class="blog-tag-pill" data-tag-filter="AWB">
+          #AWB
+          <span class="blog-tag-count">4</span>
+        </button>
+      
+        
+        
+        <button type="button" class="blog-tag-pill" data-tag-filter="CCM">
+          #CCM
+          <span class="blog-tag-count">2</span>
+        </button>
+      
+        
+        
+        <button type="button" class="blog-tag-pill" data-tag-filter="CMOS">
+          #CMOS
+          <span class="blog-tag-count">1</span>
+        </button>
+      
+        
+        
+        <button type="button" class="blog-tag-pill" data-tag-filter="DCG">
+          #DCG
+          <span class="blog-tag-count">1</span>
+        </button>
+      
+        
+        
+        <button type="button" class="blog-tag-pill" data-tag-filter="DGO">
+          #DGO
+          <span class="blog-tag-count">1</span>
+        </button>
+      
+        
+        
+        <button type="button" class="blog-tag-pill" data-tag-filter="Face Assist">
+          #Face Assist
+          <span class="blog-tag-count">1</span>
+        </button>
+      
+        
+        
+        <button type="button" class="blog-tag-pill" data-tag-filter="ISO">
+          #ISO
+          <span class="blog-tag-count">1</span>
+        </button>
+      
+        
+        
+        <button type="button" class="blog-tag-pill" data-tag-filter="ISP">
+          #ISP
+          <span class="blog-tag-count">5</span>
+        </button>
+      
+        
+        
+        <button type="button" class="blog-tag-pill" data-tag-filter="低色温">
+          #低色温
+          <span class="blog-tag-count">1</span>
+        </button>
+      
+        
+        
+        <button type="button" class="blog-tag-pill" data-tag-filter="动态范围">
+          #动态范围
+          <span class="blog-tag-count">1</span>
+        </button>
+      
+        
+        
+        <button type="button" class="blog-tag-pill" data-tag-filter="图像调优">
+          #图像调优
+          <span class="blog-tag-count">1</span>
+        </button>
+      
+        
+        
+        <button type="button" class="blog-tag-pill" data-tag-filter="对比学习">
+          #对比学习
+          <span class="blog-tag-count">1</span>
+        </button>
+      
+        
+        
+        <button type="button" class="blog-tag-pill" data-tag-filter="海思">
+          #海思
+          <span class="blog-tag-count">1</span>
+        </button>
+      
+        
+        
+        <button type="button" class="blog-tag-pill" data-tag-filter="直方图">
+          #直方图
+          <span class="blog-tag-count">1</span>
+        </button>
+      
+        
+        
+        <button type="button" class="blog-tag-pill" data-tag-filter="肤色">
+          #肤色
+          <span class="blog-tag-count">1</span>
+        </button>
+      
+        
+        
+        <button type="button" class="blog-tag-pill" data-tag-filter="色彩校正">
+          #色彩校正
+          <span class="blog-tag-count">1</span>
+        </button>
+      
+        
+        
+        <button type="button" class="blog-tag-pill" data-tag-filter="色彩科学">
+          #色彩科学
+          <span class="blog-tag-count">1</span>
+        </button>
+      
+        
+        
+        <button type="button" class="blog-tag-pill" data-tag-filter="视频编码">
+          #视频编码
+          <span class="blog-tag-count">1</span>
+        </button>
+      
+    </div>
   
-    <section class="accordion-section">
-      <button
-        class="accordion-header"
-        type="button"
-        aria-expanded="false"
-        aria-controls="category-panel-2"
-      >
-        经济学
-      </button>
-      <div class="accordion-panel" id="category-panel-2">
-        <ul class="post-list-in-accordion">
-          
-            <li>
-              <a href="/notes/%E7%BB%8F%E6%B5%8E%E5%AD%A6%E5%BC%95%E8%AE%BA-%E4%BA%8C">经济学引论（二）</a>
-              <span class="post-date">2025-09-14</span>
-            </li>
-          
-            <li>
-              <a href="/notes/%E7%BB%8F%E6%B5%8E%E5%AD%A6%E5%BC%95%E8%AE%BA-%E4%B8%80">经济学引论（一）</a>
-              <span class="post-date">2025-09-14</span>
-            </li>
-          
-            <li>
-              <a href="/notes/%E5%BC%95%E8%A8%80">引言</a>
-              <span class="post-date">2025-09-13</span>
-            </li>
-          
-        </ul>
-      </div>
-    </section>
+
   
-    <section class="accordion-section">
-      <button
-        class="accordion-header"
-        type="button"
-        aria-expanded="false"
-        aria-controls="category-panel-3"
-      >
-        ISP
-      </button>
-      <div class="accordion-panel" id="category-panel-3">
-        <ul class="post-list-in-accordion">
-          
-            <li>
-              <a href="/notes/%E5%8F%8C%E5%A2%9E%E7%9B%8A%E8%BE%93%E5%87%BA%E4%B8%8E%E5%8F%8C%E8%BD%AC%E6%8D%A2%E5%A2%9E%E7%9B%8A">相机 ISO：双增益输出（DGO）与双转换增益（DCG）</a>
-              <span class="post-date">2026-12-13</span>
-            </li>
-          
-            <li>
-              <a href="/notes/%E4%BD%8E%E8%89%B2%E6%B8%A9%E4%BA%BA%E5%83%8Fawb-%E4%BF%9D%E7%95%99%E8%83%8C%E6%99%AF%E6%9A%96%E8%89%B2-%E5%87%8F%E8%BD%BB%E8%82%A4%E8%89%B2%E5%81%8F%E9%BB%84">低色温人像 AWB：保留背景暖色，减轻肤色偏黄</a>
-              <span class="post-date">2026-12-13</span>
-            </li>
-          
-            <li>
-              <a href="/notes/isp%E5%9F%BA%E7%A1%80%E7%90%86%E8%AE%BA">ISP 基础理论</a>
-              <span class="post-date">2026-12-12</span>
-            </li>
-          
-            <li>
-              <a href="/notes/ccm-matrix-tuning/">理解 CCM 矩阵调试</a>
-              <span class="post-date">2026-11-29</span>
-            </li>
-          
-            <li>
-              <a href="/notes/mtk-awb-%E7%90%86%E8%AE%BA%E5%AD%A6%E4%B9%A0">MTK_AWB：理论学习</a>
-              <span class="post-date">2026-11-21</span>
-            </li>
-          
-            <li>
-              <a href="/notes/hisi-ae-histogram/">海思 AE 的亮暗取舍：直方图权重、干预上限与曝光稳定性</a>
-              <span class="post-date">2026-10-25</span>
-            </li>
-          
-            <li>
-              <a href="/notes/isp%E5%9F%BA%E7%A1%80">ISP基础</a>
-              <span class="post-date">2025-09-27</span>
-            </li>
-          
-            <li>
-              <a href="/notes/%E7%9B%B8%E6%9C%BA%E7%89%B9%E5%BE%81%E5%8C%96">CCM矩阵溯源：数码相机的色度特征化方法</a>
-              <span class="post-date">2025-09-18</span>
-            </li>
-          
-        </ul>
-      </div>
-    </section>
   
-    <section class="accordion-section">
-      <button
-        class="accordion-header"
-        type="button"
-        aria-expanded="false"
-        aria-controls="category-panel-4"
-      >
-        Understanding Color Management
-      </button>
-      <div class="accordion-panel" id="category-panel-4">
-        <ul class="post-list-in-accordion">
-          
-            <li>
-              <a href="/notes/8press-and-printer-profiling">第八章 印刷机和打印机特性文件制作</a>
-              <span class="post-date">2025-10-14</span>
-            </li>
-          
-            <li>
-              <a href="/notes/10xml-and-color-management">第十章 XML与色彩管理</a>
-              <span class="post-date">2025-10-14</span>
-            </li>
-          
-            <li>
-              <a href="/notes/7monitor-profiles">第七章 显示器特性文件</a>
-              <span class="post-date">2025-10-05</span>
-            </li>
-          
-            <li>
-              <a href="/notes/6manage-color-in-digital-camera">第六章 管理数码相机中的颜色</a>
-              <span class="post-date">2025-09-29</span>
-            </li>
-          
-            <li>
-              <a href="/notes/5%E5%89%96%E6%9E%90%E7%89%B9%E6%80%A7%E6%96%87%E4%BB%B6">第五章 剖析特性文件</a>
-              <span class="post-date">2025-09-29</span>
-            </li>
-          
-            <li>
-              <a href="/notes/4measuring-instruments">第四章 测量仪器</a>
-              <span class="post-date">2025-09-24</span>
-            </li>
-          
-            <li>
-              <a href="/notes/overview">Overview</a>
-              <span class="post-date">2025-09-23</span>
-            </li>
-          
-            <li>
-              <a href="/notes/1introduction">第一章 引言</a>
-              <span class="post-date">2025-09-23</span>
-            </li>
-          
-        </ul>
-      </div>
-    </section>
-  
-    <section class="accordion-section">
-      <button
-        class="accordion-header"
-        type="button"
-        aria-expanded="false"
-        aria-controls="category-panel-5"
-      >
-        其他
-      </button>
-      <div class="accordion-panel" id="category-panel-5">
-        <ul class="post-list-in-accordion">
-          
-            <li>
-              <a href="/notes/%E8%8B%B1%E8%AF%AD%E9%98%85%E8%AF%BB">英语阅读</a>
-              <span class="post-date">2025-10-14</span>
-            </li>
-          
-        </ul>
-      </div>
-    </section>
-  
-    <section class="accordion-section">
-      <button
-        class="accordion-header"
-        type="button"
-        aria-expanded="false"
-        aria-controls="category-panel-6"
-      >
-        Introduction to Color Imaging Science
-      </button>
-      <div class="accordion-panel" id="category-panel-6">
-        <ul class="post-list-in-accordion">
-          
-            <li>
-              <a href="/notes/19-color-image-acquisition">19.Color image acquisition</a>
-              <span class="post-date">2026-10-25</span>
-            </li>
-          
-            <li>
-              <a href="/notes/6-colorimetric">6.Colorimetric</a>
-              <span class="post-date">2026-06-05</span>
-            </li>
-          
-            <li>
-              <a href="/notes/10-lens-aberrations-and-image-irradiance">10.Lens aberrations and image irradiance</a>
-              <span class="post-date">2026-06-04</span>
-            </li>
-          
-            <li>
-              <a href="/notes/9-optical-image-formation">9.Optical image formation</a>
-              <span class="post-date">2026-06-02</span>
-            </li>
-          
-        </ul>
-      </div>
-    </section>
-  
-    <section class="accordion-section">
-      <button
-        class="accordion-header"
-        type="button"
-        aria-expanded="false"
-        aria-controls="category-panel-7"
-      >
-        计算机基础
-      </button>
-      <div class="accordion-panel" id="category-panel-7">
-        <ul class="post-list-in-accordion">
-          
-            <li>
-              <a href="/notes/%E7%AC%AC%E5%9B%9B%E7%AB%A0-%E7%BD%91%E7%BB%9C%E5%B1%82">第四章：网络层</a>
-              <span class="post-date">2026-12-06</span>
-            </li>
-          
-            <li>
-              <a href="/notes/%E7%AC%AC%E4%B8%89%E7%AB%A0-%E6%95%B0%E6%8D%AE%E9%93%BE%E8%B7%AF%E5%B1%82">第三章：数据链路层</a>
-              <span class="post-date">2026-11-22</span>
-            </li>
-          
-            <li>
-              <a href="/notes/%E7%AC%AC%E4%BA%8C%E7%AB%A0-%E7%89%A9%E7%90%86%E5%B1%82">第二章：物理层</a>
-              <span class="post-date">2026-09-04</span>
-            </li>
-          
-            <li>
-              <a href="/notes/%E7%AC%AC%E4%B8%80%E7%AB%A0-%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%BD%91%E7%BB%9C%E6%A6%82%E8%BF%B0">第一章：计算机网络概述</a>
-              <span class="post-date">2026-08-30</span>
-            </li>
-          
-        </ul>
-      </div>
-    </section>
-  
-    <section class="accordion-section">
-      <button
-        class="accordion-header"
-        type="button"
-        aria-expanded="false"
-        aria-controls="category-panel-8"
-      >
-        公众号
-      </button>
-      <div class="accordion-panel" id="category-panel-8">
-        <ul class="post-list-in-accordion">
-          
-            <li>
-              <a href="/notes/%E5%85%89%E8%B0%B1-awb-%E5%9C%A8%E5%AF%B9%E6%95%B0%E5%9F%9F%E8%A7%A3%E6%9E%90%E5%88%86%E7%A6%BB%E5%85%89%E6%BA%90%E4%B8%8E%E5%8F%8D%E5%B0%84%E7%8E%87">光谱 AWB：在对数域解析分离光源与反射率</a>
-              <span class="post-date">2026-12-27</span>
-            </li>
-          
-            <li>
-              <a href="/notes/ai-awb-%E7%94%A8%E5%8D%95%E5%83%8F%E7%B4%A0%E5%B9%B3%E5%9D%87%E5%85%89%E8%B0%B1%E5%81%9A%E7%99%BD%E5%B9%B3%E8%A1%A1">AI AWB：用单像素平均光谱做白平衡</a>
-              <span class="post-date">2026-12-27</span>
-            </li>
-          
-            <li>
-              <a href="/notes/ai-awb-%E7%BB%93%E5%90%88%E6%8B%8D%E6%91%84%E6%97%B6%E9%97%B4%E4%B8%8E%E4%BD%8D%E7%BD%AE%E5%81%9A%E7%99%BD%E5%B9%B3%E8%A1%A1">AI AWB：结合拍摄时间与位置做白平衡</a>
-              <span class="post-date">2026-12-26</span>
-            </li>
-          
-            <li>
-              <a href="/notes/%E9%A2%9C%E8%89%B2%E7%AE%A1%E7%90%86-%E8%89%B2%E9%80%82%E5%BA%94%E4%B8%8E%E5%B8%B8%E7%94%A8%E8%89%B2%E5%BD%A9%E7%A9%BA%E9%97%B4">颜色管理：色彩空间与色适应</a>
-              <span class="post-date">2026-12-12</span>
-            </li>
-          
-            <li>
-              <a href="/notes/%E9%A2%9C%E8%89%B2%E7%A7%91%E5%AD%A6-%E4%B8%8D%E5%AE%8C%E5%85%A8%E8%89%B2%E9%80%82%E5%BA%94%E4%B8%8E%E7%99%BD%E7%82%B9%E9%80%89%E6%8B%A9">颜色科学：不完全色适应与白点选择</a>
-              <span class="post-date">2026-12-06</span>
-            </li>
-          
-            <li>
-              <a href="/notes/ai-awb-%E4%BF%9D%E7%95%99%E5%9C%BA%E6%99%AF%E5%85%89%E6%BA%90%E5%81%8F%E5%A5%BD">AI AWB：保留场景光源偏好</a>
-              <span class="post-date">2026-12-05</span>
-            </li>
-          
-            <li>
-              <a href="/notes/face-color-%E8%82%A4%E8%89%B2%E6%A3%80%E6%B5%8B-%E4%BB%8E%E9%A2%9C%E8%89%B2%E7%9B%B4%E6%96%B9%E5%9B%BE%E5%88%B0%E4%BC%BC%E7%84%B6%E6%AF%94">Face Color - 肤色检测：从颜色直方图到似然比</a>
-              <span class="post-date">2026-11-14</span>
-            </li>
-          
-            <li>
-              <a href="/notes/face-color-%E8%82%A4%E8%89%B2%E6%A3%80%E6%B5%8B%E7%BB%BC%E8%BF%B0-%E9%A2%9C%E8%89%B2%E8%A1%A8%E7%A4%BA-%E6%A6%82%E7%8E%87%E5%BB%BA%E6%A8%A1%E4%B8%8E%E5%85%89%E7%85%A7%E9%80%82%E5%BA%94">Face Color - 肤色检测综述：颜色表示、概率建模与光照适应</a>
-              <span class="post-date">2026-11-14</span>
-            </li>
-          
-            <li>
-              <a href="/notes/face-color-%E7%9A%AE%E8%82%A4%E5%85%89%E5%AD%A6-%E5%90%B8%E6%94%B6-%E6%95%A3%E5%B0%84%E4%B8%8E%E8%82%A4%E8%89%B2%E5%BD%A2%E6%88%90">Face Color - 皮肤光学：吸收、散射与肤色形成</a>
-              <span class="post-date">2026-11-14</span>
-            </li>
-          
-            <li>
-              <a href="/notes/ai-ccm-beyond-cct-%E6%A0%B9%E6%8D%AE%E5%85%89%E6%BA%90%E5%85%89%E8%B0%B1%E5%8A%A8%E6%80%81%E6%8B%9F%E5%90%88-ccm">Beyond CCT：根据光源光谱动态拟合 CCM</a>
-              <span class="post-date">2026-11-08</span>
-            </li>
-          
-            <li>
-              <a href="/notes/%E9%A2%9C%E8%89%B2%E7%AE%A1%E7%90%86-%E4%BB%80%E4%B9%88%E6%98%AF%E8%89%B2%E5%9F%9F%E6%98%A0%E5%B0%84">颜色管理：一口气搞懂色域映射</a>
-              <span class="post-date">2026-10-13</span>
-            </li>
-          
-            <li>
-              <a href="/notes/hdr-pq-%E9%AB%98%E5%8A%A8%E6%80%81%E8%8C%83%E5%9B%B4%E7%BC%96%E7%A0%81%E5%8E%9F%E7%90%86">HDR-PQ：PQ编码原理</a>
-              <span class="post-date">2026-10-11</span>
-            </li>
-          
-            <li>
-              <a href="/notes/ai-awb-siie-%E5%AD%A6%E4%B9%A0%E5%85%B1%E4%BA%AB%E7%A9%BA%E9%97%B4-%E9%80%82%E9%85%8D%E4%B8%8D%E5%90%8C%E7%9B%B8%E6%9C%BA">AI AWB-SIIE：学习共享空间，适配不同相机</a>
-              <span class="post-date">2026-10-11</span>
-            </li>
-          
-            <li>
-              <a href="/notes/ai-awb-clcc-%E7%94%A8%E5%AF%B9%E6%AF%94%E5%AD%A6%E4%B9%A0%E5%87%8F%E5%B0%91%E5%9C%BA%E6%99%AF%E6%8D%B7%E5%BE%84">AI AWB-CLCC：按光源定义相似</a>
-              <span class="post-date">2026-10-01</span>
-            </li>
-          
-        </ul>
-      </div>
-    </section>
-  
-    <section class="accordion-section">
-      <button
-        class="accordion-header"
-        type="button"
-        aria-expanded="false"
-        aria-controls="category-panel-9"
-      >
-        EMVA-1288
-      </button>
-      <div class="accordion-panel" id="category-panel-9">
-        <ul class="post-list-in-accordion">
-          
-            <li>
-              <a href="/notes/2-sensitivity-and-noise">2.Sensitivity and Noise</a>
-              <span class="post-date">2026-11-08</span>
-            </li>
-          
-        </ul>
-      </div>
-    </section>
-  
-    <section class="accordion-section">
-      <button
-        class="accordion-header"
-        type="button"
-        aria-expanded="false"
-        aria-controls="category-panel-10"
-      >
-        基础学习
-      </button>
-      <div class="accordion-panel" id="category-panel-10">
-        <ul class="post-list-in-accordion">
-          
-            <li>
-              <a href="/notes/svd-%E4%BB%8E%E5%87%A0%E4%BD%95%E5%8F%98%E6%8D%A2%E5%88%B0%E5%9B%BE%E5%83%8F%E5%8E%8B%E7%BC%A9">SVD：从几何变换到图像压缩</a>
-              <span class="post-date">2027-01-01</span>
-            </li>
-          
-        </ul>
-      </div>
-    </section>
-  
+
+  <div class="accordion-list" data-blog-list>
+    
+      
+      
+      
+        
+        
+        <section
+          class="accordion-section"
+          id="cat-1"
+          data-category="公众号"
+          data-category-slug="%E5%85%AC%E4%BC%97%E5%8F%B7"
+        >
+          <button
+            class="accordion-header"
+            type="button"
+            aria-expanded="false"
+            aria-controls="category-panel-1"
+          >
+            <span class="accordion-title-group">
+              <span class="accordion-title">公众号</span>
+              
+                <span class="accordion-desc">光色手记原创专题与论文精读</span>
+              
+            </span>
+            <span class="accordion-meta">
+              <span class="accordion-count" data-section-count>14 篇</span>
+              <span class="accordion-chevron" aria-hidden="true"></span>
+            </span>
+          </button>
+          <div class="accordion-panel" id="category-panel-1">
+            <div class="accordion-panel-inner">
+              <ul class="post-list-in-accordion">
+                
+                  
+                  
+                  
+                  <li
+                    class="accordion-post-item"
+                    data-search-text="光谱 awb：在对数域解析分离光源与反射率 公众号"
+                    data-tags=""
+                  >
+                    <div class="accordion-post-main">
+                      <a href="/notes/%E5%85%89%E8%B0%B1-awb-%E5%9C%A8%E5%AF%B9%E6%95%B0%E5%9F%9F%E8%A7%A3%E6%9E%90%E5%88%86%E7%A6%BB%E5%85%89%E6%BA%90%E4%B8%8E%E5%8F%8D%E5%B0%84%E7%8E%87">光谱 AWB：在对数域解析分离光源与反射率</a>
+                      
+                    </div>
+                    <span class="post-date">2026-12-27</span>
+                  </li>
+                
+                  
+                  
+                  
+                  <li
+                    class="accordion-post-item"
+                    data-search-text="ai awb：用单像素平均光谱做白平衡 公众号"
+                    data-tags=""
+                  >
+                    <div class="accordion-post-main">
+                      <a href="/notes/ai-awb-%E7%94%A8%E5%8D%95%E5%83%8F%E7%B4%A0%E5%B9%B3%E5%9D%87%E5%85%89%E8%B0%B1%E5%81%9A%E7%99%BD%E5%B9%B3%E8%A1%A1">AI AWB：用单像素平均光谱做白平衡</a>
+                      
+                    </div>
+                    <span class="post-date">2026-12-27</span>
+                  </li>
+                
+                  
+                  
+                  
+                  <li
+                    class="accordion-post-item"
+                    data-search-text="ai awb：结合拍摄时间与位置做白平衡 公众号"
+                    data-tags=""
+                  >
+                    <div class="accordion-post-main">
+                      <a href="/notes/ai-awb-%E7%BB%93%E5%90%88%E6%8B%8D%E6%91%84%E6%97%B6%E9%97%B4%E4%B8%8E%E4%BD%8D%E7%BD%AE%E5%81%9A%E7%99%BD%E5%B9%B3%E8%A1%A1">AI AWB：结合拍摄时间与位置做白平衡</a>
+                      
+                    </div>
+                    <span class="post-date">2026-12-26</span>
+                  </li>
+                
+                  
+                  
+                  
+                  <li
+                    class="accordion-post-item"
+                    data-search-text="颜色管理：色彩空间与色适应 公众号"
+                    data-tags=""
+                  >
+                    <div class="accordion-post-main">
+                      <a href="/notes/%E9%A2%9C%E8%89%B2%E7%AE%A1%E7%90%86-%E8%89%B2%E9%80%82%E5%BA%94%E4%B8%8E%E5%B8%B8%E7%94%A8%E8%89%B2%E5%BD%A9%E7%A9%BA%E9%97%B4">颜色管理：色彩空间与色适应</a>
+                      
+                    </div>
+                    <span class="post-date">2026-12-12</span>
+                  </li>
+                
+                  
+                  
+                  
+                  <li
+                    class="accordion-post-item"
+                    data-search-text="颜色科学：不完全色适应与白点选择 公众号"
+                    data-tags=""
+                  >
+                    <div class="accordion-post-main">
+                      <a href="/notes/%E9%A2%9C%E8%89%B2%E7%A7%91%E5%AD%A6-%E4%B8%8D%E5%AE%8C%E5%85%A8%E8%89%B2%E9%80%82%E5%BA%94%E4%B8%8E%E7%99%BD%E7%82%B9%E9%80%89%E6%8B%A9">颜色科学：不完全色适应与白点选择</a>
+                      
+                    </div>
+                    <span class="post-date">2026-12-06</span>
+                  </li>
+                
+                  
+                  
+                  
+                  <li
+                    class="accordion-post-item"
+                    data-search-text="ai awb：保留场景光源偏好 公众号"
+                    data-tags=""
+                  >
+                    <div class="accordion-post-main">
+                      <a href="/notes/ai-awb-%E4%BF%9D%E7%95%99%E5%9C%BA%E6%99%AF%E5%85%89%E6%BA%90%E5%81%8F%E5%A5%BD">AI AWB：保留场景光源偏好</a>
+                      
+                    </div>
+                    <span class="post-date">2026-12-05</span>
+                  </li>
+                
+                  
+                  
+                  
+                  <li
+                    class="accordion-post-item"
+                    data-search-text="face color - 肤色检测：从颜色直方图到似然比 公众号"
+                    data-tags=""
+                  >
+                    <div class="accordion-post-main">
+                      <a href="/notes/face-color-%E8%82%A4%E8%89%B2%E6%A3%80%E6%B5%8B-%E4%BB%8E%E9%A2%9C%E8%89%B2%E7%9B%B4%E6%96%B9%E5%9B%BE%E5%88%B0%E4%BC%BC%E7%84%B6%E6%AF%94">Face Color - 肤色检测：从颜色直方图到似然比</a>
+                      
+                    </div>
+                    <span class="post-date">2026-11-14</span>
+                  </li>
+                
+                  
+                  
+                  
+                  <li
+                    class="accordion-post-item"
+                    data-search-text="face color - 肤色检测综述：颜色表示、概率建模与光照适应 公众号"
+                    data-tags=""
+                  >
+                    <div class="accordion-post-main">
+                      <a href="/notes/face-color-%E8%82%A4%E8%89%B2%E6%A3%80%E6%B5%8B%E7%BB%BC%E8%BF%B0-%E9%A2%9C%E8%89%B2%E8%A1%A8%E7%A4%BA-%E6%A6%82%E7%8E%87%E5%BB%BA%E6%A8%A1%E4%B8%8E%E5%85%89%E7%85%A7%E9%80%82%E5%BA%94">Face Color - 肤色检测综述：颜色表示、概率建模与光照适应</a>
+                      
+                    </div>
+                    <span class="post-date">2026-11-14</span>
+                  </li>
+                
+                  
+                  
+                  
+                  <li
+                    class="accordion-post-item"
+                    data-search-text="face color - 皮肤光学：吸收、散射与肤色形成 公众号"
+                    data-tags=""
+                  >
+                    <div class="accordion-post-main">
+                      <a href="/notes/face-color-%E7%9A%AE%E8%82%A4%E5%85%89%E5%AD%A6-%E5%90%B8%E6%94%B6-%E6%95%A3%E5%B0%84%E4%B8%8E%E8%82%A4%E8%89%B2%E5%BD%A2%E6%88%90">Face Color - 皮肤光学：吸收、散射与肤色形成</a>
+                      
+                    </div>
+                    <span class="post-date">2026-11-14</span>
+                  </li>
+                
+                  
+                  
+                  
+                  <li
+                    class="accordion-post-item"
+                    data-search-text="beyond cct：根据光源光谱动态拟合 ccm 公众号"
+                    data-tags=""
+                  >
+                    <div class="accordion-post-main">
+                      <a href="/notes/ai-ccm-beyond-cct-%E6%A0%B9%E6%8D%AE%E5%85%89%E6%BA%90%E5%85%89%E8%B0%B1%E5%8A%A8%E6%80%81%E6%8B%9F%E5%90%88-ccm">Beyond CCT：根据光源光谱动态拟合 CCM</a>
+                      
+                    </div>
+                    <span class="post-date">2026-11-08</span>
+                  </li>
+                
+                  
+                  
+                  
+                  <li
+                    class="accordion-post-item"
+                    data-search-text="颜色管理：一口气搞懂色域映射 公众号"
+                    data-tags=""
+                  >
+                    <div class="accordion-post-main">
+                      <a href="/notes/%E9%A2%9C%E8%89%B2%E7%AE%A1%E7%90%86-%E4%BB%80%E4%B9%88%E6%98%AF%E8%89%B2%E5%9F%9F%E6%98%A0%E5%B0%84">颜色管理：一口气搞懂色域映射</a>
+                      
+                    </div>
+                    <span class="post-date">2026-10-13</span>
+                  </li>
+                
+                  
+                  
+                  
+                  <li
+                    class="accordion-post-item"
+                    data-search-text="hdr-pq：pq编码原理 公众号"
+                    data-tags=""
+                  >
+                    <div class="accordion-post-main">
+                      <a href="/notes/hdr-pq-%E9%AB%98%E5%8A%A8%E6%80%81%E8%8C%83%E5%9B%B4%E7%BC%96%E7%A0%81%E5%8E%9F%E7%90%86">HDR-PQ：PQ编码原理</a>
+                      
+                    </div>
+                    <span class="post-date">2026-10-11</span>
+                  </li>
+                
+                  
+                  
+                  
+                  <li
+                    class="accordion-post-item"
+                    data-search-text="ai awb-siie：学习共享空间，适配不同相机 公众号"
+                    data-tags=""
+                  >
+                    <div class="accordion-post-main">
+                      <a href="/notes/ai-awb-siie-%E5%AD%A6%E4%B9%A0%E5%85%B1%E4%BA%AB%E7%A9%BA%E9%97%B4-%E9%80%82%E9%85%8D%E4%B8%8D%E5%90%8C%E7%9B%B8%E6%9C%BA">AI AWB-SIIE：学习共享空间，适配不同相机</a>
+                      
+                    </div>
+                    <span class="post-date">2026-10-11</span>
+                  </li>
+                
+                  
+                  
+                  
+                  <li
+                    class="accordion-post-item"
+                    data-search-text="ai awb-clcc：按光源定义相似 公众号 ai awb 对比学习"
+                    data-tags="AI|AWB|对比学习"
+                  >
+                    <div class="accordion-post-main">
+                      <a href="/notes/ai-awb-clcc-%E7%94%A8%E5%AF%B9%E6%AF%94%E5%AD%A6%E4%B9%A0%E5%87%8F%E5%B0%91%E5%9C%BA%E6%99%AF%E6%8D%B7%E5%BE%84">AI AWB-CLCC：按光源定义相似</a>
+                      
+                        <span class="accordion-post-tags">
+                          
+                            <span class="accordion-post-tag">#AI</span>
+                          
+                            <span class="accordion-post-tag">#AWB</span>
+                          
+                            <span class="accordion-post-tag">#对比学习</span>
+                          
+                        </span>
+                      
+                    </div>
+                    <span class="post-date">2026-10-01</span>
+                  </li>
+                
+              </ul>
+            </div>
+          </div>
+        </section>
+      
+    
+      
+      
+      
+        
+        
+        <section
+          class="accordion-section"
+          id="cat-2"
+          data-category="ISP"
+          data-category-slug="ISP"
+        >
+          <button
+            class="accordion-header"
+            type="button"
+            aria-expanded="false"
+            aria-controls="category-panel-2"
+          >
+            <span class="accordion-title-group">
+              <span class="accordion-title">ISP</span>
+              
+                <span class="accordion-desc">相机成像管线、AE / AWB / CCM 调优与原理</span>
+              
+            </span>
+            <span class="accordion-meta">
+              <span class="accordion-count" data-section-count>8 篇</span>
+              <span class="accordion-chevron" aria-hidden="true"></span>
+            </span>
+          </button>
+          <div class="accordion-panel" id="category-panel-2">
+            <div class="accordion-panel-inner">
+              <ul class="post-list-in-accordion">
+                
+                  
+                  
+                  
+                  <li
+                    class="accordion-post-item"
+                    data-search-text="相机 iso：双增益输出（dgo）与双转换增益（dcg） isp isp cmos iso dgo dcg 动态范围"
+                    data-tags="ISP|CMOS|ISO|DGO|DCG|动态范围"
+                  >
+                    <div class="accordion-post-main">
+                      <a href="/notes/%E5%8F%8C%E5%A2%9E%E7%9B%8A%E8%BE%93%E5%87%BA%E4%B8%8E%E5%8F%8C%E8%BD%AC%E6%8D%A2%E5%A2%9E%E7%9B%8A">相机 ISO：双增益输出（DGO）与双转换增益（DCG）</a>
+                      
+                        <span class="accordion-post-tags">
+                          
+                            <span class="accordion-post-tag">#ISP</span>
+                          
+                            <span class="accordion-post-tag">#CMOS</span>
+                          
+                            <span class="accordion-post-tag">#ISO</span>
+                          
+                        </span>
+                      
+                    </div>
+                    <span class="post-date">2026-12-13</span>
+                  </li>
+                
+                  
+                  
+                  
+                  <li
+                    class="accordion-post-item"
+                    data-search-text="低色温人像 awb：保留背景暖色，减轻肤色偏黄 isp isp awb face assist 肤色 低色温"
+                    data-tags="ISP|AWB|Face Assist|肤色|低色温"
+                  >
+                    <div class="accordion-post-main">
+                      <a href="/notes/%E4%BD%8E%E8%89%B2%E6%B8%A9%E4%BA%BA%E5%83%8Fawb-%E4%BF%9D%E7%95%99%E8%83%8C%E6%99%AF%E6%9A%96%E8%89%B2-%E5%87%8F%E8%BD%BB%E8%82%A4%E8%89%B2%E5%81%8F%E9%BB%84">低色温人像 AWB：保留背景暖色，减轻肤色偏黄</a>
+                      
+                        <span class="accordion-post-tags">
+                          
+                            <span class="accordion-post-tag">#ISP</span>
+                          
+                            <span class="accordion-post-tag">#AWB</span>
+                          
+                            <span class="accordion-post-tag">#Face Assist</span>
+                          
+                        </span>
+                      
+                    </div>
+                    <span class="post-date">2026-12-13</span>
+                  </li>
+                
+                  
+                  
+                  
+                  <li
+                    class="accordion-post-item"
+                    data-search-text="isp 基础理论 isp isp 色彩科学 awb ccm 视频编码"
+                    data-tags="ISP|色彩科学|AWB|CCM|视频编码"
+                  >
+                    <div class="accordion-post-main">
+                      <a href="/notes/isp%E5%9F%BA%E7%A1%80%E7%90%86%E8%AE%BA">ISP 基础理论</a>
+                      
+                        <span class="accordion-post-tags">
+                          
+                            <span class="accordion-post-tag">#ISP</span>
+                          
+                            <span class="accordion-post-tag">#色彩科学</span>
+                          
+                            <span class="accordion-post-tag">#AWB</span>
+                          
+                        </span>
+                      
+                    </div>
+                    <span class="post-date">2026-12-12</span>
+                  </li>
+                
+                  
+                  
+                  
+                  <li
+                    class="accordion-post-item"
+                    data-search-text="理解 ccm 矩阵调试 isp isp ccm awb 色彩校正"
+                    data-tags="ISP|CCM|AWB|色彩校正"
+                  >
+                    <div class="accordion-post-main">
+                      <a href="/notes/ccm-matrix-tuning/">理解 CCM 矩阵调试</a>
+                      
+                        <span class="accordion-post-tags">
+                          
+                            <span class="accordion-post-tag">#ISP</span>
+                          
+                            <span class="accordion-post-tag">#CCM</span>
+                          
+                            <span class="accordion-post-tag">#AWB</span>
+                          
+                        </span>
+                      
+                    </div>
+                    <span class="post-date">2026-11-29</span>
+                  </li>
+                
+                  
+                  
+                  
+                  <li
+                    class="accordion-post-item"
+                    data-search-text="mtk_awb：理论学习 isp"
+                    data-tags=""
+                  >
+                    <div class="accordion-post-main">
+                      <a href="/notes/mtk-awb-%E7%90%86%E8%AE%BA%E5%AD%A6%E4%B9%A0">MTK_AWB：理论学习</a>
+                      
+                    </div>
+                    <span class="post-date">2026-11-21</span>
+                  </li>
+                
+                  
+                  
+                  
+                  <li
+                    class="accordion-post-item"
+                    data-search-text="海思 ae 的亮暗取舍：直方图权重、干预上限与曝光稳定性 isp isp ae 海思 直方图 图像调优"
+                    data-tags="ISP|AE|海思|直方图|图像调优"
+                  >
+                    <div class="accordion-post-main">
+                      <a href="/notes/hisi-ae-histogram/">海思 AE 的亮暗取舍：直方图权重、干预上限与曝光稳定性</a>
+                      
+                        <span class="accordion-post-tags">
+                          
+                            <span class="accordion-post-tag">#ISP</span>
+                          
+                            <span class="accordion-post-tag">#AE</span>
+                          
+                            <span class="accordion-post-tag">#海思</span>
+                          
+                        </span>
+                      
+                    </div>
+                    <span class="post-date">2026-10-25</span>
+                  </li>
+                
+                  
+                  
+                  
+                  <li
+                    class="accordion-post-item"
+                    data-search-text="isp基础 isp"
+                    data-tags=""
+                  >
+                    <div class="accordion-post-main">
+                      <a href="/notes/isp%E5%9F%BA%E7%A1%80">ISP基础</a>
+                      
+                    </div>
+                    <span class="post-date">2025-09-27</span>
+                  </li>
+                
+                  
+                  
+                  
+                  <li
+                    class="accordion-post-item"
+                    data-search-text="ccm矩阵溯源：数码相机的色度特征化方法 isp"
+                    data-tags=""
+                  >
+                    <div class="accordion-post-main">
+                      <a href="/notes/%E7%9B%B8%E6%9C%BA%E7%89%B9%E5%BE%81%E5%8C%96">CCM矩阵溯源：数码相机的色度特征化方法</a>
+                      
+                    </div>
+                    <span class="post-date">2025-09-18</span>
+                  </li>
+                
+              </ul>
+            </div>
+          </div>
+        </section>
+      
+    
+      
+      
+      
+        
+        
+        <section
+          class="accordion-section"
+          id="cat-3"
+          data-category="Understanding Color Management"
+          data-category-slug="Understanding%20Color%20Management"
+        >
+          <button
+            class="accordion-header"
+            type="button"
+            aria-expanded="false"
+            aria-controls="category-panel-3"
+          >
+            <span class="accordion-title-group">
+              <span class="accordion-title">Understanding Color Management</span>
+              
+                <span class="accordion-desc">《Understanding Color Management》读书笔记</span>
+              
+            </span>
+            <span class="accordion-meta">
+              <span class="accordion-count" data-section-count>8 篇</span>
+              <span class="accordion-chevron" aria-hidden="true"></span>
+            </span>
+          </button>
+          <div class="accordion-panel" id="category-panel-3">
+            <div class="accordion-panel-inner">
+              <ul class="post-list-in-accordion">
+                
+                  
+                  
+                  
+                  <li
+                    class="accordion-post-item"
+                    data-search-text="第八章 印刷机和打印机特性文件制作 understanding color management"
+                    data-tags=""
+                  >
+                    <div class="accordion-post-main">
+                      <a href="/notes/8press-and-printer-profiling">第八章 印刷机和打印机特性文件制作</a>
+                      
+                    </div>
+                    <span class="post-date">2025-10-14</span>
+                  </li>
+                
+                  
+                  
+                  
+                  <li
+                    class="accordion-post-item"
+                    data-search-text="第十章 xml与色彩管理 understanding color management"
+                    data-tags=""
+                  >
+                    <div class="accordion-post-main">
+                      <a href="/notes/10xml-and-color-management">第十章 XML与色彩管理</a>
+                      
+                    </div>
+                    <span class="post-date">2025-10-14</span>
+                  </li>
+                
+                  
+                  
+                  
+                  <li
+                    class="accordion-post-item"
+                    data-search-text="第七章 显示器特性文件 understanding color management"
+                    data-tags=""
+                  >
+                    <div class="accordion-post-main">
+                      <a href="/notes/7monitor-profiles">第七章 显示器特性文件</a>
+                      
+                    </div>
+                    <span class="post-date">2025-10-05</span>
+                  </li>
+                
+                  
+                  
+                  
+                  <li
+                    class="accordion-post-item"
+                    data-search-text="第六章 管理数码相机中的颜色 understanding color management"
+                    data-tags=""
+                  >
+                    <div class="accordion-post-main">
+                      <a href="/notes/6manage-color-in-digital-camera">第六章 管理数码相机中的颜色</a>
+                      
+                    </div>
+                    <span class="post-date">2025-09-29</span>
+                  </li>
+                
+                  
+                  
+                  
+                  <li
+                    class="accordion-post-item"
+                    data-search-text="第五章 剖析特性文件 understanding color management"
+                    data-tags=""
+                  >
+                    <div class="accordion-post-main">
+                      <a href="/notes/5%E5%89%96%E6%9E%90%E7%89%B9%E6%80%A7%E6%96%87%E4%BB%B6">第五章 剖析特性文件</a>
+                      
+                    </div>
+                    <span class="post-date">2025-09-29</span>
+                  </li>
+                
+                  
+                  
+                  
+                  <li
+                    class="accordion-post-item"
+                    data-search-text="第四章 测量仪器 understanding color management"
+                    data-tags=""
+                  >
+                    <div class="accordion-post-main">
+                      <a href="/notes/4measuring-instruments">第四章 测量仪器</a>
+                      
+                    </div>
+                    <span class="post-date">2025-09-24</span>
+                  </li>
+                
+                  
+                  
+                  
+                  <li
+                    class="accordion-post-item"
+                    data-search-text="overview understanding color management"
+                    data-tags=""
+                  >
+                    <div class="accordion-post-main">
+                      <a href="/notes/overview">Overview</a>
+                      
+                    </div>
+                    <span class="post-date">2025-09-23</span>
+                  </li>
+                
+                  
+                  
+                  
+                  <li
+                    class="accordion-post-item"
+                    data-search-text="第一章 引言 understanding color management"
+                    data-tags=""
+                  >
+                    <div class="accordion-post-main">
+                      <a href="/notes/1introduction">第一章 引言</a>
+                      
+                    </div>
+                    <span class="post-date">2025-09-23</span>
+                  </li>
+                
+              </ul>
+            </div>
+          </div>
+        </section>
+      
+    
+      
+      
+      
+        
+        
+        <section
+          class="accordion-section"
+          id="cat-4"
+          data-category="Introduction to Color Imaging Science"
+          data-category-slug="Introduction%20to%20Color%20Imaging%20Science"
+        >
+          <button
+            class="accordion-header"
+            type="button"
+            aria-expanded="false"
+            aria-controls="category-panel-4"
+          >
+            <span class="accordion-title-group">
+              <span class="accordion-title">Introduction to Color Imaging Science</span>
+              
+                <span class="accordion-desc">《Introduction to Color Imaging Science》读书笔记</span>
+              
+            </span>
+            <span class="accordion-meta">
+              <span class="accordion-count" data-section-count>4 篇</span>
+              <span class="accordion-chevron" aria-hidden="true"></span>
+            </span>
+          </button>
+          <div class="accordion-panel" id="category-panel-4">
+            <div class="accordion-panel-inner">
+              <ul class="post-list-in-accordion">
+                
+                  
+                  
+                  
+                  <li
+                    class="accordion-post-item"
+                    data-search-text="19.color image acquisition introduction to color imaging science"
+                    data-tags=""
+                  >
+                    <div class="accordion-post-main">
+                      <a href="/notes/19-color-image-acquisition">19.Color image acquisition</a>
+                      
+                    </div>
+                    <span class="post-date">2026-10-25</span>
+                  </li>
+                
+                  
+                  
+                  
+                  <li
+                    class="accordion-post-item"
+                    data-search-text="6.colorimetric introduction to color imaging science"
+                    data-tags=""
+                  >
+                    <div class="accordion-post-main">
+                      <a href="/notes/6-colorimetric">6.Colorimetric</a>
+                      
+                    </div>
+                    <span class="post-date">2026-06-05</span>
+                  </li>
+                
+                  
+                  
+                  
+                  <li
+                    class="accordion-post-item"
+                    data-search-text="10.lens aberrations and image irradiance introduction to color imaging science"
+                    data-tags=""
+                  >
+                    <div class="accordion-post-main">
+                      <a href="/notes/10-lens-aberrations-and-image-irradiance">10.Lens aberrations and image irradiance</a>
+                      
+                    </div>
+                    <span class="post-date">2026-06-04</span>
+                  </li>
+                
+                  
+                  
+                  
+                  <li
+                    class="accordion-post-item"
+                    data-search-text="9.optical image formation introduction to color imaging science"
+                    data-tags=""
+                  >
+                    <div class="accordion-post-main">
+                      <a href="/notes/9-optical-image-formation">9.Optical image formation</a>
+                      
+                    </div>
+                    <span class="post-date">2026-06-02</span>
+                  </li>
+                
+              </ul>
+            </div>
+          </div>
+        </section>
+      
+    
+      
+      
+      
+        
+        
+        <section
+          class="accordion-section"
+          id="cat-5"
+          data-category="EMVA-1288"
+          data-category-slug="EMVA-1288"
+        >
+          <button
+            class="accordion-header"
+            type="button"
+            aria-expanded="false"
+            aria-controls="category-panel-5"
+          >
+            <span class="accordion-title-group">
+              <span class="accordion-title">EMVA-1288</span>
+              
+                <span class="accordion-desc">图像传感器灵敏度与噪声标准</span>
+              
+            </span>
+            <span class="accordion-meta">
+              <span class="accordion-count" data-section-count>1 篇</span>
+              <span class="accordion-chevron" aria-hidden="true"></span>
+            </span>
+          </button>
+          <div class="accordion-panel" id="category-panel-5">
+            <div class="accordion-panel-inner">
+              <ul class="post-list-in-accordion">
+                
+                  
+                  
+                  
+                  <li
+                    class="accordion-post-item"
+                    data-search-text="2.sensitivity and noise emva-1288"
+                    data-tags=""
+                  >
+                    <div class="accordion-post-main">
+                      <a href="/notes/2-sensitivity-and-noise">2.Sensitivity and Noise</a>
+                      
+                    </div>
+                    <span class="post-date">2026-11-08</span>
+                  </li>
+                
+              </ul>
+            </div>
+          </div>
+        </section>
+      
+    
+      
+      
+      
+        
+        
+        <section
+          class="accordion-section"
+          id="cat-6"
+          data-category="基础学习"
+          data-category-slug="%E5%9F%BA%E7%A1%80%E5%AD%A6%E4%B9%A0"
+        >
+          <button
+            class="accordion-header"
+            type="button"
+            aria-expanded="false"
+            aria-controls="category-panel-6"
+          >
+            <span class="accordion-title-group">
+              <span class="accordion-title">基础学习</span>
+              
+                <span class="accordion-desc">数学与图像处理底层基础</span>
+              
+            </span>
+            <span class="accordion-meta">
+              <span class="accordion-count" data-section-count>1 篇</span>
+              <span class="accordion-chevron" aria-hidden="true"></span>
+            </span>
+          </button>
+          <div class="accordion-panel" id="category-panel-6">
+            <div class="accordion-panel-inner">
+              <ul class="post-list-in-accordion">
+                
+                  
+                  
+                  
+                  <li
+                    class="accordion-post-item"
+                    data-search-text="svd：从几何变换到图像压缩 基础学习"
+                    data-tags=""
+                  >
+                    <div class="accordion-post-main">
+                      <a href="/notes/svd-%E4%BB%8E%E5%87%A0%E4%BD%95%E5%8F%98%E6%8D%A2%E5%88%B0%E5%9B%BE%E5%83%8F%E5%8E%8B%E7%BC%A9">SVD：从几何变换到图像压缩</a>
+                      
+                    </div>
+                    <span class="post-date">2027-01-01</span>
+                  </li>
+                
+              </ul>
+            </div>
+          </div>
+        </section>
+      
+    
+      
+      
+      
+        
+        
+        <section
+          class="accordion-section"
+          id="cat-7"
+          data-category="计算机基础"
+          data-category-slug="%E8%AE%A1%E7%AE%97%E6%9C%BA%E5%9F%BA%E7%A1%80"
+        >
+          <button
+            class="accordion-header"
+            type="button"
+            aria-expanded="false"
+            aria-controls="category-panel-7"
+          >
+            <span class="accordion-title-group">
+              <span class="accordion-title">计算机基础</span>
+              
+                <span class="accordion-desc">计算机网络等核心课程笔记</span>
+              
+            </span>
+            <span class="accordion-meta">
+              <span class="accordion-count" data-section-count>4 篇</span>
+              <span class="accordion-chevron" aria-hidden="true"></span>
+            </span>
+          </button>
+          <div class="accordion-panel" id="category-panel-7">
+            <div class="accordion-panel-inner">
+              <ul class="post-list-in-accordion">
+                
+                  
+                  
+                  
+                  <li
+                    class="accordion-post-item"
+                    data-search-text="第四章：网络层 计算机基础"
+                    data-tags=""
+                  >
+                    <div class="accordion-post-main">
+                      <a href="/notes/%E7%AC%AC%E5%9B%9B%E7%AB%A0-%E7%BD%91%E7%BB%9C%E5%B1%82">第四章：网络层</a>
+                      
+                    </div>
+                    <span class="post-date">2026-12-06</span>
+                  </li>
+                
+                  
+                  
+                  
+                  <li
+                    class="accordion-post-item"
+                    data-search-text="第三章：数据链路层 计算机基础"
+                    data-tags=""
+                  >
+                    <div class="accordion-post-main">
+                      <a href="/notes/%E7%AC%AC%E4%B8%89%E7%AB%A0-%E6%95%B0%E6%8D%AE%E9%93%BE%E8%B7%AF%E5%B1%82">第三章：数据链路层</a>
+                      
+                    </div>
+                    <span class="post-date">2026-11-22</span>
+                  </li>
+                
+                  
+                  
+                  
+                  <li
+                    class="accordion-post-item"
+                    data-search-text="第二章：物理层 计算机基础"
+                    data-tags=""
+                  >
+                    <div class="accordion-post-main">
+                      <a href="/notes/%E7%AC%AC%E4%BA%8C%E7%AB%A0-%E7%89%A9%E7%90%86%E5%B1%82">第二章：物理层</a>
+                      
+                    </div>
+                    <span class="post-date">2026-09-04</span>
+                  </li>
+                
+                  
+                  
+                  
+                  <li
+                    class="accordion-post-item"
+                    data-search-text="第一章：计算机网络概述 计算机基础"
+                    data-tags=""
+                  >
+                    <div class="accordion-post-main">
+                      <a href="/notes/%E7%AC%AC%E4%B8%80%E7%AB%A0-%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%BD%91%E7%BB%9C%E6%A6%82%E8%BF%B0">第一章：计算机网络概述</a>
+                      
+                    </div>
+                    <span class="post-date">2026-08-30</span>
+                  </li>
+                
+              </ul>
+            </div>
+          </div>
+        </section>
+      
+    
+      
+      
+      
+        
+        
+        <section
+          class="accordion-section"
+          id="cat-8"
+          data-category="秋招"
+          data-category-slug="%E7%A7%8B%E6%8B%9B"
+        >
+          <button
+            class="accordion-header"
+            type="button"
+            aria-expanded="false"
+            aria-controls="category-panel-8"
+          >
+            <span class="accordion-title-group">
+              <span class="accordion-title">秋招</span>
+              
+                <span class="accordion-desc">面试复盘与技术问答整理</span>
+              
+            </span>
+            <span class="accordion-meta">
+              <span class="accordion-count" data-section-count>22 篇</span>
+              <span class="accordion-chevron" aria-hidden="true"></span>
+            </span>
+          </button>
+          <div class="accordion-panel" id="category-panel-8">
+            <div class="accordion-panel-inner">
+              <ul class="post-list-in-accordion">
+                
+                  
+                  
+                  
+                  <li
+                    class="accordion-post-item"
+                    data-search-text="博冠光学一面｜色彩科学工程师 秋招"
+                    data-tags=""
+                  >
+                    <div class="accordion-post-main">
+                      <a href="/notes/%E5%8D%9A%E5%86%A0%E5%85%89%E5%AD%A6%E4%B8%80%E9%9D%A2">博冠光学一面｜色彩科学工程师</a>
+                      
+                    </div>
+                    <span class="post-date">2026-12-16</span>
+                  </li>
+                
+                  
+                  
+                  
+                  <li
+                    class="accordion-post-item"
+                    data-search-text="面试复习-博冠广电 秋招"
+                    data-tags=""
+                  >
+                    <div class="accordion-post-main">
+                      <a href="/notes/%E9%9D%A2%E8%AF%95%E5%A4%8D%E4%B9%A0-%E5%8D%9A%E5%86%A0%E5%B9%BF%E7%94%B5">面试复习-博冠广电</a>
+                      
+                    </div>
+                    <span class="post-date">2026-12-13</span>
+                  </li>
+                
+                  
+                  
+                  
+                  <li
+                    class="accordion-post-item"
+                    data-search-text="寻影面经 秋招"
+                    data-tags=""
+                  >
+                    <div class="accordion-post-main">
+                      <a href="/notes/%E5%AF%BB%E5%BD%B1">寻影面经</a>
+                      
+                    </div>
+                    <span class="post-date">2025-11-12</span>
+                  </li>
+                
+                  
+                  
+                  
+                  <li
+                    class="accordion-post-item"
+                    data-search-text="小米显示算法面经 秋招"
+                    data-tags=""
+                  >
+                    <div class="accordion-post-main">
+                      <a href="/notes/%E5%B0%8F%E7%B1%B3%E6%98%BE%E7%A4%BA%E7%AE%97%E6%B3%95">小米显示算法面经</a>
+                      
+                    </div>
+                    <span class="post-date">2025-11-11</span>
+                  </li>
+                
+                  
+                  
+                  
+                  <li
+                    class="accordion-post-item"
+                    data-search-text="图像处理 秋招"
+                    data-tags=""
+                  >
+                    <div class="accordion-post-main">
+                      <a href="/notes/%E5%9B%BE%E5%83%8F%E5%A4%84%E7%90%86">图像处理</a>
+                      
+                    </div>
+                    <span class="post-date">2025-11-09</span>
+                  </li>
+                
+                  
+                  
+                  
+                  <li
+                    class="accordion-post-item"
+                    data-search-text="传音控股面经 秋招"
+                    data-tags=""
+                  >
+                    <div class="accordion-post-main">
+                      <a href="/notes/%E4%BC%A0%E9%9F%B3%E6%8E%A7%E8%82%A1">传音控股面经</a>
+                      
+                    </div>
+                    <span class="post-date">2025-11-07</span>
+                  </li>
+                
+                  
+                  
+                  
+                  <li
+                    class="accordion-post-item"
+                    data-search-text="上海龙旗面经 秋招"
+                    data-tags=""
+                  >
+                    <div class="accordion-post-main">
+                      <a href="/notes/%E4%B8%8A%E6%B5%B7%E9%BE%99%E6%97%97">上海龙旗面经</a>
+                      
+                    </div>
+                    <span class="post-date">2025-11-06</span>
+                  </li>
+                
+                  
+                  
+                  
+                  <li
+                    class="accordion-post-item"
+                    data-search-text="中科创达面经 秋招"
+                    data-tags=""
+                  >
+                    <div class="accordion-post-main">
+                      <a href="/notes/%E4%B8%AD%E7%A7%91%E5%88%9B%E8%BE%BE">中科创达面经</a>
+                      
+                    </div>
+                    <span class="post-date">2025-11-03</span>
+                  </li>
+                
+                  
+                  
+                  
+                  <li
+                    class="accordion-post-item"
+                    data-search-text="朗国 秋招"
+                    data-tags=""
+                  >
+                    <div class="accordion-post-main">
+                      <a href="/notes/%E6%9C%97%E5%9B%BD">朗国</a>
+                      
+                    </div>
+                    <span class="post-date">2025-10-18</span>
+                  </li>
+                
+                  
+                  
+                  
+                  <li
+                    class="accordion-post-item"
+                    data-search-text="小米面经 秋招"
+                    data-tags=""
+                  >
+                    <div class="accordion-post-main">
+                      <a href="/notes/%E5%B0%8F%E7%B1%B3">小米面经</a>
+                      
+                    </div>
+                    <span class="post-date">2025-10-17</span>
+                  </li>
+                
+                  
+                  
+                  
+                  <li
+                    class="accordion-post-item"
+                    data-search-text="荣耀面经 秋招"
+                    data-tags=""
+                  >
+                    <div class="accordion-post-main">
+                      <a href="/notes/%E8%8D%A3%E8%80%80">荣耀面经</a>
+                      
+                    </div>
+                    <span class="post-date">2025-10-11</span>
+                  </li>
+                
+                  
+                  
+                  
+                  <li
+                    class="accordion-post-item"
+                    data-search-text="面试模拟 秋招"
+                    data-tags=""
+                  >
+                    <div class="accordion-post-main">
+                      <a href="/notes/%E9%9D%A2%E8%AF%95%E6%A8%A1%E6%8B%9F">面试模拟</a>
+                      
+                    </div>
+                    <span class="post-date">2025-10-10</span>
+                  </li>
+                
+                  
+                  
+                  
+                  <li
+                    class="accordion-post-item"
+                    data-search-text="自我介绍2 秋招"
+                    data-tags=""
+                  >
+                    <div class="accordion-post-main">
+                      <a href="/notes/%E8%87%AA%E6%88%91%E4%BB%8B%E7%BB%8D2">自我介绍2</a>
+                      
+                    </div>
+                    <span class="post-date">2025-09-30</span>
+                  </li>
+                
+                  
+                  
+                  
+                  <li
+                    class="accordion-post-item"
+                    data-search-text="极感科技 秋招"
+                    data-tags=""
+                  >
+                    <div class="accordion-post-main">
+                      <a href="/notes/%E6%9E%81%E6%84%9F%E7%A7%91%E6%8A%80">极感科技</a>
+                      
+                    </div>
+                    <span class="post-date">2025-09-28</span>
+                  </li>
+                
+                  
+                  
+                  
+                  <li
+                    class="accordion-post-item"
+                    data-search-text="联想 秋招"
+                    data-tags=""
+                  >
+                    <div class="accordion-post-main">
+                      <a href="/notes/%E8%81%94%E6%83%B3">联想</a>
+                      
+                    </div>
+                    <span class="post-date">2025-09-23</span>
+                  </li>
+                
+                  
+                  
+                  
+                  <li
+                    class="accordion-post-item"
+                    data-search-text="问答准备 秋招"
+                    data-tags=""
+                  >
+                    <div class="accordion-post-main">
+                      <a href="/notes/%E9%97%AE%E7%AD%94%E5%87%86%E5%A4%87">问答准备</a>
+                      
+                    </div>
+                    <span class="post-date">2025-09-21</span>
+                  </li>
+                
+                  
+                  
+                  
+                  <li
+                    class="accordion-post-item"
+                    data-search-text="擎剑 秋招"
+                    data-tags=""
+                  >
+                    <div class="accordion-post-main">
+                      <a href="/notes/%E6%93%8E%E5%89%91">擎剑</a>
+                      
+                    </div>
+                    <span class="post-date">2025-09-17</span>
+                  </li>
+                
+                  
+                  
+                  
+                  <li
+                    class="accordion-post-item"
+                    data-search-text="c++ 秋招"
+                    data-tags=""
+                  >
+                    <div class="accordion-post-main">
+                      <a href="/notes/c">C++</a>
+                      
+                    </div>
+                    <span class="post-date">2025-09-17</span>
+                  </li>
+                
+                  
+                  
+                  
+                  <li
+                    class="accordion-post-item"
+                    data-search-text="自我介绍 秋招"
+                    data-tags=""
+                  >
+                    <div class="accordion-post-main">
+                      <a href="/notes/%E8%87%AA%E6%88%91%E4%BB%8B%E7%BB%8D">自我介绍</a>
+                      
+                    </div>
+                    <span class="post-date">2025-09-13</span>
+                  </li>
+                
+                  
+                  
+                  
+                  <li
+                    class="accordion-post-item"
+                    data-search-text="豪威面经 秋招"
+                    data-tags=""
+                  >
+                    <div class="accordion-post-main">
+                      <a href="/notes/%E5%8D%8E%E4%B8%BA">豪威面经</a>
+                      
+                    </div>
+                    <span class="post-date">2025-09-12</span>
+                  </li>
+                
+                  
+                  
+                  
+                  <li
+                    class="accordion-post-item"
+                    data-search-text="豪威面经2 秋招"
+                    data-tags=""
+                  >
+                    <div class="accordion-post-main">
+                      <a href="/notes/%E8%B1%AA%E5%A8%81%E9%9D%A2%E7%BB%8F2">豪威面经2</a>
+                      
+                    </div>
+                    <span class="post-date">2025-09-12</span>
+                  </li>
+                
+                  
+                  
+                  
+                  <li
+                    class="accordion-post-item"
+                    data-search-text="豪威面经 秋招"
+                    data-tags=""
+                  >
+                    <div class="accordion-post-main">
+                      <a href="/notes/%E8%B1%AA%E5%A8%81%E9%9D%A2%E7%BB%8F">豪威面经</a>
+                      
+                    </div>
+                    <span class="post-date">2025-09-12</span>
+                  </li>
+                
+              </ul>
+            </div>
+          </div>
+        </section>
+      
+    
+      
+      
+      
+        
+        
+        <section
+          class="accordion-section"
+          id="cat-9"
+          data-category="经济学"
+          data-category-slug="%E7%BB%8F%E6%B5%8E%E5%AD%A6"
+        >
+          <button
+            class="accordion-header"
+            type="button"
+            aria-expanded="false"
+            aria-controls="category-panel-9"
+          >
+            <span class="accordion-title-group">
+              <span class="accordion-title">经济学</span>
+              
+                <span class="accordion-desc">经济学入门笔记</span>
+              
+            </span>
+            <span class="accordion-meta">
+              <span class="accordion-count" data-section-count>3 篇</span>
+              <span class="accordion-chevron" aria-hidden="true"></span>
+            </span>
+          </button>
+          <div class="accordion-panel" id="category-panel-9">
+            <div class="accordion-panel-inner">
+              <ul class="post-list-in-accordion">
+                
+                  
+                  
+                  
+                  <li
+                    class="accordion-post-item"
+                    data-search-text="经济学引论（二） 经济学"
+                    data-tags=""
+                  >
+                    <div class="accordion-post-main">
+                      <a href="/notes/%E7%BB%8F%E6%B5%8E%E5%AD%A6%E5%BC%95%E8%AE%BA-%E4%BA%8C">经济学引论（二）</a>
+                      
+                    </div>
+                    <span class="post-date">2025-09-14</span>
+                  </li>
+                
+                  
+                  
+                  
+                  <li
+                    class="accordion-post-item"
+                    data-search-text="经济学引论（一） 经济学"
+                    data-tags=""
+                  >
+                    <div class="accordion-post-main">
+                      <a href="/notes/%E7%BB%8F%E6%B5%8E%E5%AD%A6%E5%BC%95%E8%AE%BA-%E4%B8%80">经济学引论（一）</a>
+                      
+                    </div>
+                    <span class="post-date">2025-09-14</span>
+                  </li>
+                
+                  
+                  
+                  
+                  <li
+                    class="accordion-post-item"
+                    data-search-text="引言 经济学"
+                    data-tags=""
+                  >
+                    <div class="accordion-post-main">
+                      <a href="/notes/%E5%BC%95%E8%A8%80">引言</a>
+                      
+                    </div>
+                    <span class="post-date">2025-09-13</span>
+                  </li>
+                
+              </ul>
+            </div>
+          </div>
+        </section>
+      
+    
+      
+      
+      
+        
+        
+        <section
+          class="accordion-section"
+          id="cat-10"
+          data-category="其他"
+          data-category-slug="%E5%85%B6%E4%BB%96"
+        >
+          <button
+            class="accordion-header"
+            type="button"
+            aria-expanded="false"
+            aria-controls="category-panel-10"
+          >
+            <span class="accordion-title-group">
+              <span class="accordion-title">其他</span>
+              
+                <span class="accordion-desc">其他学习随笔</span>
+              
+            </span>
+            <span class="accordion-meta">
+              <span class="accordion-count" data-section-count>1 篇</span>
+              <span class="accordion-chevron" aria-hidden="true"></span>
+            </span>
+          </button>
+          <div class="accordion-panel" id="category-panel-10">
+            <div class="accordion-panel-inner">
+              <ul class="post-list-in-accordion">
+                
+                  
+                  
+                  
+                  <li
+                    class="accordion-post-item"
+                    data-search-text="英语阅读 其他"
+                    data-tags=""
+                  >
+                    <div class="accordion-post-main">
+                      <a href="/notes/%E8%8B%B1%E8%AF%AD%E9%98%85%E8%AF%BB">英语阅读</a>
+                      
+                    </div>
+                    <span class="post-date">2025-10-14</span>
+                  </li>
+                
+              </ul>
+            </div>
+          </div>
+        </section>
+      
+    
+
+    
+      
+      
+      
+    
+      
+      
+      
+    
+      
+      
+      
+    
+      
+      
+      
+    
+      
+      
+      
+    
+      
+      
+      
+    
+      
+      
+      
+    
+      
+      
+      
+    
+      
+      
+      
+    
+      
+      
+      
+    
+  </div>
+
+  <div class="blog-empty" data-blog-empty hidden>
+    <p>没有找到符合当前筛选条件的笔记。</p>
+    <button type="button" class="blog-toolbar-btn" data-blog-reset>重置筛选</button>
+  </div>
 
   <a href="/notes/" class="back-link">&larr; 返回上一层</a>
 </div>
 
 <script src="/notes/assets/js/blog.js" defer></script>
 
-        
-          <button title="Toggle Theme" class="theme-toggle">
-  <svg viewBox="0 0 32 32" width="24" height="24" fill="currentcolor">
-    <circle cx="16" cy="16" r="14" fill="none" stroke="currentcolor" stroke-width="4"></circle>
-    <path d="
-             M 16 0
-             A 16 16 0 0 0 16 32
-             z">
-    </path>
-  </svg>
-</button>
-
-        
         <div class="credits">&copy;&nbsp;2027&nbsp;aleaf
             &nbsp;&middot;&nbsp;Theme&nbsp;<a href="https://github.com/abhinavs/moonwalk" target="_blank" rel="noreferrer">Moonwalk</a>
         </div>
       </div>
     </main>
+    <div
+  class="search-modal"
+  data-search-modal
+  data-search-url="/notes/assets/search.json"
+  hidden
+  role="dialog"
+  aria-modal="true"
+  aria-label="站内搜索"
+>
+  <div class="search-modal-backdrop" data-search-close></div>
+  <div class="search-modal-panel" role="document">
+    <div class="search-modal-header">
+      <svg class="search-modal-icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false">
+        <circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"></circle>
+        <path d="m20 20-3.5-3.5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path>
+      </svg>
+      <input
+        type="search"
+        class="search-modal-input"
+        data-search-input
+        placeholder="搜索标题、分类、标签或正文关键词…"
+        autocomplete="off"
+        spellcheck="false"
+        aria-label="输入搜索关键词"
+      >
+      <button type="button" class="search-modal-close" data-search-close aria-label="关闭搜索">Esc</button>
+    </div>
+    <div class="search-modal-status" data-search-status aria-live="polite">输入关键词开始检索笔记</div>
+    <ul class="search-modal-results" data-search-results role="listbox"></ul>
+  </div>
+</div>
+
     <script src="/notes/assets/js/tables.js" defer></script>
+    <script src="/notes/assets/js/site-search.js" defer></script>
     <script src="/notes/assets/js/ambient-starfield.js" defer></script>
   </body>
 </html>
