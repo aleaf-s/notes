@@ -5,12 +5,12 @@ document.addEventListener("DOMContentLoaded", function () {
   }
 
   var sections = Array.prototype.slice.call(container.querySelectorAll(".accordion-section"));
-  var filterInput = container.querySelector("[data-blog-filter]");
   var toggleAllBtn = container.querySelector("[data-blog-toggle-all]");
   var countEl = container.querySelector("[data-blog-count]");
+  var activeTagBar = container.querySelector("[data-blog-active-tag]");
+  var activeTagLabel = container.querySelector("[data-blog-active-tag-label]");
   var emptyEl = container.querySelector("[data-blog-empty]");
-  var resetBtn = container.querySelector("[data-blog-reset]");
-  var tagPills = Array.prototype.slice.call(container.querySelectorAll("[data-tag-filter]"));
+  var resetButtons = Array.prototype.slice.call(container.querySelectorAll("[data-blog-reset]"));
   var activeTag = "";
 
   container.classList.add("is-enhanced");
@@ -39,19 +39,8 @@ document.addEventListener("DOMContentLoaded", function () {
     toggleAllBtn.textContent = allOpen ? "全部收起" : "展开全部";
   }
 
-  function syncTagPills() {
-    tagPills.forEach(function (pill) {
-      var pillTag = pill.getAttribute("data-tag-filter") || "";
-      var isActive = pillTag.toLowerCase() === activeTag.toLowerCase();
-      pill.classList.toggle("is-active", isActive);
-      pill.setAttribute("aria-pressed", String(isActive));
-    });
-  }
-
-  function applyFilter(options) {
-    var query = filterInput ? filterInput.value.trim().toLowerCase() : "";
-    var tokens = query ? query.split(/\s+/).filter(Boolean) : [];
-    var hasActiveFilter = tokens.length > 0 || activeTag.length > 0;
+  function applyTagFilter(options) {
+    var hasTag = activeTag.length > 0;
     var totalMatched = 0;
 
     sections.forEach(function (section) {
@@ -60,7 +49,6 @@ document.addEventListener("DOMContentLoaded", function () {
       var sectionCountEl = section.querySelector("[data-section-count]");
 
       items.forEach(function (item) {
-        var searchText = (item.getAttribute("data-search-text") || "").toLowerCase();
         var itemTagsRaw = item.getAttribute("data-tags") || "";
         var itemTags = itemTagsRaw
           ? itemTagsRaw.split("|").map(function (t) {
@@ -68,12 +56,7 @@ document.addEventListener("DOMContentLoaded", function () {
             })
           : [];
 
-        var matchesTag = !activeTag || itemTags.indexOf(activeTag.toLowerCase()) !== -1;
-        var matchesQuery = tokens.every(function (token) {
-          return searchText.indexOf(token) !== -1;
-        });
-
-        var show = matchesTag && matchesQuery;
+        var show = !hasTag || itemTags.indexOf(activeTag.toLowerCase()) !== -1;
         item.hidden = !show;
         if (show) {
           sectionMatched += 1;
@@ -81,26 +64,31 @@ document.addEventListener("DOMContentLoaded", function () {
       });
 
       totalMatched += sectionMatched;
-      section.hidden = hasActiveFilter && sectionMatched === 0;
+      section.hidden = hasTag && sectionMatched === 0;
       if (sectionCountEl) {
         sectionCountEl.textContent = sectionMatched + " 篇";
       }
 
-      if (hasActiveFilter && sectionMatched > 0) {
+      if (hasTag && sectionMatched > 0) {
         setSectionOpen(section, true);
-      } else if (options && options.collapseWhenCleared && !hasActiveFilter) {
+      } else if (options && options.collapseWhenCleared && !hasTag) {
         setSectionOpen(section, false);
       }
     });
 
+    if (activeTagBar) {
+      activeTagBar.hidden = !hasTag;
+    }
+    if (activeTagLabel) {
+      activeTagLabel.textContent = hasTag ? "#" + activeTag : "";
+    }
     if (countEl) {
-      countEl.textContent = hasActiveFilter ? "匹配 " + totalMatched + " 篇" : "共 " + totalMatched + " 篇";
+      countEl.textContent = hasTag ? "匹配 " + totalMatched + " 篇" : "共 " + totalMatched + " 篇";
     }
     if (emptyEl) {
       emptyEl.hidden = totalMatched > 0;
     }
 
-    syncTagPills();
     updateToggleAllLabel();
   }
 
@@ -139,18 +127,11 @@ document.addEventListener("DOMContentLoaded", function () {
   function applyUrlState() {
     var params = new URLSearchParams(window.location.search);
     var urlTag = params.get("tag");
-    var urlQuery = params.get("q");
     var urlCategory = params.get("category");
     var hashCategory = window.location.hash ? window.location.hash.slice(1) : "";
 
-    if (urlQuery !== null && filterInput) {
-      filterInput.value = urlQuery;
-    }
-    if (urlTag !== null) {
-      activeTag = urlTag;
-    }
-
-    applyFilter();
+    activeTag = urlTag ? urlTag.trim() : "";
+    applyTagFilter();
 
     if (urlCategory) {
       openCategoryTarget(urlCategory);
@@ -188,32 +169,15 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   }
 
-  if (filterInput) {
-    filterInput.addEventListener("input", function () {
-      applyFilter({ collapseWhenCleared: false });
-    });
-  }
-
-  tagPills.forEach(function (pill) {
-    pill.addEventListener("click", function () {
-      var nextTag = pill.getAttribute("data-tag-filter") || "";
-      activeTag = activeTag.toLowerCase() === nextTag.toLowerCase() ? "" : nextTag;
-      applyFilter({ collapseWhenCleared: !filterInput || !filterInput.value.trim() });
-    });
-  });
-
-  if (resetBtn) {
-    resetBtn.addEventListener("click", function () {
+  resetButtons.forEach(function (button) {
+    button.addEventListener("click", function () {
       activeTag = "";
-      if (filterInput) {
-        filterInput.value = "";
-      }
-      applyFilter({ collapseWhenCleared: true });
+      applyTagFilter({ collapseWhenCleared: true });
       if (window.history && window.history.replaceState) {
         window.history.replaceState(null, "", window.location.pathname + window.location.hash);
       }
     });
-  }
+  });
 
   window.addEventListener("hashchange", function () {
     var hashCategory = window.location.hash ? window.location.hash.slice(1) : "";
