@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="html" data-theme="light"><head>
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <title>
+    
+      AI AWB：结合拍摄时间与位置做白平衡
+    
+  </title>
+
+  <!-- Begin Jekyll SEO tag v2.7.3 -->
+<meta name="generator" content="Jekyll v4.2.2" />
+<meta property="og:title" content="AI AWB：结合拍摄时间与位置做白平衡" />
+<meta name="author" content="aleaf" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="一、前言" />
+<meta property="og:description" content="一、前言" />
+<link rel="canonical" href="https://aleaf-s.github.io/notes/ai-awb-%E7%BB%93%E5%90%88%E6%8B%8D%E6%91%84%E6%97%B6%E9%97%B4%E4%B8%8E%E4%BD%8D%E7%BD%AE%E5%81%9A%E7%99%BD%E5%B9%B3%E8%A1%A1" />
+<meta property="og:url" content="https://aleaf-s.github.io/notes/ai-awb-%E7%BB%93%E5%90%88%E6%8B%8D%E6%91%84%E6%97%B6%E9%97%B4%E4%B8%8E%E4%BD%8D%E7%BD%AE%E5%81%9A%E7%99%BD%E5%B9%B3%E8%A1%A1" />
+<meta property="og:site_name" content="光色手记" />
+<meta property="og:type" content="article" />
+<meta property="article:published_time" content="2026-12-26T00:00:00+08:00" />
+<meta name="twitter:card" content="summary" />
+<meta property="twitter:title" content="AI AWB：结合拍摄时间与位置做白平衡" />
+<script type="application/ld+json">
+{"url":"https://aleaf-s.github.io/notes/ai-awb-%E7%BB%93%E5%90%88%E6%8B%8D%E6%91%84%E6%97%B6%E9%97%B4%E4%B8%8E%E4%BD%8D%E7%BD%AE%E5%81%9A%E7%99%BD%E5%B9%B3%E8%A1%A1","author":{"@type":"Person","name":"aleaf"},"@type":"BlogPosting","description":"一、前言","headline":"AI AWB：结合拍摄时间与位置做白平衡","dateModified":"2026-12-26T00:00:00+08:00","datePublished":"2026-12-26T00:00:00+08:00","mainEntityOfPage":{"@type":"WebPage","@id":"https://aleaf-s.github.io/notes/ai-awb-%E7%BB%93%E5%90%88%E6%8B%8D%E6%91%84%E6%97%B6%E9%97%B4%E4%B8%8E%E4%BD%8D%E7%BD%AE%E5%81%9A%E7%99%BD%E5%B9%B3%E8%A1%A1"},"@context":"https://schema.org"}</script>
+<!-- End Jekyll SEO tag -->
+
+  <link type="application/atom+xml" rel="alternate" href="https://aleaf-s.github.io/notes/feed.xml" title="光色手记" />
+
+  <!-- Favicon -->
+  <link rel="apple-touch-icon" sizes="180x180" href="/notes/assets/images/favicon/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/notes/assets/images/favicon/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/notes/assets/images/favicon/favicon-16x16.png">
+  <link rel="manifest" href="/notes/assets/images/favicon/site.webmanifest">
+  <link rel="mask-icon" href="/notes/assets/images/favicon/safari-pinned-tab.svg" color="#5bbad5">
+  <link rel="shortcut icon" href="/notes/assets/images/favicon/favicon.ico">
+  <meta name="msapplication-TileColor" content="#00aba9">
+  <meta name="msapplication-config" content="/notes/assets/images/favicon/browserconfig.xml">
+  <meta name="theme-color" content="#ffffff">
+  <!-- Favicon -->
+
+  <link rel="stylesheet" href="/notes/assets/css/main.css" />
+  
+    <script type="text/javascript">
+  window.addEventListener('load', themeChange);
+  const currentTheme = localStorage.getItem('theme') ? localStorage.getItem('theme') : null;
+  if (currentTheme)
+    document.documentElement.setAttribute('data-theme', currentTheme);
+
+  function themeChange() {
+    let button = document.querySelector('.theme-toggle');
+
+    button.addEventListener('click', function (e) {
+      let currentTheme = document.documentElement.getAttribute('data-theme');
+      if (currentTheme === 'dark') {
+        transition();
+        document.documentElement.setAttribute('data-theme', 'light');
+        localStorage.setItem('theme', 'light');
+      } else {
+        transition();
+        document.documentElement.setAttribute('data-theme', 'dark');
+        localStorage.setItem('theme', 'dark');
+      }
+    });
+
+    let transition = () => {
+      document.documentElement.classList.add('transition');
+      window.setTimeout(() => {
+        document.documentElement.classList.remove('transition');
+      }, 1000);
+    }
+  }
+</script>
+
+
+  <script type="text/x-mathjax-config">
+  MathJax.Hub.Config({
+    messageStyle: "none",
+    tex2jax: {
+      inlineMath: [['$', '$'], ['\\(', '\\)']],
+      displayMath: [['$$', '$$'], ['\\[', '\\]']],
+      processEscapes: true,
+      processEnvironments: true,
+      skipTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+    },
+    TeX: {
+      extensions: ["AMSmath.js", "AMSsymbols.js"]
+    }
+  });
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.9/MathJax.js?config=TeX-AMS-MML_HTMLorMML" type="text/javascript"></script>
+
+<link rel="stylesheet" href="/notes/assets/css/custom.css">
+</head>
+<body>
+    <div class="ambient-starfield" data-ambient-starfield aria-hidden="true">
+      <canvas class="ambient-starfield-canvas" data-ambient-starfield-canvas></canvas>
+    </div>
+    <main class="page-content page-post" aria-label="Content">
+      <div class="w">
+        <div class="reading-progress" aria-hidden="true">
+  <div class="reading-progress-bar" data-reading-progress></div>
+</div>
+
+
+<a href="/notes/blog.html">返回上一层</a>
+<h1 class="post-title" tabindex="-1">AI AWB：结合拍摄时间与位置做白平衡</h1>
+
+<p class="post-date text-bold">
+  
+  
+    <span class="text-upcase">2026-12-26</span>
+  
+
+
+  <span class="post-reading-time" data-post-reading-time data-post-body-reader>
+    <span data-post-reading-text>计算中…</span>
+    <span data-post-reading-count></span>
+  </span>
+
+</p>
+
+
+  <div class="">
+    
+  </div>
+
+
+
+
+<div class="post-reading-layout">
+  <aside class="post-toc" aria-label="本文目录">
+    <div class="post-toc-title">目录</div>
+    <nav class="post-toc-nav" data-post-toc></nav>
+  </aside>
+
+  <article class="post-body" data-post-body>
+    <h1 id="一前言">一、前言</h1>
+
+<p>前阵子写过三星多伦多团队的跨相机白平衡偏好论文（<em>Learning Camera-Agnostic White-Balance Preferences</em>），这次来看同一团队发在 ICCV 2025 的前作 <strong>《Time-Aware Auto White Balance in Mobile Photography》</strong>，两篇共用同一套 3,224 张 Galaxy S24 Ultra 数据集。</p>
+
+<p>常规 AWB 算法只依赖画面像素来估计光源，但在大面积纯色、黄昏暖阳或室内暖光等场景下，仅靠图像颜色存在固有歧义，很容易猜偏。另一方面，手机拍照时天然带有拍摄时间、GPS 经纬度、ISO、快门速度和噪声统计等上下文信息，这些在 ISP 链路里都是现成的。</p>
+
+<p>这篇文章的思路很直接：<strong>把拍摄时间和地理位置（连同曝光与噪声元信息）编码后输入一个约 5K 参数的轻量网络，辅助图像直方图完成光源估计</strong>，并分别用于中性白平衡（Neutral AWB）和用户偏好白平衡（Preference AWB）。</p>
+
+<p>下图展示了同一棵树在日出、正午、日落和夜晚四个时段的对比，从左到右依次是仅用图像颜色、加入时间与拍摄信息后的预测结果，以及 Ground Truth。可以看到，引入时间和拍摄元信息后，四个时段的光源角误差都明显下降，画面色调更接近真实场景。</p>
+
+<p><img src="/notes/assets/2026-12-26-time-aware-awb/01-%E4%B8%8D%E5%90%8C%E6%97%B6%E9%97%B4%E6%AE%B5%E7%9A%84%E7%99%BD%E5%B9%B3%E8%A1%A1%E5%AF%B9%E6%AF%94.png" alt="同一场景在日出、正午、日落和夜晚的白平衡对比（左：仅图像颜色；中：图像颜色+时间与拍摄信息；右：Ground Truth）" loading="lazy" decoding="async" /></p>
+
+<hr />
+
+<h1 id="二论文内容">二、论文内容</h1>
+
+<h2 id="1-时间与拍摄信息编码">1. 时间与拍摄信息编码</h2>
+
+<p>如果直接把“几点几分”送进网络，会受到季节和纬度的影响——冬天和夏天的下午五点，太阳高度和自然光色温差得很远。下图统计了论文数据集中不同拍摄时段的光源相关色温（CCT）分布，圆点代表自然光，方块代表人造光。可以看到，自然光的色温随太阳所处阶段有明显的聚集规律，而人造光则跨时段集中在低色温区间。</p>
+
+<p><img src="/notes/assets/2026-12-26-time-aware-awb/02-%E6%8B%8D%E6%91%84%E6%97%B6%E9%97%B4%E4%B8%8E%E8%89%B2%E6%B8%A9%E5%88%86%E5%B8%83.png" alt="数据集在不同拍摄时间下的光源相关色温（CCT）分布，圆点为自然光，方块为人造光" loading="lazy" decoding="async" /></p>
+
+<p>为了消除季节和地域差异，作者利用拍摄时间戳、日期和 GPS 经纬度，先通过天文计算得到当天当地的 6 个太阳时刻：<strong>黎明（Dawn）、日出（Sunrise）、正午（Noon）、日落（Sunset）、黄昏（Dusk）、午夜（Midnight）</strong>，再将拍摄时间编码为 <strong>12 维时间特征 $\mathbf{p}$</strong>：</p>
+
+<ul>
+  <li><strong>前 6 维</strong>：当前时间相对这 6 个太阳时刻的接近程度；</li>
+  <li><strong>后 6 维</strong>：6 个 0/1 二值标记，表示当前时间位于各个太阳时刻之前还是之后。</li>
+</ul>
+
+<p>不过仅靠时间无法区分室内外——正午也可能在拉着窗帘的室内，夜晚也可能在强灯光球场里。因此作者又拼接了一组拍摄与噪声元信息，包括 <strong>ISO、快门速度、闪光灯状态、噪声估计 $\mathbf{n}$ 以及信噪比（SNR）统计量 $\mathbf{r}$</strong>，用来帮助网络隐式判断场景的亮暗和室内外属性。</p>
+
+<h2 id="2-图像特征与网络结构">2. 图像特征与网络结构</h2>
+
+<p>为了满足手机端实时运行，网络没有直接吃整张图像，而是延续直方图 AWB 的路线：从 RAW 图中分别统计图像色度直方图 $H_c$ 和边缘色度直方图 $H_e$（分辨率 $48 \times 48$，按训练集色度分位数设定边界），再拼接 $u/v$ 位置坐标通道，组成 <strong>$48 \times 48 \times 4$</strong> 的紧凑输入。</p>
+
+<p>整体采用双分支轻量结构，参数量约 <strong>5K</strong>，数据流如下图所示：</p>
+
+<p><img src="/notes/assets/2026-12-26-time-aware-awb/03-%E7%BD%91%E7%BB%9C%E7%BB%93%E6%9E%84%E5%9B%BE.png" alt="Time-Aware AWB 轻量双分支网络结构图" loading="lazy" decoding="async" /></p>
+
+<p>图中上方为图像分支：直方图输入经过 3 层 $3\times 3$ 卷积（通道数 $8 \to 8 \to 16$，ELU 激活）、二维自适应平均池化和一层线性映射，压缩成 16 维特征 $\mathbf{v}_h$。下方为上下文分支：时间与拍摄元信息经预处理归一化和线性层，映射为 16 维特征 $\mathbf{v}_t$。两路特征拼成 32 维向量 $\mathbf{v}$ 后送入 4 层 MLP，输出二维光源色度 $\ell_c = (R/G, B/G)$，最后还原为三通道光源 RGB 并换算成 AWB Gain。</p>
+
+<blockquote>
+  <p>训练时，作者用这套相同结构分别监督训练了两个独立模型，分别对应中性光源和偏好光源估计。</p>
+</blockquote>
+
+<h2 id="3-数据集与双-gt-构建">3. 数据集与双 GT 构建</h2>
+
+<p>论文采集了一套包含 <strong>3,224 张 RAW 图像</strong> 的手机数据集，全部由 Samsung Galaxy S24 Ultra 主摄在不同时段、天气和室内外场景下拍摄。每张图提供两套标注：</p>
+
+<ul>
+  <li><strong>Neutral GT</strong>：通过在场景中放置色卡（ColorChecker）实测得到客观中性光源；</li>
+  <li><strong>Preference GT</strong>：由专业摄影师使用标注工具，在三星机内原生 AWB 与中性白平衡之间调节得到更符合视觉偏好的目标光源。</li>
+</ul>
+
+<p>统计结果显示，在整套数据集上，<strong>Preference GT 与三星原生 AWB 的平均角误差为 $1.34^\circ$，而与 Neutral GT 的平均角误差为 $2.67^\circ$</strong>。为了验证偏好标注的有效性，作者挑选了 100 张 Neutral 与 Preference 差异较明显的图像，组织 20 名受试者进行盲测（测试时提供了拍摄时段信息），结果有 <strong>71.95%</strong> 的选择偏向 Preference GT。</p>
+
+<h2 id="4-实验结果">4. 实验结果</h2>
+
+<p>在测试集上（正文 Table 1，模型参数量 5.03K），完整方法在 Neutral AWB 上达到平均角误差 <strong>$1.84^\circ$</strong>（中位数 $1.20^\circ$，最大 $35.42^\circ$），在 Preference AWB 上达到平均角误差 <strong>$1.20^\circ$</strong>（中位数 $0.77^\circ$，最大 $12.71^\circ$）。在验证集消融（正文 Table 4，无掩码）中，加入时间特征 $\mathbf{p}$ 后，Neutral 平均角误差从 $1.89^\circ$ 降到 $1.66^\circ$，<strong>最差 5% 样本从 $9.41^\circ$ 降到 $6.95^\circ$</strong>，说明外部上下文对尾部困难样本的纠偏更明显。</p>
+
+<p>下图给出了测试集上几种代表性方法在不同误差分位下的视觉对比（每张图左半边为 Neutral 结果，右半边为 Preference 结果）。可以看到，在常规与中后分位场景中本文方法与 Ground Truth 更接近，但在最底行这类颜色极其单一的极端样本（Worst 5%）上，各方法仍会出现较大误差。</p>
+
+<p><img src="/notes/assets/2026-12-26-time-aware-awb/04-%E6%95%88%E6%9E%9C%E5%AE%9A%E6%80%A7%E5%AF%B9%E6%AF%94.png" alt="测试集上不同 AWB 方法的定性效果对比（每张图左半边为 Neutral AWB，右半边为 Preference AWB）" loading="lazy" decoding="async" /></p>
+
+<p>补充材料 Table 5 进一步拆解了各输入特征在验证集（带多光源掩码）上的贡献：</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>输入特征组合</th>
+      <th style="text-align: right">Neutral 平均角误差</th>
+      <th style="text-align: right">Preference 平均角误差</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>仅时间特征 $\mathbf{p}$</td>
+      <td style="text-align: right">5.28°</td>
+      <td style="text-align: right">4.20°</td>
+    </tr>
+    <tr>
+      <td>时间 $\mathbf{p}$ + 噪声 $\mathbf{n}$</td>
+      <td style="text-align: right">2.34°</td>
+      <td style="text-align: right">1.66°</td>
+    </tr>
+    <tr>
+      <td>去掉时间 $\mathbf{p}$（直方图 + 曝光 + 噪声）</td>
+      <td style="text-align: right">1.83°</td>
+      <td style="text-align: right">1.13°</td>
+    </tr>
+    <tr>
+      <td><strong>完整输入（直方图 + 曝光 + 噪声 + 时间）</strong></td>
+      <td style="text-align: right"><strong>1.63°</strong></td>
+      <td style="text-align: right"><strong>1.09°</strong></td>
+    </tr>
+  </tbody>
+</table>
+
+<p>这组消融有两个值得注意的结果：一是仅靠时间特征误差很大，但叠加上噪声统计 $\mathbf{n}$ 后误差直接减半以上，说明亮暗与噪声线索本身携带了很强的场景先验；二是在“直方图 + 曝光 + 噪声”基础上再加入时间特征 $\mathbf{p}$，Neutral 误差从 $1.83^\circ$ 降到 $1.63^\circ$，而 Preference 误差仅从 $1.13^\circ$ 降到 $1.09^\circ$（变化 $0.04^\circ$）。</p>
+
+<p>另外，原文在补充材料中也交代了两点实验边界：</p>
+<ul>
+  <li><strong>室内外差异</strong>（Table 6）：仅用时间特征预测时，室外平均误差为 $3.47^\circ$，室内则高达 $9.39^\circ$，时间先验主要在室外自然光下起作用；</li>
+  <li><strong>相机依赖性</strong>：主模型绑定单一相机（S24 Ultra），跨相机使用需要额外做颜色与元数据标定映射（补充材料在 S25 Ultra 长焦的 257 个场景上验证了标定迁移）。</li>
+</ul>
+
+<p>端侧耗时方面，该模型在 Galaxy S24 Ultra 上单次推理耗时为 <strong>0.80 ms（CPU） / 0.25 ms（DSP）</strong>，具备直接部署到手机 ISP 的计算条件。</p>
+
+<hr />
+
+<h1 id="三个人总结">三、个人总结</h1>
+
+<hr />
+
+<h1 id="参考论文">参考论文</h1>
+
+<ul>
+  <li>Mahmoud Afifi, Luxi Zhao, Abhijith Punnappurath, Mohammed A. Abdelsalam, Ran Zhang, Michael S. Brown, ICCV 2025. <a href="https://arxiv.org/abs/2504.05623">Time-Aware Auto White Balance in Mobile Photography</a></li>
+  <li>官方代码仓库：<a href="https://github.com/SamsungLabs/time-aware-awb">SamsungLabs/time-aware-awb</a></li>
+</ul>
+
+  </article>
+</div>
+
+<button class="back-to-top" type="button" data-back-to-top aria-label="返回页面顶部" aria-hidden="true" tabindex="-1">
+  <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false">
+    <path d="M12 19V5m-6 6 6-6 6 6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+  </svg>
+  <span class="back-to-top-label">顶部</span>
+</button>
+
+<script src="https://giscus.app/client.js"
+        data-repo="aleaf-s/notes"
+        data-repo-id="R_kgDOWpy_2A"
+        data-category="Announcements"
+        data-category-id="DIC_kwDOWpy_2M4DO5VZ"
+        data-mapping="pathname"
+        data-strict="0"
+        data-reactions-enabled="1"
+        data-emit-metadata="0"
+        data-input-position="top"
+        data-theme="preferred_color_scheme"
+        data-lang="zh-CN"
+        crossorigin="anonymous"
+        async>
+</script>
+<script src="/notes/assets/js/post-toc.js" defer></script>
+<script src="/notes/assets/js/reading-tools.js" defer></script>
+
+<script>
+(function () {
+  var body = document.querySelector("[data-post-body]");
+  var readingTime = document.querySelector("[data-post-reading-time]");
+  if (!body || !readingTime) {
+    return;
+  }
+
+  var text = body.innerText || body.textContent || "";
+
+  // 移除空白字符，统计「有效字符」数
+  var compact = text.replace(/\s+/g, "");
+
+  // 统计中文字符数
+  var cjk = (compact.match(/[\u4e00-\u9fff\u3400-\u4dbf\uf900-\ufaff]/g) || []).length;
+
+  // 统计英文单词数（连续的字母）
+  var latinWords = (text.match(/[A-Za-z]{2,}/g) || []).length;
+
+  // 统计数字（连续的数字串算1个单位）
+  var digits = (text.match(/\d+/g) || []).length;
+
+  // 有效字数 = 中文字符 + 英文字数 + 数字串；其余符号（如标点）不计
+  var total = cjk + latinWords + digits;
+
+  var countEl = readingTime.querySelector("[data-post-reading-count]");
+  var textEl = readingTime.querySelector("[data-post-reading-text]");
+  if (countEl) {
+    countEl.textContent = "约 " + total + " 字, ";
+  }
+  if (textEl) {
+    // 按每分钟 300 字估算阅读时间
+    var minutes = Math.max(1, Math.round(total / 300));
+    textEl.textContent = minutes + " 分钟阅读，";
+  }
+})();
+</script>
+
+        
+          <button title="Toggle Theme" class="theme-toggle">
+  <svg viewBox="0 0 32 32" width="24" height="24" fill="currentcolor">
+    <circle cx="16" cy="16" r="14" fill="none" stroke="currentcolor" stroke-width="4"></circle>
+    <path d="
+             M 16 0
+             A 16 16 0 0 0 16 32
+             z">
+    </path>
+  </svg>
+</button>
+
+        
+        <div class="credits">&copy;&nbsp;2027&nbsp;aleaf
+            &nbsp;&middot;&nbsp;Theme&nbsp;<a href="https://github.com/abhinavs/moonwalk" target="_blank" rel="noreferrer">Moonwalk</a>
+        </div>
+      </div>
+    </main>
+    <script src="/notes/assets/js/tables.js" defer></script>
+    <script src="/notes/assets/js/ambient-starfield.js" defer></script>
+  </body>
+</html>

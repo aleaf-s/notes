@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="html" data-theme="light"><head>
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <title>
+    
+      光谱 AWB：在对数域解析分离光源与反射率
+    
+  </title>
+
+  <!-- Begin Jekyll SEO tag v2.7.3 -->
+<meta name="generator" content="Jekyll v4.2.2" />
+<meta property="og:title" content="光谱 AWB：在对数域解析分离光源与反射率" />
+<meta name="author" content="aleaf" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="一、前言" />
+<meta property="og:description" content="一、前言" />
+<link rel="canonical" href="https://aleaf-s.github.io/notes/%E5%85%89%E8%B0%B1-awb-%E5%9C%A8%E5%AF%B9%E6%95%B0%E5%9F%9F%E8%A7%A3%E6%9E%90%E5%88%86%E7%A6%BB%E5%85%89%E6%BA%90%E4%B8%8E%E5%8F%8D%E5%B0%84%E7%8E%87" />
+<meta property="og:url" content="https://aleaf-s.github.io/notes/%E5%85%89%E8%B0%B1-awb-%E5%9C%A8%E5%AF%B9%E6%95%B0%E5%9F%9F%E8%A7%A3%E6%9E%90%E5%88%86%E7%A6%BB%E5%85%89%E6%BA%90%E4%B8%8E%E5%8F%8D%E5%B0%84%E7%8E%87" />
+<meta property="og:site_name" content="光色手记" />
+<meta property="og:type" content="article" />
+<meta property="article:published_time" content="2026-12-27T00:00:00+08:00" />
+<meta name="twitter:card" content="summary" />
+<meta property="twitter:title" content="光谱 AWB：在对数域解析分离光源与反射率" />
+<script type="application/ld+json">
+{"url":"https://aleaf-s.github.io/notes/%E5%85%89%E8%B0%B1-awb-%E5%9C%A8%E5%AF%B9%E6%95%B0%E5%9F%9F%E8%A7%A3%E6%9E%90%E5%88%86%E7%A6%BB%E5%85%89%E6%BA%90%E4%B8%8E%E5%8F%8D%E5%B0%84%E7%8E%87","author":{"@type":"Person","name":"aleaf"},"@type":"BlogPosting","description":"一、前言","headline":"光谱 AWB：在对数域解析分离光源与反射率","dateModified":"2026-12-27T00:00:00+08:00","datePublished":"2026-12-27T00:00:00+08:00","mainEntityOfPage":{"@type":"WebPage","@id":"https://aleaf-s.github.io/notes/%E5%85%89%E8%B0%B1-awb-%E5%9C%A8%E5%AF%B9%E6%95%B0%E5%9F%9F%E8%A7%A3%E6%9E%90%E5%88%86%E7%A6%BB%E5%85%89%E6%BA%90%E4%B8%8E%E5%8F%8D%E5%B0%84%E7%8E%87"},"@context":"https://schema.org"}</script>
+<!-- End Jekyll SEO tag -->
+
+  <link type="application/atom+xml" rel="alternate" href="https://aleaf-s.github.io/notes/feed.xml" title="光色手记" />
+
+  <!-- Favicon -->
+  <link rel="apple-touch-icon" sizes="180x180" href="/notes/assets/images/favicon/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/notes/assets/images/favicon/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/notes/assets/images/favicon/favicon-16x16.png">
+  <link rel="manifest" href="/notes/assets/images/favicon/site.webmanifest">
+  <link rel="mask-icon" href="/notes/assets/images/favicon/safari-pinned-tab.svg" color="#5bbad5">
+  <link rel="shortcut icon" href="/notes/assets/images/favicon/favicon.ico">
+  <meta name="msapplication-TileColor" content="#00aba9">
+  <meta name="msapplication-config" content="/notes/assets/images/favicon/browserconfig.xml">
+  <meta name="theme-color" content="#ffffff">
+  <!-- Favicon -->
+
+  <link rel="stylesheet" href="/notes/assets/css/main.css" />
+  
+    <script type="text/javascript">
+  window.addEventListener('load', themeChange);
+  const currentTheme = localStorage.getItem('theme') ? localStorage.getItem('theme') : null;
+  if (currentTheme)
+    document.documentElement.setAttribute('data-theme', currentTheme);
+
+  function themeChange() {
+    let button = document.querySelector('.theme-toggle');
+
+    button.addEventListener('click', function (e) {
+      let currentTheme = document.documentElement.getAttribute('data-theme');
+      if (currentTheme === 'dark') {
+        transition();
+        document.documentElement.setAttribute('data-theme', 'light');
+        localStorage.setItem('theme', 'light');
+      } else {
+        transition();
+        document.documentElement.setAttribute('data-theme', 'dark');
+        localStorage.setItem('theme', 'dark');
+      }
+    });
+
+    let transition = () => {
+      document.documentElement.classList.add('transition');
+      window.setTimeout(() => {
+        document.documentElement.classList.remove('transition');
+      }, 1000);
+    }
+  }
+</script>
+
+
+  <script type="text/x-mathjax-config">
+  MathJax.Hub.Config({
+    messageStyle: "none",
+    tex2jax: {
+      inlineMath: [['$', '$'], ['\\(', '\\)']],
+      displayMath: [['$$', '$$'], ['\\[', '\\]']],
+      processEscapes: true,
+      processEnvironments: true,
+      skipTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+    },
+    TeX: {
+      extensions: ["AMSmath.js", "AMSsymbols.js"]
+    }
+  });
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.9/MathJax.js?config=TeX-AMS-MML_HTMLorMML" type="text/javascript"></script>
+
+<link rel="stylesheet" href="/notes/assets/css/custom.css">
+</head>
+<body>
+    <div class="ambient-starfield" data-ambient-starfield aria-hidden="true">
+      <canvas class="ambient-starfield-canvas" data-ambient-starfield-canvas></canvas>
+    </div>
+    <main class="page-content page-post" aria-label="Content">
+      <div class="w">
+        <div class="reading-progress" aria-hidden="true">
+  <div class="reading-progress-bar" data-reading-progress></div>
+</div>
+
+
+<a href="/notes/blog.html">返回上一层</a>
+<h1 class="post-title" tabindex="-1">光谱 AWB：在对数域解析分离光源与反射率</h1>
+
+<p class="post-date text-bold">
+  
+  
+    <span class="text-upcase">2026-12-27</span>
+  
+
+
+  <span class="post-reading-time" data-post-reading-time data-post-body-reader>
+    <span data-post-reading-text>计算中…</span>
+    <span data-post-reading-count></span>
+  </span>
+
+</p>
+
+
+  <div class="">
+    
+  </div>
+
+
+
+
+<div class="post-reading-layout">
+  <aside class="post-toc" aria-label="本文目录">
+    <div class="post-toc-title">目录</div>
+    <nav class="post-toc-nav" data-post-toc></nav>
+  </aside>
+
+  <article class="post-body" data-post-body>
+    <h1 id="一前言">一、前言</h1>
+
+<p>上一篇聊了单像素多光谱白平衡（BMVC 2021），它直接用 10–14 通道的平均反射光光谱回归 RGB 白点。顺着“利用光源光谱形态解耦光源与物体颜色”这条脉络往前翻，绕不开一篇更早的理论代表作——Mark S. Drew 与 Graham D. Finlayson 发在 JOSA A 2007 的 <strong>《Analytic Solution for Separating Spectra into Illumination and Surface Reflectance Components》</strong>。</p>
+
+<p>它处理的问题非常纯粹：只给你一条测得的单点反射光连续光谱 $\hat{C}(\lambda)$（没有空间多像素，也不依赖白参考），怎样把它拆回光源光谱 $\hat{E}(\lambda)$ 和物体表面反射率 $\hat{S}(\lambda)$。前作 Ho, Funt &amp; Drew（IEEE TPAMI 1990，文中记作 <code class="language-plaintext highlighter-rouge">SEP</code>）直接在线性域做子空间分解，受限于乘性耦合，只能靠缓慢的非线性交替迭代求解。</p>
+
+<p>这篇文章的思路很干脆：<strong>利用输入是逐波长采样光谱这一前提，直接取对数把乘法变成加法，用一步闭式线性方程求出光源和反射率的基系数（<code class="language-plaintext highlighter-rouge">LOGSEP</code>），再叠加一层带 Tikhonov 正则化的偏差校正回归（<code class="language-plaintext highlighter-rouge">REGLOGSEP</code>）</strong>。相比原迭代法，求解速度提升约 <strong>186 倍</strong>，整体精度和稳定性也更可靠。</p>
+
+<hr />
+
+<h1 id="二论文内容">二、论文内容</h1>
+
+<h2 id="1-对数域解析解">1. 对数域解析解</h2>
+
+<p>先立住一个关键物理前提：<strong>本文的输入是分光光度计逐波长测出的 31 维连续光谱</strong>（400–700 nm 每隔 10 nm 采样一点，$s = 31$），不包含任何相机宽带滤光片积分。因此在每一个单一波长 $\lambda_k$ 上，物理关系就是严格的逐点相乘：</p>
+
+\[\hat{C}(\lambda_k) = \hat{E}(\lambda_k)\,\hat{S}(\lambda_k), \qquad k = 1, 2, \dots, 31\]
+
+<blockquote>
+  <p>这里很容易和普通相机成像混淆。如果经过宽带 RGB 或 20–30 nm 滤光片做跨波长积分，外面再套对数 $\log(\int \hat{E}\hat{S}R_k\,d\lambda)$ 确实拆不开；只有逐波长独立采样（近似无带宽），取对数才能严格变成相加。</p>
+</blockquote>
+
+<p>论文用带帽符号 $\hat{C}, \hat{E}, \hat{S}$ 表示原始线性域光谱，并分别用一组低维线性基来近似光源和反射率：</p>
+
+\[\hat{E}(\lambda) \simeq \sum_{i=1}^{m} \hat{\epsilon}_i \hat{E}_i(\lambda), \qquad \hat{S}(\lambda) \simeq \sum_{j=1}^{n} \hat{\sigma}_j \hat{S}_j(\lambda)\]
+
+<p>注意区分<strong>基函数的个数</strong>和<strong>每条基函数的长度</strong>：每条光源基 $\hat{E}_i(\lambda)$ 与反射率基 $\hat{S}_j(\lambda)$ 都是 31 维的完整光谱曲线（基矩阵尺寸分别为 $31 \times m$ 和 $31 \times n$）。所以 $m$ 和 $n$ 不需要相等，它们各自加权组合后都还原成长度为 31 的光谱向量，最后逐波长点相乘即可（按分配律展开就是 $m \times n$ 项）。</p>
+
+<p>前作 <strong><code class="language-plaintext highlighter-rouge">SEP</code></strong> 直接在线性域最小化两条曲线乘积与观测光谱的平方误差：</p>
+
+\[\min_{\hat{\boldsymbol{\epsilon}},\,\hat{\boldsymbol{\sigma}}} \sum_{k=1}^{31} \left[\left(\sum_{i=1}^{m} \hat{\epsilon}_i \hat{E}_i(\lambda_k)\right)\left(\sum_{j=1}^{n} \hat{\sigma}_j \hat{S}_j(\lambda_k)\right) - \hat{C}(\lambda_k)\right]^2\]
+
+<p>因为目标函数里出现了未知系数乘积 $\hat{\epsilon}_i \hat{\sigma}_j$，求偏导后是耦合的非线性方程组，只能从简单初值 $(1, 0, 0, \dots)$ 出发交替固定一边、求解另一边（原文最多迭代 1000 轮）。除了慢和依赖初值，若将 $\hat{E}$ 乘上常数 $\hat{\kappa}$、同时将 $\hat{S}$ 除以 $\hat{\kappa}$，目标函数不变，因此每轮迭代还得强行把 $\hat{\epsilon}_1$ 重置为 1 来固定尺度。</p>
+
+<p>本文 <strong><code class="language-plaintext highlighter-rouge">LOGSEP</code></strong> 的切入点很直接：既然每个波长点都是纯乘法，那就先逐点取自然对数（去掉帽号表示对数域向量），$\mathbf{c} = \mathbf{e} + \mathbf{s}$ 就成了严格的逐点加法。此时在对数域重新用 SVD 求出光源基矩阵 $\mathbf{E} \in \mathbb{R}^{31 \times m}$ 和反射率基矩阵 $\mathbf{S} \in \mathbb{R}^{31 \times n}$，最小二乘目标立刻变成线性问题：</p>
+
+\[\min_{\boldsymbol{\epsilon},\,\boldsymbol{\sigma}} \left\|\mathbf{E}\boldsymbol{\epsilon} + \mathbf{S}\boldsymbol{\sigma} - \mathbf{c}\right\|_2^2\]
+
+<p>这里 $\mathbf{c} \in \mathbb{R}^{31 \times 1}$ 是输入的对数反射光光谱，平方范数是对 31 个波长点的拟合误差求和（区别于相机传感器积分），$\boldsymbol{\epsilon} \in \mathbb{R}^{m \times 1}$ 与 $\boldsymbol{\sigma} \in \mathbb{R}^{n \times 1}$ 是待求的对数基系数。分别对 $\boldsymbol{\epsilon}$ 和 $\boldsymbol{\sigma}$ 求偏导置零，就能合并成一组一步求解的线性方程组：</p>
+
+\[\underbrace{\begin{pmatrix}\mathbf{E}^T\mathbf{E} &amp; \mathbf{E}^T\mathbf{S} \\ \mathbf{S}^T\mathbf{E} &amp; \mathbf{S}^T\mathbf{S}\end{pmatrix}}_{\mathbf{A}} \underbrace{\begin{pmatrix}\boldsymbol{\epsilon} \\ \boldsymbol{\sigma}\end{pmatrix}}_{\boldsymbol{\alpha}} = \underbrace{\begin{pmatrix}\mathbf{E}^T\mathbf{c} \\ \mathbf{S}^T\mathbf{c}\end{pmatrix}}_{\mathbf{h}}\]
+
+<p>对着矩阵 $\mathbf{A}$ 里的交叉项 $\mathbf{E}^T\mathbf{S}$，可以把 <code class="language-plaintext highlighter-rouge">LOGSEP</code> 的三个特性一次看清：</p>
+
+<ul>
+  <li><strong>两套基协同拟合</strong>：正因为非对角块 $\mathbf{E}^T\mathbf{S}$ 的存在，该解法等价于把 $\mathbf{c}$ 同时往联合子空间 $[\mathbf{E}, \mathbf{S}]$ 上投影，让光源基和反射率基协作匹配输入曲线。只要 $m + n \le 31$ 且两组基不完全重合，矩阵 $\mathbf{A}$ 通常满秩；秩亏时改用截断 SVD 计算 Moore-Penrose 伪逆。</li>
+  <li><strong>尺度歧义与低值处理</strong>：乘性尺度自由度 $\hat{\kappa}$ 在对数域变成加性常数 $\kappa$，单点绝对亮度仍不可恢复。另外，对数域误差对应原始空间的相对误差（类似韦伯定律），遇到趋近于零或负值的波段点，作者先做标记并在对数域置零，还原指数后再置回零并截断负值。</li>
+  <li><strong>速度飞跃但单用偏弱</strong>：把 1000 轮迭代换成一次小矩阵求逆后，耗时骤降约 186 倍。不过光谱取对数后，光源曲线与反射率曲线的相关性反而比线性域更高（$\mathbf{E}^T\mathbf{S}$ 重叠加剧），导致纯 <code class="language-plaintext highlighter-rouge">LOGSEP</code> 的分离误差略逊于 <code class="language-plaintext highlighter-rouge">SEP</code>（Macbeths 光源误差 16.88% vs 15.01%）。作者也试过非正交的 ICA 基，同样没有改善。</li>
+</ul>
+
+<h2 id="2-偏差校正与正则化回归">2. 偏差校正与正则化回归</h2>
+
+<p>纯 <code class="language-plaintext highlighter-rouge">LOGSEP</code> 卡住的根源很直观：$\mathbf{E}$ 和 $\mathbf{S}$ 是分别在光源库、反射率库上独立做 SVD 算出来的，彼此并没有为“分离对方”做过优化。当子空间存在重叠时，方程虽然能把总光谱 $\mathbf{c}$ 拟合得很准，却容易把一部分本该属于光源的能量“泄漏”进反射率系数 $\boldsymbol{\sigma}$ 里。单纯提高维度 $(m, n)$ 只会让重叠加剧——极端到 $m = n = 31$ 时，两个子空间彻底重合，分离完全失效。</p>
+
+<p>作者提出的 <strong><code class="language-plaintext highlighter-rouge">REGLOGSEP</code></strong> 用了一个非常实在的补救办法：在训练集里，已知全部 $N$ 组“光源 × 反射率”组合的真实对数基系数 $\tilde{\boldsymbol{\epsilon}} \in \mathbb{R}^{m \times N}$ 和 $\tilde{\boldsymbol{\sigma}} \in \mathbb{R}^{n \times N}$。那就先用 <code class="language-plaintext highlighter-rouge">LOGSEP</code> 批量算出这批样本的初始解 $\tilde{\boldsymbol{\alpha}} \in \mathbb{R}^{(m+n) \times N}$，再训练两张线性回归矩阵 $\mathbf{Q} \in \mathbb{R}^{m \times (m+n)}$ 和 $\mathbf{R} \in \mathbb{R}^{n \times (m+n)}$，做一次偏差校正。</p>
+
+<p>注意 $\mathbf{Q}$ 和 $\mathbf{R}$ 的输入都是<strong>完整的 $(m+n)$ 维拼接向量 $\tilde{\boldsymbol{\alpha}}$</strong>：校正光源系数时也要同时看到初始估计出来的反射率系数，这样才能把前面“泄漏”到另一侧的分量重新拉回来。为了防止低能量波段取对数放大噪声，作者加入 Tikhonov 正则化求解：</p>
+
+\[\mathbf{W} = \frac{1}{m + n} \operatorname{tr}\!\left(\tilde{\boldsymbol{\alpha}}\tilde{\boldsymbol{\alpha}}^T\right) \mathbf{I}_{m+n}\]
+
+\[\mathbf{Q} = \tilde{\boldsymbol{\epsilon}}\tilde{\boldsymbol{\alpha}}^T \left(\tilde{\boldsymbol{\alpha}}\tilde{\boldsymbol{\alpha}}^T + \lambda\mathbf{W}\right)^{-1}, \qquad \mathbf{R} = \tilde{\boldsymbol{\sigma}}\tilde{\boldsymbol{\alpha}}^T \left(\tilde{\boldsymbol{\alpha}}\tilde{\boldsymbol{\alpha}}^T + \lambda\mathbf{W}\right)^{-1}\]
+
+<p>其中 $\mathbf{I}_{m+n}$ 是单位阵，$\mathbf{W}$ 是由协方差矩阵迹的平均值缩放得到的单位阵，正则权重 $\lambda$ 典型取值在 $10^{-2}$–$10^{-6}$ 之间，实验固定为 $\lambda = 10^{-3}$。</p>
+
+<p>测试阶段收到一条未知反射光光谱时，计算依然只需要两步极轻量的矩阵运算：先求 $\boldsymbol{\alpha} = \mathbf{A}^{-1}\mathbf{h}$，再分别左乘 $\mathbf{Q}$、$\mathbf{R}$ 得到 $\boldsymbol{\epsilon}_{\text{new}} = \mathbf{Q}\boldsymbol{\alpha}$ 和 $\boldsymbol{\sigma}_{\text{new}} = \mathbf{R}\boldsymbol{\alpha}$，最后还原指数即可。由于两步都是线性变换，合起来看等价于<strong>面向分离任务重新联合塑造了光源与反射率基函数</strong>。</p>
+
+<blockquote>
+  <p>作者也尝试把同样的偏差校正套回原始非线性法 <code class="language-plaintext highlighter-rouge">SEP</code> 上，但实验并未带来精度提升。</p>
+</blockquote>
+
+<h2 id="3-均匀基消融实验">3. 均匀基消融实验</h2>
+
+<p>写到这里难免会冒出一个疑问：<strong>既然靠正则回归就能把泄漏拉回来，那前面的 SVD 基和 <code class="language-plaintext highlighter-rouge">LOGSEP</code> 耦合方程还有多大作用？</strong></p>
+
+<p>作者特意设计了一个极端对照：彻底扔掉 SVD 基，改用由全 1 常数向量 $\mathbf{u} = (1, 1, \dots, 1)$ 的投影阵 $\mathbf{u}\mathbf{u}^T$ 构造的 31 维正交向量组作为<strong>均匀基 $\mathbf{U}$</strong>，同时当作光源基和反射率基——此时两个子空间 <strong>100% 重合</strong>。在此基础上测试两种变体：</p>
+
+<ul>
+  <li><strong><code class="language-plaintext highlighter-rouge">REGUNILOGSEP</code></strong>：在均匀基 $\mathbf{U}$ 上先解耦合方程 $\mathbf{A}\boldsymbol{\alpha} = \mathbf{h}$，再接 Tikhonov 正则回归；</li>
+  <li><strong><code class="language-plaintext highlighter-rouge">REG</code></strong>：干脆跳过耦合方程，直接将对数反射光光谱投影到均匀基上得 $\tilde{\boldsymbol{\alpha}} = \mathbf{U}\tilde{\mathbf{C}}$，再直接用两路正则回归映射回光源与反射率的对数基系数。</li>
+</ul>
+
+<p>实验结果很有启发：在这套“完全无区别”的基上，<code class="language-plaintext highlighter-rouge">REG</code> 与 <code class="language-plaintext highlighter-rouge">REGUNILOGSEP</code> 的表现几乎一致，且反射率恢复误差已经接近最优。这说明<strong>带正则化的偏差校正回归本身承担了分离精度的大头</strong>；不过在更关心的光源估计上，从 SVD 对数基出发的 <code class="language-plaintext highlighter-rouge">REGLOGSEP</code> 仍明显领先。</p>
+
+<h2 id="4-实验与边界">4. 实验与边界</h2>
+
+<p>实验在 400–700 nm（$s = 31$）进行，训练光源统一为 Barnard (2002) 的 <strong>102 条实测标准光源</strong>。两组测试集分别评估色卡与自然物体：<strong>Macbeths</strong>（102 光源 × 170 物体训练；5 种 4800 K–10000 K Judd 日光 × 24 色卡测试）和 <strong>Objects</strong>（102 光源 × 1825 反射率训练；5 种 Judd 日光 × 170 物体共 850 条测试）。指标为指数还原回线性空间后的相对欧氏 RMS 百分比误差 $|\tilde{E} - \hat{E}| / |\hat{E}|$（负值置零，并将强度对齐真值以消除尺度歧义）。</p>
+
+<p>下表汇总相对耗时（$m = n = 10$，以 <code class="language-plaintext highlighter-rouge">REGLOGSEP</code> 的 0.027 s 为基准 <code class="language-plaintext highlighter-rouge">1.000×</code>）及两组测试集光源最优维度下的光源中位误差 ± 标准差：</p>
+
+<table>
+  <thead>
+    <tr>
+      <th style="text-align: left">方法</th>
+      <th style="text-align: center">相对耗时</th>
+      <th style="text-align: center">Macbeths 光源误差</th>
+      <th style="text-align: center">Objects 光源误差</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="text-align: left"><code class="language-plaintext highlighter-rouge">SEP</code></td>
+      <td style="text-align: center">185.9×</td>
+      <td style="text-align: center">15.01% ± 13.87%</td>
+      <td style="text-align: center"><strong>12.76%</strong> ± 10.90%</td>
+    </tr>
+    <tr>
+      <td style="text-align: left"><code class="language-plaintext highlighter-rouge">LOGSEP</code></td>
+      <td style="text-align: center">0.993×</td>
+      <td style="text-align: center">16.88% ± 7.42%</td>
+      <td style="text-align: center">16.67% ± 7.03%</td>
+    </tr>
+    <tr>
+      <td style="text-align: left"><strong><code class="language-plaintext highlighter-rouge">REGLOGSEP</code></strong></td>
+      <td style="text-align: center"><strong>1.000×</strong></td>
+      <td style="text-align: center"><strong>11.23%</strong> ± 7.90%</td>
+      <td style="text-align: center">13.62% ± 8.56%</td>
+    </tr>
+    <tr>
+      <td style="text-align: left"><code class="language-plaintext highlighter-rouge">REG</code>（31 维）</td>
+      <td style="text-align: center">1.467×</td>
+      <td style="text-align: center">14.28% ± 9.29%</td>
+      <td style="text-align: center">16.84% ± 9.28%</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>结论清晰：<code class="language-plaintext highlighter-rouge">REGLOGSEP</code> 相对 <code class="language-plaintext highlighter-rouge">SEP</code> <strong>提速约 186 倍</strong>，在 Macbeths 上精度最优，Objects 上与 <code class="language-plaintext highlighter-rouge">SEP</code> 接近但方差更低，且反射率恢复稳定得多（<code class="language-plaintext highlighter-rouge">SEP</code> 在两组最优维度下的反射率标准差分别飙至 25.96% 和 22.60%，原文标为波动过大不可用）；在 Tikhonov 正则化下，误差对 $(m, n)$ 维度选型也远不如 <code class="language-plaintext highlighter-rouge">SEP</code> 敏感。</p>
+
+<p>下图为 D65 日光照射 Macbeth #6（浅蓝绿）色块的分离曲线示例（蓝实线为真实光源，红点划线为真实反射率，绿虚线为恢复估计，横轴为波长 nm），直观展示了光源约 15%、反射率约 12.5% 误差下的拟合水平——仅靠 31 个输入点即可大致还原两条曲线走势。</p>
+
+<p><img src="/notes/assets/2026-12-27-analytic-spectral-separation/02-%E5%85%89%E6%BA%90%E4%B8%8E%E5%8F%8D%E5%B0%84%E7%8E%87%E5%88%86%E7%A6%BB%E7%A4%BA%E4%BE%8B.png" alt="D65 日光与 Macbeth #6 色块的光源与反射率分离曲线示例" loading="lazy" decoding="async" /></p>
+
+<p>需要留意原文的实验边界：定量测试光源<strong>仅覆盖 5 种平滑 Judd 日光</strong>，未单独报告荧光灯、窄带 LED 等尖峰光源的测试误差；输入局限于单点 31 维全光谱，未融合多像素空间信息且无法恢复绝对亮度（加性常数 $\kappa$）；作者也指出后续需补充非负性、误差上界和光滑性等约束。</p>
+
+<hr />
+
+<h1 id="三个人总结">三、个人总结</h1>
+
+<ol>
+  <li><strong><code class="language-plaintext highlighter-rouge">REG</code> 的消融结果已经埋下了数据驱动光谱回归的伏笔</strong>。哪怕彻底放弃物理 SVD 基、让两个子空间 100% 重合，单靠对数空间正则线性回归在 Macbeths 上的光源误差（14.28%）和反射率误差（12.44%）就已经胜过耗时长达百倍的非线性迭代法 <code class="language-plaintext highlighter-rouge">SEP</code>——这和十几年后单像素多光谱 AWB 直接做端到端回归的演进思路一脉相承。</li>
+  <li><strong>往真实相机迁移时，最大限制是“宽带积分”和“低能量噪声”</strong>。实际手机 RGB 或 20–30 nm 多光谱传感器带有跨波长积分，乘积的积分不能直接套对数拆成相加；再加上室内荧光灯、窄带 LED 在部分波段能量极低，取对数会放大暗噪声，因此在消费级相机上更适合作为理解光谱解耦的理论参照，而非直接照搬。</li>
+  <li><strong>“两阶段线性求解 + 偏差校正”的思想很值得借鉴</strong>。把复杂耦合先做成快而粗的初始估计，再用带正则的线性映射把跨分量泄漏拉回真值，计算极轻量、物理可解释性也比纯黑盒模型更强。</li>
+</ol>
+
+<hr />
+
+<h1 id="参考论文">参考论文</h1>
+
+<ul>
+  <li>Mark S. Drew, Graham D. Finlayson, <em>J. Opt. Soc. Am. A</em> (JOSA A), Vol. 24, No. 2, pp. 294–303, 2007. <a href="https://doi.org/10.1364/JOSAA.24.000294">Analytic Solution for Separating Spectra into Illumination and Surface Reflectance Components</a>（<a href="https://www.cs.sfu.ca/~mark/ftp/Josa07/josa07.pdf">作者公开 PDF</a>）</li>
+  <li>前作参考：Jian Ho, Brian V. Funt, Mark S. Drew, <em>IEEE TPAMI</em>, Vol. 12, No. 10, pp. 966–977, 1990. <em>Separating a Color Signal into Illumination and Surface Reflectance Components: Theory and Applications</em></li>
+</ul>
+
+  </article>
+</div>
+
+<button class="back-to-top" type="button" data-back-to-top aria-label="返回页面顶部" aria-hidden="true" tabindex="-1">
+  <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false">
+    <path d="M12 19V5m-6 6 6-6 6 6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+  </svg>
+  <span class="back-to-top-label">顶部</span>
+</button>
+
+<script src="https://giscus.app/client.js"
+        data-repo="aleaf-s/notes"
+        data-repo-id="R_kgDOWpy_2A"
+        data-category="Announcements"
+        data-category-id="DIC_kwDOWpy_2M4DO5VZ"
+        data-mapping="pathname"
+        data-strict="0"
+        data-reactions-enabled="1"
+        data-emit-metadata="0"
+        data-input-position="top"
+        data-theme="preferred_color_scheme"
+        data-lang="zh-CN"
+        crossorigin="anonymous"
+        async>
+</script>
+<script src="/notes/assets/js/post-toc.js" defer></script>
+<script src="/notes/assets/js/reading-tools.js" defer></script>
+
+<script>
+(function () {
+  var body = document.querySelector("[data-post-body]");
+  var readingTime = document.querySelector("[data-post-reading-time]");
+  if (!body || !readingTime) {
+    return;
+  }
+
+  var text = body.innerText || body.textContent || "";
+
+  // 移除空白字符，统计「有效字符」数
+  var compact = text.replace(/\s+/g, "");
+
+  // 统计中文字符数
+  var cjk = (compact.match(/[\u4e00-\u9fff\u3400-\u4dbf\uf900-\ufaff]/g) || []).length;
+
+  // 统计英文单词数（连续的字母）
+  var latinWords = (text.match(/[A-Za-z]{2,}/g) || []).length;
+
+  // 统计数字（连续的数字串算1个单位）
+  var digits = (text.match(/\d+/g) || []).length;
+
+  // 有效字数 = 中文字符 + 英文字数 + 数字串；其余符号（如标点）不计
+  var total = cjk + latinWords + digits;
+
+  var countEl = readingTime.querySelector("[data-post-reading-count]");
+  var textEl = readingTime.querySelector("[data-post-reading-text]");
+  if (countEl) {
+    countEl.textContent = "约 " + total + " 字, ";
+  }
+  if (textEl) {
+    // 按每分钟 300 字估算阅读时间
+    var minutes = Math.max(1, Math.round(total / 300));
+    textEl.textContent = minutes + " 分钟阅读，";
+  }
+})();
+</script>
+
+        
+          <button title="Toggle Theme" class="theme-toggle">
+  <svg viewBox="0 0 32 32" width="24" height="24" fill="currentcolor">
+    <circle cx="16" cy="16" r="14" fill="none" stroke="currentcolor" stroke-width="4"></circle>
+    <path d="
+             M 16 0
+             A 16 16 0 0 0 16 32
+             z">
+    </path>
+  </svg>
+</button>
+
+        
+        <div class="credits">&copy;&nbsp;2027&nbsp;aleaf
+            &nbsp;&middot;&nbsp;Theme&nbsp;<a href="https://github.com/abhinavs/moonwalk" target="_blank" rel="noreferrer">Moonwalk</a>
+        </div>
+      </div>
+    </main>
+    <script src="/notes/assets/js/tables.js" defer></script>
+    <script src="/notes/assets/js/ambient-starfield.js" defer></script>
+  </body>
+</html>

@@ -1,0 +1,1466 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="html" data-theme="light"><head>
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <title>
+    
+      ISP 基础理论
+    
+  </title>
+
+  <!-- Begin Jekyll SEO tag v2.7.3 -->
+<meta name="generator" content="Jekyll v4.2.2" />
+<meta property="og:title" content="ISP 基础理论" />
+<meta name="author" content="aleaf" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="一、色彩科学" />
+<meta property="og:description" content="一、色彩科学" />
+<link rel="canonical" href="https://aleaf-s.github.io/notes/isp%E5%9F%BA%E7%A1%80%E7%90%86%E8%AE%BA" />
+<meta property="og:url" content="https://aleaf-s.github.io/notes/isp%E5%9F%BA%E7%A1%80%E7%90%86%E8%AE%BA" />
+<meta property="og:site_name" content="光色手记" />
+<meta property="og:type" content="article" />
+<meta property="article:published_time" content="2026-12-12T00:00:00+08:00" />
+<meta name="twitter:card" content="summary" />
+<meta property="twitter:title" content="ISP 基础理论" />
+<script type="application/ld+json">
+{"url":"https://aleaf-s.github.io/notes/isp%E5%9F%BA%E7%A1%80%E7%90%86%E8%AE%BA","author":{"@type":"Person","name":"aleaf"},"@type":"BlogPosting","description":"一、色彩科学","headline":"ISP 基础理论","dateModified":"2026-12-12T00:00:00+08:00","datePublished":"2026-12-12T00:00:00+08:00","mainEntityOfPage":{"@type":"WebPage","@id":"https://aleaf-s.github.io/notes/isp%E5%9F%BA%E7%A1%80%E7%90%86%E8%AE%BA"},"@context":"https://schema.org"}</script>
+<!-- End Jekyll SEO tag -->
+
+  <link type="application/atom+xml" rel="alternate" href="https://aleaf-s.github.io/notes/feed.xml" title="光色手记" />
+
+  <!-- Favicon -->
+  <link rel="apple-touch-icon" sizes="180x180" href="/notes/assets/images/favicon/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/notes/assets/images/favicon/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/notes/assets/images/favicon/favicon-16x16.png">
+  <link rel="manifest" href="/notes/assets/images/favicon/site.webmanifest">
+  <link rel="mask-icon" href="/notes/assets/images/favicon/safari-pinned-tab.svg" color="#5bbad5">
+  <link rel="shortcut icon" href="/notes/assets/images/favicon/favicon.ico">
+  <meta name="msapplication-TileColor" content="#00aba9">
+  <meta name="msapplication-config" content="/notes/assets/images/favicon/browserconfig.xml">
+  <meta name="theme-color" content="#ffffff">
+  <!-- Favicon -->
+
+  <link rel="stylesheet" href="/notes/assets/css/main.css" />
+  
+    <script type="text/javascript">
+  window.addEventListener('load', themeChange);
+  const currentTheme = localStorage.getItem('theme') ? localStorage.getItem('theme') : null;
+  if (currentTheme)
+    document.documentElement.setAttribute('data-theme', currentTheme);
+
+  function themeChange() {
+    let button = document.querySelector('.theme-toggle');
+
+    button.addEventListener('click', function (e) {
+      let currentTheme = document.documentElement.getAttribute('data-theme');
+      if (currentTheme === 'dark') {
+        transition();
+        document.documentElement.setAttribute('data-theme', 'light');
+        localStorage.setItem('theme', 'light');
+      } else {
+        transition();
+        document.documentElement.setAttribute('data-theme', 'dark');
+        localStorage.setItem('theme', 'dark');
+      }
+    });
+
+    let transition = () => {
+      document.documentElement.classList.add('transition');
+      window.setTimeout(() => {
+        document.documentElement.classList.remove('transition');
+      }, 1000);
+    }
+  }
+</script>
+
+
+  <script type="text/x-mathjax-config">
+  MathJax.Hub.Config({
+    messageStyle: "none",
+    tex2jax: {
+      inlineMath: [['$', '$'], ['\\(', '\\)']],
+      displayMath: [['$$', '$$'], ['\\[', '\\]']],
+      processEscapes: true,
+      processEnvironments: true,
+      skipTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+    },
+    TeX: {
+      extensions: ["AMSmath.js", "AMSsymbols.js"]
+    }
+  });
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.9/MathJax.js?config=TeX-AMS-MML_HTMLorMML" type="text/javascript"></script>
+
+<link rel="stylesheet" href="/notes/assets/css/custom.css">
+</head>
+<body>
+    <div class="ambient-starfield" data-ambient-starfield aria-hidden="true">
+      <canvas class="ambient-starfield-canvas" data-ambient-starfield-canvas></canvas>
+    </div>
+    <main class="page-content page-post" aria-label="Content">
+      <div class="w">
+        <div class="reading-progress" aria-hidden="true">
+  <div class="reading-progress-bar" data-reading-progress></div>
+</div>
+
+
+<a href="/notes/blog.html">返回上一层</a>
+<h1 class="post-title" tabindex="-1">ISP 基础理论</h1>
+
+<p class="post-date text-bold">
+  
+  
+    <span class="text-upcase">2026-12-12</span>
+  
+
+
+  <span class="post-reading-time" data-post-reading-time data-post-body-reader>
+    <span data-post-reading-text>计算中…</span>
+    <span data-post-reading-count></span>
+  </span>
+
+</p>
+
+
+  <div class="">
+    
+    <span class="tag">ISP</span>
+    
+    <span class="tag">色彩科学</span>
+    
+    <span class="tag">AWB</span>
+    
+    <span class="tag">CCM</span>
+    
+    <span class="tag">视频编码</span>
+    
+  </div>
+
+
+
+
+<div class="post-reading-layout">
+  <aside class="post-toc" aria-label="本文目录">
+    <div class="post-toc-title">目录</div>
+    <nav class="post-toc-nav" data-post-toc></nav>
+  </aside>
+
+  <article class="post-body" data-post-body>
+    <h2 id="一色彩科学">一、色彩科学</h2>
+
+<h3 id="同色异谱">同色异谱</h3>
+
+<p>在指定照明体、观察者和观察条件下，两个光谱分布不同的颜色刺激如果产生相同的三刺激值，就构成同色异谱匹配，二者互为同色异谱色。</p>
+
+<p>参考资料：GTI Graphic Technology Inc.，<em>What Is Metamerism?</em></p>
+
+<p><strong>为什么不同的光谱能呈现相同的颜色？</strong></p>
+
+<p>光源的光谱功率分布、物体的反射率和观察者的颜色匹配函数都随波长变化。将光谱信息归纳为三个刺激值时，不同光谱可能得到同一组结果。</p>
+
+<p>用三刺激值表示如下：</p>
+
+\[X=\int{E(\lambda)\rho(\lambda)\bar{x}(\lambda)}d\lambda\]
+
+<p>Y、Z 同理。\(\rho(\lambda)\) 为物体反射率， \(E(\lambda)\)为光源 SPD，\(\bar{x}(\lambda)\)是观察者颜色匹配函数。</p>
+
+<h3 id="色温分布温度与相关色温">色温、分布温度与相关色温</h3>
+
+<p>色温用于描述光源的色度特征，本质上是把光源的颜色与黑体辐射的颜色联系起来。主要包括以下几个概念：</p>
+
+<ul>
+  <li>色温（Color Temperature）</li>
+  <li>相关色温（Correlated Color Temperature，CCT）</li>
+  <li>分布温度（Distribution Temperature）</li>
+</ul>
+
+<h4 id="色温">色温</h4>
+
+<p>当光源的色度与温度为 \(T_c\) 的黑体色度相同时，该黑体的温度就是光源的色温。</p>
+
+<p>色温估算公式见下图。</p>
+
+<p><img src="/notes/assets/2026-12-12-ISP%E5%9F%BA%E7%A1%80%E7%90%86%E8%AE%BA/2026-12-12-11-34-25.png" alt="色温估算公式" loading="lazy" decoding="async" /></p>
+
+<p>其中 \(A=(x-0.329)/(y-0.187)\)。</p>
+
+<h4 id="分布温度">分布温度</h4>
+
+<p>分布温度比较的是光谱功率分布（SPD）。当光源的相对光谱功率分布与某一温度下的黑体相同或足够接近时，该黑体的温度称为光源的分布温度。它对光谱相似度的要求更高。</p>
+
+<h4 id="相关色温">相关色温</h4>
+
+<p>实际应用很难找到满足以上条件的光源，因此我们常用的一般都是相关色温。</p>
+
+<p>当某光源的颜色与普朗克轨迹上某一温度黑体的颜色最接近时，该黑体温度称为该光源的相关色温。</p>
+
+<p>对于寻找相关色温一般采用等温线确定。如下图。</p>
+
+<p><img src="/notes/assets/2026-12-12-ISP%E5%9F%BA%E7%A1%80%E7%90%86%E8%AE%BA/%5B%E5%9B%BE%E7%89%87%5D.png" alt="CIE 1960 UCS 等温线" loading="lazy" decoding="async" /></p>
+
+<p>注意 CIE 是在 CIE 1960 UCS 中给出的等温线定义，在其他空间使用需要进行转换。</p>
+
+<h4 id="常用灯箱光源">常用灯箱光源</h4>
+
+<table>
+  <thead>
+    <tr>
+      <th>光源</th>
+      <th>色温（K）</th>
+      <th>说明</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>HZ</td>
+      <td>约 2300</td>
+      <td>—</td>
+    </tr>
+    <tr>
+      <td>A</td>
+      <td>约 2856</td>
+      <td>模拟钨丝灯</td>
+    </tr>
+    <tr>
+      <td>U30</td>
+      <td>约 3000</td>
+      <td>CIE F12</td>
+    </tr>
+    <tr>
+      <td>TL84</td>
+      <td>约 4000</td>
+      <td>CIE F11</td>
+    </tr>
+    <tr>
+      <td>CWF</td>
+      <td>约 4150</td>
+      <td>CIE F2</td>
+    </tr>
+    <tr>
+      <td>D65</td>
+      <td>6504</td>
+      <td>CIE 标准日光</td>
+    </tr>
+  </tbody>
+</table>
+
+<h3 id="色彩空间">色彩空间</h3>
+
+<h4 id="cie-xyz-与-xy-色度图">CIE XYZ 与 xy 色度图</h4>
+
+<p>CIEXYZ 是常用的设备无关色彩空间，主要作为不同色彩空间之间的中间连接空间，CIE xy 坐标空间将 CIEXYZ 的色度和亮度分开便于理解：</p>
+
+\[x=\frac{X}{X+Y+Z},\qquad
+y=\frac{Y}{X+Y+Z},\quad
+z = 1 - x - y\]
+
+<p>以 \((x,y)\) 为坐标绘制的图称为 xy 色度图，也常叫作马蹄图。</p>
+
+<h4 id="cielab">CIELAB</h4>
+
+<p>CIELAB 是 1976 年 CIE 提出的近似感知均匀的色彩空间，其中 L 表示色彩明度，a、b 分别表示红绿与蓝黄轴以代表颜色的色彩信息。</p>
+
+<p>基于该空间欧氏距离的色差公式为：</p>
+
+\[\Delta E_{ab} =
+\sqrt{(\Delta L)^2+(\Delta a)^2+(\Delta b)^2}\]
+
+<p>但该空间均匀性仍存在一定不足，所以实际使用中常用 \(\Delta E_{00}\)，该色差公式与人眼感知更接近。</p>
+
+<p>下图是 sRGB 色域在该色彩空间的分布。</p>
+
+<p><img src="/notes/assets/2026-12-12-ISP%E5%9F%BA%E7%A1%80%E7%90%86%E8%AE%BA/2026-12-12-11-34-51.png" alt="sRGB 在 CIELAB 中的分布" loading="lazy" decoding="async" /></p>
+
+<h4 id="常见编码色彩空间">常见编码色彩空间</h4>
+
+<p>在色度图上差异如下。</p>
+
+<p><img src="/notes/assets/2026-12-12-ISP%E5%9F%BA%E7%A1%80%E7%90%86%E8%AE%BA/2026-12-12-11-35-10.png" alt="不同色域的色度图对比" loading="lazy" decoding="async" /></p>
+
+<h3 id="色差公式">色差公式</h3>
+
+<p>色差公式用于量化两种颜色之间的视觉差异。以下三种公式都以 CIELAB 为基础。</p>
+
+<h4 id="cie76">CIE76</h4>
+
+<p>CIE76 的色差公式 \(\Delta E_{ab}\) 基于 CIELAB 空间的欧氏距离：</p>
+
+\[\Delta E_{ab} =
+\sqrt{(\Delta L)^2+(\Delta a)^2+(\Delta b)^2}\]
+
+<p><strong>特点</strong></p>
+
+<ul>
+  <li>计算简单，便于快速分析。</li>
+  <li>Lab 空间并非完全感知均匀，不同颜色区域的视觉一致性较差。</li>
+</ul>
+
+<h4 id="cie94">CIE94</h4>
+
+<p>CIE94 将色差分解为明度、彩度和色相三部分：</p>
+
+\[C=\sqrt{a^2+b^2}\]
+
+\[\Delta C = C_2-C_1\]
+
+\[\Delta H =
+\sqrt{
+(\Delta a)^2+(\Delta b)^2-
+(\Delta C)^2
+}\]
+
+<p>最终公式为：</p>
+
+\[\Delta E_{94} =
+\sqrt{
+\left(\frac{\Delta L}{k_LS_L}\right)^2+\left(\frac{\Delta C}{k_CS_C}\right)^2+
+\left(\frac{\Delta H}{k_HS_H}\right)^2
+}\]
+
+<p>图像应用中通常取：</p>
+
+\[k_L=k_C=k_H=1,\quad S_L=1,\quad
+S_C=1+0.045C_1,
+\quad S_H=1+0.015C_1\]
+
+<p>与 CIE76 相比，CIE94 更符合视觉感知。</p>
+
+<h4 id="ciede2000">CIEDE2000</h4>
+
+<p>CIEDE2000 在 CIE94 基础上进一步修正了 Lab 空间的非均匀性，主要包含：</p>
+
+<ol>
+  <li>明度差。</li>
+  <li>彩度差。</li>
+  <li>色相差。</li>
+  <li>不同色相区域的权重修正。</li>
+  <li>蓝色区域修正。</li>
+  <li>彩度与色相之间的交互项。</li>
+</ol>
+
+<p>其总体形式为：</p>
+
+\[\Delta E_{00} =
+\sqrt{
+\left(\frac{\Delta L'}{k_LS_L}\right)^2+
+\left(\frac{\Delta C'}{k_CS_C}\right)^2+
+\left(\frac{\Delta H'}{k_HS_H}\right)^2+
+R_T
+\left(\frac{\Delta C'}{k_CS_C}\right)
+\left(\frac{\Delta H'}{k_HS_H}\right)
+}\]
+
+<p>其中：</p>
+
+<ul>
+  <li>\(S_L,S_C,S_H\) ：明度、彩度和色相权重。</li>
+  <li>\(R_T\)：蓝紫色区域的旋转修正项。</li>
+  <li>常规测试通常设置  \(k_L=k_C=k_H=1\)。</li>
+</ul>
+
+<p><strong>特点</strong></p>
+
+<ul>
+  <li>与人眼主观感知的一致性通常优于 CIE76 和 CIE94。</li>
+  <li>计算复杂。</li>
+</ul>
+
+<h3 id="colorchecker-24-色卡">ColorChecker 24 色卡</h3>
+
+<p><img src="/notes/assets/2026-12-12-ISP%E5%9F%BA%E7%A1%80%E7%90%86%E8%AE%BA/2026-12-12-11-35-24.png" alt="ColorChecker 24 色卡" loading="lazy" decoding="async" /></p>
+
+<h4 id="第一行自然物象与基础色块">第一行：自然物象与基础色块</h4>
+
+<table>
+  <thead>
+    <tr>
+      <th>编号</th>
+      <th>色块</th>
+      <th>用途与特征</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>1</td>
+      <td>深肤色 (Dark skin)</td>
+      <td>模拟深色人种皮肤的反射率，用于人像肤色还原测试。</td>
+    </tr>
+    <tr>
+      <td>2</td>
+      <td>浅肤色 (Light skin)</td>
+      <td>模拟浅色人种皮肤，测试相机对高光或白皙肤色的细腻表现。</td>
+    </tr>
+    <tr>
+      <td>3</td>
+      <td>蓝天 (Blue sky)</td>
+      <td>模拟真实天空的蓝色，评估冷色调与饱和度。</td>
+    </tr>
+    <tr>
+      <td>4</td>
+      <td>树叶 (Foliage)</td>
+      <td>模拟绿色植物与叶片的反射，测试绿平衡与色彩偏移。</td>
+    </tr>
+    <tr>
+      <td>5</td>
+      <td>蓝花 (Blue flower)</td>
+      <td>代表带紫调的蓝色花卉，测试复杂蓝紫区间的还原。</td>
+    </tr>
+    <tr>
+      <td>6</td>
+      <td>蓝绿 (Bluish green)</td>
+      <td>介于蓝和绿之间的过渡色，检查色相轴的线性。</td>
+    </tr>
+  </tbody>
+</table>
+
+<h4 id="第二行高饱和与特色色块">第二行：高饱和与特色色块</h4>
+
+<table>
+  <thead>
+    <tr>
+      <th>编号</th>
+      <th>色块</th>
+      <th>用途与特征</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>7</td>
+      <td>橙色 (Orange)</td>
+      <td>高饱和度的暖色代表，测试橘黄色阶的分离度。</td>
+    </tr>
+    <tr>
+      <td>8</td>
+      <td>紫蓝 (Purplish blue)</td>
+      <td>偏紫的蓝色块，用于检查暗部或冷色交界处的色彩串扰。</td>
+    </tr>
+    <tr>
+      <td>9</td>
+      <td>中度红 (Moderate red)</td>
+      <td>标准红色参考，评估红通道是否容易过饱和溢出。</td>
+    </tr>
+    <tr>
+      <td>10</td>
+      <td>紫色 (Purple)</td>
+      <td>测试光谱中高阶紫色的纯度与还原力。</td>
+    </tr>
+    <tr>
+      <td>11</td>
+      <td>黄绿 (Yellow green)</td>
+      <td>黄绿色调的过渡代表，常用于识别绿色通道的降噪或偏色。</td>
+    </tr>
+    <tr>
+      <td>12</td>
+      <td>橙黄 (Orange yellow)</td>
+      <td>介于黄与橙之间的暖调，评估暖色过渡的细腻度。</td>
+    </tr>
+  </tbody>
+</table>
+
+<h4 id="第三行三原色与补色">第三行：三原色与补色</h4>
+
+<table>
+  <thead>
+    <tr>
+      <th>编号</th>
+      <th>色块</th>
+      <th>用途与特征</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>13</td>
+      <td>蓝色 (Blue)</td>
+      <td>加色/减色体系中的基础纯蓝。</td>
+    </tr>
+    <tr>
+      <td>14</td>
+      <td>绿色 (Green)</td>
+      <td>基础纯绿，检测绿通道响应。</td>
+    </tr>
+    <tr>
+      <td>15</td>
+      <td>红色 (Red)</td>
+      <td>基础纯红，检测红通道饱和度。</td>
+    </tr>
+    <tr>
+      <td>16</td>
+      <td>黄色 (Yellow)</td>
+      <td>基础纯黄，检测高明度暖色的溢出。</td>
+    </tr>
+    <tr>
+      <td>17</td>
+      <td>品红 (Magenta)</td>
+      <td>减色基础品红色。</td>
+    </tr>
+    <tr>
+      <td>18</td>
+      <td>青色 (Cyan)</td>
+      <td>减色基础青色。</td>
+    </tr>
+  </tbody>
+</table>
+
+<h4 id="第四行六级中性灰阶">第四行：六级中性灰阶</h4>
+
+<table>
+  <thead>
+    <tr>
+      <th>编号</th>
+      <th>色块</th>
+      <th>用途与特征</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>19</td>
+      <td>白色 (White)</td>
+      <td>高光点参考（光密度约0.05）。</td>
+    </tr>
+    <tr>
+      <td>20</td>
+      <td>中性灰 8 (Neutral 8)</td>
+      <td>浅灰参考（光密度约0.23）。</td>
+    </tr>
+    <tr>
+      <td>21</td>
+      <td>中性灰 6.5 (Neutral 6.5)</td>
+      <td>中浅灰参考（光密度约0.44）。</td>
+    </tr>
+    <tr>
+      <td>22</td>
+      <td>中性灰 5 (Neutral 5)</td>
+      <td>中间灰参考（光密度约0.70，常用于检测自动白平衡偏移）。</td>
+    </tr>
+    <tr>
+      <td>23</td>
+      <td>中性灰 3.5 (Neutral 3.5)</td>
+      <td>深灰参考（光密度约1.05）。</td>
+    </tr>
+    <tr>
+      <td>24</td>
+      <td>黑色 (Black)</td>
+      <td>阴影/黑点参考（光密度约1.50）。</td>
+    </tr>
+  </tbody>
+</table>
+
+<h2 id="二isp-成像原理">二、ISP 成像原理</h2>
+
+<h3 id="raw-数据与存储格式">RAW 数据与存储格式</h3>
+
+<p>RAW 记录传感器采集的原始图像数据。读取时需要先确认位深、打包方式和字节序。</p>
+
+<ul>
+  <li><strong>Plain RAW</strong> 常用于内存处理。例如，10 位或 12 位的像素可按 16 位存放，便于逐像素读取。</li>
+  <li><strong>MIPI RAW</strong> 采用紧凑打包以节省带宽。RAW10 每 4 个像素占 5 字节，RAW12 每 2 个像素占 3 字节。</li>
+</ul>
+
+<p>读取未打包的 RAW 数据时，还要确认大端或小端字节序。字节序选错会导致图像显示异常。</p>
+
+<h3 id="坏点校正dpc">坏点校正（DPC）</h3>
+
+<h4 id="成因">成因</h4>
+
+<p>在生产环节，由于工艺精度问题，造成某些像素点出现损坏，这个称为静态坏点；感光元器件在使用过程中，温度，湿度，光强发生变化时，随着使用时间的增加也会有一定几率出现亮度变化不均匀，表现的过亮，过暗，甚至损坏，这个一般称为动态坏点。</p>
+
+<h4 id="静态坏点校正">静态坏点校正</h4>
+
+<p>通常由 CMOS 厂商在生产后进行标定，把所有坏点的坐标位置记录下来，然后矫正的时候直接通过查表方式找到坏点进行矫正。这种方法无法适应因长期使用造成的后期瑕疵情况，并且查找表的存储还会占用一部分存储空间，所以一般都是采用动态坏点校正方式。</p>
+
+<h4 id="动态坏点校正">动态坏点校正</h4>
+
+<p>动态坏点校正一般分为两步：坏点检测 + 坏点校正。</p>
+
+<p>延伸阅读：<a href="https://zhuanlan.zhihu.com/p/588685892">动态坏点校正算法（知乎）</a>。</p>
+
+<h3 id="绿色通道不平衡green-imbalance">绿色通道不平衡（Green Imbalance）</h3>
+
+<p>Bayer pattern 下的\(g_r,g_b\)实际应用时输出可能并不一致，此时会导致迷宫纹。所以需要进一步调试修改。</p>
+
+<blockquote>
+  <p>待核对：原笔记的绿色通道差异指标为 \(I' = \lvert g_r/g_b - (g_r+g_b)/2\rvert\)。两项分别为比值和均值，使用前需确认归一化方式。</p>
+</blockquote>
+
+<p>可生成如下热点图。</p>
+
+<p><img src="/notes/assets/2026-12-12-ISP%E5%9F%BA%E7%A1%80%E7%90%86%E8%AE%BA/2026-12-12-11-35-37.png" alt="绿色通道差异热力图" loading="lazy" decoding="async" /></p>
+
+<p>该图可作为后续调试重要参考。</p>
+
+<h3 id="黑电平校正blc">黑电平校正（BLC）</h3>
+
+<h4 id="成因-1">成因</h4>
+
+<p>理想情况下，场景无光时 sensor 输出应该为 0，但现实传感器会受到暗电流、噪声、放大器和 ADC 偏置等影响，因此暗场中的像素值通常仍大于 0。这个无光条件下的输出值就是黑电平。</p>
+
+<p>即：黑电平 ≈ 暗电流 + 放大器偏置 + ADC 偏置 + 其他固定偏移。</p>
+
+<p>黑电平中有一个人为添加的固定偏置，叫做 pedestal。传感器噪声会围绕真实信号上下波动，这样就会导致实际输出可能会小于 0。所以一般会人为加入一个基准称为 pedestal，其目的是避免黑位附近发生截断，并保留暗部细节和真实噪声分布。</p>
+
+<h4 id="黑电平测量与校正">黑电平测量与校正</h4>
+
+<p>传感器通常会保留不接收光线的遮光像素，即 Optical Black 像素，用它们估计当前帧的黑电平。实验中也可以遮住镜头或在全黑环境下拍摄暗场图，统计暗场区域的平均像素值。对于 Bayer RAW，通常需要分别估计 R、Gr、Gb、B 四个通道。</p>
+
+<p>校正公式：</p>
+
+\[P_{\text{corrected}}=\max(P_{\text{raw}}-BL,0)\]
+
+<h4 id="黑电平校正偏差">黑电平校正偏差</h4>
+
+<p>黑电平扣除不足时，暗部会整体抬高，表现为黑色发灰、对比度下降。</p>
+
+<p>扣除过度时，则会导致暗部细节丢失。</p>
+
+<h4 id="对-awb-的影响">对 AWB 的影响</h4>
+
+<h3 id="镜头阴影校正lsc">镜头阴影校正（LSC）</h3>
+
+<p>Lens shading 包括 luma shading（亮度偏差，上图）和 color shading（色彩偏差，下图）。</p>
+
+<h4 id="亮度不均luma-shading">亮度不均（Luma Shading）</h4>
+
+<p>主要是由于镜头遮挡光照导致到达 sensor 中间的光子比周边高，如下图所示。</p>
+
+<p><img src="/notes/assets/2026-12-12-ISP%E5%9F%BA%E7%A1%80%E7%90%86%E8%AE%BA/2026-12-12-11-35-53.png" alt="亮度不均示例" loading="lazy" decoding="async" /></p>
+
+<h4 id="颜色不均color-shading">颜色不均（Color Shading）</h4>
+
+<p>该 shading 主要是由于镜头对不同波长的光具有不同的折射率导致的（可想象牛顿的三棱镜实验），如下图。</p>
+
+<p><img src="/notes/assets/2026-12-12-ISP%E5%9F%BA%E7%A1%80%E7%90%86%E8%AE%BA/2026-12-12-11-35-59.png" alt="颜色不均示例" loading="lazy" decoding="async" /></p>
+
+<h4 id="网格校正">网格校正</h4>
+
+<p>可以通过拍摄一张均匀板，将拍摄图像划分多个均匀网格，随后在每个网格计算中心与边缘的增益偏置。</p>
+
+<p>海思就是采用这种 Mesh 网格校正方法，将 raw 图划分为 32×32 个网格，在数据处理过程中，算法将分别对 RAW 域中的每个通道进行处理。</p>
+
+<p><img src="/notes/assets/2026-12-12-ISP%E5%9F%BA%E7%A1%80%E7%90%86%E8%AE%BA/2026-12-12-11-36-05.png" alt="镜头阴影校正网格" loading="lazy" decoding="async" /></p>
+
+<h3 id="自动白平衡awb">自动白平衡（AWB）</h3>
+
+<p>AWB 的本质是：消除光源色温对物体真实颜色的影响，使图像符合人眼的色彩恒常性。</p>
+
+<h4 id="白点法">白点法</h4>
+
+<p>假设：场景中高亮、低饱和度的区域最接近光源本色。通过寻找这些白点来估计光源。</p>
+
+<p>算法通过寻找图像中高亮、低饱和且可信的白色区域，估计当前光源。</p>
+
+<p><strong>计算流程</strong></p>
+
+<ol>
+  <li>提取高亮、低饱和候选区域白点。</li>
+  <li>将候选点映射到 R/G，B/G 的色度空间。只有靠近普朗克曲线的点可作为白点估计。</li>
+  <li>根据白点增益，计算出图像增益。</li>
+</ol>
+
+<p><strong>优缺点</strong></p>
+
+<ul>
+  <li>存在白墙、白纸等可靠参考物时，收敛快、精度高。</li>
+  <li>将彩色高光误判为白点。</li>
+  <li>单色场景中不存在真实白色物体。</li>
+</ul>
+
+<h4 id="灰度世界法">灰度世界法</h4>
+
+<p>假设：场景中的颜色足够丰富，进而使得整幅图像的平均颜色应接近中性灰。</p>
+
+<p><strong>计算流程</strong></p>
+
+<ol>
+  <li>计算全图有效区域的 RGB 均值 \(R_{ave},G_{ave},B_{ave}\)，以及目标灰度值 \(K = (R_{ave}+G_{ave}+B_{ave})/3\)</li>
+  <li>计算图像增益： \(Gain_{R} = K/R_{ave}\)，其他通道同理。</li>
+</ol>
+
+<p><strong>优缺点</strong></p>
+
+<ul>
+  <li>计算简单，硬件成本低。</li>
+  <li>大面积蓝天、草地、红墙会拉偏全局均值。</li>
+</ul>
+
+<h4 id="改进方法">改进方法</h4>
+
+<ul>
+  <li><strong>加权灰度世界</strong>：给不同区域分配权重。比如中间区域权重高，边缘权重低；或者亮度适中的像素权重高，避免过曝点干扰均值。</li>
+  <li><strong>多算法融合策略</strong>：同时运行白点法和灰度世界，并结合场景识别（通过 AI 或亮度/对比度特征判断是在室内还是室外），对两者的增益结果进行加权融合。</li>
+  <li><strong>色温限制曲线</strong>：在 R/G，B/G 色度坐标中设定一个区域。算出的增益点如果离普朗克曲线太远，说明估算不可靠，需要将其强行拉回到曲线边缘，防止图像出现极端怪异的颜色。</li>
+</ul>
+
+<h3 id="从传感器-rgb-到-cie-xyz">从传感器 RGB 到 CIE XYZ</h3>
+
+<p>AWB 调整了各通道的增益，得到的 RGB 仍属于传感器自身的色彩空间。传感器各通道的光谱响应与人眼视锥细胞的响应不同，因此还需要用颜色校正矩阵（CCM）将传感器 RGB 映射到目标空间。实际调试中常用 24 色卡拟合一个 3 × 3 矩阵。</p>
+
+<p>下面两图分别给出传感器的量子效率（QE）曲线和人眼的 LMS 响应曲线。</p>
+
+<p><img src="/notes/assets/2026-12-12-ISP%E5%9F%BA%E7%A1%80%E7%90%86%E8%AE%BA/2026-12-12-11-36-16.png" alt="传感器量子效率曲线" loading="lazy" decoding="async" /></p>
+
+<p><img src="/notes/assets/2026-12-12-ISP%E5%9F%BA%E7%A1%80%E7%90%86%E8%AE%BA/2026-12-12-11-36-22.png" alt="人眼 LMS 响应曲线" loading="lazy" decoding="async" /></p>
+
+<p>下面以 CIE XYZ 为目标空间，推导转换矩阵。</p>
+
+<h4 id="光谱响应模型">光谱响应模型</h4>
+
+<p>设物体反射率为 \(\rho(\lambda)\)，光源光谱为 \(E(\lambda)\)，传感器响应为：</p>
+
+\[\mathbf c= \int E(\lambda)\rho(\lambda) \begin{bmatrix}s_R(\lambda)\\s_G(\lambda)\\s_B(\lambda)\end{bmatrix}d\lambda\]
+
+<p>CIE XYZ 定义为：</p>
+
+\[\mathbf x= k\int E(\lambda)\rho(\lambda) \begin{bmatrix}\bar x(\lambda)\\\bar y(\lambda)\\\bar z(\lambda)\end{bmatrix}d\lambda\]
+
+<h4 id="用色卡拟合转换矩阵">用色卡拟合转换矩阵</h4>
+
+<p>用矩阵 \(\mathbf M\) 近似描述两种空间的关系。</p>
+
+\[\mathbf x\approx \mathbf M\mathbf c\]
+
+<p>将色卡的 \(N\) 个色块按列排列，每一列对应一个色块。</p>
+
+\[\mathbf C=[\mathbf c_1,\dots,\mathbf c_N],\quad \mathbf X=[\mathbf x_1,\dots,\mathbf x_N]\]
+
+<p>求解：</p>
+
+\[\min_{\mathbf M}\|\mathbf M\mathbf C-\mathbf X\|_F^2\]
+
+<p>令导数为零：</p>
+
+\[\mathbf M\mathbf C\mathbf C^T=\mathbf X\mathbf C^T\]
+
+<p>若 \(\mathbf C\mathbf C^T\) 可逆，则有：</p>
+
+\[\mathbf M=\mathbf X\mathbf C^T (\mathbf C\mathbf C^T)^{-1}\]
+
+<p>也就是伪逆解 \(\mathbf M=\mathbf X\mathbf C^+\)。</p>
+
+<h3 id="去马赛克demosaic">去马赛克（Demosaic）</h3>
+
+<p>传感器通过彩色滤光阵列交错采样不同的颜色分量。去马赛克的任务是利用邻域信息，为每个像素补全缺失的两个分量。</p>
+
+<p>以常见 Bayer RGGB 为例：</p>
+
+\[\begin{matrix}
+R &amp; G \\
+G &amp; B
+\end{matrix}\]
+
+<p>每个感光像素只采集一种颜色：R 像素只记录红色；G 像素只记录绿色；B 像素只记录蓝色。</p>
+
+<p>每个 RGGB 单元包含两个绿色采样点、一个红色采样点和一个蓝色采样点。绿色通道采样更密，有助于保留亮度细节。下图的对比敏感度函数（CSF）反映了人眼对亮度细节和颜色细节的敏感度差异。</p>
+
+<p><img src="/notes/assets/2026-12-12-ISP%E5%9F%BA%E7%A1%80%E7%90%86%E8%AE%BA/2026-12-12-11-36-36.png" alt="亮度与色度对比敏感度曲线" loading="lazy" decoding="async" /></p>
+
+<h4 id="最近邻与双线性插值">最近邻与双线性插值</h4>
+
+<p><strong>最近邻插值</strong>直接复制附近同色像素的值，容易出现锯齿、色块、分辨率下降和彩色伪影。</p>
+
+<p><strong>双线性插值</strong>取附近同色像素的均值。例如，在红色像素位置估计绿色分量时，有</p>
+
+\[G=\frac{G_{上}+G_{下}+G_{左}+G_{右}}{4}\]
+
+<p>优点是这种方法速度快，但不理解图像边缘，容易把不同物体的颜色混在一起。</p>
+
+<h4 id="局部色差恒定假设">局部色差恒定假设</h4>
+
+<p>该算法先恢复完整的 G 通道，再利用局部色差 R−G、B−G 较平滑的特点恢复 R、B。</p>
+
+<p>这是因为自然图像中，相邻像素的亮度变化通常比颜色变化快。</p>
+
+<p>具体过程：</p>
+
+<ol>
+  <li>在 R、B 位置插值出缺失的 G。</li>
+  <li>在已有 R、B 采样的位置分别计算色差 \(R-G\) 和 \(B-G\)。</li>
+  <li>对邻域内的色差进行插值，再加回该位置的 G 值，恢复 R 和 B。</li>
+</ol>
+
+\[\hat R=G+\widehat{(R-G)},\qquad \hat B=G+\widehat{(B-G)}\]
+
+<p>该算法优势是用 G 保留亮度和边缘，用色差补颜色，因此比直接插值 R、B 更不容易模糊和产生彩边。</p>
+
+<h4 id="自适应插值">自适应插值</h4>
+
+<p>该算法核心是不再固定平均周围像素，而是先判断局部边缘方向，再沿变化较平缓的方向插值。</p>
+
+<p>例如在 R 像素位置恢复缺失的 G，分别计算水平和垂直方向的变化量：</p>
+
+\[D_H=|G_L-G_R|\]
+
+\[D_V=|G_U-G_D|\]
+
+<ul>
+  <li>若 \(D_H &lt; D_V\)，优先沿水平方向插值，\(\hat G=(G_L+G_R)/2\)。</li>
+  <li>若 \(D_V &lt; D_H\)，优先沿垂直方向插值，\(\hat G=(G_U+G_D)/2\)。</li>
+  <li>若两者接近，可以四个方向共同加权。</li>
+</ul>
+
+<p>这样做是因为跨越边缘平均会把两个不同区域混合，导致模糊、锯齿和彩边；沿着边缘方向插值，通常能更好地保持轮廓。</p>
+
+<p>恢复 G 后，R、B 往往继续结合前面讲的色差方法：</p>
+
+\[\hat R=G+\widehat{(R-G)}\]
+
+\[\hat B=G+\widehat{(B-G)}\]
+
+<p>相比固定双线性插值，它能减少边缘模糊和拉链伪影；但在噪声、高频纹理和复杂斜边处，方向判断错误仍可能产生伪色或迷宫纹。</p>
+
+<h3 id="颜色校正矩阵ccm">颜色校正矩阵（CCM）</h3>
+
+<p>颜色校正矩阵（Color Correction Matrix，CCM）用于修正传感器 RGB 响应与目标颜色空间之间的偏差。</p>
+
+<p>一般 CCM 是一个\(3\times3\) 矩阵：</p>
+
+\[\begin{bmatrix}
+R_{out}\\
+G_{out}\\
+B_{out}
+\end{bmatrix} =
+\begin{bmatrix}
+m_{11} &amp; m_{12} &amp; m_{13}\\
+m_{21} &amp; m_{22} &amp; m_{23}\\
+m_{31} &amp; m_{32} &amp; m_{33}
+\end{bmatrix}
+\begin{bmatrix}
+R_{in}\\
+G_{in}\\
+B_{in}
+\end{bmatrix}\]
+
+<p>其中，对角线系数表示当前颜色通道自身的贡献，非对角线系数表示其他通道对该通道的补偿。</p>
+
+<p>当非对角线出现负数意味着从目标通道中扣除其他通道的部分响应，以补偿传感器通道之间的光谱交叠。</p>
+
+<h4 id="ccm-与-awb-的区别">CCM 与 AWB 的区别</h4>
+
+<p>AWB 它主要解决不同光源造成的整体色温偏移，使灰色或白色物体恢复中性。</p>
+
+<p>CCM 则允许三个颜色通道相互混合，主要解决传感器光谱响应与目标颜色空间不匹配的问题。</p>
+
+<h4 id="用标准色卡标定-ccm">用标准色卡标定 CCM</h4>
+
+<p>CCM 通常使用 ColorChecker 等标准色卡进行标定。首先，在指定光源下拍摄色卡，并获取经过黑电平校正、去马赛克和白平衡后的线性 RGB 数据。然后计算每个色块中心区域的平均 RGB 值，得到传感器测量值：</p>
+
+\[C_{sensor}=
+\begin{bmatrix}
+R_1&amp;G_1&amp;B_1\\
+R_2&amp;G_2&amp;B_2\\
+\vdots&amp;\vdots&amp;\vdots\\
+R_n&amp;G_n&amp;B_n
+\end{bmatrix}\]
+
+<p>将同一光源下的标准色卡反射率数据转换到目标颜色空间（如线性 sRGB），按相同顺序排列各色块。</p>
+
+\[C_{target}=
+\begin{bmatrix}
+R'_1&amp;G'_1&amp;B'_1\\
+R'_2&amp;G'_2&amp;B'_2\\
+\vdots&amp;\vdots&amp;\vdots\\
+R'_n&amp;G'_n&amp;B'_n
+\end{bmatrix}\]
+
+<p>这里每个色块占一行，而前文的矩阵作用于列向量。因此拟合时要在右侧乘以 \(M^T\)。</p>
+
+\[\hat M=\arg\min_M\left\|C_{\mathrm{sensor}}M^T-C_{\mathrm{target}}\right\|_F^2\]
+
+<h3 id="量子效率与光子噪声">量子效率与光子噪声</h3>
+
+<p>数字图像传感器的基本作用，是将在曝光时间内到达像素的光子转换为数字信号。光子首先会在像素中产生电荷，然后经过电压转换、放大和模数转换这些，最终形成输出信号。对于一个像素，曝光时间平均接收的光子数记为 \(\mu_p\)，产生的平均电荷单位数记为 \(\mu_e\)。</p>
+
+<p>总量子效率可以定义为：</p>
+
+\[\eta(\lambda)=\frac{\mu_e}{\mu_p}\]
+
+<p>该公式表示波长为 \(\lambda\) 的入射光子中，有多少光子被转化为电荷。</p>
+
+<p>像素单元在曝光期间接收的平均光子数为：</p>
+
+\[\mu_p=\frac{AE t_{\mathrm{exp}}}{h\nu}
+=\frac{AE t_{\mathrm{exp}}\lambda}{hc}\]
+
+<p>其中，\(A\) 是像素面积，\(E\) 是光源的辐照度，\(t_{\mathrm{exp}}\) 是曝光时间，\(h\nu=hc/\lambda\) 是单个光子的能量。</p>
+
+<p>所以测量相机量子效率时，可以打个已知波段的单色光，然后测量他的辐射度，记录曝光时间。和 sensor 的像元大小。理论上就可以测出该 sensor 对当前单色光的量子效率响应了，如下图。</p>
+
+<p><img src="/notes/assets/2026-12-12-ISP%E5%9F%BA%E7%A1%80%E7%90%86%E8%AE%BA/2026-12-12-11-36-47.png" alt="量子效率测量示例" loading="lazy" decoding="async" /></p>
+
+<p>数字信号和光子之间的关系可以写为下式：</p>
+
+\[\mu_y-\mu_{y,\mathrm{dark}}=R(\mu_p)\]
+
+<p>其中 \(R\) 表示传感器从入射光子到数字输出的响应，包含电压转换、放大和模数转换等环节。</p>
+
+<h4 id="光子散粒噪声与信噪比">光子散粒噪声与信噪比</h4>
+
+<p>另外光子本身具有随机性，其概率分布服从泊松分布，所以光子散粒噪声满足：</p>
+
+\[\sigma_{p,\mathrm{shot}}^2=\mu_p\]
+
+<p>光子数的标准差为 \(\sqrt{\mu_p}\)。例如，平均接收 10 000 个光子时，标准差为 100 个光子。</p>
+
+<p>忽略读取噪声和量化噪声等其他噪声源，理想信噪比为</p>
+
+\[SNR_{p,\mathrm{ideal}}
+=\frac{\mu_p}{\sqrt{\mu_p}}
+=\sqrt{\mu_p}\]
+
+<p>光子数增加时，理想信噪比按光子数的平方根增长。</p>
+
+<p><img src="/notes/assets/2026-12-12-ISP%E5%9F%BA%E7%A1%80%E7%90%86%E8%AE%BA/2026-12-12-11-36-56.png" alt="光子数与信噪比" loading="lazy" decoding="async" /></p>
+
+<h2 id="三图像与视频基础">三、图像与视频基础</h2>
+
+<h3 id="相机成像管线camera-pipeline">相机成像管线（Camera Pipeline）</h3>
+
+<p><img src="/notes/assets/2026-12-12-ISP%E5%9F%BA%E7%A1%80%E7%90%86%E8%AE%BA/2026-12-12-11-37-01.png" alt="相机成像管线" loading="lazy" decoding="async" /></p>
+
+<ul>
+  <li>VI：视频输入、接收 Sensor 数据。</li>
+  <li>VPSS：对 YUV/RGB 图像做缩放、裁剪、分流等。</li>
+  <li>VENC：将原始视频压缩成 H.264/H.265/MJPEG。</li>
+</ul>
+
+<p>所以说整个 ISP 成像管线大概可以总结为：</p>
+
+<div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code>Sensor
+  ↓ RAW
+VI
+  ↓
+ISP
+  │ AE / AWB / CCM / NR...
+  ↓
+YUV
+  ↓
+VPSS
+  │ Resize / Crop / Channel
+  │
+  ├── NV12 → Display / AI
+  │
+  └── NV12
+       ↓
+      VENC
+       ↓
+ H.264 / H.265 / MJPEG
+       ↓
+   网络 / 存储
+</code></pre></div></div>
+
+<h3 id="视频处理子系统vpss">视频处理子系统（VPSS）</h3>
+
+<p>VPSS（Video Processing Sub-System） 是 ISP 后端的视频处理子系统。</p>
+
+<p>它通常处理 ISP 输出的 YUV/RGB 图像，主要功能包括：</p>
+
+<ul>
+  <li>缩放（Resize / Scale）。</li>
+  <li>裁剪（Crop）。</li>
+  <li>镜像、翻转与旋转（Mirror / Flip / Rotate）。</li>
+  <li>Pixel Format 转换。</li>
+  <li>多路输出。</li>
+  <li>部分平台还支持 CSC、NR、LDC 等。</li>
+</ul>
+
+<table>
+  <thead>
+    <tr>
+      <th>输出通道</th>
+      <th>分辨率</th>
+      <th>用途</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>CH0</td>
+      <td>3840 × 2160</td>
+      <td>VENC 编码</td>
+    </tr>
+    <tr>
+      <td>CH1</td>
+      <td>1920 × 1080</td>
+      <td>显示</td>
+    </tr>
+    <tr>
+      <td>CH2</td>
+      <td>640 × 640</td>
+      <td>AI 处理</td>
+    </tr>
+  </tbody>
+</table>
+
+<h3 id="视频输入vi">视频输入（VI）</h3>
+
+<p>VI 负责接收传感器数据并管理输入通路。</p>
+
+<ul>
+  <li>Sensor/MIPI 数据接收。</li>
+  <li>视频帧进入 SoC。</li>
+  <li>数据通路和 Buffer 管理等。</li>
+</ul>
+
+<h3 id="yuy2-格式">YUY2 格式</h3>
+
+<p>YUY2 采用打包的 YUV 4:2:2 格式。两个水平相邻的像素各有一个 Y 样本，共用一组 U、V 样本。按每个样本 8 位计算，两个像素共占 4 字节，平均每像素 2 字节，比 4:4:4 节省约三分之一。</p>
+
+<p>延伸阅读：<a href="https://zhuanlan.zhihu.com/p/248116694">YUV 像素格式（知乎）</a>。</p>
+
+<p><img src="/notes/assets/2026-12-12-ISP%E5%9F%BA%E7%A1%80%E7%90%86%E8%AE%BA/2026-12-12-11-37-21.png" alt="YUY2 采样布局" loading="lazy" decoding="async" /></p>
+
+<h4 id="以-1080p30-帧秒为例">以 1080p、30 帧/秒为例</h4>
+
+\[1920 \times 1080 \times 2 \times 30 = 124\,416\,000\ \mathrm{B/s} \approx 995\ \mathrm{Mbit/s}\]
+
+<p>仅图像数据就接近 1 Gbit/s。本地播放时要考虑 USB 接口的实际可用带宽。</p>
+
+<p><img src="/notes/assets/2026-12-12-ISP%E5%9F%BA%E7%A1%80%E7%90%86%E8%AE%BA/2026-12-12-11-37-29.png" alt="USB 传输带宽" loading="lazy" decoding="async" /></p>
+
+<p>网络直播通常需要先做视频压缩。下表按每个样本 8 位计算，未计入行对齐和协议开销。</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>采样方式</th>
+      <th>色度采样</th>
+      <th>平均字节数/像素</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>4:4:4</td>
+      <td>每个像素一组 U、V</td>
+      <td>3</td>
+    </tr>
+    <tr>
+      <td>4:2:2（YUY2）</td>
+      <td>水平相邻两个像素共用一组 U、V</td>
+      <td>2</td>
+    </tr>
+    <tr>
+      <td>4:2:0（NV12）</td>
+      <td>每个 2 × 2 区域共用一组 U、V</td>
+      <td>1.5</td>
+    </tr>
+  </tbody>
+</table>
+
+<h3 id="nv12-与-nv21-格式">NV12 与 NV21 格式</h3>
+
+<p>NV12 采用半平面（Semi-Planar）YUV 4:2:0 格式。每个 2 × 2 区域含 4 个 Y、1 个 U 和 1 个 V，共 6 字节，数据量为同位深 4:4:4 的一半。</p>
+
+<h4 id="nv12-内存布局">NV12 内存布局</h4>
+
+<ul>
+  <li><strong>平面格式（Planar）</strong> 将 Y、U、V 分成三个独立平面存放。</li>
+  <li><strong>打包格式（Packed）</strong> 将亮度与色度样本按固定顺序交错存放。</li>
+  <li><strong>半平面格式（Semi-Planar）</strong> 将 Y 单独存放，U 和 V 在另一个平面交错存放。NV12 的布局如下图所示。</li>
+</ul>
+
+<p><img src="/notes/assets/2026-12-12-ISP%E5%9F%BA%E7%A1%80%E7%90%86%E8%AE%BA/2026-12-12-11-38-15.png" alt="NV12 分量布局" loading="lazy" decoding="async" /></p>
+
+<p>拓展一下，对于连续存储的内存布局是这样的：</p>
+
+<p><img src="/notes/assets/2026-12-12-ISP%E5%9F%BA%E7%A1%80%E7%90%86%E8%AE%BA/2026-12-12-11-38-20.png" alt="NV12 连续内存布局" loading="lazy" decoding="async" /></p>
+
+<p>NV12 的色度顺序是 <code class="language-plaintext highlighter-rouge">UVUV…</code>，NV21 则是 <code class="language-plaintext highlighter-rouge">VUVU…</code>。两者混用会导致明显偏色。</p>
+
+<h3 id="mjpeg">MJPEG</h3>
+
+<p>MJPEG（Motion JPEG）将每一帧独立压缩为 JPEG 图像。与未压缩的 YUY2、NV12 相比，它能降低传输带宽，方便本地播放和逐帧测试。由于没有利用帧间冗余，相同画质下的码率通常高于 H.264。</p>
+
+<h3 id="h264-视频编码">H.264 视频编码</h3>
+
+<p>H.264 / AVC 是视频压缩编码标准。核心思想是预测当前图像，只保存预测结果与真实图像之间的差异，然后进一步压缩。</p>
+
+<h4 id="宏块划分">宏块划分</h4>
+
+<p>H.264 经典结构中以 16×16 为处理单位，并可以进一步拆成更小的预测块。</p>
+
+<div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code>Frame
+┌────┬────┬────┐
+│ MB │ MB │ MB │
+├────┼────┼────┤
+│ MB │ MB │ MB │
+└────┴────┴────┘
+</code></pre></div></div>
+
+<p>编码器对不同区域分别寻找最合适的预测方式。</p>
+
+<h4 id="帧内预测">帧内预测</h4>
+
+<p>帧内预测只利用当前帧已经编码的周围像素。</p>
+
+<h4 id="帧间预测">帧间预测</h4>
+
+<p>连续帧往往有大量相似内容。编码器通过运动估计（Motion Estimation）在参考帧中寻找匹配区域，再通过运动补偿（Motion Compensation）生成预测块。</p>
+
+<h4 id="残差变换量化与熵编码">残差、变换、量化与熵编码</h4>
+
+<p>当前块与预测块之差称为残差。对残差进行整数变换，可以将信息集中到少数变换系数中，其思路与 DCT 类似。</p>
+
+<h2 id="四调试工具与操作">四、调试工具与操作</h2>
+
+<h3 id="常用命令与编辑操作">常用命令与编辑操作</h3>
+
+<h4 id="linux-常用命令">Linux 常用命令</h4>
+
+<table>
+  <thead>
+    <tr>
+      <th>命令</th>
+      <th>作用</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">grep -niE -e black -e blc -e offset 文件名</code></td>
+      <td>搜索相关参数并显示行号。</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">cp 源文件 目标位置</code></td>
+      <td>复制文件。</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">sync</code></td>
+      <td>强制把缓存数据写入文件系统。</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">rm -f 文件名</code></td>
+      <td>强制删除文件</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">reboot</code></td>
+      <td>重启设备，使新参数重新加载。</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">ls</code> / <code class="language-plaintext highlighter-rouge">ls -l</code></td>
+      <td>列出目录内容，<code class="language-plaintext highlighter-rouge">-l</code> 显示权限、所有者、大小和修改时间等。</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">cat</code></td>
+      <td>查看、创建或合并文件。</td>
+    </tr>
+  </tbody>
+</table>
+
+<h4 id="vim-快捷键">Vim 快捷键</h4>
+
+<table>
+  <thead>
+    <tr>
+      <th>按键或命令</th>
+      <th>作用</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">Ctrl+F</code></td>
+      <td>向下翻页</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">Ctrl+B</code></td>
+      <td>向上翻页</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">i</code></td>
+      <td>进入插入模式</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">A</code></td>
+      <td>在行末追加</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">Esc</code></td>
+      <td>返回普通模式</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">/string</code></td>
+      <td>向下搜索字符串，按 <code class="language-plaintext highlighter-rouge">n</code> 查找下一处，按 <code class="language-plaintext highlighter-rouge">N</code> 反向查找</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">:w</code></td>
+      <td>保存</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">:w!</code></td>
+      <td>尝试强制保存</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">:q</code></td>
+      <td>退出</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">:q!</code></td>
+      <td>放弃修改并退出</td>
+    </tr>
+  </tbody>
+</table>
+
+<p><img src="/notes/assets/2026-12-12-ISP%E5%9F%BA%E7%A1%80%E7%90%86%E8%AE%BA/2026-12-12-11-38-35.png" alt="编辑器操作示例" loading="lazy" decoding="async" /></p>
+
+<h4 id="windows-命令提示符">Windows 命令提示符</h4>
+
+<ul>
+  <li><code class="language-plaintext highlighter-rouge">cd /d C:\Users\remo</code> 切换盘符并进入指定目录。</li>
+  <li><code class="language-plaintext highlighter-rouge">cd \</code> 回到当前盘的根目录。</li>
+  <li><code class="language-plaintext highlighter-rouge">cd ..</code> 返回上一级目录。</li>
+</ul>
+
+<p><img src="/notes/assets/2026-12-12-ISP%E5%9F%BA%E7%A1%80%E7%90%86%E8%AE%BA/2026-12-12-11-38-44.png" alt="命令行操作示例" loading="lazy" decoding="async" /></p>
+
+<h3 id="通过-nfs-读写设备参数">通过 NFS 读写设备参数</h3>
+
+<h4 id="1-在电脑上配置-nfs">1. 在电脑上配置 NFS</h4>
+
+<p>在电脑上创建共享目录：</p>
+
+<div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code>D:\Me\nfsd\nfs
+</code></pre></div></div>
+
+<p>修改 NFS 软件目录中的 <code class="language-plaintext highlighter-rouge">exports</code> 文件。</p>
+
+<div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code>D:\Me\nfsd\nfs -name:nfs -public
+</code></pre></div></div>
+
+<p>其中：</p>
+
+<ul>
+  <li><code class="language-plaintext highlighter-rouge">D:\Me\nfsd\nfs</code>：电脑上的实际目录。</li>
+  <li><code class="language-plaintext highlighter-rouge">-name:nfs</code>：设备端使用的共享名称 /nfs。</li>
+  <li><code class="language-plaintext highlighter-rouge">-public</code>：允许客户端访问。</li>
+</ul>
+
+<p>保存配置后重新启动 NFS 服务。</p>
+
+<p>共享目录也可在 NFS 打开后在界面修改。</p>
+
+<h4 id="2-在设备上挂载共享目录">2. 在设备上挂载共享目录</h4>
+
+<p>通过 SecureCRT 登录设备，在 root Shell 中将电脑上的共享目录挂载到 <code class="language-plaintext highlighter-rouge">/mnt</code>。</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>mount <span class="nt">-t</span> nfs <span class="nt">-o</span> nolock 192.168.88.20:/nfs /mnt
+</code></pre></div></div>
+
+<h4 id="3-确认设备参数文件">3. 确认设备参数文件</h4>
+
+<p>查看 Sensor 0 的全部 .ini 参数：</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>find /config/iqfile/sensor0/iq_param/ <span class="nt">-maxdepth</span> 1 <span class="nt">-name</span> <span class="s2">"*.ini"</span>
+</code></pre></div></div>
+
+<h4 id="4-将参数文件复制到电脑">4. 将参数文件复制到电脑</h4>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nb">cp</span> /config/iqfile/sensor0/iq_param/config_iq_4kp30.ini /mnt/config_iq_4kp30.ini
+<span class="nb">sync</span>
+</code></pre></div></div>
+
+<p>检查：</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nb">ls</span> <span class="nt">-lh</span> /mnt/config_iq_4kp30<span class="k">*</span>.ini
+</code></pre></div></div>
+
+<h3 id="clut-数据的-ini-格式转换">CLUT 数据的 INI 格式转换</h3>
+
+<p>将海思导出的多行 CLUT 数据合并为一行时，在编辑器中启用正则表达式，查找 <code class="language-plaintext highlighter-rouge">[\s\r\n]+</code>，替换内容留空。该表达式会删除所有空白字符，使用前确认数值之间另有分隔符。</p>
+
+<h3 id="imatest">Imatest</h3>
+
+<h4 id="白平衡误差">白平衡误差</h4>
+
+<p><img src="/notes/assets/2026-12-12-ISP%E5%9F%BA%E7%A1%80%E7%90%86%E8%AE%BA/2026-12-12-11-39-01.png" alt="Imatest 灰阶白平衡误差" loading="lazy" decoding="async" /></p>
+
+<p>最外层是相机实际拍摄到的灰阶颜色；中间色块是经过亮度校正后的理想中性灰，主要用来测试色偏；最内层是未经亮度校正的标准灰阶值。</p>
+
+<ol>
+  <li>\(\Delta C_{2000}\) 用于评估灰阶偏色。图中亮部误差较大，暗部误差较小。</li>
+  <li>HSV 中饱和度 S： 表示灰阶偏离中性灰的程度。S 越接近 0，偏色越轻。图中数值整体较低，说明偏色不算严重。</li>
+  <li>相关色温误差 CCT： 表示灰阶偏色相当于多少开尔文的色温变化。负值说明低于目标色温暖偏。</li>
+  <li>Mireds：是色温的倒数表达。相比直接使用 K 值，Mired 在不同色温区间内更接近人眼对冷暖变化的感知尺度。图中为正值，与负的 Kelvin 误差一致，都说明存在暖偏。</li>
+</ol>
+
+<h4 id="视频处理">视频处理</h4>
+
+<p>导入文件时，直接选择视频格式。</p>
+
+<p>本次测试中有两点需要注意。</p>
+
+<ol>
+  <li>当前环境无法直接分析 MKV 文件。</li>
+  <li>灰阶卡与 36 色块视频需要在 Multitest 中选择相应图卡后分析，无法直接使用灰阶卡模块。</li>
+</ol>
+
+<h4 id="色彩空间-1">色彩空间</h4>
+
+<p><img src="/notes/assets/2026-12-12-ISP%E5%9F%BA%E7%A1%80%E7%90%86%E8%AE%BA/2026-12-12-11-39-18.png" alt="Imatest 色彩空间设置" loading="lazy" decoding="async" /></p>
+
+<h4 id="色差图">色差图</h4>
+
+<p><img src="/notes/assets/2026-12-12-ISP%E5%9F%BA%E7%A1%80%E7%90%86%E8%AE%BA/2026-12-12-11-39-27.png" alt="Imatest 色差图" loading="lazy" decoding="async" /></p>
+
+<ol>
+  <li>其中椭圆是放大四倍后的效果。</li>
+  <li>灰线表示 sRGB 在 HSL 明度为 50% 时的截面。</li>
+  <li>其中落点是在 ab 平面的投影，这个问题在这个模块：Color/Tone Interactive 被解决了，可以看三维色差图。</li>
+  <li>原笔记记录的恰可察觉差异（JND）为 1，另记有 Gaurav Sharma 使用的 2.3。具体色差公式与测试条件待核对。</li>
+  <li>平均饱和度等于相机色块平均彩度除以标准色块彩度均值：</li>
+</ol>
+
+<p><img src="/notes/assets/2026-12-12-ISP%E5%9F%BA%E7%A1%80%E7%90%86%E8%AE%BA/2026-12-12-11-39-33.png" alt="平均饱和度计算" loading="lazy" decoding="async" /></p>
+
+<p>校正色差是消除相机与标准色块之间的饱和度差异后得到的色差。</p>
+
+<p><img src="/notes/assets/2026-12-12-ISP%E5%9F%BA%E7%A1%80%E7%90%86%E8%AE%BA/2026-12-12-11-39-37.png" alt="校正色差示例" loading="lazy" decoding="async" /></p>
+
+<h4 id="colortone-显示选项">Color/Tone 显示选项</h4>
+
+<p><img src="/notes/assets/2026-12-12-ISP%E5%9F%BA%E7%A1%80%E7%90%86%E8%AE%BA/2026-12-12-11-39-42.png" alt="Color Tone 预览设置" loading="lazy" decoding="async" /></p>
+
+<table>
+  <thead>
+    <tr>
+      <th>显示选项</th>
+      <th>右上角预览内容</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">Input image-whole</code></td>
+      <td>整张原始照片，包括色卡和周围背景。</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">Input image-crop</code></td>
+      <td>裁剪后的原始照片，只看包含全部色块的区域。照片里的阴影、反光和纹理仍然可见。</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">Ideal/Input split &gt; sRGB</code></td>
+      <td>参考色与实拍色的对比图。每个色块沿对角线分成两半，一半是 Ref 给出的参考颜色，另一半是从照片测得的颜色。两者都映射到 sRGB 后显示。这是文档推荐的默认选项。</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">Ideal/Input split patches</code></td>
+      <td>同样将参考色和实拍色各显示半格，直接使用原色彩空间的数值绘制。对于广色域图像，屏幕上看到的颜色可能不准确。</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">Input &gt; sRGB monitor</code></td>
+      <td>只看实拍色。用照片里测得的颜色填满每个色块，并映射到 sRGB 显示。</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">Input patches</code></td>
+      <td>只看实拍色。直接用测得的色块数值绘制，跳过 sRGB 映射。</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">Ideal &gt; sRGB monitor</code></td>
+      <td>只看参考色。用 Ref 中的参考颜色填满每个色块，并映射到 sRGB 显示。</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">Ideal patches</code></td>
+      <td>只看参考色。直接用参考色块数值绘制，跳过 sRGB 映射。</td>
+    </tr>
+  </tbody>
+</table>
+
+<p><img src="/notes/assets/2026-12-12-ISP%E5%9F%BA%E7%A1%80%E7%90%86%E8%AE%BA/2026-12-12-11-40-12.png" alt="色块预览效果" loading="lazy" decoding="async" /></p>
+
+<h3 id="securecrt-连接排查">SecureCRT 连接排查</h3>
+
+<p>连接原笔记中标为“88”的设备失败时，按以下顺序检查。</p>
+
+<ol>
+  <li>设备上电之后，USB 线连接电脑。</li>
+  <li>PC 端会枚举出 RNDIS 网卡。</li>
+  <li>设置 PC 端 RNDIS 网络地址。</li>
+</ol>
+
+<h3 id="ini-文件中的静态-clut-配置">INI 文件中的静态 CLUT 配置</h3>
+
+<p>原配置中，<code class="language-plaintext highlighter-rouge">[static_clut]</code> 段的 <code class="language-plaintext highlighter-rouge">enable=1</code>。排查时需要区分 <code class="language-plaintext highlighter-rouge">bStaticClut</code> 与 <code class="language-plaintext highlighter-rouge">Static</code> 段中的 <code class="language-plaintext highlighter-rouge">enable</code>。</p>
+
+  </article>
+</div>
+
+<button class="back-to-top" type="button" data-back-to-top aria-label="返回页面顶部" aria-hidden="true" tabindex="-1">
+  <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false">
+    <path d="M12 19V5m-6 6 6-6 6 6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+  </svg>
+  <span class="back-to-top-label">顶部</span>
+</button>
+
+<script src="https://giscus.app/client.js"
+        data-repo="aleaf-s/notes"
+        data-repo-id="R_kgDOWpy_2A"
+        data-category="Announcements"
+        data-category-id="DIC_kwDOWpy_2M4DO5VZ"
+        data-mapping="pathname"
+        data-strict="0"
+        data-reactions-enabled="1"
+        data-emit-metadata="0"
+        data-input-position="top"
+        data-theme="preferred_color_scheme"
+        data-lang="zh-CN"
+        crossorigin="anonymous"
+        async>
+</script>
+<script src="/notes/assets/js/post-toc.js" defer></script>
+<script src="/notes/assets/js/reading-tools.js" defer></script>
+
+<script>
+(function () {
+  var body = document.querySelector("[data-post-body]");
+  var readingTime = document.querySelector("[data-post-reading-time]");
+  if (!body || !readingTime) {
+    return;
+  }
+
+  var text = body.innerText || body.textContent || "";
+
+  // 移除空白字符，统计「有效字符」数
+  var compact = text.replace(/\s+/g, "");
+
+  // 统计中文字符数
+  var cjk = (compact.match(/[\u4e00-\u9fff\u3400-\u4dbf\uf900-\ufaff]/g) || []).length;
+
+  // 统计英文单词数（连续的字母）
+  var latinWords = (text.match(/[A-Za-z]{2,}/g) || []).length;
+
+  // 统计数字（连续的数字串算1个单位）
+  var digits = (text.match(/\d+/g) || []).length;
+
+  // 有效字数 = 中文字符 + 英文字数 + 数字串；其余符号（如标点）不计
+  var total = cjk + latinWords + digits;
+
+  var countEl = readingTime.querySelector("[data-post-reading-count]");
+  var textEl = readingTime.querySelector("[data-post-reading-text]");
+  if (countEl) {
+    countEl.textContent = "约 " + total + " 字, ";
+  }
+  if (textEl) {
+    // 按每分钟 300 字估算阅读时间
+    var minutes = Math.max(1, Math.round(total / 300));
+    textEl.textContent = minutes + " 分钟阅读，";
+  }
+})();
+</script>
+
+        
+          <button title="Toggle Theme" class="theme-toggle">
+  <svg viewBox="0 0 32 32" width="24" height="24" fill="currentcolor">
+    <circle cx="16" cy="16" r="14" fill="none" stroke="currentcolor" stroke-width="4"></circle>
+    <path d="
+             M 16 0
+             A 16 16 0 0 0 16 32
+             z">
+    </path>
+  </svg>
+</button>
+
+        
+        <div class="credits">&copy;&nbsp;2027&nbsp;aleaf
+            &nbsp;&middot;&nbsp;Theme&nbsp;<a href="https://github.com/abhinavs/moonwalk" target="_blank" rel="noreferrer">Moonwalk</a>
+        </div>
+      </div>
+    </main>
+    <script src="/notes/assets/js/tables.js" defer></script>
+    <script src="/notes/assets/js/ambient-starfield.js" defer></script>
+  </body>
+</html>

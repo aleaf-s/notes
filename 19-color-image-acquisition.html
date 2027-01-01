@@ -1,0 +1,1026 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="html" data-theme="light"><head>
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <title>
+    
+      19.Color image acquisition
+    
+  </title>
+
+  <!-- Begin Jekyll SEO tag v2.7.3 -->
+<meta name="generator" content="Jekyll v4.2.2" />
+<meta property="og:title" content="19.Color image acquisition" />
+<meta name="author" content="aleaf" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="彩色图像获取，要解决的是同一个问题：把进入成像系统的光，转换为能够保存、计算和重现颜色的信号。 胶片通过感光和显影形成染料影像，数码相机把光子转换为电荷和数字码值，扫描仪再将胶片或照片上的图像读成数字信号。" />
+<meta property="og:description" content="彩色图像获取，要解决的是同一个问题：把进入成像系统的光，转换为能够保存、计算和重现颜色的信号。 胶片通过感光和显影形成染料影像，数码相机把光子转换为电荷和数字码值，扫描仪再将胶片或照片上的图像读成数字信号。" />
+<link rel="canonical" href="https://aleaf-s.github.io/notes/19-color-image-acquisition" />
+<meta property="og:url" content="https://aleaf-s.github.io/notes/19-color-image-acquisition" />
+<meta property="og:site_name" content="光色手记" />
+<meta property="og:type" content="article" />
+<meta property="article:published_time" content="2026-10-25T00:00:00+08:00" />
+<meta name="twitter:card" content="summary" />
+<meta property="twitter:title" content="19.Color image acquisition" />
+<script type="application/ld+json">
+{"url":"https://aleaf-s.github.io/notes/19-color-image-acquisition","author":{"@type":"Person","name":"aleaf"},"@type":"BlogPosting","description":"彩色图像获取，要解决的是同一个问题：把进入成像系统的光，转换为能够保存、计算和重现颜色的信号。 胶片通过感光和显影形成染料影像，数码相机把光子转换为电荷和数字码值，扫描仪再将胶片或照片上的图像读成数字信号。","headline":"19.Color image acquisition","dateModified":"2026-10-25T00:00:00+08:00","datePublished":"2026-10-25T00:00:00+08:00","mainEntityOfPage":{"@type":"WebPage","@id":"https://aleaf-s.github.io/notes/19-color-image-acquisition"},"@context":"https://schema.org"}</script>
+<!-- End Jekyll SEO tag -->
+
+  <link type="application/atom+xml" rel="alternate" href="https://aleaf-s.github.io/notes/feed.xml" title="光色手记" />
+
+  <!-- Favicon -->
+  <link rel="apple-touch-icon" sizes="180x180" href="/notes/assets/images/favicon/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/notes/assets/images/favicon/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/notes/assets/images/favicon/favicon-16x16.png">
+  <link rel="manifest" href="/notes/assets/images/favicon/site.webmanifest">
+  <link rel="mask-icon" href="/notes/assets/images/favicon/safari-pinned-tab.svg" color="#5bbad5">
+  <link rel="shortcut icon" href="/notes/assets/images/favicon/favicon.ico">
+  <meta name="msapplication-TileColor" content="#00aba9">
+  <meta name="msapplication-config" content="/notes/assets/images/favicon/browserconfig.xml">
+  <meta name="theme-color" content="#ffffff">
+  <!-- Favicon -->
+
+  <link rel="stylesheet" href="/notes/assets/css/main.css" />
+  
+    <script type="text/javascript">
+  window.addEventListener('load', themeChange);
+  const currentTheme = localStorage.getItem('theme') ? localStorage.getItem('theme') : null;
+  if (currentTheme)
+    document.documentElement.setAttribute('data-theme', currentTheme);
+
+  function themeChange() {
+    let button = document.querySelector('.theme-toggle');
+
+    button.addEventListener('click', function (e) {
+      let currentTheme = document.documentElement.getAttribute('data-theme');
+      if (currentTheme === 'dark') {
+        transition();
+        document.documentElement.setAttribute('data-theme', 'light');
+        localStorage.setItem('theme', 'light');
+      } else {
+        transition();
+        document.documentElement.setAttribute('data-theme', 'dark');
+        localStorage.setItem('theme', 'dark');
+      }
+    });
+
+    let transition = () => {
+      document.documentElement.classList.add('transition');
+      window.setTimeout(() => {
+        document.documentElement.classList.remove('transition');
+      }, 1000);
+    }
+  }
+</script>
+
+
+  <script type="text/x-mathjax-config">
+  MathJax.Hub.Config({
+    messageStyle: "none",
+    tex2jax: {
+      inlineMath: [['$', '$'], ['\\(', '\\)']],
+      displayMath: [['$$', '$$'], ['\\[', '\\]']],
+      processEscapes: true,
+      processEnvironments: true,
+      skipTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+    },
+    TeX: {
+      extensions: ["AMSmath.js", "AMSsymbols.js"]
+    }
+  });
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.9/MathJax.js?config=TeX-AMS-MML_HTMLorMML" type="text/javascript"></script>
+
+<link rel="stylesheet" href="/notes/assets/css/custom.css">
+</head>
+<body>
+    <div class="ambient-starfield" data-ambient-starfield aria-hidden="true">
+      <canvas class="ambient-starfield-canvas" data-ambient-starfield-canvas></canvas>
+    </div>
+    <main class="page-content page-post" aria-label="Content">
+      <div class="w">
+        <div class="reading-progress" aria-hidden="true">
+  <div class="reading-progress-bar" data-reading-progress></div>
+</div>
+
+
+<a href="/notes/blog.html">返回上一层</a>
+<h1 class="post-title" tabindex="-1">19.Color image acquisition</h1>
+
+<p class="post-date text-bold">
+  
+  
+    <span class="text-upcase">2026-10-25</span>
+  
+
+
+  <span class="post-reading-time" data-post-reading-time data-post-body-reader>
+    <span data-post-reading-text>计算中…</span>
+    <span data-post-reading-count></span>
+  </span>
+
+</p>
+
+
+  <div class="">
+    
+  </div>
+
+
+
+
+<div class="post-reading-layout">
+  <aside class="post-toc" aria-label="本文目录">
+    <div class="post-toc-title">目录</div>
+    <nav class="post-toc-nav" data-post-toc></nav>
+  </aside>
+
+  <article class="post-body" data-post-body>
+    <p>彩色图像获取，要解决的是同一个问题：<strong>把进入成像系统的光，转换为能够保存、计算和重现颜色的信号。</strong> 胶片通过感光和显影形成染料影像，数码相机把光子转换为电荷和数字码值，扫描仪再将胶片或照片上的图像读成数字信号。</p>
+
+<p>今天的数字成像应以 CMOS 为主要讨论对象。消费相机、手机和大量工业相机已广泛采用 CMOS，背照式、堆叠式和全局快门也都有成熟应用。</p>
+
+<h1 id="191-系统设计与评价的一般考虑">19.1 系统设计与评价的一般考虑</h1>
+
+<p>图像获取系统包括镜头、滤光片、传感器、读出电路和处理算法。评价其中任一部分，都应考虑它对后续步骤的影响。例如，提高模拟增益能让暗信号占据更多数字码值，却不一定增加实际捕获的信息；增强锐化能让边缘看起来清楚，却不能据此认定镜头分辨率提高了。</p>
+
+<p>因此，系统设计既要关注光谱与颜色，也要关注采样、噪声、饱和和信号处理。下面先建立贯穿全章的信号模型。</p>
+
+<h2 id="1911-光谱响应与颜色信息">19.1.1 光谱响应与颜色信息</h2>
+
+<p>设像素位置上的光谱辐照度为 $E_\lambda(\lambda)$，曝光时间为 $t$，像素面积为 $A$，第 $i$ 类像素的有效量子效率为 $\eta_i(\lambda)$。这里的有效量子效率包含滤色片和像素收光损失的影响。平均光生电子数可写为：</p>
+
+\[\mu_{e,i}=tA\int E_\lambda(\lambda)\,
+\frac{\lambda}{hc}\,\eta_i(\lambda)\,\mathrm d\lambda.
+\tag{19.1}\]
+
+<p>$hc/\lambda$ 是单个光子的能量，因此 $\lambda/(hc)$ 把辐射能转换为光子数，$\eta_i$ 再把入射光子数转换为被收集的电子数。计算时，波长与光谱密度的单位必须一致。</p>
+
+<p>这说明，相机 RGB 是对入射光谱进行三次不同加权积分的结果。它并不是直接测得了物体的“红、绿、蓝反射率”。光源、物体反射率、镜头透射、红外截止滤光片和 CFA，都会影响结果。</p>
+
+<h3 id="luther-条件为什么重要">Luther 条件为什么重要</h3>
+
+<p>把三个设备通道的线性光谱响应写成向量 $\mathbf s(\lambda)$，CIE 配色函数写成 $\bar{\mathbf c}(\lambda)$。若存在一个与光谱无关的矩阵 $M$，使得：</p>
+
+\[\bar{\mathbf c}(\lambda)=M\mathbf s(\lambda)
+\quad\text{对所有有关波长成立},
+\tag{19.2}\]
+
+<p>那么对同一个入射光谱积分后，就能用同一个矩阵，把设备 RGB 精确转换为 XYZ。这就是 Luther 条件的核心。</p>
+
+<p>实际滤色材料很难完全满足这一条件。于是，一个在色卡上表现很好的矩阵，遇到窄带 LED、特殊颜料或另一类光源，仍可能产生明显误差。问题未必出在矩阵求解，而可能是三个通道没有保留下足够的光谱信息。</p>
+
+<p>更进一步，如果两种不同光谱产生了相同的相机 RGB，却具有不同的 XYZ，那么无论使用矩阵、三维 LUT 还是神经网络，仅凭这一个 RGB 都无法同时还原两者。复杂模型可以利用训练分布提高平均效果，但不能保证恢复已经丢失的信息。</p>
+
+<h3 id="颜色精度与噪声需要一起考虑">颜色精度与噪声需要一起考虑</h3>
+
+<p>光谱响应越接近人眼，并不自动意味着系统图像越好。如果两个通道高度相似，后续颜色变换可能需要用较大的系数相减，从而放大噪声。在线性变换 $\mathbf y=M\mathbf x$ 下，噪声协方差满足：</p>
+
+\[\Sigma_y=M\Sigma_xM^T.
+\tag{19.3}\]
+
+<p>因此，滤色片设计需要同时权衡色度误差、通光量、噪声放大、材料稳定性与成本。颜色样本也应覆盖实际应用；只在一张色卡、一个光源上调得很好，不能证明系统在所有场景中都准确。</p>
+
+<h2 id="1912-线性响应校准与量化">19.1.2 线性响应、校准与量化</h2>
+
+<p>在未饱和、近似线性的工作区间内，平均数字输出可写成：</p>
+
+\[\mu_y=B+K(\mu_e+\mu_d).
+\tag{19.4}\]
+
+<p>其中，$B$ 是偏置或黑电平，$K$ 是系统增益，单位为 $\mathrm{DN}/e^-$，$\mu_e$、$\mu_d$ 分别为平均光生电子数和暗电子数。实际单次读数还叠加各种随机起伏。</p>
+
+<p>校准的目标，是弄清这些量随像素位置、曝光时间、温度和读出模式怎样变化。常见处理包括扣除黑电平、补偿暗信号、校正像素增益差异，以及在必要时反演已知的非线性响应。</p>
+
+<p><strong>计算所需的“线性”，通常指信号与接收到的光量成正比。</strong> 在这样的信号域中，加法、曝光归一化和物理噪声模型有明确含义。经过伽马、局部阶调、锐化或降噪后的图像，往往不再满足这些条件。</p>
+
+<p>现代成像系统常先在线性或可校正为线性的信号域中读出和量化，再在数字域进行视觉编码。某些器件会使用非线性读出或压扩编码，这时应依据真实传递函数处理。不能因为文件叫 RAW，就假定它没有黑电平、没有预处理，或所有码值都与曝光量严格成正比。</p>
+
+<p>ADC 的位数只决定可用码值数。对于步长为 $\Delta$ 的理想均匀量化器，在量化误差近似均匀分布的条件下：</p>
+
+\[\sigma_q^2=\frac{\Delta^2}{12}.
+\tag{19.5}\]
+
+<p>量化太粗会损失弱信号细节；位数足够高之后，继续增加位数也不能消除传感器本身的噪声。选择位深和增益的原则，是让量化误差不成为主要限制，同时保留所需高光余量。</p>
+
+<p>这里还应区分几种常被混称为“颜色串扰”的现象：</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>现象</th>
+      <th>实际含义</th>
+      <th>主要处理方向</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>滤色通道的光谱重叠</td>
+      <td>多个通道都对同一波段有响应</td>
+      <td>光谱设计与颜色变换</td>
+    </tr>
+    <tr>
+      <td>邻近像素的光学、电学串扰</td>
+      <td>光或载流子进入相邻采样位置</td>
+      <td>器件隔离、光学设计与空间校准</td>
+    </tr>
+    <tr>
+      <td>胶片层间化学相互作用</td>
+      <td>一层的显影影响另一层</td>
+      <td>胶片专用的非线性建模</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>通道响应重叠本身不意味着绿色读数是由红色数字信号“漏过来”的。分清机理，才能判断一个逐点矩阵是否足以解决问题。</p>
+
+<h2 id="1913-动态范围信噪比与饱和">19.1.3 动态范围、信噪比与饱和</h2>
+
+<p>动态范围描述的是：在规定条件和可用性判据下，系统能够容纳多大的明暗跨度。其上限受像素满阱、读出节点、电路电压范围或 ADC 饱和限制，下限受噪声和所要求的信噪比限制。</p>
+
+<p>在短曝光、读出噪声主导暗部的简化情况下，常用如下工程近似：</p>
+
+\[\mathrm{DR}\approx\frac{N_{\mathrm{sat}}}{\sigma_0},\qquad
+\mathrm{DR}_{\mathrm{dB}}=20\log_{10}\mathrm{DR},\qquad
+\mathrm{DR}_{\mathrm{stops}}=\log_2\mathrm{DR}.
+\tag{19.6}\]
+
+<p>其中，$N_{\mathrm{sat}}$ 为有效饱和电子数，$\sigma_0$ 为折算到电子数的暗部噪声标准差。若两者分别为 $20000e^-$ 和 $2e^-$，则按此近似得到 $10000:1$、$80\,\mathrm{dB}$，或约 13.3 档。</p>
+
+<p>这不是所有标准和厂商都采用的精确定义。改变最低可接受信噪比、温度、曝光时间、增益或 HDR 模式，都会改变结果。比较指标时，必须同时比较测量条件。</p>
+
+<p>动态范围也不同于亮部信噪比。光子散粒噪声主导时，信噪比大致只按电子数平方根增长；同样是 $20000e^-$ 的信号，其信噪比约为 141，即约 $43\,\mathrm{dB}$，并不是上面动态范围的 $80\,\mathrm{dB}$。</p>
+
+<p>对于彩色图像，还要检查<strong>每个颜色通道是否饱和</strong>。一个通道已经剪切时，即使亮度直方图看起来没有到顶，颜色比例也可能已经失真。事后压低高光，不能恢复被剪掉的通道信息。</p>
+
+<hr />
+
+<h1 id="192-摄影胶片">19.2 摄影胶片</h1>
+
+<p>理解胶片的目的，是弄清它记录的是什么，以及为什么扫描胶片不能简单地照搬数字传感器模型。关键在于感光、显影、染料吸收和密度这几个环节。</p>
+
+<h2 id="1921-从潜影到可见影像">19.2.1 从潜影到可见影像</h2>
+
+<p>胶片乳剂中分布着卤化银颗粒。吸收光子后，部分颗粒形成由少量银原子组成的潜影中心。显影液优先还原这些已曝光颗粒，使原本不可见的潜影放大成可见银影像；定影则去除未显影的卤化银。</p>
+
+<p>黑白负片的曝光量越大，显影后通常越不透光。彩色胶片还在各感色层中形成染料，最后主要由染料的吸收分布构成彩色影像。不同胶片与冲洗工艺会改变这一关系，因此“同一种胶片”也不能脱离显影条件谈响应。</p>
+
+<h2 id="1922-三个感色层与减色重现">19.2.2 三个感色层与减色重现</h2>
+
+<p>彩色胶片使用对不同波段敏感的乳剂层，分别记录光谱信息。最终的青、品红、黄染料，分别主要控制红、绿、蓝光的通过量。</p>
+
+<p>三种染料的作用是减色的：青色染料主要吸收红光，品红主要吸收绿光，黄色主要吸收蓝光。若要透射出红色，就需要抑制绿光和蓝光，同时让较多红光通过。</p>
+
+<p>感色层的“红、绿、蓝”和成像染料的“青、品红、黄”，描述的是两个不同环节。前者是曝光时对光的响应，后者是观看或扫描时对光的吸收。</p>
+
+<p>相纸的原理类似，只是光穿过染料后由纸基反射，再次穿过染料进入眼睛；因此，观看光源的光谱也会影响照片的颜色。</p>
+
+<h2 id="1923-密度与特性曲线">19.2.3 密度与特性曲线</h2>
+
+<p>胶片透射率 $T$ 与光学密度 $D$ 的关系为：</p>
+
+\[D=-\log_{10}T.
+\tag{19.7}\]
+
+<p>例如，$D=1$、2、3 分别对应 $10\%$、$1\%$、$0.1\%$ 的透射率。密度增加 1，并不是少透过一个固定光量，而是透射率降低为原来的十分之一。</p>
+
+<p>曝光量为 $H=Et$。把显影后的密度对 $\log_{10}H$ 作图，得到胶片特性曲线：</p>
+
+\[D=f(\log_{10}H).
+\tag{19.8}\]
+
+<p>负片曲线通常有趾部、中间近似直线段和肩部。中间段的斜率表征反差，趾部和肩部则意味着暗部、高光的响应逐渐偏离线性。反转片的正负关系不同，不能套用负片的密度方向。</p>
+
+<p>胶片的宽容度、颗粒感和扫描结果，都取决于胶片与冲洗过程，不能仅凭“35 mm 胶片”给出一个固定的等效像素数。</p>
+
+<h2 id="1924-为什么彩色负片有橙色蒙罩">19.2.4 为什么彩色负片有橙色蒙罩</h2>
+
+<p>真实染料不仅吸收目标波段，还会产生副吸收。青色染料若同时吸收了一些蓝光，那么改变青色染料量时，红光和蓝光都会变化，三个颜色就不能独立控制。</p>
+
+<p>彩色负片通过有色成色剂补偿这类副吸收，使部分原本随影像变化的色偏，变成较接近全片恒定的底色。这是橙色蒙罩的重要来源。</p>
+
+<p>因此，负片的橙色底色应结合该胶片的各通道特性处理。仅做一个通用的 RGB 反相，通常不足以得到正确的阶调与颜色。</p>
+
+<hr />
+
+<h1 id="193-摄影胶片图像的数字化">19.3 摄影胶片图像的数字化</h1>
+
+<h2 id="1931-胶片为什么不能简单地级联-mtf">19.3.1 胶片为什么不能简单地级联 MTF</h2>
+
+<p>在线性、位移不变系统中，空间模糊可以表示为卷积，各环节的传递函数可以相乘。但胶片在曝光、显影和染料形成之间存在非线性，因此不能把镜头 MTF、胶片 MTF 和扫描仪 MTF 一乘，就认为能够预测任意图像。</p>
+
+<p>原书的 Kelly 三阶段模型，可以用来理解问题：先发生曝光量域中的光学扩散，再经过曝光量到密度的非线性变换，最后发生化学邻接作用。写成概念性近似为：</p>
+
+\[D_{\mathrm{out}}\approx h_{\mathrm{chem}}\ast
+f\!\left(h_{\mathrm{opt}}\ast H\right).\]
+
+<p>这里 $\ast$ 表示卷积；化学阶段写成一个滤波环节只是近似，它本身也可能依赖密度和局部影像。<strong>一般不能把非线性函数 $f$ 与卷积交换次序。</strong></p>
+
+<p>在固定密度、低调制度附近，可以局部线性化，并使用有效曝光量 MTF 比较清晰度。但这个测量结果不必适用于另一密度或高反差边缘。胶片显影还可能增强边缘反差，这会使“看起来更锐”与“记录了更多细节”不再是同一件事。</p>
+
+<p>评价胶片数字化的结果，需要记录测量条件，并同时检查扫描后的边缘、颗粒、阶调和颜色，避免把某一个 MTF 数值当作完整的质量指标。</p>
+
+<h2 id="1932-扫描孔径改变了什么">19.3.2 扫描孔径改变了什么</h2>
+
+<p>扫描仪一个像素接收到的是一定面积内透射光的加权平均。这个平均发生在光量或透射率上，而密度是之后取对数得到的。因此：</p>
+
+\[-\log_{10}\!\left(\sum_jw_jT_j\right)
+\ne\sum_jw_j[-\log_{10}T_j],\qquad \sum_jw_j=1.
+\tag{19.9}\]
+
+<p>例如，两小块区域透射率分别为 0.1 和 0.9。等面积混合后，透射率为 0.5，密度约为 0.301；如果先分别算密度再平均，结果却约为 0.523。</p>
+
+<p>这正是宏观密度与微观扫描值不能直接混用的原因之一。扫描孔径、光学模糊和采样间距改变后，颗粒、边缘及细小纹理的数字表现也会改变。</p>
+
+<h2 id="1933-邻接效应层间作用与后续处理">19.3.3 邻接效应、层间作用与后续处理</h2>
+
+<p>显影液及其反应产物会在空间中扩散，改变相邻区域的显影程度；彩色胶片的不同乳剂层之间，也会相互影响。前者形成邻接效应，后者带来层间颜色耦合。</p>
+
+<p>这意味着，对胶片扫描图像进行颜色校准时，逐点 LUT 可以近似处理局部颜色映射，却不能自动消除所有空间相关效应。盲目进行反卷积，也可能把颗粒和扫描噪声一同放大。</p>
+
+<p>实际处理宜先保证曝光、对焦和扫描信号可靠，再考虑有限度的颗粒抑制与锐化。不要期待一个复杂的反演模型，补回曝光时或扫描时已经丢失的信息。</p>
+
+<hr />
+
+<h1 id="194-胶片校准">19.4 胶片校准</h1>
+
+<p>胶片扫描涉及两个不同的响应：扫描仪怎样把透射光变成数字值，以及胶片怎样把拍摄曝光变成染料影像。校准时应先分清目标：是准确描述胶片本身的颜色，还是尽量还原当初的场景。</p>
+
+<h2 id="1941-先建立扫描值与透射信号的关系">19.4.1 先建立扫描值与透射信号的关系</h2>
+
+<p>设透射采样值为 $I$，遮光测得的偏置为 $B$，在同一设置下测得的参考透射信号为 $I_0$。在线性响应和正确参考条件下：</p>
+
+\[T_{\mathrm{scanner}}=\frac{I-B}{I_0-B},\qquad
+D_{\mathrm{scanner}}=-\log_{10}T_{\mathrm{scanner}}.
+\tag{19.10}\]
+
+<p>这只是扫描仪自身光谱响应下的有效透射率与密度，未必等于标准密度计的 Status A 或 Status M 密度。两者的照明、接收光谱和测量几何不同，就可能产生差异。</p>
+
+<p>密度很高的区域透光很少。此时，即使只是很小的黑电平误差或杂散光，也会在取对数后造成明显密度误差。因此，扫描高密度原稿时，弱信号的可靠性比标称输出位数更重要。</p>
+
+<h2 id="1942-反转片与负片的处理目标不同">19.4.2 反转片与负片的处理目标不同</h2>
+
+<p>对于反转片，原稿本身就是可直接观看的正像。可以用相应类型的透射色标，建立扫描仪输出与标准颜色表征之间的映射。</p>
+
+<p>对于负片，除了扫描仪响应，还要处理片基与灰雾、橙色蒙罩、各通道特性曲线和层间作用。概念上，流程是：</p>
+
+<ol>
+  <li>获得未剪切、可线性化的扫描信号，校正黑电平和空间不均匀；</li>
+  <li>根据参考和胶片类型，建立透射率或密度表征；</li>
+  <li>在合适的密度域中补偿颜色层之间的耦合；</li>
+  <li>反演各通道特性曲线，估计曝光表征；</li>
+  <li>再决定白平衡、阶调和最终输出外观。</li>
+</ol>
+
+<p>逐通道扣除片基加灰雾，可以去掉一部分基础密度，却不能单独解决所有颜色问题。若胶片类型、冲洗条件和拍摄照明都未知，“恢复原场景”本身就可能没有唯一解。此时可以得到合理的视觉重现，但不宜把它等同于准确的场景测量。</p>
+
+<h2 id="1943-哪些操作会破坏后续校准">19.4.3 哪些操作会破坏后续校准</h2>
+
+<p>预扫描自动对比度、自动白平衡、局部增强和锐化，可能改变待校准的输入输出关系。如果目标是后续自行建模，应固定这些设置，保存足够位深的扫描信号，并记录曝光、光源和处理条件。</p>
+
+<p>多次扫描平均可以降低不相关的随机噪声，却不能自动消除片基差异、失焦、固定图样或场景相关杂散光。若多次扫描之间有位移，还应先配准，否则平均反而会损失细节。</p>
+
+<hr />
+
+<h1 id="195-固态传感器与数码相机">19.5 固态传感器与数码相机</h1>
+
+<p>固态图像传感器的基本过程是光电转换：光子在半导体中产生载流子，电子在曝光期间积累，再通过读出电路转换为数字信号。CCD 与 CMOS 的主要区别，在于这些电荷怎样被读出，而不是是否能够记录彩色图像。</p>
+
+<h2 id="1951-ccd-与-cmos先看读出方式">19.5.1 CCD 与 CMOS：先看读出方式</h2>
+
+<p>CCD 通常把电荷逐级移送到读出节点；CMOS 有源像素通常在像素内或邻近电路中完成电荷到电压的转换，再通过行列电路读出。</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>比较项目</th>
+      <th>CCD 的典型方式</th>
+      <th>CMOS 的典型方式</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>信号传送</td>
+      <td>在器件内转移电荷包</td>
+      <td>选择像素或行列，读出电压、电流或数字信号</td>
+    </tr>
+    <tr>
+      <td>并行能力</td>
+      <td>依赖输出端口与转移结构</td>
+      <td>可采用列并行读出、列 ADC 等结构</td>
+    </tr>
+    <tr>
+      <td>相关误差</td>
+      <td>转移效率、拖影、输出级噪声等</td>
+      <td>行列不均匀、像素读出差异等</td>
+    </tr>
+    <tr>
+      <td>系统集成</td>
+      <td>感光与外部电路配合</td>
+      <td>容易结合读出、控制、ADC 和片上处理</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>表中的差异是架构特点，并不是对所有产品的性能排名。灵敏度、暗电流、读出噪声、速度和功耗，应看具体器件、模式与测量条件。现代 CMOS 已能兼顾高速和低噪声，也有全局快门设计；不能根据“CMOS”这个名字推断它一定使用滚动快门。</p>
+
+<p>彩色信息通常来自覆盖在像素上的 CFA，而不是 CCD 或 CMOS 这两个名称本身。同一种读出技术，可以配合不同的滤色阵列，也可以制成不带 CFA 的单色器件。</p>
+
+<h2 id="1952-cmos-像素怎样把电子变成码值">19.5.2 CMOS 像素怎样把电子变成码值</h2>
+
+<p>以常见的四晶体管钉扎光电二极管像素，即 4T PPD 像素为例。它包含感光的 PPD、转移栅、复位晶体管、源极跟随器和行选择晶体管；电荷被转移到浮动扩散节点 FD 后，再读成电压。</p>
+
+<p><strong>PPD 主要负责积累光生电子，FD 主要负责把电荷转换为可测量的电压。</strong> 把这两个环节分开，是理解低噪声读出的关键。PPD 和 CDS 的器件基础可参见 <a href="https://ericfossum.com/Publications/Papers/2014%20JEDS%20Review%20of%20the%20PPD.pdf">Fossum 与 Hondongwa 的综述</a>。</p>
+
+<figure class="post-figure">
+  <a href="/notes/assets/2026-10-25-19.Color%20image%20acquisition/pixel-readout.png">
+    <img src="/notes/assets/2026-10-25-19.Color%20image%20acquisition/pixel-readout.png" alt="4T 像素的电荷读出与相关双采样" loading="lazy" decoding="async" />
+  </a>
+  <figcaption><p>图 19.1 4T 像素的概念性读出流程。图中省略了完整晶体管连接，重点是把感光积分、转移和电压测量三个环节区分开。</p></figcaption>
+</figure>
+
+<p>简化的读出顺序如下：</p>
+
+<ol>
+  <li>清除上一次曝光的残余电荷，让 PPD 开始新一次积分；</li>
+  <li>读出前复位 FD，测量其参考电平 $V_{\mathrm{reset}}$；</li>
+  <li>打开转移栅，将 PPD 中积累的电荷送入 FD；</li>
+  <li>测量信号电平 $V_{\mathrm{signal}}$，用两次读数之差表示光信号。</li>
+</ol>
+
+<p>若 FD 的有效电容为 $C_{\mathrm{FD}}$，电荷量变化引起的电压变化近似满足：</p>
+
+\[\lvert\Delta V\rvert=\frac{qN_e}{C_{\mathrm{FD}}},\qquad
+\mathrm{CG}=\frac{q}{C_{\mathrm{FD}}}.
+\tag{19.11}\]
+
+<p>这里 $q$ 是元电荷，CG 是电荷到电压的转换增益，常以 $\mu\mathrm V/e^-$ 表示。它不同于前面以 $\mathrm{DN}/e^-$ 表示的系统增益 $K$；后者还包括模拟放大与 ADC 的作用。</p>
+
+<p>FD 复位电压本身存在随机波动。先测复位电平，再在同一次复位状态下转移电荷并测信号，两者相减，可以抵消共同的复位误差，这就是相关双采样 CDS 的主要作用之一。</p>
+
+<p>CDS 不能把所有噪声都消掉。两次读数之间不相关的噪声仍会留下，光子散粒噪声也不会因为做差而消失。</p>
+
+<h2 id="1953-噪声模型与测量">19.5.3 噪声模型与测量</h2>
+
+<h3 id="光子噪声与读出噪声">光子噪声与读出噪声</h3>
+
+<p>在普通非相干照明下，光生电子数常可用泊松统计近似，其方差等于平均电子数。若将各独立噪声源都折算到输入电子数，单个像素的时间噪声可近似为：</p>
+
+\[\sigma_{\mathrm{temp},e}^2
+\approx N_e+I_dt+\sigma_{\mathrm{read},e}^2+\sigma_{q,e}^2.
+\tag{19.12}\]
+
+<p>其中，$N_e$ 为平均光生电子数，$I_d$ 为暗电子产生率，单位为 $e^-/\mathrm s$；其余两项分别为读出噪声和量化噪声的方差。各项应采用同一工作模式下的数据，且不能把已包含量化噪声的实测暗噪声再与量化项重复相加。</p>
+
+<p>对应的光信号信噪比为：</p>
+
+\[\mathrm{SNR}\approx
+\frac{N_e}{\sqrt{N_e+I_dt+\sigma_{\mathrm{read},e}^2+\sigma_{q,e}^2}}.
+\tag{19.13}\]
+
+<p>这个模型给出两个不同的工作区间。很暗时，读出噪声等近似恒定项占主导，增加收集光量非常有效；光量较大时，光子噪声占主导，信噪比只能按 $\sqrt{N_e}$ 增长。</p>
+
+<p>假设读出噪声为 $2e^-$，暂不计暗电流和量化噪声：</p>
+
+<table>
+  <thead>
+    <tr>
+      <th style="text-align: right">平均光生电子数</th>
+      <th style="text-align: right">总噪声标准差</th>
+      <th style="text-align: right">信噪比</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="text-align: right">4</td>
+      <td style="text-align: right">2.83</td>
+      <td style="text-align: right">1.41</td>
+    </tr>
+    <tr>
+      <td style="text-align: right">100</td>
+      <td style="text-align: right">10.20</td>
+      <td style="text-align: right">9.81</td>
+    </tr>
+    <tr>
+      <td style="text-align: right">10000</td>
+      <td style="text-align: right">100.02</td>
+      <td style="text-align: right">99.98</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>亮部的噪声标准差虽然更大，但噪声相对于信号的比例更小，因此通常看起来更干净。只比较噪声的绝对数值，容易得出相反结论。</p>
+
+<h3 id="暗电流与固定图样是两类问题">暗电流与固定图样是两类问题</h3>
+
+<p>暗电流随温度、曝光时间和器件工艺变化。减去暗帧可以补偿平均暗信号，但暗电子产生本身的随机起伏仍然存在。冷却能从源头减小暗电流，这与事后扣除均值不同。</p>
+
+<p>固定图样则来自不同像素、行或列的长期响应差异。常见的两项是暗信号非均匀性 DSNU 和光响应非均匀性 PRNU。前者偏向偏置差异，后者偏向增益差异。</p>
+
+<p>若 PRNU 的相对标准差为 $p$，在均匀照明下，空间统计中的一个近似模型是：</p>
+
+\[\sigma_{\mathrm{spatial+temp},e}^2
+\approx\sigma_{\mathrm{temp},e}^2+\sigma_{\mathrm{DSNU},e}^2+(pN_e)^2.
+\tag{19.14}\]
+
+<p>这解释了为什么把一张均匀图的不同像素直接混在一起计算方差，不能得到纯粹的时间噪声。固定图样可以通过校准减轻；每次曝光都重新产生的随机噪声，则需要增加光量、改善读出或作适当的多帧处理。</p>
+
+<h3 id="光子转移曲线-ptc">光子转移曲线 PTC</h3>
+
+<p>在固定增益、未饱和且没有破坏噪声统计的线性输出下，平均光信号与时间噪声方差满足：</p>
+
+\[\sigma_y^2\approx K\mu_{y,\mathrm{photo}}+\sigma_{y,\mathrm{dark}}^2,
+\qquad
+\mu_{y,\mathrm{photo}}=\mu_y-\mu_{y,\mathrm{dark}}.
+\tag{19.15}\]
+
+<p>因此，以数字均值为横轴、数字方差为纵轴作图，线性区的斜率就是系统增益 $K$，单位为 $\mathrm{DN}/e^-$。有些资料把“增益”定义为其倒数 $e^-/\mathrm{DN}$，使用时必须先看单位。</p>
+
+<p>为排除像素之间的固定差异，可以在每个光量水平拍摄两张相同曝光的平场 $F_1,F_2$，估计：</p>
+
+\[\sigma_y^2\approx\frac12\operatorname{Var}(F_1-F_2).
+\tag{19.16}\]
+
+<p>前提是两帧的照明和设置稳定，随机噪声近似独立。若光源闪烁或两帧亮度漂移，差分结果也会混入额外变化。</p>
+
+<p>实际测量时，应固定温度、曝光与读出模式，使用线性数据，避开饱和区，并关闭会改变统计关系的降噪、锐化和自适应阶调。暗部数据也不能被软件钳为零，否则噪声方差会被低估。对 Bayer 数据，应分别统计同类 CFA 像素，而不是把不同颜色混在一起。</p>
+
+<p>原书还使用“噪声标准差—信号”的双对数图。在这种画法下，读出噪声区斜率约为 0，光子噪声区约为 0.5；若把 PRNU 等空间不均匀也算进去，高信号区可能出现约为 1 的斜率。<strong>方差图和标准差图的斜率不能混用。</strong></p>
+
+<p>测量定义和条件可参照 <a href="https://www.emva.org/wp-content/uploads/EMVA1288Linear_4.0Release.pdf">EMVA 1288 Linear 4.0</a>。该线性方法有明确适用范围；EMVA 另外提供 General 模块，不能把简单的线性 PTC 公式直接套在任意处理后的图像上。</p>
+
+<h2 id="1954-现代-cmos-的几个重要变化">19.5.4 现代 CMOS 的几个重要变化</h2>
+
+<h3 id="背照式与堆叠式解决不同问题">背照式与堆叠式解决不同问题</h3>
+
+<p>传统前照式结构中，光进入感光区之前要经过布线所在的一侧。背照式 BSI 改变入光方向和结构，减轻布线对收光的限制；它并不意味着所有波长的量子效率都达到 $100\%$。</p>
+
+<p>堆叠式则把像素部分与部分逻辑电路分层制造、连接，使两者可以采用各自适合的工艺。它为更多并行读出、片上功能和紧凑设计提供条件，但并不自动保证某一项噪声指标最优。相关结构可分别参见 <a href="https://www.sony-semicon.com/en/technology/is/back-illuminated.html">Sony 的背照式说明</a>与<a href="https://www.sony-semicon.com/en/technology/is/stacked.html">堆叠式说明</a>。</p>
+
+<p>因此，用早期 CMOS 的一个固定填充因子范围来推断今天的收光能力，已经不合适。需要查看有效量子效率、像素尺寸、读出噪声、有效饱和容量和具体工作模式。</p>
+
+<h3 id="转换增益与-hdr">转换增益与 HDR</h3>
+
+<p>由式 (19.11) 可见，减小 FD 电容可以提高每个电子引起的电压变化。这有利于弱信号读出，但在相同可用电压摆幅下，也会影响节点能够容纳的电子数。高转换增益与低转换增益，因而具有不同的弱光和高光特性。</p>
+
+<p>双转换增益器件可以切换这些状态；能否在同一帧同时获取两种读数并融合，要看具体设计。它不同于在已量化的图像上简单乘以两个数字。</p>
+
+<p>另一类 HDR 方法是多曝光：用短曝光保留高光，长曝光改善暗部，再在可比较的线性信号域中合成。这里必须处理曝光与增益归一化、饱和判断、运动和时间差异。部分器件也会结合其他电荷存储或读出方式，因此不能只凭“HDR”名称判断性能。可参见 <a href="https://semiconductor.samsung.com/technologies/image-sensor/hdr-technology/">Samsung 对不同传感器 HDR 路线的说明</a>。</p>
+
+<p>HDR 获取扩大的是可记录的场景范围，阶调映射负责把这些信息安排到输出范围。两者是前后相连的步骤：把普通图像的暗部提亮，并不等于获取到了更多暗部信息。</p>
+
+<h2 id="1955-曝光增益与电子快门">19.5.5 曝光、增益与电子快门</h2>
+
+<h3 id="增加曝光与提高-iso-不等价">增加曝光与提高 ISO 不等价</h3>
+
+<p>固定场景、光圈和曝光时间时，提高 ISO 或数字增益通常不会增加传感器收到的光子数。若只是把信号和已有噪声一起乘以常数，信噪比不变。</p>
+
+<p>模拟增益或转换增益切换，可能降低后级噪声、量化误差折算到输入端的影响，所以真实相机的不同 ISO 档位仍可能有不同表现。但这不等于“ISO 越高，收集的光越多”，也不意味着高光余量保持不变。</p>
+
+<p>真正增加入射光量，需要改变曝光时间、光圈、照明或成像条件。曝光时间变长会增加运动模糊；光圈变大影响景深和像差，过度缩小又受衍射限制。自动曝光必须在这些约束下选择合适设置，而不是只把平均亮度调到一个目标值。</p>
+
+<h3 id="全局快门与滚动快门">全局快门与滚动快门</h3>
+
+<p>全局快门要求各像素的有效曝光窗口一致。<strong>曝光同时结束，不代表所有像素必须同时向外输出。</strong> 电荷或信号可以先存储，再依次读出。</p>
+
+<p>滚动快门则让不同行在不同时刻开始和结束曝光。若行时间为 $t_{\mathrm{line}}$，第 $r$ 行的曝光窗口可写为：</p>
+
+\[[t_0+rt_{\mathrm{line}},\ t_0+rt_{\mathrm{line}}+t_{\mathrm{exp}}].
+\tag{19.17}\]
+
+<p>一帧各行可以具有相同曝光时长 $t_{\mathrm{exp}}$，但记录的是不同的时间片段。第一行与最后一行的起始时差约为 $(N_{\mathrm{rows}}-1)t_{\mathrm{line}}$，它与单行曝光时长不是同一个量。</p>
+
+<figure class="post-figure">
+  <a href="/notes/assets/2026-10-25-19.Color%20image%20acquisition/shutter-timing.png">
+    <img src="/notes/assets/2026-10-25-19.Color%20image%20acquisition/shutter-timing.png" alt="全局快门与滚动快门的曝光时间窗口" loading="lazy" decoding="async" />
+  </a>
+  <figcaption><p>图 19.2 六行像素的示意时序，所有行曝光时长均为 10 ms。全局快门曝光窗口一致，之后仍可逐行读出；滚动快门的窗口逐行平移。图中的短闪光能覆盖全局曝光的所有行，却只落在部分滚动曝光窗口内。</p></figcaption>
+</figure>
+
+<p>例如，物体在图像中以每秒 1000 像素移动。单行曝光 1 ms 时，运动模糊约为 1 像素；若整帧首尾时间差为 20 ms，不同行之间仍可能出现约 20 像素的位置差。因此，缩短快门可以减轻拖影，却不一定消除倾斜和果冻效应。</p>
+
+<p>闪烁光源和 PWM LED 也会与逐行曝光相互作用，形成明暗条带。闪光灯能否覆盖整帧，取决于各行窗口的公共时间段以及闪光时刻。全局复位但逐行结束曝光，也不能直接等同于全局快门。具体模式可参见 <a href="https://docs.baslerweb.com/electronic-shutter-types">Basler 的电子快门说明</a>。</p>
+
+<p>现代 CMOS 既有滚动快门，也有全局快门；后者可能对电荷存储、读出或像素结构提出额外要求，不能笼统认为与前者性能完全相同。Sony 的 <a href="https://www.sony-semicon.com/en/technology/industry/pregius.html">Pregius/Pregius S 技术资料</a>给出了全局快门与背照、堆叠结构结合的实例。</p>
+
+<h2 id="1956-从-raw-到输出图像">19.5.6 从 RAW 到输出图像</h2>
+
+<h3 id="cfa-与去马赛克">CFA 与去马赛克</h3>
+
+<p>普通 Bayer 阵列中，绿色像素占一半，红色和蓝色各占四分之一。每个采样位置最初只记录一种滤色响应，完整 RGB 需要由邻域信息估计。</p>
+
+<figure class="post-figure">
+  <a href="/notes/assets/2026-10-25-19.Color%20image%20acquisition/fig-19-07.png">
+    <img src="/notes/assets/2026-10-25-19.Color%20image%20acquisition/fig-19-07.png" alt="Bayer 颜色滤光阵列" loading="lazy" decoding="async" />
+  </a>
+  <figcaption><p>图 19.3 原书的 Bayer 阵列示意图。R、G、B 表示该位置覆盖的滤色片，不代表每个位置已经测得完整 RGB。</p></figcaption>
+</figure>
+
+<p>去马赛克并非单纯“补两个缺失值”：边缘方向、纹理、噪声和通道相关性都会影响估计。细密纹理还可能超过采样能力，产生摩尔纹和伪色。不同 CFA 排列、合并像素或重排模式，不能不加区分地套用普通 Bayer 算法。</p>
+
+<p>像素数越多，采样点越密，但实际细节还受镜头、对焦、运动、光学滤波和噪声限制。去马赛克可以利用图像先验改善视觉结果，却不能保证对任意超出采样带宽的纹理都恢复真实颜色。</p>
+
+<h3 id="信号流程与控制流程">信号流程与控制流程</h3>
+
+<p>一条便于理解的单帧流程如图 19.4。实际产品会因器件和算法调整顺序，也可能加入多帧融合。</p>
+
+<figure class="post-figure">
+  <a href="/notes/assets/2026-10-25-19.Color%20image%20acquisition/image-pipeline.png">
+    <img src="/notes/assets/2026-10-25-19.Color%20image%20acquisition/image-pipeline.png" alt="数码相机的图像处理与统计控制流程" loading="lazy" decoding="async" />
+  </a>
+  <figcaption><p>图 19.4 数码成像的概念流程。RAW 可在靠前的阶段保存；AE、AWB、AF 依靠统计或专门像素生成控制量，不能与最终图像渲染混为同一环节。</p></figcaption>
+</figure>
+
+<p>黑电平处理应在依赖通道比例和光量的运算之前完成。白平衡可以在去马赛克前或后实现，但必须与去马赛克及颜色矩阵的约定一致。若最终颜色变换写为 $M D_{\mathrm{WB}}\mathbf r$，就不能随意交换矩阵与白平衡增益的顺序，因为一般有 $M D_{\mathrm{WB}}\ne D_{\mathrm{WB}}M$。</p>
+
+<p>自动白平衡中的“自动”，指估计应采用什么白平衡；白平衡乘法本身只是执行步骤。同样，自动曝光估计的是拍摄设置，而最终的亮度与反差还会受阶调映射影响。</p>
+
+<p>降噪、锐化、局部反差和颜色渲染的目标，主要是获得合适的输出外观。颜色测量和器件噪声分析则需要固定、可解释的输入输出关系。两类任务可以共享系统，但使用的数据阶段不一定相同。</p>
+
+<h2 id="1957-相机校准响应空间与几何">19.5.7 相机校准：响应、空间与几何</h2>
+
+<h3 id="响应和黑电平">响应和黑电平</h3>
+
+<p>用受控、稳定的光量变化测量输出，可以建立响应曲线。若相机自动改变曝光、增益或阶调，测得的就混入了这些控制策略。因此，应固定设置，记录温度和读出模式，检查线性区与饱和区。</p>
+
+<p>光电转换函数 OECF 用于描述输入场景亮度或曝光与输出之间的关系。以场景亮度为输入时，镜头透射和杂散光也会进入测量；直接在焦平面测响应，则对应另一套条件。两者不能无条件互换。</p>
+
+<h3 id="平场和坏点">平场和坏点</h3>
+
+<p>平场校准先用多帧平均降低校准图自身的时间噪声，再估计偏置、暗信号和增益差异。若 $S(x,y)$ 是已扣除偏置、暗信号的待处理图，$F(x,y)$ 是相应平场的光响应，可采用：</p>
+
+\[S_c(x,y)=S(x,y)\frac{F_{\mathrm{ref},c}}{F(x,y)}.
+\tag{19.18}\]
+
+<p>$F_{\mathrm{ref},c}$ 是该 CFA 颜色类别的参考响应。不同颜色应分别归一化，避免把滤色片本来就不同的响应强行拉成相等，混入不受控的白平衡。</p>
+
+<p>这个公式还要求平场信号没有饱和、明显照明纹理或零响应点。坏点不适合直接用一个极大的增益修正，通常需要检测后从邻域重建。镜头、光圈、焦距、入射角和照明光谱变化，也可能改变所需平场。</p>
+
+<h3 id="空间频率响应-sfr">空间频率响应 SFR</h3>
+
+<p>倾斜边缘法的基本过程是：由边缘图像估计 ESF，对其求导得到 LSF，再作傅里叶变换，得到归一化空间频率响应。</p>
+
+<p>对于数字图像，频率常用 $\mathrm{cycles/pixel}$ 表示，单一规则采样网格的奈奎斯特频率为 0.5。这不意味着 Bayer 的各颜色通道都具有相同的无混叠带宽；CFA、多方向采样和处理算法会使实际响应更复杂。</p>
+
+<p>测量应说明对焦、光圈、视场位置、方向、通道及处理状态。锐化后的 SFR 可能在某些频率超过 1，这表示边缘增强，不能单凭这一点认定光学系统传递了更多真实细节。</p>
+
+<h3 id="几何校准">几何校准</h3>
+
+<p>几何校准建立三维点与像素位置的映射。常用针孔模型为：</p>
+
+\[Z_c\begin{bmatrix}u\\v\\1\end{bmatrix}
+=K_{\mathrm{cam}}[R\mid\mathbf t]
+\begin{bmatrix}X\\Y\\Z\\1\end{bmatrix},\qquad
+K_{\mathrm{cam}}=\begin{bmatrix}
+f_x&amp;0&amp;c_x\\0&amp;f_y&amp;c_y\\0&amp;0&amp;1
+\end{bmatrix}.
+\tag{19.19}\]
+
+<p>其中 $R,\mathbf t$ 是外参，$f_x,f_y,c_x,c_y$ 是以像素为单位的内参；$c_x,c_y$ 不必恰好位于图像几何中心。这里的 $K_{\mathrm{cam}}$ 是相机内参矩阵，与前面系统增益 $K$ 无关。</p>
+
+<p>先把世界点变换到相机坐标 $(X_c,Y_c,Z_c)$，再取归一化理想坐标 $x=X_c/Z_c$、$y=Y_c/Z_c$，令 $r^2=x^2+y^2$。一个常用的径向与切向畸变模型为：</p>
+
+\[\begin{aligned}
+x_d&amp;=x(1+k_1r^2+k_2r^4+k_3r^6)+2p_1xy+p_2(r^2+2x^2),\\
+y_d&amp;=y(1+k_1r^2+k_2r^4+k_3r^6)+p_1(r^2+2y^2)+2p_2xy.
+\end{aligned}
+\tag{19.20}\]
+
+<p>再由 $u=f_xx_d+c_x$、$v=f_yy_d+c_y$ 得到畸变后的像素坐标。上式描述从理想坐标到畸变坐标的正向映射；使用校正函数时，应检查其坐标和方向约定。模型和参数含义可参见 <a href="https://docs.opencv.org/4.x/d9/d0c/group__calib3d.html">OpenCV 的相机校准文档</a>。</p>
+
+<p>标定板应覆盖不同位置、距离和姿态，尤其要覆盖边缘；评价时要查看残差的空间分布，而不只是一个平均重投影误差。变焦、对焦、裁切和缩放发生变化后，也应检查内参是否仍然适用。</p>
+
+<hr />
+
+<h1 id="196-扫描仪">19.6 扫描仪</h1>
+
+<p>扫描仪可以看成照明和几何关系比较受控的图像获取系统。反射式读取纸面照片或文档，透射式读取胶片；无论哪一种，最终都要把原稿的光学响应转换为数字信号。</p>
+
+<h2 id="1961-光路采样与颜色配准">19.6.1 光路、采样与颜色配准</h2>
+
+<p>平板扫描仪常通过线阵传感器与移动机构逐行读图，也有采用接触式图像传感器 CIS 的设计。这里应区分两个分类维度：CCD/CMOS 描述器件技术，CIS 描述紧贴原稿、采用短光路和透镜阵列的系统方式，两者不是一组简单的对立选项。</p>
+
+<p>扫描分辨率受成像光学、有效采样孔径、机械运动和传感器共同限制。将低分辨率数据插值成更高 dpi，只增加输出采样点，不等于获得了同样多的新细节。</p>
+
+<p>三线阵 RGB 传感器的颜色行之间存在物理间隔，需要根据扫描运动对齐。配准不准时，黑白边缘也可能出现彩边。因此，扫描仪的颜色质量不仅取决于颜色矩阵，还取决于空间位置是否一致。</p>
+
+<h2 id="1962-均匀性杂散光与有效密度范围">19.6.2 均匀性、杂散光与有效密度范围</h2>
+
+<p>均匀白参考和遮光参考，可以用于估计沿扫描线的增益、偏置差异；照明不稳定、玻璃污渍和机构变化，也可能破坏这套校准。</p>
+
+<p>杂散光尤其影响暗部。它不是简单的固定黑电平，而可能来自原稿其他明亮区域的散射光。换一张周围更亮的原稿，同一暗色块的读数也可能改变，因此一条固定阶调曲线只能作近似补偿。</p>
+
+<p>对胶片，密度为 3 就意味着只有约千分之一的光透过。能否读出这部分细节，取决于弱信号噪声、杂散光、照明和曝光；不能只从 ADC 位数或软件标注的 $D_{\max}$ 推断。</p>
+
+<p>扫描仪评价宜至少包含灰阶响应、暗部信噪比、边缘响应、颜色配准和颜色误差。若使用颜色特性文件，其表征条件也应与实际扫描设置一致。</p>
+
+<hr />
+
+<h1 id="197-从设备-rgb-到标准颜色一个校准实例">19.7 从设备 RGB 到标准颜色：一个校准实例</h1>
+
+<p>颜色校准需要把三个问题依次处理：<strong>数字值是否与光量有明确关系，照明白点如何处理，以及设备响应怎样映射到目标颜色表征。</strong> 将这些问题全部交给一个矩阵，通常会得到难以解释的结果。</p>
+
+<h2 id="1971-先确定数据处于什么阶段">19.7.1 先确定数据处于什么阶段</h2>
+
+<p>以相机为例，黑电平错误会直接改变通道比例；对 JPEG 反解一个通用伽马，通常也不足以还原原始信号，因为相机可能已经做过局部阶调、降噪和颜色渲染。</p>
+
+<p>因此，优先使用可解释的线性数据。在标定和使用时，固定曝光与增益约定、白平衡、黑电平处理以及其他会改变输入输出关系的操作。</p>
+
+<p>测量色卡时，应使用稳定、尽量均匀的照明，避开镜面反射和阴影。提取每块中央区域的统计值，并检查通道剪切和坏点。参考 XYZ 应来自实际色卡与指定照明下的测量或可信光谱数据；不能把另一种光源下的目标值，直接当作当前光源下的真实值。</p>
+
+<h2 id="1972-白平衡与颜色矩阵各做什么">19.7.2 白平衡与颜色矩阵各做什么</h2>
+
+<p>设经过黑电平和线性化处理的设备信号为 $\mathbf r$，白平衡增益组成对角矩阵 $D_{\mathrm{WB}}$。一个简化颜色变换是：</p>
+
+\[\mathbf X=M D_{\mathrm{WB}}\mathbf r.
+\tag{19.21}\]
+
+<p>白平衡主要调整设备中性响应的通道比例，颜色矩阵则利用通道组合近似完成颜色表征转换。它们可能在实现中合并，但各自的约定必须明确。</p>
+
+<p>若白平衡与曝光归一化后，理想白输入为 $\mathbf1=[1,1,1]^T$，而目标 XYZ 白点为 $\mathbf w$，就可以要求：</p>
+
+\[M\mathbf1=\mathbf w.
+\tag{19.22}\]
+
+<p>这个约束使任意 $\alpha\mathbf1$ 都映射到 $\alpha\mathbf w$，也就是让中性轴保持中性。但它不能把已经错误的输入中性色强行变成中性：如果灰色输入本来是 $(0.2,0.3,0.4)$，问题还应回到黑电平、白平衡或线性化阶段检查。</p>
+
+<p>还要区分拍摄白点与输出白点。如果目标是另一观察条件下的颜色，需要明确是否以及怎样进行色适应。单纯把设备响应转换为拍摄照明下的 XYZ，与把场景重现到 D50 或 D65 参考条件下，是两个不同目标。</p>
+
+<h2 id="1973-用最小二乘求矩阵">19.7.3 用最小二乘求矩阵</h2>
+
+<p>将处理后的设备列向量记为 $\mathbf x_i$，目标 XYZ 记为 $\mathbf t_i$，则可以求：</p>
+
+\[\min_M\sum_iw_i\lVert M\mathbf x_i-\mathbf t_i\rVert_2^2,
+\qquad M\mathbf1=\mathbf w.
+\tag{19.23}\]
+
+<p>$w_i$ 是样本权重，可用于降低不可靠测量的影响，但不能把数据问题都靠调权重掩盖。数值求解宜使用 QR 或 SVD 等稳定方法，而不是直接求一个可能病态的正规方程逆矩阵。</p>
+
+<p>白点约束并不难实现。对于 $M$ 的第 $j$ 行，令第三个系数为 $w_j-m_{j1}-m_{j2}$，那么该行预测值为：</p>
+
+\[t_{ij}\approx m_{j1}(x_{iR}-x_{iB})
++m_{j2}(x_{iG}-x_{iB})+w_jx_{iB}.
+\tag{19.24}\]
+
+<p>这样，每一行只剩两个未知量，直接求一个小规模最小二乘问题即可，并且白点约束始终成立。</p>
+
+<h2 id="1974-重新计算原书数据">19.7.4 重新计算原书数据</h2>
+
+<p>下面沿用原书桌面反射式扫描仪的 24 色块数据，演示完整流程。这是一组历史测量数据，用于说明方法，不代表当前扫描仪的典型性能。</p>
+
+<h3 id="第一步建立三条灰阶映射">第一步：建立三条灰阶映射</h3>
+
+<p>原书给出六个灰块的反射率因数与扫描码值：</p>
+
+<table>
+  <thead>
+    <tr>
+      <th style="text-align: right">反射率因数 / %</th>
+      <th style="text-align: right">R</th>
+      <th style="text-align: right">G</th>
+      <th style="text-align: right">B</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="text-align: right">3.1</td>
+      <td style="text-align: right">18.9</td>
+      <td style="text-align: right">21.3</td>
+      <td style="text-align: right">21.8</td>
+    </tr>
+    <tr>
+      <td style="text-align: right">9.0</td>
+      <td style="text-align: right">39.0</td>
+      <td style="text-align: right">41.1</td>
+      <td style="text-align: right">42.7</td>
+    </tr>
+    <tr>
+      <td style="text-align: right">19.8</td>
+      <td style="text-align: right">73.7</td>
+      <td style="text-align: right">75.6</td>
+      <td style="text-align: right">76.1</td>
+    </tr>
+    <tr>
+      <td style="text-align: right">36.2</td>
+      <td style="text-align: right">128.0</td>
+      <td style="text-align: right">129.6</td>
+      <td style="text-align: right">132.2</td>
+    </tr>
+    <tr>
+      <td style="text-align: right">59.1</td>
+      <td style="text-align: right">201.7</td>
+      <td style="text-align: right">204.8</td>
+      <td style="text-align: right">204.0</td>
+    </tr>
+    <tr>
+      <td style="text-align: right">90.0</td>
+      <td style="text-align: right">254.7</td>
+      <td style="text-align: right">254.7</td>
+      <td style="text-align: right">254.8</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>本例对每个通道采用单调的分段线性插值，将扫描码值映射为 $0$–$1$ 尺度的反射率表征。它的优点是行为明确、不会在数据点之间产生三次样条过冲；代价是曲线不够平滑，测量点稀疏时仍有插值误差。</p>
+
+<p>真实响应并不一定是折线。若需要更平滑的曲线，可以在更多测量点支持下采用保单调插值或器件模型。重要的是，不能只因为某条曲线看起来平滑，就认定它更接近真实响应。</p>
+
+<p>六个灰块在各通道中的码值分别映射回同一组反射率，因此本例的一维映射同时完成灰阶对齐。一般相机流程如果把这部分放到白平衡中，就应相应调整矩阵的输入约定。</p>
+
+<h3 id="第二步统一白点与数值尺度">第二步：统一白点与数值尺度</h3>
+
+<p>参考数据采用 D50。把原书 $Y_n=100$ 的 XYZ 除以 100，得到：</p>
+
+\[\mathbf w=\begin{bmatrix}0.964306\\1\\0.823924\end{bmatrix}.\]
+
+<p>设备信号与目标 XYZ 都使用 $0$–$1$ 左右的相对尺度。这里的“1”是理想参考白的归一化，并不意味着传感器的 ADC 最大码值必然对应这一白点。</p>
+
+<h3 id="第三步先最小化-xyz-误差">第三步：先最小化 XYZ 误差</h3>
+
+<p>对 24 个色块取相同权重，使用式 (19.23) 得到：</p>
+
+\[M_{XYZ}\approx\begin{bmatrix}
+0.605583&amp;0.241441&amp;0.117282\\
+0.305316&amp;0.668525&amp;0.026159\\
+-0.043533&amp;0.105118&amp;0.762339
+\end{bmatrix}.
+\tag{19.25}\]
+
+<p>三个行和分别等于目标白点的三个分量，打印的小数位可能带来末位舍入。矩阵中的负系数表示通道相减，本身不等于错误，也不代表存在“负的入射光”。不过，过大的相减系数可能放大噪声，需要结合式 (19.3) 评价。</p>
+
+<h3 id="第四步换成更贴近颜色差异的目标">第四步：换成更贴近颜色差异的目标</h3>
+
+<p>XYZ 空间中相同长度的误差，不一定具有相同的视觉影响。如果关注颜色误差，可以在同一白点下，将预测 XYZ 和参考 XYZ 转为 Lab，再最小化平方残差：</p>
+
+\[\min_M\sum_i
+\left\lVert\operatorname{Lab}(M\mathbf x_i;\mathbf w)
+-\operatorname{Lab}(\mathbf t_i;\mathbf w)\right\rVert_2^2,
+\qquad M\mathbf1=\mathbf w.
+\tag{19.26}\]
+
+<p>以 $M_{XYZ}$ 为初值，用保留白点约束的阻尼 Gauss–Newton 方法局部优化，得到一组矩阵：</p>
+
+\[M_{Lab}\approx\begin{bmatrix}
+0.63897229&amp;0.23560854&amp;0.08972517\\
+0.31833610&amp;0.66583562&amp;0.01582828\\
+-0.01213255&amp;0.07217514&amp;0.76388140
+\end{bmatrix}.
+\tag{19.27}\]
+
+<p>这里评价的色差为 $\Delta E_{ab}$，即 CIE76 的 Lab 欧氏距离。它不同于 CIEDE2000 的 $\Delta E_{00}$，报告时不能混用名称。</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>求解目标</th>
+      <th style="text-align: right">24 色块平均 ΔEab</th>
+      <th style="text-align: right">最大 ΔEab</th>
+      <th style="text-align: right">最大误差色块</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>XYZ 平方误差</td>
+      <td style="text-align: right">4.41</td>
+      <td style="text-align: right">15.34</td>
+      <td style="text-align: right">15</td>
+    </tr>
+    <tr>
+      <td>Lab 平方误差</td>
+      <td style="text-align: right">3.84</td>
+      <td style="text-align: right">11.99</td>
+      <td style="text-align: right">16</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>两种目标都严格保留同一个白点，但对彩色色块分配误差的方式不同。Lab 目标改善了这组数据的色差指标，仍然没有让所有色块都准确。</p>
+
+<p>这些数字是<strong>参与拟合的校准集误差</strong>，不是独立测试集结果。两套矩阵对灰块的预测相同，因为灰阶已对齐，矩阵又保留中性轴；其剩余误差来自参考灰块与理想中性值之间的差别，以及灰阶参考数值等因素。</p>
+
+<p>完整的 24 色块输入、参考 XYZ 和灰阶数据见<a href="/notes/assets/2026-10-25-19.Color%20image%20acquisition/calibration-data.json">算例数据</a>；<a href="/notes/assets/2026-10-25-19.Color%20image%20acquisition/calibration-example.py">复算脚本</a>只依赖 NumPy，包含分段线性映射、两种矩阵求解和逐色块误差计算。</p>
+
+<p>原书数据只提供平均码值，没有完整曝光、剪切比例和重复测量信息，因此这个例子适合验证计算流程，不足以替代一次严格的设备校准。本文也没有直接沿用原书的一维映射与矩阵，所以不能把本表与原书误差表的差异，解释为某一方法在相同条件下必然更优。</p>
+
+<h2 id="1975-怎样判断校准是否真正有效">19.7.5 怎样判断校准是否真正有效</h2>
+
+<p>首先，要把校准集和验证集分开。可以更换色卡、材料或曝光水平，检查平均误差、最大误差、灰阶偏色和重要颜色，而不是只看参与拟合的平均数。</p>
+
+<p>其次，应验证照明变化。白点相近、相关色温相同的光源，也可能具有不同光谱。基于少数照明的矩阵插值是工程近似，不能保证应对任意窄带或混合照明。自动白平衡估对了白点，也不意味着所有物体颜色都已准确。</p>
+
+<p>三维 LUT 可以描述更复杂的非线性映射，但需要足够的数据和合理插值。若误差来自光谱信息丢失、错误黑电平、颜色剪切或空间杂散光，增加 LUT 的维度并不能自动解决。看到某个色块误差大，应先辨认误差来源，再决定是否增加模型复杂度。</p>
+
+<p>最后，还要区分<strong>测色准确</strong>与<strong>图像好看</strong>。颜色校准提供可解释的基础，肤色偏好、天空饱和度、局部反差和输出外观属于之后的渲染选择。把它们混在同一次拟合里，会使矩阵很难迁移，也很难判断问题究竟发生在哪一环。</p>
+
+<hr />
+
+<h1 id="198-思考与练习">19.8 思考与练习</h1>
+
+<p>以下问题根据本篇内容重新编写，用于检查各环节是否真正理解。</p>
+
+<p><strong>19.1</strong> 某像素平均产生 $100e^-$ 光信号、$4e^-$ 暗信号，读出噪声为 $3e^-$，暂不考虑量化噪声。计算光信号的信噪比。减去一个理想无噪声暗参考后，暗电子的散粒噪声是否也消失？</p>
+
+<p><strong>19.2</strong> 固定光圈和曝光时间，把已获取信号的数字增益提高到两倍，信噪比如何变化？如果延长曝光时间，使光生电子数提高到两倍，答案又有什么不同？分别讨论读出噪声主导与光子噪声主导的情况。</p>
+
+<p><strong>19.3</strong> 测得一条线性时间噪声 PTC：$\sigma_y^2=0.25\mu_{y,\mathrm{photo}}+4$。求系统增益的两种单位表示。若忽略量化修正，暗部噪声折算为多少电子？为什么不能直接把一张平场图的空间方差代入这个计算？</p>
+
+<p><strong>19.4</strong> 一个 2000 行的滚动快门传感器，行时间为 $10\,\mu\mathrm s$，每行曝光时间为 $0.5\,\mathrm{ms}$。首尾行的起始时差约为多少？缩短每行曝光能否消除运动物体的行间位置差？</p>
+
+<p><strong>19.5</strong> 某中性色块的 RAW 码值为 $(80,100,140)$，三个通道黑电平都为 64。直接根据码值比计算白平衡，与先扣黑电平再计算，结果为什么不同？如果某通道已经剪切，能否再用白平衡恢复真实比例？</p>
+
+<p><strong>19.6</strong> 两个不同光谱在相机中产生完全相同的 RGB，但参考 XYZ 不同。一个三维 LUT 能否对这两个输入同时给出正确结果？如果神经网络在数据集上表现很好，它可能利用了什么额外假设？</p>
+
+<p><strong>19.7</strong> 在第 19.7 节算例中，验证 $M\mathbf1=\mathbf w$。如果把已经建立中性轴的白平衡增益改掉，却继续使用原矩阵，会发生什么？试用复算脚本检查改变损失函数后，哪些色块的误差改善，哪些反而增加。</p>
+
+<p><strong>19.8</strong> 一小片胶片内部两个等面积区域的透射率分别为 0.01 和 0.99。分别计算“先平均透射率再取密度”和“先取密度再平均”的结果，并解释这对扫描孔径和微观密度测量有什么意义。</p>
+
+  </article>
+</div>
+
+<button class="back-to-top" type="button" data-back-to-top aria-label="返回页面顶部" aria-hidden="true" tabindex="-1">
+  <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false">
+    <path d="M12 19V5m-6 6 6-6 6 6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+  </svg>
+  <span class="back-to-top-label">顶部</span>
+</button>
+
+<script src="https://giscus.app/client.js"
+        data-repo="aleaf-s/notes"
+        data-repo-id="R_kgDOWpy_2A"
+        data-category="Announcements"
+        data-category-id="DIC_kwDOWpy_2M4DO5VZ"
+        data-mapping="pathname"
+        data-strict="0"
+        data-reactions-enabled="1"
+        data-emit-metadata="0"
+        data-input-position="top"
+        data-theme="preferred_color_scheme"
+        data-lang="zh-CN"
+        crossorigin="anonymous"
+        async>
+</script>
+<script src="/notes/assets/js/post-toc.js" defer></script>
+<script src="/notes/assets/js/reading-tools.js" defer></script>
+
+<script>
+(function () {
+  var body = document.querySelector("[data-post-body]");
+  var readingTime = document.querySelector("[data-post-reading-time]");
+  if (!body || !readingTime) {
+    return;
+  }
+
+  var text = body.innerText || body.textContent || "";
+
+  // 移除空白字符，统计「有效字符」数
+  var compact = text.replace(/\s+/g, "");
+
+  // 统计中文字符数
+  var cjk = (compact.match(/[\u4e00-\u9fff\u3400-\u4dbf\uf900-\ufaff]/g) || []).length;
+
+  // 统计英文单词数（连续的字母）
+  var latinWords = (text.match(/[A-Za-z]{2,}/g) || []).length;
+
+  // 统计数字（连续的数字串算1个单位）
+  var digits = (text.match(/\d+/g) || []).length;
+
+  // 有效字数 = 中文字符 + 英文字数 + 数字串；其余符号（如标点）不计
+  var total = cjk + latinWords + digits;
+
+  var countEl = readingTime.querySelector("[data-post-reading-count]");
+  var textEl = readingTime.querySelector("[data-post-reading-text]");
+  if (countEl) {
+    countEl.textContent = "约 " + total + " 字, ";
+  }
+  if (textEl) {
+    // 按每分钟 300 字估算阅读时间
+    var minutes = Math.max(1, Math.round(total / 300));
+    textEl.textContent = minutes + " 分钟阅读，";
+  }
+})();
+</script>
+
+        
+          <button title="Toggle Theme" class="theme-toggle">
+  <svg viewBox="0 0 32 32" width="24" height="24" fill="currentcolor">
+    <circle cx="16" cy="16" r="14" fill="none" stroke="currentcolor" stroke-width="4"></circle>
+    <path d="
+             M 16 0
+             A 16 16 0 0 0 16 32
+             z">
+    </path>
+  </svg>
+</button>
+
+        
+        <div class="credits">&copy;&nbsp;2027&nbsp;aleaf
+            &nbsp;&middot;&nbsp;Theme&nbsp;<a href="https://github.com/abhinavs/moonwalk" target="_blank" rel="noreferrer">Moonwalk</a>
+        </div>
+      </div>
+    </main>
+    <script src="/notes/assets/js/tables.js" defer></script>
+    <script src="/notes/assets/js/ambient-starfield.js" defer></script>
+  </body>
+</html>

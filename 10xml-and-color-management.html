@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="html" data-theme="light"><head>
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <title>
+    
+      第十章 XML与色彩管理
+    
+  </title>
+
+  <!-- Begin Jekyll SEO tag v2.7.3 -->
+<meta name="generator" content="Jekyll v4.2.2" />
+<meta property="og:title" content="第十章 XML与色彩管理" />
+<meta name="author" content="aleaf" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="目录" />
+<meta property="og:description" content="目录" />
+<link rel="canonical" href="https://aleaf-s.github.io/notes/10xml-and-color-management" />
+<meta property="og:url" content="https://aleaf-s.github.io/notes/10xml-and-color-management" />
+<meta property="og:site_name" content="光色手记" />
+<meta property="og:type" content="article" />
+<meta property="article:published_time" content="2025-10-14T00:00:00+08:00" />
+<meta name="twitter:card" content="summary" />
+<meta property="twitter:title" content="第十章 XML与色彩管理" />
+<script type="application/ld+json">
+{"url":"https://aleaf-s.github.io/notes/10xml-and-color-management","author":{"@type":"Person","name":"aleaf"},"@type":"BlogPosting","description":"目录","headline":"第十章 XML与色彩管理","dateModified":"2025-10-14T00:00:00+08:00","datePublished":"2025-10-14T00:00:00+08:00","mainEntityOfPage":{"@type":"WebPage","@id":"https://aleaf-s.github.io/notes/10xml-and-color-management"},"@context":"https://schema.org"}</script>
+<!-- End Jekyll SEO tag -->
+
+  <link type="application/atom+xml" rel="alternate" href="https://aleaf-s.github.io/notes/feed.xml" title="光色手记" />
+
+  <!-- Favicon -->
+  <link rel="apple-touch-icon" sizes="180x180" href="/notes/assets/images/favicon/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/notes/assets/images/favicon/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/notes/assets/images/favicon/favicon-16x16.png">
+  <link rel="manifest" href="/notes/assets/images/favicon/site.webmanifest">
+  <link rel="mask-icon" href="/notes/assets/images/favicon/safari-pinned-tab.svg" color="#5bbad5">
+  <link rel="shortcut icon" href="/notes/assets/images/favicon/favicon.ico">
+  <meta name="msapplication-TileColor" content="#00aba9">
+  <meta name="msapplication-config" content="/notes/assets/images/favicon/browserconfig.xml">
+  <meta name="theme-color" content="#ffffff">
+  <!-- Favicon -->
+
+  <link rel="stylesheet" href="/notes/assets/css/main.css" />
+  
+    <script type="text/javascript">
+  window.addEventListener('load', themeChange);
+  const currentTheme = localStorage.getItem('theme') ? localStorage.getItem('theme') : null;
+  if (currentTheme)
+    document.documentElement.setAttribute('data-theme', currentTheme);
+
+  function themeChange() {
+    let button = document.querySelector('.theme-toggle');
+
+    button.addEventListener('click', function (e) {
+      let currentTheme = document.documentElement.getAttribute('data-theme');
+      if (currentTheme === 'dark') {
+        transition();
+        document.documentElement.setAttribute('data-theme', 'light');
+        localStorage.setItem('theme', 'light');
+      } else {
+        transition();
+        document.documentElement.setAttribute('data-theme', 'dark');
+        localStorage.setItem('theme', 'dark');
+      }
+    });
+
+    let transition = () => {
+      document.documentElement.classList.add('transition');
+      window.setTimeout(() => {
+        document.documentElement.classList.remove('transition');
+      }, 1000);
+    }
+  }
+</script>
+
+
+  <script type="text/x-mathjax-config">
+  MathJax.Hub.Config({
+    messageStyle: "none",
+    tex2jax: {
+      inlineMath: [['$', '$'], ['\\(', '\\)']],
+      displayMath: [['$$', '$$'], ['\\[', '\\]']],
+      processEscapes: true,
+      processEnvironments: true,
+      skipTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+    },
+    TeX: {
+      extensions: ["AMSmath.js", "AMSsymbols.js"]
+    }
+  });
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.9/MathJax.js?config=TeX-AMS-MML_HTMLorMML" type="text/javascript"></script>
+
+<link rel="stylesheet" href="/notes/assets/css/custom.css">
+</head>
+<body>
+    <div class="ambient-starfield" data-ambient-starfield aria-hidden="true">
+      <canvas class="ambient-starfield-canvas" data-ambient-starfield-canvas></canvas>
+    </div>
+    <main class="page-content page-post" aria-label="Content">
+      <div class="w">
+        <div class="reading-progress" aria-hidden="true">
+  <div class="reading-progress-bar" data-reading-progress></div>
+</div>
+
+
+<a href="/notes/blog.html">返回上一层</a>
+<h1 class="post-title" tabindex="-1">第十章 XML与色彩管理</h1>
+
+<p class="post-date text-bold">
+  
+  
+    <span class="text-upcase">2025-10-14</span>
+  
+
+
+  <span class="post-reading-time" data-post-reading-time data-post-body-reader>
+    <span data-post-reading-text>计算中…</span>
+    <span data-post-reading-count></span>
+  </span>
+
+</p>
+
+
+  <div class="">
+    
+  </div>
+
+
+
+
+<div class="post-reading-layout">
+  <aside class="post-toc" aria-label="本文目录">
+    <div class="post-toc-title">目录</div>
+    <nav class="post-toc-nav" data-post-toc></nav>
+  </aside>
+
+  <article class="post-body" data-post-body>
+    <p><strong>目录</strong></p>
+
+<h3 id="学习目标">学习目标</h3>
+
+<ul>
+  <li>解释HTML和XML这两种标记语言。</li>
+  <li>列出XML的设计目标，例如简单性和易用性。</li>
+  <li>描述XML的基础知识——声明、元素、属性和模式。</li>
+  <li>描述XML在色彩管理应用中的应用。</li>
+</ul>
+
+<h2 id="101-引言">10.1 引言</h2>
+
+<p>本章旨在介绍和概述XML技术在色彩管理应用中的适用性。XML（可扩展标记语言）已在所有现代计算机和IT应用中被广泛使用，现在它也为色彩管理和印刷生产的几乎所有使用者赋能。本章将为读者提供理解和阅读XML所需的工具和信息，以适用于印前应用。</p>
+
+<p>如今，许多计算机系统和数据库都以专有的、加密的格式包含数据。对于开发者而言，最耗时的挑战之一就是在不兼容的系统之间交换数据，有时甚至在同一系统的不同部分之间也存在问题。XML的一个好处是，它提供了一种非专有的数据存储方式，这使得在不同应用程序之间创建和共享数据变得容易得多。</p>
+
+<p>对于非技术背景的受众来说，XML是一项非常容易理解的技术，因为它不需要任何编程知识。没有加密文件，也不需要特殊的软件来实现它——任何浏览器（如Firefox, Chrome, Internet Explorer, Safari等）都可以查看。XML是用易于阅读的纯文本编写的，使用的词语与在互联网应用中使用的类似。XML与另一个众所周知的标记语言——HTML——有关，HTML被用于互联网应用中。</p>
+
+<p>在本章中，我们将描述XML语言的基本构建块和组件，包括声明、元素、属性、模式和命名空间。</p>
+
+<p>在本章中，我们还会探讨XML在色彩管理领域的一些应用。我们会看到Windows色彩系统（WCS）是基于XML的，iccMAX使用XML来处理特性文件连接数据。色彩交换格式（CxF）使用XML在PDF工作流程中传递专色信息。所有X-Rite i1Profiler数据文件都以XML格式存储。海德堡使用XML来传递拼版信息，而柯达印能捷（Kodak Preps）则使用XML来进行打印自动化。</p>
+
+<p>要让色彩管理正常工作，并非必须阅读XML文件，大多数用户也永远不需要阅读XML代码。从长远来看，可以预见XML将成为一项“后台”技术，人们几乎不需要打开和检查XML文件。然而，在XML实施的这些早期阶段，像本章通篇所做的那样，打开和分析一个XML文件常常是必要的。</p>
+
+<p>XML并非专属于色彩管理或印前领域；它被更广泛的计算机和IT社区所使用。这意味着色彩管理应用程序不需要开发自己的工具，而是可以直接利用已有的成熟体系。为色彩管理应用采纳一个XML平台，可以即时访问全世界基于计算机的XML工具，例如XML编辑器和验证器。</p>
+
+<p>XML技术在所有技术领域无处不在，它以一个通用的文件格式，带来了自动化、效率、互操作性以及简单、人类可读格式等多方面的优势。今天，每一位所有者、经理、印前操作员、生产协调员和销售人员都应该理解一些简单的XML基础知识，以便我们能够做出有根据的、明智的决定。例如，在做采购决策时，确保产品或产品们兼容XML是很重要的。</p>
+
+<p>XML是一项赋能技术，它为我们今天乃至未来的、基于计算机的数字经济提供动力。</p>
+
+<h3 id="102-标记语言">10.2 标记语言</h3>
+
+<p>标记语言是大多数现代计算机技术中，用于数据存储和信息交换的基础方法。SGML（标准通用标记语言）于20世纪80年代引入，是标记语言的鼻祖。我们大多数人都接触过HTML（超文本标记语言），这是一种用于编码网页应用的标记语言。XML（可扩展标记语言）也是一种标记语言，但与HTML预定义好的标签不同，XML是一种可扩展的语言，这意味着它的标签可以被自定义。</p>
+
+<p>标记语言的核心概念是，信息被存储在成对的<strong>开始标签</strong>和<strong>结束标签</strong>之间，内容因此被“标记”了起来。这些标记标签在被适当的处理器（例如浏览器）解释时具有特殊的含义，如图10.1所示。在HTML中，标签<code class="language-plaintext highlighter-rouge">&lt;h1&gt;</code>会被浏览器解释，并将文本显示为一种预定义的大号字体。其他的标签，如<code class="language-plaintext highlighter-rouge">&lt;h2&gt;</code>代表小一号的标题，或<code class="language-plaintext highlighter-rouge">&lt;sub&gt;</code>被解释并显示为下标文本。每个开始标签之后都会跟着一个由正斜杠表示的结束标签。</p>
+
+<p>标记语言关注的是数据和数据存储，其主要目的是创建一个<strong>结构化的文档</strong>。信息如何被解释和渲染，则留给处理器（在本例中是网页浏览器）来决定。<strong>内容与格式的分离</strong>非常有用，例如，一个网页可以在不改变底层文件内容的情况下，轻松地重新格式化以适应不同的配色方案。</p>
+
+<blockquote>
+  <p>图 10.1 原图暂缺。</p>
+</blockquote>
+
+<h3 id="103-xml的设计原则">10.3 XML的设计原则</h3>
+
+<p>XML是在万维网联盟（W3C）的主持下开发的。从一开始，W3C就确立了指导XML演进和发展的主要设计目标。这些设计原则是XML在当今许多技术系统中取得成功的主要原因。</p>
+
+<p>W3C的XML设计目标如下：</p>
+
+<ol>
+  <li><strong>XML应易于在互联网上使用。</strong> 由于互联网是信息共享的主要来源之一，XML必须与主要的互联网协议（如HTTP和MIME）兼容。</li>
+  <li><strong>XML应支持广泛多样的应用。</strong> XML不应仅限于互联网，它还应能有效地用于其他应用，例如数据库、电子表格、金融交易、EPUB电子书、专色数据文件等。</li>
+  <li><strong>XML应与SGML兼容。</strong> 因为XML是SGML的一个子集，为XML开发的许多软件应该能够适应其前身SGML。</li>
+  <li><strong>编写处理XML文档的程序应该很容易。</strong> HTML的最大优势之一就是其简单性。XML应效仿HTML，让即便是非程序员也能轻松地阅读和编写XML代码。本章中呈现的许多代码示例都展示了XML的简单性。</li>
+  <li><strong>XML中的可选功能数量必须保持在绝对最低限度，最好为零。</strong> XML应避免HTML中存在大量可选功能从而降低互操作性的问题，这使其成为一个更适合实时应用的开发工具。</li>
+  <li><strong>XML文档应清晰且易于被非程序员理解。</strong> 与HTML文档类似，XML文档应该是易于在任何浏览器或文本编辑器中阅读的文本文件。XML文档的内容应遵循一种逻辑清晰的、带有缩进结构的树状结构，正如本章所示。</li>
+  <li><strong>XML应被迅速接受。</strong> 只有在其他竞争技术解决方案之前被采纳，并成为基于Web的应用中HTML的一个可行替代方案时，XML才会有用。幸运的是，情况正是如此。</li>
+  <li><strong>XML的设计应精确而简洁。</strong> ICC色彩管理的前提是可预测的结果；同样，如果XML是精确的，这就能确保所有的XML应用程序都以相同的方式运行。</li>
+  <li><strong>XML文档应易于创建。</strong> 为了实用，XML文档需要像编辑HTML文档一样易于使用和创建。这一原则意味着任何使用XML的技术都具有更快的开发和调试周期。</li>
+  <li><strong>XML标记的简洁性无关紧要。</strong> 这是在提醒程序员不要使用像x1, y1, z1这样的简写，而是要使用有意义的英文单词来让代码易于理解，这一点很重要。我们很快就会讨论使用XML元素名称的真实示例，例如<code class="language-plaintext highlighter-rouge">CustomerInfo</code>, <code class="language-plaintext highlighter-rouge">RedPrimary</code>, <code class="language-plaintext highlighter-rouge">MeasurementData</code>, <code class="language-plaintext highlighter-rouge">ProfileVersion</code>等。</li>
+</ol>
+
+<p>在整个本章中，我们将看到这些设计原则的实施和应用。</p>
+
+  </article>
+</div>
+
+<button class="back-to-top" type="button" data-back-to-top aria-label="返回页面顶部" aria-hidden="true" tabindex="-1">
+  <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false">
+    <path d="M12 19V5m-6 6 6-6 6 6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+  </svg>
+  <span class="back-to-top-label">顶部</span>
+</button>
+
+<script src="https://giscus.app/client.js"
+        data-repo="aleaf-s/notes"
+        data-repo-id="R_kgDOWpy_2A"
+        data-category="Announcements"
+        data-category-id="DIC_kwDOWpy_2M4DO5VZ"
+        data-mapping="pathname"
+        data-strict="0"
+        data-reactions-enabled="1"
+        data-emit-metadata="0"
+        data-input-position="top"
+        data-theme="preferred_color_scheme"
+        data-lang="zh-CN"
+        crossorigin="anonymous"
+        async>
+</script>
+<script src="/notes/assets/js/post-toc.js" defer></script>
+<script src="/notes/assets/js/reading-tools.js" defer></script>
+
+<script>
+(function () {
+  var body = document.querySelector("[data-post-body]");
+  var readingTime = document.querySelector("[data-post-reading-time]");
+  if (!body || !readingTime) {
+    return;
+  }
+
+  var text = body.innerText || body.textContent || "";
+
+  // 移除空白字符，统计「有效字符」数
+  var compact = text.replace(/\s+/g, "");
+
+  // 统计中文字符数
+  var cjk = (compact.match(/[\u4e00-\u9fff\u3400-\u4dbf\uf900-\ufaff]/g) || []).length;
+
+  // 统计英文单词数（连续的字母）
+  var latinWords = (text.match(/[A-Za-z]{2,}/g) || []).length;
+
+  // 统计数字（连续的数字串算1个单位）
+  var digits = (text.match(/\d+/g) || []).length;
+
+  // 有效字数 = 中文字符 + 英文字数 + 数字串；其余符号（如标点）不计
+  var total = cjk + latinWords + digits;
+
+  var countEl = readingTime.querySelector("[data-post-reading-count]");
+  var textEl = readingTime.querySelector("[data-post-reading-text]");
+  if (countEl) {
+    countEl.textContent = "约 " + total + " 字, ";
+  }
+  if (textEl) {
+    // 按每分钟 300 字估算阅读时间
+    var minutes = Math.max(1, Math.round(total / 300));
+    textEl.textContent = minutes + " 分钟阅读，";
+  }
+})();
+</script>
+
+        
+          <button title="Toggle Theme" class="theme-toggle">
+  <svg viewBox="0 0 32 32" width="24" height="24" fill="currentcolor">
+    <circle cx="16" cy="16" r="14" fill="none" stroke="currentcolor" stroke-width="4"></circle>
+    <path d="
+             M 16 0
+             A 16 16 0 0 0 16 32
+             z">
+    </path>
+  </svg>
+</button>
+
+        
+        <div class="credits">&copy;&nbsp;2027&nbsp;aleaf
+            &nbsp;&middot;&nbsp;Theme&nbsp;<a href="https://github.com/abhinavs/moonwalk" target="_blank" rel="noreferrer">Moonwalk</a>
+        </div>
+      </div>
+    </main>
+    <script src="/notes/assets/js/tables.js" defer></script>
+    <script src="/notes/assets/js/ambient-starfield.js" defer></script>
+  </body>
+</html>

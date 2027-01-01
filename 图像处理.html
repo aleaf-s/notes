@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="html" data-theme="light"><head>
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <title>
+    
+      图像处理
+    
+  </title>
+
+  <!-- Begin Jekyll SEO tag v2.7.3 -->
+<meta name="generator" content="Jekyll v4.2.2" />
+<meta property="og:title" content="图像处理" />
+<meta name="author" content="aleaf" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="📌 一、 基础概念与色彩空间 这是最容易被忽视但几乎必问的基础。" />
+<meta property="og:description" content="📌 一、 基础概念与色彩空间 这是最容易被忽视但几乎必问的基础。" />
+<link rel="canonical" href="https://aleaf-s.github.io/notes/%E5%9B%BE%E5%83%8F%E5%A4%84%E7%90%86" />
+<meta property="og:url" content="https://aleaf-s.github.io/notes/%E5%9B%BE%E5%83%8F%E5%A4%84%E7%90%86" />
+<meta property="og:site_name" content="光色手记" />
+<meta property="og:type" content="article" />
+<meta property="article:published_time" content="2025-11-09T00:00:00+08:00" />
+<meta name="twitter:card" content="summary" />
+<meta property="twitter:title" content="图像处理" />
+<script type="application/ld+json">
+{"url":"https://aleaf-s.github.io/notes/%E5%9B%BE%E5%83%8F%E5%A4%84%E7%90%86","author":{"@type":"Person","name":"aleaf"},"@type":"BlogPosting","description":"📌 一、 基础概念与色彩空间 这是最容易被忽视但几乎必问的基础。","headline":"图像处理","dateModified":"2025-11-09T00:00:00+08:00","datePublished":"2025-11-09T00:00:00+08:00","mainEntityOfPage":{"@type":"WebPage","@id":"https://aleaf-s.github.io/notes/%E5%9B%BE%E5%83%8F%E5%A4%84%E7%90%86"},"@context":"https://schema.org"}</script>
+<!-- End Jekyll SEO tag -->
+
+  <link type="application/atom+xml" rel="alternate" href="https://aleaf-s.github.io/notes/feed.xml" title="光色手记" />
+
+  <!-- Favicon -->
+  <link rel="apple-touch-icon" sizes="180x180" href="/notes/assets/images/favicon/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/notes/assets/images/favicon/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/notes/assets/images/favicon/favicon-16x16.png">
+  <link rel="manifest" href="/notes/assets/images/favicon/site.webmanifest">
+  <link rel="mask-icon" href="/notes/assets/images/favicon/safari-pinned-tab.svg" color="#5bbad5">
+  <link rel="shortcut icon" href="/notes/assets/images/favicon/favicon.ico">
+  <meta name="msapplication-TileColor" content="#00aba9">
+  <meta name="msapplication-config" content="/notes/assets/images/favicon/browserconfig.xml">
+  <meta name="theme-color" content="#ffffff">
+  <!-- Favicon -->
+
+  <link rel="stylesheet" href="/notes/assets/css/main.css" />
+  
+    <script type="text/javascript">
+  window.addEventListener('load', themeChange);
+  const currentTheme = localStorage.getItem('theme') ? localStorage.getItem('theme') : null;
+  if (currentTheme)
+    document.documentElement.setAttribute('data-theme', currentTheme);
+
+  function themeChange() {
+    let button = document.querySelector('.theme-toggle');
+
+    button.addEventListener('click', function (e) {
+      let currentTheme = document.documentElement.getAttribute('data-theme');
+      if (currentTheme === 'dark') {
+        transition();
+        document.documentElement.setAttribute('data-theme', 'light');
+        localStorage.setItem('theme', 'light');
+      } else {
+        transition();
+        document.documentElement.setAttribute('data-theme', 'dark');
+        localStorage.setItem('theme', 'dark');
+      }
+    });
+
+    let transition = () => {
+      document.documentElement.classList.add('transition');
+      window.setTimeout(() => {
+        document.documentElement.classList.remove('transition');
+      }, 1000);
+    }
+  }
+</script>
+
+
+  <script type="text/x-mathjax-config">
+  MathJax.Hub.Config({
+    messageStyle: "none",
+    tex2jax: {
+      inlineMath: [['$', '$'], ['\\(', '\\)']],
+      displayMath: [['$$', '$$'], ['\\[', '\\]']],
+      processEscapes: true,
+      processEnvironments: true,
+      skipTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+    },
+    TeX: {
+      extensions: ["AMSmath.js", "AMSsymbols.js"]
+    }
+  });
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.9/MathJax.js?config=TeX-AMS-MML_HTMLorMML" type="text/javascript"></script>
+
+<link rel="stylesheet" href="/notes/assets/css/custom.css">
+</head>
+<body>
+    <div class="ambient-starfield" data-ambient-starfield aria-hidden="true">
+      <canvas class="ambient-starfield-canvas" data-ambient-starfield-canvas></canvas>
+    </div>
+    <main class="page-content page-post" aria-label="Content">
+      <div class="w">
+        <div class="reading-progress" aria-hidden="true">
+  <div class="reading-progress-bar" data-reading-progress></div>
+</div>
+
+
+<a href="/notes/blog.html">返回上一层</a>
+<h1 class="post-title" tabindex="-1">图像处理</h1>
+
+<p class="post-date text-bold">
+  
+  
+    <span class="text-upcase">2025-11-09</span>
+  
+
+
+  <span class="post-reading-time" data-post-reading-time data-post-body-reader>
+    <span data-post-reading-text>计算中…</span>
+    <span data-post-reading-count></span>
+  </span>
+
+</p>
+
+
+  <div class="">
+    
+  </div>
+
+
+
+
+<div class="post-reading-layout">
+  <aside class="post-toc" aria-label="本文目录">
+    <div class="post-toc-title">目录</div>
+    <nav class="post-toc-nav" data-post-toc></nav>
+  </aside>
+
+  <article class="post-body" data-post-body>
+    <h3 id="-一-基础概念与色彩空间">📌 一、 基础概念与色彩空间</h3>
+<p>这是最容易被忽视但几乎必问的基础。</p>
+
+<ul>
+  <li><strong>常见色彩空间及其应用场景：</strong>
+    <ul>
+      <li><strong>RGB</strong>：最基础的显示空间。</li>
+      <li><strong>HSV/HSI</strong>：更符合人眼视觉感知，常用于颜色分割及调节。</li>
+      <li><strong>YUV/YCbCr</strong>：亮度（Y）与色度（U/V或Cb/Cr）分离。</li>
+      <li><strong>重点</strong>：常用于视频压缩和传输，因为人眼对亮度更敏感，可以对色度分量进行下采样（如YUV420）以节省带宽。</li>
+      <li><strong>Gray（灰度图）</strong>：计算量小，很多传统算法基于灰度图。</li>
+    </ul>
+  </li>
+  <li><strong>图像的基本属性：</strong>
+    <ul>
+      <li>像素深度（Bit Depth）：8bit (0-255), 10bit (0-1023) 等。</li>
+      <li>直方图（Histogram）：反映图像像素强度的分布情况。</li>
+    </ul>
+  </li>
+</ul>
+
+<h3 id="-二-图像滤波与增强-重点">🔍 二、 图像滤波与增强 (重点)</h3>
+
+<ul>
+  <li><strong>线性滤波 vs 非线性滤波：</strong>
+    <ul>
+      <li><strong>均值滤波（Mean Filter）</strong>：简单平滑，但会模糊边缘。</li>
+      <li><strong>高斯滤波（Gaussian Filter）</strong>：考虑了中心像素距离权重的平滑，比均值滤波效果好，常用于去高斯噪声。</li>
+      <li><strong>中值滤波（Median Filter）</strong>：非线性，<strong>去椒盐噪声</strong>效果极佳，且能较好保持边缘。</li>
+      <li><strong>双边滤波（Bilateral Filter）</strong>：<strong>高频考点</strong>。结合了空间邻近度和像素值相似度，能在去噪的同时<strong>保持边缘</strong>（Edge-preserving）。</li>
+    </ul>
+  </li>
+  <li><strong>图像增强：</strong>
+    <ul>
+      <li><strong>直方图均衡化（HE）</strong>：提升图像对比度。原理是将密集的灰度分布变得稀疏均匀。</li>
+      <li><strong>CLAHE（限制对比度自适应直方图均衡）</strong>：解决普通HE容易产生过度增强和噪声放大的问题，将图像分块处理并限制对比度。</li>
+      <li><strong>Gamma校正</strong>：非线性操作，用于调整图像亮度，校正人眼对亮度的非线性感知（提亮暗部或压暗亮部）。</li>
+    </ul>
+  </li>
+</ul>
+
+<h3 id="-三-边缘检测">📐 三、 边缘检测</h3>
+<p>考察你对梯度和算子的理解。</p>
+
+<ul>
+  <li><strong>一阶导数算子（梯度算子）：</strong>
+    <ul>
+      <li><strong>Robert算子</strong>：2x2对角线差分，对噪声敏感。</li>
+      <li><strong>Sobel算子</strong>：3x3，加入了高斯平滑权重的差分，抗噪性好于Robert和Prewitt。</li>
+    </ul>
+  </li>
+  <li><strong>二阶导数算子：</strong>
+    <ul>
+      <li><strong>Laplacian算子</strong>：各向同性，对噪声非常敏感，常用于图像锐化。</li>
+    </ul>
+  </li>
+  <li><strong>Canny边缘检测（核心考点）：</strong>
+    <ul>
+      <li>需要背出其<strong>四个步骤</strong>：
+        <ol>
+          <li>高斯滤波（去噪）。</li>
+          <li>计算梯度幅值和方向（通常用Sobel）。</li>
+          <li>非极大值抑制（NMS）：细化边缘，只保留梯度方向上的局部最大值。</li>
+          <li>双阈值及边缘连接：高阈值确定强边缘，低阈值确定弱边缘，弱边缘若与强边缘相连则保留。</li>
+        </ol>
+      </li>
+    </ul>
+  </li>
+</ul>
+
+<h3 id="-四-形态学操作">🧩 四、 形态学操作</h3>
+<p>常用于二值图像的预处理或后处理。</p>
+
+<ul>
+  <li><strong>基本操作：</strong>
+    <ul>
+      <li><strong>腐蚀（Erosion）</strong>：取结构元覆盖区域内的最小值。“收缩”物体，断开细小连接，去毛刺。</li>
+      <li><strong>膨胀（Dilation）</strong>：取结构元覆盖区域内的最大值。“扩张”物体，填充孔洞，连接断裂处。</li>
+    </ul>
+  </li>
+  <li><strong>组合操作：</strong>
+    <ul>
+      <li><strong>开运算（Opening）</strong>：先腐蚀后膨胀。用于消除小物体（噪点）、在纤细点处分离物体。</li>
+      <li><strong>闭运算（Closing）</strong>：先膨胀后腐蚀。用于填充物体内细小空洞、连接邻近物体。</li>
+    </ul>
+  </li>
+</ul>
+
+<h3 id="-五-图像插值与几何变换">📈 五、 图像插值与几何变换</h3>
+<p>在超分、缩放等场景常用。</p>
+
+<ul>
+  <li><strong>最近邻插值（Nearest Neighbor）</strong>：速度最快，但有锯齿感。</li>
+  <li><strong>双线性插值（Bilinear Interpolation）</strong>：<strong>必考原理</strong>。在两个方向上分别进行一次线性插值。利用周围4个点的像素值加权平均得到目标像素值。</li>
+  <li><strong>双三次插值（Bicubic）</strong>：利用周围16个点，效果更好但计算量大。</li>
+</ul>
+
+<h3 id="-六-频域分析-进阶但常见">🌊 六、 频域分析 (进阶但常见)</h3>
+<ul>
+  <li><strong>傅里叶变换（FT/DFT/FFT）</strong>：将图像从空间域转换到频率域。
+    <ul>
+      <li><strong>高频分量</strong>：对应图像的边缘、噪点、细节。</li>
+      <li><strong>低频分量</strong>：对应图像平坦区域、整体轮廓。</li>
+    </ul>
+  </li>
+  <li><strong>滤波应用</strong>：
+    <ul>
+      <li>低通滤波器（LPF）：去噪、模糊（类似于空间域的平滑）。</li>
+      <li>高通滤波器（HPF）：锐化、边缘提取。</li>
+    </ul>
+  </li>
+</ul>
+
+  </article>
+</div>
+
+<button class="back-to-top" type="button" data-back-to-top aria-label="返回页面顶部" aria-hidden="true" tabindex="-1">
+  <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false">
+    <path d="M12 19V5m-6 6 6-6 6 6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+  </svg>
+  <span class="back-to-top-label">顶部</span>
+</button>
+
+<script src="https://giscus.app/client.js"
+        data-repo="aleaf-s/notes"
+        data-repo-id="R_kgDOWpy_2A"
+        data-category="Announcements"
+        data-category-id="DIC_kwDOWpy_2M4DO5VZ"
+        data-mapping="pathname"
+        data-strict="0"
+        data-reactions-enabled="1"
+        data-emit-metadata="0"
+        data-input-position="top"
+        data-theme="preferred_color_scheme"
+        data-lang="zh-CN"
+        crossorigin="anonymous"
+        async>
+</script>
+<script src="/notes/assets/js/post-toc.js" defer></script>
+<script src="/notes/assets/js/reading-tools.js" defer></script>
+
+<script>
+(function () {
+  var body = document.querySelector("[data-post-body]");
+  var readingTime = document.querySelector("[data-post-reading-time]");
+  if (!body || !readingTime) {
+    return;
+  }
+
+  var text = body.innerText || body.textContent || "";
+
+  // 移除空白字符，统计「有效字符」数
+  var compact = text.replace(/\s+/g, "");
+
+  // 统计中文字符数
+  var cjk = (compact.match(/[\u4e00-\u9fff\u3400-\u4dbf\uf900-\ufaff]/g) || []).length;
+
+  // 统计英文单词数（连续的字母）
+  var latinWords = (text.match(/[A-Za-z]{2,}/g) || []).length;
+
+  // 统计数字（连续的数字串算1个单位）
+  var digits = (text.match(/\d+/g) || []).length;
+
+  // 有效字数 = 中文字符 + 英文字数 + 数字串；其余符号（如标点）不计
+  var total = cjk + latinWords + digits;
+
+  var countEl = readingTime.querySelector("[data-post-reading-count]");
+  var textEl = readingTime.querySelector("[data-post-reading-text]");
+  if (countEl) {
+    countEl.textContent = "约 " + total + " 字, ";
+  }
+  if (textEl) {
+    // 按每分钟 300 字估算阅读时间
+    var minutes = Math.max(1, Math.round(total / 300));
+    textEl.textContent = minutes + " 分钟阅读，";
+  }
+})();
+</script>
+
+        
+          <button title="Toggle Theme" class="theme-toggle">
+  <svg viewBox="0 0 32 32" width="24" height="24" fill="currentcolor">
+    <circle cx="16" cy="16" r="14" fill="none" stroke="currentcolor" stroke-width="4"></circle>
+    <path d="
+             M 16 0
+             A 16 16 0 0 0 16 32
+             z">
+    </path>
+  </svg>
+</button>
+
+        
+        <div class="credits">&copy;&nbsp;2027&nbsp;aleaf
+            &nbsp;&middot;&nbsp;Theme&nbsp;<a href="https://github.com/abhinavs/moonwalk" target="_blank" rel="noreferrer">Moonwalk</a>
+        </div>
+      </div>
+    </main>
+    <script src="/notes/assets/js/tables.js" defer></script>
+    <script src="/notes/assets/js/ambient-starfield.js" defer></script>
+  </body>
+</html>

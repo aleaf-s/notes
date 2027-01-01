@@ -1,0 +1,2780 @@
+<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom" ><generator uri="https://jekyllrb.com/" version="4.2.2">Jekyll</generator><link href="https://aleaf-s.github.io/notes/feed.xml" rel="self" type="application/atom+xml" /><link href="https://aleaf-s.github.io/notes/" rel="alternate" type="text/html" /><updated>2027-01-01T13:58:53+08:00</updated><id>https://aleaf-s.github.io/notes/feed.xml</id><title type="html">光色手记</title><subtitle>记录每一次的探索，静待知识生根发芽。</subtitle><author><name>aleaf</name></author><entry><title type="html">SVD：从几何变换到图像压缩</title><link href="https://aleaf-s.github.io/notes/svd-%E4%BB%8E%E5%87%A0%E4%BD%95%E5%8F%98%E6%8D%A2%E5%88%B0%E5%9B%BE%E5%83%8F%E5%8E%8B%E7%BC%A9" rel="alternate" type="text/html" title="SVD：从几何变换到图像压缩" /><published>2027-01-01T00:00:00+08:00</published><updated>2027-01-01T00:00:00+08:00</updated><id>https://aleaf-s.github.io/notes/SVD:%E4%BB%8E%E5%87%A0%E4%BD%95%E5%8F%98%E6%8D%A2%E5%88%B0%E5%9B%BE%E5%83%8F%E5%8E%8B%E7%BC%A9</id><content type="html" xml:base="https://aleaf-s.github.io/notes/svd-%E4%BB%8E%E5%87%A0%E4%BD%95%E5%8F%98%E6%8D%A2%E5%88%B0%E5%9B%BE%E5%83%8F%E5%8E%8B%E7%BC%A9">&lt;h1 id=&quot;一前言&quot;&gt;一、前言&lt;/h1&gt;
+
+&lt;p&gt;用奇异值分解（Singular Value Decomposition，SVD）压缩一张猫的照片，只保留第一项就能保留原图 94.59% 的能量，结果连猫脸都很难看清。这里的「能量」到底衡量了什么？&lt;/p&gt;
+
+&lt;hr /&gt;
+
+&lt;h1 id=&quot;二奇异值分解&quot;&gt;二、奇异值分解&lt;/h1&gt;
+
+&lt;h2 id=&quot;1-两组正交基&quot;&gt;1. 两组正交基&lt;/h2&gt;
+
+&lt;p&gt;学特征值分解时，我们希望找到一些特殊的方向，使矩阵作用在这些方向上，向量只发生伸缩，仍留在原来的直线上，即 $Av=\lambda v$。&lt;/p&gt;
+
+&lt;p&gt;这个要求其实挺高。比如平面上旋转 90°，就找不到这样的非零实向量。再比如一个 $160\times240$ 的矩阵，输入是 240 维向量，输出是 160 维向量，连维数都变了。&lt;/p&gt;
+
+&lt;p&gt;把条件放宽一点，输入、输出各选一组正交基。输入的每个基向量经过变换后，可以变成零向量，也可以落在对应的输出基向量方向上。这样任意实矩阵都能分解。&lt;/p&gt;
+
+&lt;p&gt;对于一个 $m\times n$ 的实矩阵 $A$，完整的 SVD 写成&lt;/p&gt;
+
+\[A=U\Sigma V^T\]
+
+&lt;ul&gt;
+  &lt;li&gt;$V$ 是 $n\times n$ 的正交矩阵，列向量 $v_i$ 构成输入空间的一组标准正交基。&lt;/li&gt;
+  &lt;li&gt;$U$ 是 $m\times m$ 的正交矩阵，列向量 $u_i$ 构成输出空间的一组标准正交基。&lt;/li&gt;
+  &lt;li&gt;$\Sigma$ 是 $m\times n$ 的矩形对角矩阵，对角线上的数称为奇异值，按从大到小排列，且都非负。&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;p&gt;等式两边右乘 $V$，得到 $AV=U\Sigma$。取出其中第 $i$ 列，对于每个非零奇异值都有&lt;/p&gt;
+
+\[\boxed{Av_i=\sigma_i u_i}\]
+
+&lt;p&gt;这几个量各自的含义就很直观了。沿 $v_i$ 方向取一个单位向量，经过 $A$ 变换后，长度变为 $\sigma_i$，方向变为 $u_i$。&lt;/p&gt;
+
+&lt;h2 id=&quot;2-奇异值的由来&quot;&gt;2. 奇异值的由来&lt;/h2&gt;
+
+&lt;p&gt;先看哪个方向被拉伸得最多。给定一个单位向量 $x$，变换后的长度平方为&lt;/p&gt;
+
+\[\lVert Ax\rVert_2^2=(Ax)^T(Ax)=x^TA^TAx\]
+
+&lt;p&gt;这里自然就引出了 $A^TA$。它是实对称矩阵，可以找到一组相互正交的单位特征向量。又因为上式恒大于等于 0，所以它的特征值也都非负。&lt;/p&gt;
+
+&lt;p&gt;设这组特征向量为 $v_i$，对应的特征值为 $\lambda_i$。把 $x$ 沿着这组基展开，$x=\sum_i c_i v_i$，就有&lt;/p&gt;
+
+\[\lVert Ax\rVert_2^2=\sum_i\lambda_i c_i^2,
+\qquad \sum_i c_i^2=1\]
+
+&lt;p&gt;这相当于对所有特征值做加权平均。要让结果最大，直接取最大特征值对应的方向 $v_1$ 即可。此时长度平方是 $\lambda_1$，长度就是 $\sqrt{\lambda_1}$。&lt;/p&gt;
+
+&lt;p&gt;同样，对每个非零分量，都可以得到&lt;/p&gt;
+
+\[\sigma_i=\sqrt{\lambda_i(A^TA)},\qquad
+u_i=\frac{Av_i}{\sigma_i}\]
+
+&lt;p&gt;还有一点很巧。一般的线性变换会破坏两个向量之间的垂直关系，但对于上面选出的两个不同的基向量，有&lt;/p&gt;
+
+\[(Av_i)^T(Av_j)=v_i^TA^TAv_j
+=\lambda_j v_i^Tv_j=0\]
+
+&lt;p&gt;所以这些方向经过变换后，非零的结果仍然两两垂直。把它们归一化，就得到了对应的左奇异向量。剩下的方向补成一组标准正交基，就得到了完整的 $U$。&lt;/p&gt;
+
+&lt;blockquote&gt;
+  &lt;p&gt;这里容易混淆的是，$\sigma_i$ 是 $A$ 的奇异值，$\sigma_i^2$ 才是 $A^TA$ 对应的特征值。即使 $A$ 是方阵，也不能直接拿它的特征值当奇异值。&lt;/p&gt;
+&lt;/blockquote&gt;
+
+&lt;h2 id=&quot;3-单位圆与椭圆&quot;&gt;3. 单位圆与椭圆&lt;/h2&gt;
+
+&lt;p&gt;回到二维平面，把矩阵作用到向量 $x$ 上，按从右往左的顺序看这三步。&lt;/p&gt;
+
+\[x \xrightarrow{V^T} V^Tx
+\xrightarrow{\Sigma} \Sigma V^Tx
+\xrightarrow{U} Ax\]
+
+&lt;p&gt;$V^T$ 先算出 $x$ 在两个输入方向上的投影，$\Sigma$ 对这两个分量分别做缩放，最后 $U$ 把缩放后的分量沿两个输出方向合成。把单位圆上的点都变换一遍，两个非零奇异值就是所得椭圆的两条半轴长度。&lt;/p&gt;
+
+&lt;p&gt;这里有个疑惑。沿坐标轴缩放，再把椭圆转到指定角度，形状、大小、朝向就都对了。那最右边的 $V^T$ 还有什么用？&lt;/p&gt;
+
+&lt;p&gt;在圆上标一个点就能看出区别。取 45° 方向的单位向量作为红点，先顺时针旋转 45°，再把水平方向拉长到原来的 2 倍，竖直方向不变，最后逆时针旋转 30°。&lt;/p&gt;
+
+&lt;p&gt;&lt;img src=&quot;/notes/assets/2027-01-01-svd/01-directions.png&quot; alt=&quot;同一个红点经过两种变换，得到的椭圆重合，红点却落在不同位置&quot; /&gt;&lt;/p&gt;
+
+&lt;p&gt;中间这张图里，$V^T$ 先把红点转到水平轴上，缩放后它恰好落在长轴端点。右图省去了这一步，红点在缩放前就有一个竖直分量，缩放后自然也偏离了长轴。&lt;/p&gt;
+
+&lt;p&gt;&lt;strong&gt;两种变换得到的椭圆完全相同，圆上每个点的去向却不同。&lt;/strong&gt; 这就是输入方向和输出方向要分开描述的原因。&lt;/p&gt;
+
+&lt;blockquote&gt;
+  &lt;p&gt;完整 SVD 里的 $U$ 和 $V$ 都是正交矩阵，满足 $Q^TQ=I$，保持长度和夹角。在二维平面上，行列式为 $+1$ 时是旋转，为 $-1$ 时是反射。比如把 $(x,y)$ 变成 $(x,-y)$，就是关于水平轴做镜像。&lt;/p&gt;
+&lt;/blockquote&gt;
+
+&lt;hr /&gt;
+
+&lt;h1 id=&quot;三图像压缩&quot;&gt;三、图像压缩&lt;/h1&gt;
+
+&lt;h2 id=&quot;1-截断-svd&quot;&gt;1. 截断 SVD&lt;/h2&gt;
+
+&lt;p&gt;把灰度图的像素值排成矩阵 $A$，将 $A=U\Sigma V^T$ 按列展开，只保留前 $k$ 项，就得到重建图像&lt;/p&gt;
+
+\[A_k=\sum_{i=1}^{k}\sigma_i u_i v_i^T\]
+
+&lt;p&gt;每个非零项都是与原图同样大小的秩一矩阵。它的每一行都由 $v_i^T$ 乘上一个系数得到。各项逐像素相加，就能重建图像。&lt;/p&gt;
+
+&lt;p&gt;舍去一项，相当于从每个像素值里减去这一项在该位置的贡献。贡献为正的地方变暗，为负的地方变亮。&lt;/p&gt;
+
+&lt;p&gt;这里的&lt;strong&gt;能量就是像素值的平方和&lt;/strong&gt;。由于左右奇异向量都是单位向量，第 $i$ 项的能量恰好是 $\sigma_i^2$。各项又相互正交，所以重建误差的平方和等于所有舍去项的能量之和。&lt;/p&gt;
+
+\[\lVert A-A_k\rVert_F^2=\sum_{i&amp;gt;k}\sigma_i^2\]
+
+&lt;p&gt;根据 Eckart–Young–Mirsky 定理，在秩不超过 $k$ 的所有矩阵中，保留最大的 $k$ 个奇异值及对应的奇异向量，能让这个误差最小。&lt;/p&gt;
+
+&lt;h2 id=&quot;2-一根胡须的灰度变化&quot;&gt;2. 一根胡须的灰度变化&lt;/h2&gt;
+
+&lt;p&gt;用一张 $240\times160$ 的 8 bit 灰度图做个实验。图下方的三个灰度值取自黄圈里竖直相邻的三个像素，中间那个点正好落在白色胡须上。&lt;/p&gt;
+
+&lt;p&gt;&lt;img src=&quot;/notes/assets/2027-01-01-svd/02-truncation.png&quot; alt=&quot;猫图分别保留 1、12、33 个奇异值与原图的对比，黄圈标记同一处胡须，图下列出三个像素的灰度值&quot; /&gt;&lt;/p&gt;
+
+&lt;p&gt;原图里，胡须比上方的背景亮了 46 个灰度级（143 − 97）。保留 12 项后，胡须变暗，背景变亮，差值只剩 8（119 − 111）。&lt;strong&gt;全图保留了 99.14% 的能量，这根胡须却几乎看不见了。&lt;/strong&gt;&lt;/p&gt;
+
+&lt;p&gt;这也解释了开头的 94.59%。整幅图的基础亮度都计入了能量，第一项就能保留大面积的明暗变化。一根胡须只占很少的像素，即使局部对比度损失很大，对全图误差的影响也很小。&lt;/p&gt;
+
+&lt;blockquote&gt;
+  &lt;p&gt;奇异值大小和空间频率没有固定的对应关系。比如黑白交替的竖条纹，横向灰度变化很快，但每一行都相同，矩阵的秩只有 1，保留一项就能完整还原。&lt;/p&gt;
+&lt;/blockquote&gt;
+
+&lt;h2 id=&quot;3-存储开销&quot;&gt;3. 存储开销&lt;/h2&gt;
+
+&lt;p&gt;保存前 $k$ 项需要 $k(m+n+1)$ 个数。以这张猫图为例，原始灰度数据占 38,400 字节。用 32 位浮点数存储奇异向量和奇异值，保留 12 项占 19,248 字节，保留 33 项就要 52,932 字节，已经超过原图。&lt;/p&gt;
+
+&lt;p&gt;基线 JPEG 采用离散余弦变换（DCT），编解码两端共用固定的基函数，省去了为每张图存储基向量的开销。&lt;/p&gt;
+
+&lt;hr /&gt;
+
+&lt;h1 id=&quot;四图像处理中的应用&quot;&gt;四、图像处理中的应用&lt;/h1&gt;
+
+&lt;h2 id=&quot;1-卷积核拆分&quot;&gt;1. 卷积核拆分&lt;/h2&gt;
+
+&lt;p&gt;在 ISP 里，同样的思路可以用来减少二维滤波的计算量。这次做分解的对象换成了卷积核。比如常用的一个平滑核可以写成&lt;/p&gt;
+
+\[K=\frac{1}{16}
+\begin{pmatrix}
+1&amp;amp;2&amp;amp;1\\
+2&amp;amp;4&amp;amp;2\\
+1&amp;amp;2&amp;amp;1
+\end{pmatrix}
+=\frac{1}{4}
+\begin{pmatrix}1\\2\\1\end{pmatrix}
+\cdot\frac{1}{4}\begin{pmatrix}1&amp;amp;2&amp;amp;1\end{pmatrix}\]
+
+&lt;p&gt;它恰好是一个秩为 1 的矩阵。先沿水平方向做一次一维滤波，再沿竖直方向做一次，边界处理一致且中间不取整时，结果与直接做二维滤波相同。&lt;/p&gt;
+
+&lt;p&gt;对于一般的 $N\times N$ 卷积核，可以用 SVD 检查它能否近似拆成少量可分离的核。保留 $k$ 项，每个像素的乘法次数从 $N^2$ 变成约 $2kN$。落到硬件上还要考虑中间结果的位宽和缓存开销，尤其要检查定点量化后的输出误差。&lt;/p&gt;
+
+&lt;h2 id=&quot;2-多帧图像压缩&quot;&gt;2. 多帧图像压缩&lt;/h2&gt;
+
+&lt;p&gt;如果连续拍摄同一个场景，帧与帧之间的相似性可能比单张图片的行与行之间更强。这时可以把每一帧拉成一列，按时间排成一个新矩阵。&lt;/p&gt;
+
+&lt;p&gt;以 International Brain Laboratory 公开的宽场脑成像数据为例，研究人员对图像序列做运动校正、基线校正等预处理，再用 SVD 将数据压缩成一组空间分量和它们随时间变化的系数。重建某一帧时，取出该时刻的系数，对这些空间分量加权求和即可。&lt;/p&gt;
+
+&lt;p&gt;实际用 SVD 时，可以先想想&lt;strong&gt;数据中的重复结构主要出现在哪里&lt;/strong&gt;。拆卷积核利用的是横向和纵向的可分离性，压缩图像序列利用的则是不同帧之间可以共用的空间结构。选好矩阵的行和列各自代表什么，再看保留多少项合适。&lt;/p&gt;
+
+&lt;hr /&gt;
+
+&lt;h1 id=&quot;参考资料&quot;&gt;参考资料&lt;/h1&gt;
+
+&lt;ol&gt;
+  &lt;li&gt;Gilbert Strang, MIT 18.065, &lt;a href=&quot;https://ocw.mit.edu/courses/18-065-matrix-methods-in-data-analysis-signal-processing-and-machine-learning-spring-2018/resources/lecture-6-singular-value-decomposition-svd/&quot;&gt;Lecture 6 — Singular Value Decomposition&lt;/a&gt;.&lt;/li&gt;
+  &lt;li&gt;Boston University, &lt;a href=&quot;https://ds701.cds.bu.edu/slides/12-SVD-Low-Rank.html&quot;&gt;SVD — Low Rank Approximations&lt;/a&gt;.&lt;/li&gt;
+  &lt;li&gt;scikit-image, &lt;a href=&quot;https://scikit-image.org/docs/stable/api/skimage.data.html#skimage.data.chelsea&quot;&gt;Chelsea 样图&lt;/a&gt;，摄影 Stefan van der Walt，CC0。文中的灰度图和重建结果由该样图计算得到。&lt;/li&gt;
+  &lt;li&gt;Library of Congress, &lt;a href=&quot;https://www.loc.gov/preservation/digital/formats/fdd/fdd000149.shtml&quot;&gt;JPEG DCT Compression Encoding, Baseline&lt;/a&gt;.&lt;/li&gt;
+  &lt;li&gt;York University, &lt;a href=&quot;https://www.cs.yorku.ca/~kosta/CompVis_Notes/2D_Separable_SVD.pdf&quot;&gt;Approximate Two-Dimensional Separable Digital Filtering&lt;/a&gt;.&lt;/li&gt;
+  &lt;li&gt;International Brain Laboratory, &lt;a href=&quot;https://docs.internationalbrainlab.org/notebooks_external/loading_widefield_data.html&quot;&gt;Loading Widefield Imaging Data&lt;/a&gt;.&lt;/li&gt;
+&lt;/ol&gt;</content><author><name>aleaf</name></author><category term="基础学习" /><summary type="html">一、前言</summary></entry><entry><title type="html">AI AWB：用单像素平均光谱做白平衡</title><link href="https://aleaf-s.github.io/notes/ai-awb-%E7%94%A8%E5%8D%95%E5%83%8F%E7%B4%A0%E5%B9%B3%E5%9D%87%E5%85%89%E8%B0%B1%E5%81%9A%E7%99%BD%E5%B9%B3%E8%A1%A1" rel="alternate" type="text/html" title="AI AWB：用单像素平均光谱做白平衡" /><published>2026-12-27T00:00:00+08:00</published><updated>2026-12-27T00:00:00+08:00</updated><id>https://aleaf-s.github.io/notes/AI%20AWB:%E7%94%A8%E5%8D%95%E5%83%8F%E7%B4%A0%E5%B9%B3%E5%9D%87%E5%85%89%E8%B0%B1%E5%81%9A%E7%99%BD%E5%B9%B3%E8%A1%A1</id><content type="html" xml:base="https://aleaf-s.github.io/notes/ai-awb-%E7%94%A8%E5%8D%95%E5%83%8F%E7%B4%A0%E5%B9%B3%E5%9D%87%E5%85%89%E8%B0%B1%E5%81%9A%E7%99%BD%E5%B9%B3%E8%A1%A1">&lt;h1 id=&quot;一前言&quot;&gt;一、前言&lt;/h1&gt;
+
+&lt;p&gt;常规计算色彩恒常性（AWB）算法都以 RAW RGB 图像作为输入。但宽带 RGB 只有红、绿、蓝三个通道，成像时把一整段可见光光谱压成三个数，光源颜色和物体本色很容易耦合在一起。一旦遇到大面积纯色、缺少中性灰参考区的场景（如红墙、蓝车、铺满黄叶的地面），无论是传统统计方法还是深度网络都容易猜偏。&lt;/p&gt;
+
+&lt;p&gt;华为芬兰研究所与坦佩雷大学团队发在 BMVC 2021 的 &lt;strong&gt;《Single Pixel Spectral Color Constancy》&lt;/strong&gt; 换了一个维度来解这个问题：&lt;strong&gt;彻底放弃空间分辨率，改用一个 10–14 通道的广角点式光谱传感器，只测场景的“单个平均光谱像素”，直接回归光源白点&lt;/strong&gt;。&lt;/p&gt;
+
+&lt;p&gt;这种点式光谱传感器的形态在手机上已经具备量产条件（文中提到华为 P40 Pro 已搭载 8 通道光谱传感器）。输入向量的数据量比千万像素 RAW 图像小 5 个数量级，用一个普通的轻量回归器即可运行，在纯色主导的困难场景上比主流 RGB 方法带来 40%–70% 的角误差下降。&lt;/p&gt;
+
+&lt;hr /&gt;
+
+&lt;h1 id=&quot;二论文内容&quot;&gt;二、论文内容&lt;/h1&gt;
+
+&lt;h2 id=&quot;1-采集模型与光谱指纹&quot;&gt;1. 采集模型与光谱指纹&lt;/h2&gt;
+
+&lt;p&gt;在常规相机中，位置 $(x, y)$ 处通道 $i \in {R, G, B}$ 的响应可以写成全局光源光谱 $L(\lambda)$、相机光谱灵敏度 $S_i(\lambda)$ 与物体表面反射率 $R(x, y, \lambda)$ 的积分：&lt;/p&gt;
+
+\[I_i(x, y) = \int L(\lambda) S_i(x, y, \lambda) R(x, y, \lambda)\,d\lambda\]
+
+&lt;p&gt;如果放弃空间维度，只保留光谱维度，就不再需要结构复杂的高分辨率光谱相机。只需要一个视角不小于主摄的广角镜头或漫射片（diffuser），后面接 $N$ 个窄带滤光光电单元 $S_i(\lambda)$，直接对整个视野做空间积分：&lt;/p&gt;
+
+\[\bar{I}_i = \int_x \int_y I_i(x, y)\,dx\,dy = \int L(\lambda) S_i(\lambda) R(\lambda)\,d\lambda, \quad i = 1, \dots, N\]
+
+&lt;p&gt;传感器最终只输出一个 $N$ 维向量 $\vec{s} = (\bar{I}_1, \bar{I}_2, \dots, \bar{I}_N)$。宽视场角的设计相当于在光学层面做了一次大范围平均，减少局部高饱和小物体对整体反射光光谱的过度影响。&lt;/p&gt;
+
+&lt;p&gt;这里有一个很自然的疑问：单点平均测到的依然是反射光 $L(\lambda)R(\lambda)$，没有画面内容和灰块参考，凭什么能把光源和物体颜色分开？&lt;/p&gt;
+
+&lt;p&gt;关键在于&lt;strong&gt;物体反射率与光源光谱在波长域的形态差异&lt;/strong&gt;。自然界大多数表面的反射率曲线比较平滑，平均后更趋近于平缓的斜坡；而常见光源在光谱上带有各自鲜明的特征峰或波段比例，也就是作者所说的&lt;strong&gt;“光源光谱指纹”&lt;/strong&gt;。物体颜色会让反射光光谱整体倾斜，但很难把光源本身的局部尖峰和特征拐点抹平。&lt;/p&gt;
+
+&lt;p&gt;下图展示了论文实采数据集中的四个纯色困难场景。图中黑色实线是真实光源光谱，黑色虚线是实测的场景平均反射光光谱（即光源与场景反射率相乘后的光谱），灰色虚线是 14 个传感器的高斯通道响应；作者对训练好的 MLP 回归器逐个关闭通道做留一法（leave-one-out）测试，标出影响最大的前三个通道（彩色曲线）以及最关键的单个通道（红色星号，括号外百分比为去掉该通道后的角误差涨幅）。&lt;/p&gt;
+
+&lt;p&gt;&lt;img src=&quot;/notes/assets/2026-12-27-single-pixel-spectral-cc/01-%E5%85%89%E6%BA%90%E5%85%89%E8%B0%B1%E6%8C%87%E7%BA%B9%E7%A4%BA%E4%BE%8B.png&quot; alt=&quot;真实光谱数据集的四个代表性场景及留一法通道重要性分析&quot; /&gt;&lt;/p&gt;
+
+&lt;p&gt;从图中可以很直观地看出模型确实在抓光源指纹：&lt;/p&gt;
+&lt;ul&gt;
+  &lt;li&gt;&lt;strong&gt;日光场景（图 a 阴天红木墙、图 b 晴天蓝车身）&lt;/strong&gt;：两个场景的主色调完全相反，反射光光谱整体斜率也相反，但最重要的通道都落在 &lt;strong&gt;415 nm&lt;/strong&gt; 附近，正好对应日光光谱的特征隆起，去掉后误差分别上升 38% 和 35%；&lt;/li&gt;
+  &lt;li&gt;&lt;strong&gt;钨丝卤素灯（图 c 黄木地板）&lt;/strong&gt;：最关键的通道集中在红端及近红外边缘，反映钨丝灯在长波段能量远高于可见光短波的特性，去掉最关键通道后角误差暴涨 518%；&lt;/li&gt;
+  &lt;li&gt;&lt;strong&gt;白光 LED（图 d 粉红背景与红色玩具车）&lt;/strong&gt;：尽管场景偏红，反射光光谱在蓝光波段依然清晰保留了白光 LED 的&lt;strong&gt;蓝光芯片尖峰&lt;/strong&gt;与&lt;strong&gt;荧光粉隆起&lt;/strong&gt;，最关键的三个通道正好卡在这两个特征位置上。&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;h2 id=&quot;2-传感器设计与白点回归&quot;&gt;2. 传感器设计与白点回归&lt;/h2&gt;
+
+&lt;p&gt;为了给小型化硬件选型提供依据，作者用高斯函数 $\text{Gauss}(\mu_i, \sigma_i)$ 近似窄带滤光片的光谱响应（峰值量子效率设为 1.0），中心波长 $\mu_i$ 均匀覆盖 &lt;strong&gt;380 nm–700 nm&lt;/strong&gt; 可见光波段。实验中排列组合测试了 &lt;strong&gt;21 种配置&lt;/strong&gt;：&lt;/p&gt;
+&lt;ul&gt;
+  &lt;li&gt;通道数 $N \in {4, 6, 8, 10, 12, 14, 16}$；&lt;/li&gt;
+  &lt;li&gt;半高全宽（FWHM）$\in {10\text{ nm}, 20\text{ nm}, 30\text{ nm}}$。&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;p&gt;拿到传感器输出向量 $\vec{s}_{N \times 1}$ 后，白点估计被直接建模为从光谱向量到目标相机 RGB 白点的回归问题：&lt;/p&gt;
+
+\[\vec{l} = (l_R, l_G, l_B)^T = f(\vec{s}_{N \times 1})\]
+
+&lt;p&gt;对于映射函数 $f(\cdot)$，作者对比了三种常见回归器，没有设计专用网络结构：&lt;/p&gt;
+&lt;ul&gt;
+  &lt;li&gt;&lt;strong&gt;核岭回归（KR）&lt;/strong&gt;：基于 Scikit-Learn，按各传感器配置在训练集上用网格搜索与交叉验证选超参数；&lt;/li&gt;
+  &lt;li&gt;&lt;strong&gt;随机森林回归（RF）&lt;/strong&gt;：同样用 Scikit-Learn 加网格搜索与交叉验证；&lt;/li&gt;
+  &lt;li&gt;&lt;strong&gt;多层感知机（MLP）&lt;/strong&gt;：基于 TensorFlow，包含三层全连接隐藏层（宽度 &lt;strong&gt;512–1024–512&lt;/strong&gt;），使用标准 Adam 优化器。&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;p&gt;三种模型在后续实验中的差距很小，说明起决定作用的是光谱输入本身，任意常规回归器都能胜任。&lt;/p&gt;
+
+&lt;h2 id=&quot;3-光谱训练数据合成&quot;&gt;3. 光谱训练数据合成&lt;/h2&gt;
+
+&lt;p&gt;训练回归器需要大量带真实白点标注的自然场景光谱数据，但现有高光谱数据集样本量偏小且自然场景不足。为了解决数据瓶颈，作者改造了自己前一年（BMVC 2020）的 Sensor-to-Sensor Transfer（SST）框架，设计了一套 &lt;strong&gt;RGB-to-Spectral 数据合成流程&lt;/strong&gt;，将现有的公开 RGB 数据集 &lt;strong&gt;Cube+&lt;/strong&gt; 转换为模拟的多光谱测量数据。&lt;/p&gt;
+
+&lt;p&gt;整个转换分为四个步骤，数据流如下图所示：&lt;/p&gt;
+
+&lt;p&gt;&lt;img src=&quot;/notes/assets/2026-12-27-single-pixel-spectral-cc/02-RGB%E8%BD%AC%E5%85%89%E8%B0%B1%E6%95%B0%E6%8D%AE%E5%90%88%E6%88%90%E6%B5%81%E7%A8%8B.png&quot; alt=&quot;基于 Cube+ 数据集的 RGB-to-Spectral 光谱训练数据生成流程&quot; /&gt;&lt;/p&gt;
+
+&lt;p&gt;在执行转换前，作者先找来拍摄 Cube+ 的同款相机，用 Labsphere QES-1000 实测了它的 RGB 光谱灵敏度曲线 $S_i(\lambda)$，并准备了光源与反射率两个先验数据库。随后对每张图像 $(I_{\text{raw}}, \vec{l})$ 依次执行：&lt;/p&gt;
+
+&lt;p&gt;&lt;strong&gt;第一步，光源光谱估计（$\vec{l} \to \hat{L}^{\prime}_{\text{spec}}$）&lt;/strong&gt;：构建包含 100 条真实光源的光谱库（70 条 2500 K–9400 K 的 CIE 日光、13 条实测现代 LED、8 条 CIE 荧光灯、9 条普朗克黑体公式生成的钨丝卤素灯）。先把反射率设为完美白板，从库里找出与真值白点 $\vec{l}$ 积分误差最小的光谱 $\hat{L}_{\text{spec}}$：&lt;/p&gt;
+
+\[\hat{L}_{\text{spec}} = \arg\min_{L_d} \left\| \int L_d(\lambda) S_i(\lambda)\,d\lambda - \vec{l} \right\|^2, \quad i \in \{R, G, B\}\]
+
+&lt;p&gt;为了在保持光源自然光谱形状的前提下精确对齐白点，作者以 &lt;strong&gt;530 nm&lt;/strong&gt;（绿通道中心附近）为枢轴，构造在 530 nm 处取值为 1 的线性权重 $w(\lambda)$，对红蓝两端斜率进行迭代微调 $\hat{L}^{\prime (t+1)}_{\text{spec}}(\lambda) = \hat{L}^{\prime (t)}_{\text{spec}}(\lambda) w(\lambda)$，直到积分出的 RGB 完全匹配 $\vec{l}$。&lt;/p&gt;
+
+&lt;p&gt;&lt;strong&gt;第二步，RAW 转初始反射率光谱（$I_{\text{raw}} \to \hat{R}_{\text{spec}}$）&lt;/strong&gt;：光源确定后，改用 &lt;strong&gt;Munsell Glossy（1600 个平滑色块）&lt;/strong&gt; 作为反射率库。将库中反射率在估计光源下积分并转换到 CIE $L^{\ast}a^{\ast}b^{\ast}$ 空间，忽略亮度 $L^{\ast}$，仅在 $(a^{\ast}, b^{\ast})$ 平面按欧氏距离找 $k=2$ 个最近邻色块，用它们的加权和估计每个像素的反射率光谱 $\hat{R}_{\text{spec}}(x, y)$。&lt;/p&gt;
+
+&lt;p&gt;&lt;strong&gt;第三步，反射率光谱精修（$\hat{R}_{\text{spec}} \to \hat{R}^{\prime}_{\text{spec}}$）&lt;/strong&gt;：为了消除上一步忽略亮度及色块近似带来的偏差，将相机响应按每个波长处三通道之和归一化得到权重 $\bar{S}_i(\lambda)$，按各通道目标值 $e_i$（原图 RAW）与当前积分估计值 $\hat{e}_i$ 的比值逐像素迭代修正：&lt;/p&gt;
+
+\[\hat{R}&apos;^{(t+1)}_{\text{spec}}(x, y, \lambda) = \hat{R}&apos;^{(t)}_{\text{spec}}(x, y, \lambda) + \left(\frac{e_i + \varepsilon}{\hat{e}_i} - 1\right)\left(\hat{R}&apos;^{(t)}_{\text{spec}}(x, y, \lambda)\cdot \bar{S}_i(\lambda)\right)\]
+
+&lt;p&gt;其中 $\varepsilon = 10^{-6}$ 用于保证光谱非负，迭代直至 $\hat{e}_i = e_i$。&lt;/p&gt;
+
+&lt;blockquote&gt;
+  &lt;p&gt;作者用 PR-670 分光光度计实测了 X-Rite 24 色卡的反射光谱，按 Mate 20 Pro 响应转成 RGB 再用这套管线还原回光谱做验证。结果还原后的 RGB 误差可忽略，光谱残差仅源于同色异谱，且在低饱和度色块（更接近自然场景平均光谱）上还原非常贴合。&lt;/p&gt;
+&lt;/blockquote&gt;
+
+&lt;p&gt;&lt;strong&gt;第四步，平均光谱采样与噪声建模（$\bar{R}^{\prime}_{\text{spec}} \cdot \hat{L}^{\prime}_{\text{spec}} \to \vec{s}$）&lt;/strong&gt;：对整张精修光谱图求像素平均得到 $\bar{R}^{\prime}_{\text{spec}}(\lambda)$，再与估计光源和前文定义的虚拟多光谱传感器高斯响应 $S^{\text{spec}}_i(\lambda) = \text{Gauss}(\mu_i, \sigma_i)$ 积分（区别于前 3 步实测的 Cube+ 相机 RGB 响应 $S_i(\lambda)$）：&lt;/p&gt;
+
+\[s_i = \int \hat{L}&apos;_{\text{spec}}(\lambda) S^{\text{spec}}_i(\lambda) \bar{R}&apos;_{\text{spec}}(\lambda)\,d\lambda\]
+
+&lt;p&gt;考虑到实际硬件在暗光下会面临“带宽越窄、进光量越少”的权衡，作者还在仿真中加入了信号相关的光子散粒噪声（泊松近似高斯噪声，忽略硬件相关的读出和 ADC 噪声）。假设各传感器配置曝光时间一致，令极低照度下最敏感通道接收的光子数为 $20 \times W$（$W$ 为通道 FWHM，单位 nm），以此体现宽带滤光片更高的信噪比。&lt;/p&gt;
+
+&lt;blockquote&gt;
+  &lt;p&gt;注：原文第 7 页给出的归一化加噪公式写为 $\vec{s} = \vec{s} + \sqrt{20W\vec{s}}X$（$X \sim \mathcal{N}(0, 20W)$），从泊松归一化量纲看这里疑似排版笔误（光子数 $P=20W s$ 归一化回 $[0,1]$ 后标准差应与 $\sqrt{s/(20W)}$ 成正比），工程复现时按实际光子数直接采样泊松噪声再归一化即可。&lt;/p&gt;
+&lt;/blockquote&gt;
+
+&lt;h2 id=&quot;4-实验与边界&quot;&gt;4. 实验与边界&lt;/h2&gt;
+
+&lt;p&gt;实采验证集（Real Spectral Dataset）用华为 Mate 20 Pro 拍 RAW、用柯尼卡美能达 CL-70F 分光光度计采集 235 个含大量纯色的困难场景，分别测得&lt;strong&gt;场景平均反射光光谱&lt;/strong&gt;（$L(\lambda)\bar{R}(\lambda)$，再乘模拟高斯滤光片得到输入 $\vec{s}$）和直面环境光的真实入射光源光谱 $L(\lambda)$（换算为 GT 白点）。21 组传感器仿真显示通道数在 $N \ge 10$ 后趋于饱和，低照度下 20–30 nm 宽带比 10 nm 窄带更稳健，主对比固定采用 $N=14$、FWHM = 20 nm。&lt;/p&gt;
+
+&lt;p&gt;单数据集 3 折交叉验证中，本文方法在 Cube+ 上均值低至 &lt;strong&gt;$0.46^\circ$&lt;/strong&gt;（95% 分位 &lt;strong&gt;$1.20^\circ$&lt;/strong&gt;），实采数据集均值 &lt;strong&gt;$2.22^\circ$–$2.27^\circ$&lt;/strong&gt;（95% 分位 &lt;strong&gt;$6.24^\circ$&lt;/strong&gt;），均显著优于 GI、FFCC 和 FC⁴。下表列出更具挑战性的&lt;strong&gt;跨数据集盲测&lt;/strong&gt;结果（除静态方法 GI 外，均仅用 Cube+ 训练；数值为均值 / 95% 分位角误差，单位度）：&lt;/p&gt;
+
+&lt;table&gt;
+  &lt;thead&gt;
+    &lt;tr&gt;
+      &lt;th style=&quot;text-align: left&quot;&gt;方法&lt;/th&gt;
+      &lt;th style=&quot;text-align: right&quot;&gt;NUS&lt;/th&gt;
+      &lt;th style=&quot;text-align: right&quot;&gt;Intel-TUT&lt;/th&gt;
+      &lt;th style=&quot;text-align: right&quot;&gt;Shi-Gehler&lt;/th&gt;
+      &lt;th style=&quot;text-align: right&quot;&gt;Real Spectral&lt;/th&gt;
+    &lt;/tr&gt;
+  &lt;/thead&gt;
+  &lt;tbody&gt;
+    &lt;tr&gt;
+      &lt;td style=&quot;text-align: left&quot;&gt;GI&lt;/td&gt;
+      &lt;td style=&quot;text-align: right&quot;&gt;2.96 / 7.93&lt;/td&gt;
+      &lt;td style=&quot;text-align: right&quot;&gt;3.97 / 13.78&lt;/td&gt;
+      &lt;td style=&quot;text-align: right&quot;&gt;3.08 / 9.12&lt;/td&gt;
+      &lt;td style=&quot;text-align: right&quot;&gt;7.58 / 21.42&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td style=&quot;text-align: left&quot;&gt;FFCC&lt;/td&gt;
+      &lt;td style=&quot;text-align: right&quot;&gt;2.47 / 8.46&lt;/td&gt;
+      &lt;td style=&quot;text-align: right&quot;&gt;3.30 / 13.04&lt;/td&gt;
+      &lt;td style=&quot;text-align: right&quot;&gt;2.15 / 9.05&lt;/td&gt;
+      &lt;td style=&quot;text-align: right&quot;&gt;6.14 / 22.33&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td style=&quot;text-align: left&quot;&gt;FC⁴&lt;/td&gt;
+      &lt;td style=&quot;text-align: right&quot;&gt;2.23 / 5.58&lt;/td&gt;
+      &lt;td style=&quot;text-align: right&quot;&gt;2.92 / 8.42&lt;/td&gt;
+      &lt;td style=&quot;text-align: right&quot;&gt;2.42 / 8.33&lt;/td&gt;
+      &lt;td style=&quot;text-align: right&quot;&gt;4.80 / 14.60&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td style=&quot;text-align: left&quot;&gt;Spectral (KR)&lt;/td&gt;
+      &lt;td style=&quot;text-align: right&quot;&gt;1.45 / 3.34&lt;/td&gt;
+      &lt;td style=&quot;text-align: right&quot;&gt;&lt;strong&gt;1.58 / 4.21&lt;/strong&gt;&lt;/td&gt;
+      &lt;td style=&quot;text-align: right&quot;&gt;1.21 / &lt;strong&gt;3.97&lt;/strong&gt;&lt;/td&gt;
+      &lt;td style=&quot;text-align: right&quot;&gt;5.04 / 10.24&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td style=&quot;text-align: left&quot;&gt;Spectral (RF)&lt;/td&gt;
+      &lt;td style=&quot;text-align: right&quot;&gt;1.46 / 4.18&lt;/td&gt;
+      &lt;td style=&quot;text-align: right&quot;&gt;2.33 / 7.66&lt;/td&gt;
+      &lt;td style=&quot;text-align: right&quot;&gt;1.28 / 5.61&lt;/td&gt;
+      &lt;td style=&quot;text-align: right&quot;&gt;&lt;strong&gt;3.96 / 9.06&lt;/strong&gt;&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td style=&quot;text-align: left&quot;&gt;Spectral (MLP)&lt;/td&gt;
+      &lt;td style=&quot;text-align: right&quot;&gt;&lt;strong&gt;1.01 / 2.59&lt;/strong&gt;&lt;/td&gt;
+      &lt;td style=&quot;text-align: right&quot;&gt;1.65 / 5.22&lt;/td&gt;
+      &lt;td style=&quot;text-align: right&quot;&gt;&lt;strong&gt;1.01&lt;/strong&gt; / 4.37&lt;/td&gt;
+      &lt;td style=&quot;text-align: right&quot;&gt;4.59 / 10.63&lt;/td&gt;
+    &lt;/tr&gt;
+  &lt;/tbody&gt;
+&lt;/table&gt;
+
+&lt;p&gt;四个测试集的 95% 尾部误差降幅达到 &lt;strong&gt;38%–54%&lt;/strong&gt;。下图对比三个跨数据集场景的效果（从左至右为 GT、FC⁴、FFCC、GI 与本文 MLP），最底行满地黄叶的纯色场景中三种 RGB 方法均拉灰偏紫（$6.64^\circ$–$14.60^\circ$），本文方法仍稳定在 $2.65^\circ$。&lt;/p&gt;
+
+&lt;p&gt;&lt;img src=&quot;/notes/assets/2026-12-27-single-pixel-spectral-cc/04-%E8%B7%A8%E6%95%B0%E6%8D%AE%E9%9B%86%E6%95%88%E6%9E%9C%E5%AE%9A%E6%80%A7%E5%AF%B9%E6%AF%94.png&quot; alt=&quot;跨数据集场景下不同白平衡方法的视觉效果与角误差对比&quot; /&gt;&lt;/p&gt;
+
+&lt;p&gt;实验边界方面，实采数据集的传感器输入仍是分光光度计连续光谱乘理想高斯滤光片的模拟结果，而非量产芯片原始读数；跨数据集仅选取了可实测响应曲线的相机；此外，合成 Cube+ 训练去测实采数据时误差约 $3.96^\circ$–$5.04^\circ$，相比实采内部交叉验证（约 $2.2^\circ$）仍有接近 $2^\circ$ 的域差距。&lt;/p&gt;
+
+&lt;hr /&gt;
+
+&lt;h1 id=&quot;三个人总结&quot;&gt;三、个人总结&lt;/h1&gt;
+
+&lt;ol&gt;
+  &lt;li&gt;&lt;strong&gt;丢掉空间维度换取光谱分辨率，在纯色全局光源场景上收益极高，但也天然放弃了多光源处理能力&lt;/strong&gt;。面对室内暖灯叠加窗外日光的混合光照，单像素平均光谱只能给出全局折中解；在实际手机 ISP 中，更合理的形态是把多光谱传感器作为先验分支与主摄 RGB 融合，或者进一步向带空间分区的多通道光谱传感器演进。&lt;/li&gt;
+  &lt;li&gt;&lt;strong&gt;独立传感器的视场角（FOV）失配是落地时绕不开的工程问题&lt;/strong&gt;。点式光谱传感器通常采用广角封装，当用户切到长焦镜头或拍摄微距特写时，广角传感器感受到的环境平均光与主摄窄视野内的局部照明可能并不一致；同时回归器直接输出目标相机 RGB 白点，换用不同主摄模组时也需要结合新模组的光谱响应重新标定或迁移。&lt;/li&gt;
+  &lt;li&gt;&lt;strong&gt;用 RGB 数据集反推光谱来造训练集的思路很有工程价值，但边界取决于先验光谱库的覆盖度&lt;/strong&gt;。100 条光源库和 Munsell 反射率库能覆盖主流日光、钨丝灯和常见白光 LED，若遇到非典型窄带商用灯、舞台彩灯或高饱和人工材质，合成数据的 Sim-to-Real 偏差就会被放大，这也是实采数据跨库测试误差抬升的重要原因。&lt;/li&gt;
+&lt;/ol&gt;
+
+&lt;hr /&gt;
+
+&lt;h1 id=&quot;参考论文&quot;&gt;参考论文&lt;/h1&gt;
+
+&lt;ul&gt;
+  &lt;li&gt;Samu Koskinen, Erman Acar, Joni-Kristian Kämäräinen, BMVC 2021. &lt;a href=&quot;https://www.bmva.org/bmvc/2021/papers/326.pdf&quot;&gt;Single Pixel Spectral Color Constancy&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;</content><author><name>aleaf</name></author><category term="公众号" /><summary type="html">一、前言</summary></entry><entry><title type="html">光谱 AWB：在对数域解析分离光源与反射率</title><link href="https://aleaf-s.github.io/notes/%E5%85%89%E8%B0%B1-awb-%E5%9C%A8%E5%AF%B9%E6%95%B0%E5%9F%9F%E8%A7%A3%E6%9E%90%E5%88%86%E7%A6%BB%E5%85%89%E6%BA%90%E4%B8%8E%E5%8F%8D%E5%B0%84%E7%8E%87" rel="alternate" type="text/html" title="光谱 AWB：在对数域解析分离光源与反射率" /><published>2026-12-27T00:00:00+08:00</published><updated>2026-12-27T00:00:00+08:00</updated><id>https://aleaf-s.github.io/notes/%E5%85%89%E8%B0%B1%20AWB:%E5%9C%A8%E5%AF%B9%E6%95%B0%E5%9F%9F%E8%A7%A3%E6%9E%90%E5%88%86%E7%A6%BB%E5%85%89%E6%BA%90%E4%B8%8E%E5%8F%8D%E5%B0%84%E7%8E%87</id><content type="html" xml:base="https://aleaf-s.github.io/notes/%E5%85%89%E8%B0%B1-awb-%E5%9C%A8%E5%AF%B9%E6%95%B0%E5%9F%9F%E8%A7%A3%E6%9E%90%E5%88%86%E7%A6%BB%E5%85%89%E6%BA%90%E4%B8%8E%E5%8F%8D%E5%B0%84%E7%8E%87">&lt;h1 id=&quot;一前言&quot;&gt;一、前言&lt;/h1&gt;
+
+&lt;p&gt;上一篇聊了单像素多光谱白平衡（BMVC 2021），它直接用 10–14 通道的平均反射光光谱回归 RGB 白点。顺着“利用光源光谱形态解耦光源与物体颜色”这条脉络往前翻，绕不开一篇更早的理论代表作——Mark S. Drew 与 Graham D. Finlayson 发在 JOSA A 2007 的 &lt;strong&gt;《Analytic Solution for Separating Spectra into Illumination and Surface Reflectance Components》&lt;/strong&gt;。&lt;/p&gt;
+
+&lt;p&gt;它处理的问题非常纯粹：只给你一条测得的单点反射光连续光谱 $\hat{C}(\lambda)$（没有空间多像素，也不依赖白参考），怎样把它拆回光源光谱 $\hat{E}(\lambda)$ 和物体表面反射率 $\hat{S}(\lambda)$。前作 Ho, Funt &amp;amp; Drew（IEEE TPAMI 1990，文中记作 &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;SEP&lt;/code&gt;）直接在线性域做子空间分解，受限于乘性耦合，只能靠缓慢的非线性交替迭代求解。&lt;/p&gt;
+
+&lt;p&gt;这篇文章的思路很干脆：&lt;strong&gt;利用输入是逐波长采样光谱这一前提，直接取对数把乘法变成加法，用一步闭式线性方程求出光源和反射率的基系数（&lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;LOGSEP&lt;/code&gt;），再叠加一层带 Tikhonov 正则化的偏差校正回归（&lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;REGLOGSEP&lt;/code&gt;）&lt;/strong&gt;。相比原迭代法，求解速度提升约 &lt;strong&gt;186 倍&lt;/strong&gt;，整体精度和稳定性也更可靠。&lt;/p&gt;
+
+&lt;hr /&gt;
+
+&lt;h1 id=&quot;二论文内容&quot;&gt;二、论文内容&lt;/h1&gt;
+
+&lt;h2 id=&quot;1-对数域解析解&quot;&gt;1. 对数域解析解&lt;/h2&gt;
+
+&lt;p&gt;先立住一个关键物理前提：&lt;strong&gt;本文的输入是分光光度计逐波长测出的 31 维连续光谱&lt;/strong&gt;（400–700 nm 每隔 10 nm 采样一点，$s = 31$），不包含任何相机宽带滤光片积分。因此在每一个单一波长 $\lambda_k$ 上，物理关系就是严格的逐点相乘：&lt;/p&gt;
+
+\[\hat{C}(\lambda_k) = \hat{E}(\lambda_k)\,\hat{S}(\lambda_k), \qquad k = 1, 2, \dots, 31\]
+
+&lt;blockquote&gt;
+  &lt;p&gt;这里很容易和普通相机成像混淆。如果经过宽带 RGB 或 20–30 nm 滤光片做跨波长积分，外面再套对数 $\log(\int \hat{E}\hat{S}R_k\,d\lambda)$ 确实拆不开；只有逐波长独立采样（近似无带宽），取对数才能严格变成相加。&lt;/p&gt;
+&lt;/blockquote&gt;
+
+&lt;p&gt;论文用带帽符号 $\hat{C}, \hat{E}, \hat{S}$ 表示原始线性域光谱，并分别用一组低维线性基来近似光源和反射率：&lt;/p&gt;
+
+\[\hat{E}(\lambda) \simeq \sum_{i=1}^{m} \hat{\epsilon}_i \hat{E}_i(\lambda), \qquad \hat{S}(\lambda) \simeq \sum_{j=1}^{n} \hat{\sigma}_j \hat{S}_j(\lambda)\]
+
+&lt;p&gt;注意区分&lt;strong&gt;基函数的个数&lt;/strong&gt;和&lt;strong&gt;每条基函数的长度&lt;/strong&gt;：每条光源基 $\hat{E}_i(\lambda)$ 与反射率基 $\hat{S}_j(\lambda)$ 都是 31 维的完整光谱曲线（基矩阵尺寸分别为 $31 \times m$ 和 $31 \times n$）。所以 $m$ 和 $n$ 不需要相等，它们各自加权组合后都还原成长度为 31 的光谱向量，最后逐波长点相乘即可（按分配律展开就是 $m \times n$ 项）。&lt;/p&gt;
+
+&lt;p&gt;前作 &lt;strong&gt;&lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;SEP&lt;/code&gt;&lt;/strong&gt; 直接在线性域最小化两条曲线乘积与观测光谱的平方误差：&lt;/p&gt;
+
+\[\min_{\hat{\boldsymbol{\epsilon}},\,\hat{\boldsymbol{\sigma}}} \sum_{k=1}^{31} \left[\left(\sum_{i=1}^{m} \hat{\epsilon}_i \hat{E}_i(\lambda_k)\right)\left(\sum_{j=1}^{n} \hat{\sigma}_j \hat{S}_j(\lambda_k)\right) - \hat{C}(\lambda_k)\right]^2\]
+
+&lt;p&gt;因为目标函数里出现了未知系数乘积 $\hat{\epsilon}_i \hat{\sigma}_j$，求偏导后是耦合的非线性方程组，只能从简单初值 $(1, 0, 0, \dots)$ 出发交替固定一边、求解另一边（原文最多迭代 1000 轮）。除了慢和依赖初值，若将 $\hat{E}$ 乘上常数 $\hat{\kappa}$、同时将 $\hat{S}$ 除以 $\hat{\kappa}$，目标函数不变，因此每轮迭代还得强行把 $\hat{\epsilon}_1$ 重置为 1 来固定尺度。&lt;/p&gt;
+
+&lt;p&gt;本文 &lt;strong&gt;&lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;LOGSEP&lt;/code&gt;&lt;/strong&gt; 的切入点很直接：既然每个波长点都是纯乘法，那就先逐点取自然对数（去掉帽号表示对数域向量），$\mathbf{c} = \mathbf{e} + \mathbf{s}$ 就成了严格的逐点加法。此时在对数域重新用 SVD 求出光源基矩阵 $\mathbf{E} \in \mathbb{R}^{31 \times m}$ 和反射率基矩阵 $\mathbf{S} \in \mathbb{R}^{31 \times n}$，最小二乘目标立刻变成线性问题：&lt;/p&gt;
+
+\[\min_{\boldsymbol{\epsilon},\,\boldsymbol{\sigma}} \left\|\mathbf{E}\boldsymbol{\epsilon} + \mathbf{S}\boldsymbol{\sigma} - \mathbf{c}\right\|_2^2\]
+
+&lt;p&gt;这里 $\mathbf{c} \in \mathbb{R}^{31 \times 1}$ 是输入的对数反射光光谱，平方范数是对 31 个波长点的拟合误差求和（区别于相机传感器积分），$\boldsymbol{\epsilon} \in \mathbb{R}^{m \times 1}$ 与 $\boldsymbol{\sigma} \in \mathbb{R}^{n \times 1}$ 是待求的对数基系数。分别对 $\boldsymbol{\epsilon}$ 和 $\boldsymbol{\sigma}$ 求偏导置零，就能合并成一组一步求解的线性方程组：&lt;/p&gt;
+
+\[\underbrace{\begin{pmatrix}\mathbf{E}^T\mathbf{E} &amp;amp; \mathbf{E}^T\mathbf{S} \\ \mathbf{S}^T\mathbf{E} &amp;amp; \mathbf{S}^T\mathbf{S}\end{pmatrix}}_{\mathbf{A}} \underbrace{\begin{pmatrix}\boldsymbol{\epsilon} \\ \boldsymbol{\sigma}\end{pmatrix}}_{\boldsymbol{\alpha}} = \underbrace{\begin{pmatrix}\mathbf{E}^T\mathbf{c} \\ \mathbf{S}^T\mathbf{c}\end{pmatrix}}_{\mathbf{h}}\]
+
+&lt;p&gt;对着矩阵 $\mathbf{A}$ 里的交叉项 $\mathbf{E}^T\mathbf{S}$，可以把 &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;LOGSEP&lt;/code&gt; 的三个特性一次看清：&lt;/p&gt;
+
+&lt;ul&gt;
+  &lt;li&gt;&lt;strong&gt;两套基协同拟合&lt;/strong&gt;：正因为非对角块 $\mathbf{E}^T\mathbf{S}$ 的存在，该解法等价于把 $\mathbf{c}$ 同时往联合子空间 $[\mathbf{E}, \mathbf{S}]$ 上投影，让光源基和反射率基协作匹配输入曲线。只要 $m + n \le 31$ 且两组基不完全重合，矩阵 $\mathbf{A}$ 通常满秩；秩亏时改用截断 SVD 计算 Moore-Penrose 伪逆。&lt;/li&gt;
+  &lt;li&gt;&lt;strong&gt;尺度歧义与低值处理&lt;/strong&gt;：乘性尺度自由度 $\hat{\kappa}$ 在对数域变成加性常数 $\kappa$，单点绝对亮度仍不可恢复。另外，对数域误差对应原始空间的相对误差（类似韦伯定律），遇到趋近于零或负值的波段点，作者先做标记并在对数域置零，还原指数后再置回零并截断负值。&lt;/li&gt;
+  &lt;li&gt;&lt;strong&gt;速度飞跃但单用偏弱&lt;/strong&gt;：把 1000 轮迭代换成一次小矩阵求逆后，耗时骤降约 186 倍。不过光谱取对数后，光源曲线与反射率曲线的相关性反而比线性域更高（$\mathbf{E}^T\mathbf{S}$ 重叠加剧），导致纯 &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;LOGSEP&lt;/code&gt; 的分离误差略逊于 &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;SEP&lt;/code&gt;（Macbeths 光源误差 16.88% vs 15.01%）。作者也试过非正交的 ICA 基，同样没有改善。&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;h2 id=&quot;2-偏差校正与正则化回归&quot;&gt;2. 偏差校正与正则化回归&lt;/h2&gt;
+
+&lt;p&gt;纯 &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;LOGSEP&lt;/code&gt; 卡住的根源很直观：$\mathbf{E}$ 和 $\mathbf{S}$ 是分别在光源库、反射率库上独立做 SVD 算出来的，彼此并没有为“分离对方”做过优化。当子空间存在重叠时，方程虽然能把总光谱 $\mathbf{c}$ 拟合得很准，却容易把一部分本该属于光源的能量“泄漏”进反射率系数 $\boldsymbol{\sigma}$ 里。单纯提高维度 $(m, n)$ 只会让重叠加剧——极端到 $m = n = 31$ 时，两个子空间彻底重合，分离完全失效。&lt;/p&gt;
+
+&lt;p&gt;作者提出的 &lt;strong&gt;&lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;REGLOGSEP&lt;/code&gt;&lt;/strong&gt; 用了一个非常实在的补救办法：在训练集里，已知全部 $N$ 组“光源 × 反射率”组合的真实对数基系数 $\tilde{\boldsymbol{\epsilon}} \in \mathbb{R}^{m \times N}$ 和 $\tilde{\boldsymbol{\sigma}} \in \mathbb{R}^{n \times N}$。那就先用 &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;LOGSEP&lt;/code&gt; 批量算出这批样本的初始解 $\tilde{\boldsymbol{\alpha}} \in \mathbb{R}^{(m+n) \times N}$，再训练两张线性回归矩阵 $\mathbf{Q} \in \mathbb{R}^{m \times (m+n)}$ 和 $\mathbf{R} \in \mathbb{R}^{n \times (m+n)}$，做一次偏差校正。&lt;/p&gt;
+
+&lt;p&gt;注意 $\mathbf{Q}$ 和 $\mathbf{R}$ 的输入都是&lt;strong&gt;完整的 $(m+n)$ 维拼接向量 $\tilde{\boldsymbol{\alpha}}$&lt;/strong&gt;：校正光源系数时也要同时看到初始估计出来的反射率系数，这样才能把前面“泄漏”到另一侧的分量重新拉回来。为了防止低能量波段取对数放大噪声，作者加入 Tikhonov 正则化求解：&lt;/p&gt;
+
+\[\mathbf{W} = \frac{1}{m + n} \operatorname{tr}\!\left(\tilde{\boldsymbol{\alpha}}\tilde{\boldsymbol{\alpha}}^T\right) \mathbf{I}_{m+n}\]
+
+\[\mathbf{Q} = \tilde{\boldsymbol{\epsilon}}\tilde{\boldsymbol{\alpha}}^T \left(\tilde{\boldsymbol{\alpha}}\tilde{\boldsymbol{\alpha}}^T + \lambda\mathbf{W}\right)^{-1}, \qquad \mathbf{R} = \tilde{\boldsymbol{\sigma}}\tilde{\boldsymbol{\alpha}}^T \left(\tilde{\boldsymbol{\alpha}}\tilde{\boldsymbol{\alpha}}^T + \lambda\mathbf{W}\right)^{-1}\]
+
+&lt;p&gt;其中 $\mathbf{I}_{m+n}$ 是单位阵，$\mathbf{W}$ 是由协方差矩阵迹的平均值缩放得到的单位阵，正则权重 $\lambda$ 典型取值在 $10^{-2}$–$10^{-6}$ 之间，实验固定为 $\lambda = 10^{-3}$。&lt;/p&gt;
+
+&lt;p&gt;测试阶段收到一条未知反射光光谱时，计算依然只需要两步极轻量的矩阵运算：先求 $\boldsymbol{\alpha} = \mathbf{A}^{-1}\mathbf{h}$，再分别左乘 $\mathbf{Q}$、$\mathbf{R}$ 得到 $\boldsymbol{\epsilon}_{\text{new}} = \mathbf{Q}\boldsymbol{\alpha}$ 和 $\boldsymbol{\sigma}_{\text{new}} = \mathbf{R}\boldsymbol{\alpha}$，最后还原指数即可。由于两步都是线性变换，合起来看等价于&lt;strong&gt;面向分离任务重新联合塑造了光源与反射率基函数&lt;/strong&gt;。&lt;/p&gt;
+
+&lt;blockquote&gt;
+  &lt;p&gt;作者也尝试把同样的偏差校正套回原始非线性法 &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;SEP&lt;/code&gt; 上，但实验并未带来精度提升。&lt;/p&gt;
+&lt;/blockquote&gt;
+
+&lt;h2 id=&quot;3-均匀基消融实验&quot;&gt;3. 均匀基消融实验&lt;/h2&gt;
+
+&lt;p&gt;写到这里难免会冒出一个疑问：&lt;strong&gt;既然靠正则回归就能把泄漏拉回来，那前面的 SVD 基和 &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;LOGSEP&lt;/code&gt; 耦合方程还有多大作用？&lt;/strong&gt;&lt;/p&gt;
+
+&lt;p&gt;作者特意设计了一个极端对照：彻底扔掉 SVD 基，改用由全 1 常数向量 $\mathbf{u} = (1, 1, \dots, 1)$ 的投影阵 $\mathbf{u}\mathbf{u}^T$ 构造的 31 维正交向量组作为&lt;strong&gt;均匀基 $\mathbf{U}$&lt;/strong&gt;，同时当作光源基和反射率基——此时两个子空间 &lt;strong&gt;100% 重合&lt;/strong&gt;。在此基础上测试两种变体：&lt;/p&gt;
+
+&lt;ul&gt;
+  &lt;li&gt;&lt;strong&gt;&lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;REGUNILOGSEP&lt;/code&gt;&lt;/strong&gt;：在均匀基 $\mathbf{U}$ 上先解耦合方程 $\mathbf{A}\boldsymbol{\alpha} = \mathbf{h}$，再接 Tikhonov 正则回归；&lt;/li&gt;
+  &lt;li&gt;&lt;strong&gt;&lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;REG&lt;/code&gt;&lt;/strong&gt;：干脆跳过耦合方程，直接将对数反射光光谱投影到均匀基上得 $\tilde{\boldsymbol{\alpha}} = \mathbf{U}\tilde{\mathbf{C}}$，再直接用两路正则回归映射回光源与反射率的对数基系数。&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;p&gt;实验结果很有启发：在这套“完全无区别”的基上，&lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;REG&lt;/code&gt; 与 &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;REGUNILOGSEP&lt;/code&gt; 的表现几乎一致，且反射率恢复误差已经接近最优。这说明&lt;strong&gt;带正则化的偏差校正回归本身承担了分离精度的大头&lt;/strong&gt;；不过在更关心的光源估计上，从 SVD 对数基出发的 &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;REGLOGSEP&lt;/code&gt; 仍明显领先。&lt;/p&gt;
+
+&lt;h2 id=&quot;4-实验与边界&quot;&gt;4. 实验与边界&lt;/h2&gt;
+
+&lt;p&gt;实验在 400–700 nm（$s = 31$）进行，训练光源统一为 Barnard (2002) 的 &lt;strong&gt;102 条实测标准光源&lt;/strong&gt;。两组测试集分别评估色卡与自然物体：&lt;strong&gt;Macbeths&lt;/strong&gt;（102 光源 × 170 物体训练；5 种 4800 K–10000 K Judd 日光 × 24 色卡测试）和 &lt;strong&gt;Objects&lt;/strong&gt;（102 光源 × 1825 反射率训练；5 种 Judd 日光 × 170 物体共 850 条测试）。指标为指数还原回线性空间后的相对欧氏 RMS 百分比误差 $|\tilde{E} - \hat{E}| / |\hat{E}|$（负值置零，并将强度对齐真值以消除尺度歧义）。&lt;/p&gt;
+
+&lt;p&gt;下表汇总相对耗时（$m = n = 10$，以 &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;REGLOGSEP&lt;/code&gt; 的 0.027 s 为基准 &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;1.000×&lt;/code&gt;）及两组测试集光源最优维度下的光源中位误差 ± 标准差：&lt;/p&gt;
+
+&lt;table&gt;
+  &lt;thead&gt;
+    &lt;tr&gt;
+      &lt;th style=&quot;text-align: left&quot;&gt;方法&lt;/th&gt;
+      &lt;th style=&quot;text-align: center&quot;&gt;相对耗时&lt;/th&gt;
+      &lt;th style=&quot;text-align: center&quot;&gt;Macbeths 光源误差&lt;/th&gt;
+      &lt;th style=&quot;text-align: center&quot;&gt;Objects 光源误差&lt;/th&gt;
+    &lt;/tr&gt;
+  &lt;/thead&gt;
+  &lt;tbody&gt;
+    &lt;tr&gt;
+      &lt;td style=&quot;text-align: left&quot;&gt;&lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;SEP&lt;/code&gt;&lt;/td&gt;
+      &lt;td style=&quot;text-align: center&quot;&gt;185.9×&lt;/td&gt;
+      &lt;td style=&quot;text-align: center&quot;&gt;15.01% ± 13.87%&lt;/td&gt;
+      &lt;td style=&quot;text-align: center&quot;&gt;&lt;strong&gt;12.76%&lt;/strong&gt; ± 10.90%&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td style=&quot;text-align: left&quot;&gt;&lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;LOGSEP&lt;/code&gt;&lt;/td&gt;
+      &lt;td style=&quot;text-align: center&quot;&gt;0.993×&lt;/td&gt;
+      &lt;td style=&quot;text-align: center&quot;&gt;16.88% ± 7.42%&lt;/td&gt;
+      &lt;td style=&quot;text-align: center&quot;&gt;16.67% ± 7.03%&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td style=&quot;text-align: left&quot;&gt;&lt;strong&gt;&lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;REGLOGSEP&lt;/code&gt;&lt;/strong&gt;&lt;/td&gt;
+      &lt;td style=&quot;text-align: center&quot;&gt;&lt;strong&gt;1.000×&lt;/strong&gt;&lt;/td&gt;
+      &lt;td style=&quot;text-align: center&quot;&gt;&lt;strong&gt;11.23%&lt;/strong&gt; ± 7.90%&lt;/td&gt;
+      &lt;td style=&quot;text-align: center&quot;&gt;13.62% ± 8.56%&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td style=&quot;text-align: left&quot;&gt;&lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;REG&lt;/code&gt;（31 维）&lt;/td&gt;
+      &lt;td style=&quot;text-align: center&quot;&gt;1.467×&lt;/td&gt;
+      &lt;td style=&quot;text-align: center&quot;&gt;14.28% ± 9.29%&lt;/td&gt;
+      &lt;td style=&quot;text-align: center&quot;&gt;16.84% ± 9.28%&lt;/td&gt;
+    &lt;/tr&gt;
+  &lt;/tbody&gt;
+&lt;/table&gt;
+
+&lt;p&gt;结论清晰：&lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;REGLOGSEP&lt;/code&gt; 相对 &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;SEP&lt;/code&gt; &lt;strong&gt;提速约 186 倍&lt;/strong&gt;，在 Macbeths 上精度最优，Objects 上与 &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;SEP&lt;/code&gt; 接近但方差更低，且反射率恢复稳定得多（&lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;SEP&lt;/code&gt; 在两组最优维度下的反射率标准差分别飙至 25.96% 和 22.60%，原文标为波动过大不可用）；在 Tikhonov 正则化下，误差对 $(m, n)$ 维度选型也远不如 &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;SEP&lt;/code&gt; 敏感。&lt;/p&gt;
+
+&lt;p&gt;下图为 D65 日光照射 Macbeth #6（浅蓝绿）色块的分离曲线示例（蓝实线为真实光源，红点划线为真实反射率，绿虚线为恢复估计，横轴为波长 nm），直观展示了光源约 15%、反射率约 12.5% 误差下的拟合水平——仅靠 31 个输入点即可大致还原两条曲线走势。&lt;/p&gt;
+
+&lt;p&gt;&lt;img src=&quot;/notes/assets/2026-12-27-analytic-spectral-separation/02-%E5%85%89%E6%BA%90%E4%B8%8E%E5%8F%8D%E5%B0%84%E7%8E%87%E5%88%86%E7%A6%BB%E7%A4%BA%E4%BE%8B.png&quot; alt=&quot;D65 日光与 Macbeth #6 色块的光源与反射率分离曲线示例&quot; /&gt;&lt;/p&gt;
+
+&lt;p&gt;需要留意原文的实验边界：定量测试光源&lt;strong&gt;仅覆盖 5 种平滑 Judd 日光&lt;/strong&gt;，未单独报告荧光灯、窄带 LED 等尖峰光源的测试误差；输入局限于单点 31 维全光谱，未融合多像素空间信息且无法恢复绝对亮度（加性常数 $\kappa$）；作者也指出后续需补充非负性、误差上界和光滑性等约束。&lt;/p&gt;
+
+&lt;hr /&gt;
+
+&lt;h1 id=&quot;三个人总结&quot;&gt;三、个人总结&lt;/h1&gt;
+
+&lt;ol&gt;
+  &lt;li&gt;&lt;strong&gt;&lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;REG&lt;/code&gt; 的消融结果已经埋下了数据驱动光谱回归的伏笔&lt;/strong&gt;。哪怕彻底放弃物理 SVD 基、让两个子空间 100% 重合，单靠对数空间正则线性回归在 Macbeths 上的光源误差（14.28%）和反射率误差（12.44%）就已经胜过耗时长达百倍的非线性迭代法 &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;SEP&lt;/code&gt;——这和十几年后单像素多光谱 AWB 直接做端到端回归的演进思路一脉相承。&lt;/li&gt;
+  &lt;li&gt;&lt;strong&gt;往真实相机迁移时，最大限制是“宽带积分”和“低能量噪声”&lt;/strong&gt;。实际手机 RGB 或 20–30 nm 多光谱传感器带有跨波长积分，乘积的积分不能直接套对数拆成相加；再加上室内荧光灯、窄带 LED 在部分波段能量极低，取对数会放大暗噪声，因此在消费级相机上更适合作为理解光谱解耦的理论参照，而非直接照搬。&lt;/li&gt;
+  &lt;li&gt;&lt;strong&gt;“两阶段线性求解 + 偏差校正”的思想很值得借鉴&lt;/strong&gt;。把复杂耦合先做成快而粗的初始估计，再用带正则的线性映射把跨分量泄漏拉回真值，计算极轻量、物理可解释性也比纯黑盒模型更强。&lt;/li&gt;
+&lt;/ol&gt;
+
+&lt;hr /&gt;
+
+&lt;h1 id=&quot;参考论文&quot;&gt;参考论文&lt;/h1&gt;
+
+&lt;ul&gt;
+  &lt;li&gt;Mark S. Drew, Graham D. Finlayson, &lt;em&gt;J. Opt. Soc. Am. A&lt;/em&gt; (JOSA A), Vol. 24, No. 2, pp. 294–303, 2007. &lt;a href=&quot;https://doi.org/10.1364/JOSAA.24.000294&quot;&gt;Analytic Solution for Separating Spectra into Illumination and Surface Reflectance Components&lt;/a&gt;（&lt;a href=&quot;https://www.cs.sfu.ca/~mark/ftp/Josa07/josa07.pdf&quot;&gt;作者公开 PDF&lt;/a&gt;）&lt;/li&gt;
+  &lt;li&gt;前作参考：Jian Ho, Brian V. Funt, Mark S. Drew, &lt;em&gt;IEEE TPAMI&lt;/em&gt;, Vol. 12, No. 10, pp. 966–977, 1990. &lt;em&gt;Separating a Color Signal into Illumination and Surface Reflectance Components: Theory and Applications&lt;/em&gt;&lt;/li&gt;
+&lt;/ul&gt;</content><author><name>aleaf</name></author><category term="公众号" /><summary type="html">一、前言</summary></entry><entry><title type="html">AI AWB：结合拍摄时间与位置做白平衡</title><link href="https://aleaf-s.github.io/notes/ai-awb-%E7%BB%93%E5%90%88%E6%8B%8D%E6%91%84%E6%97%B6%E9%97%B4%E4%B8%8E%E4%BD%8D%E7%BD%AE%E5%81%9A%E7%99%BD%E5%B9%B3%E8%A1%A1" rel="alternate" type="text/html" title="AI AWB：结合拍摄时间与位置做白平衡" /><published>2026-12-26T00:00:00+08:00</published><updated>2026-12-26T00:00:00+08:00</updated><id>https://aleaf-s.github.io/notes/AI%20AWB:%E7%BB%93%E5%90%88%E6%8B%8D%E6%91%84%E6%97%B6%E9%97%B4%E4%B8%8E%E4%BD%8D%E7%BD%AE%E5%81%9A%E7%99%BD%E5%B9%B3%E8%A1%A1</id><content type="html" xml:base="https://aleaf-s.github.io/notes/ai-awb-%E7%BB%93%E5%90%88%E6%8B%8D%E6%91%84%E6%97%B6%E9%97%B4%E4%B8%8E%E4%BD%8D%E7%BD%AE%E5%81%9A%E7%99%BD%E5%B9%B3%E8%A1%A1">&lt;h1 id=&quot;一前言&quot;&gt;一、前言&lt;/h1&gt;
+
+&lt;p&gt;前阵子写过三星多伦多团队的跨相机白平衡偏好论文（&lt;em&gt;Learning Camera-Agnostic White-Balance Preferences&lt;/em&gt;），这次来看同一团队发在 ICCV 2025 的前作 &lt;strong&gt;《Time-Aware Auto White Balance in Mobile Photography》&lt;/strong&gt;，两篇共用同一套 3,224 张 Galaxy S24 Ultra 数据集。&lt;/p&gt;
+
+&lt;p&gt;常规 AWB 算法只依赖画面像素来估计光源，但在大面积纯色、黄昏暖阳或室内暖光等场景下，仅靠图像颜色存在固有歧义，很容易猜偏。另一方面，手机拍照时天然带有拍摄时间、GPS 经纬度、ISO、快门速度和噪声统计等上下文信息，这些在 ISP 链路里都是现成的。&lt;/p&gt;
+
+&lt;p&gt;这篇文章的思路很直接：&lt;strong&gt;把拍摄时间和地理位置（连同曝光与噪声元信息）编码后输入一个约 5K 参数的轻量网络，辅助图像直方图完成光源估计&lt;/strong&gt;，并分别用于中性白平衡（Neutral AWB）和用户偏好白平衡（Preference AWB）。&lt;/p&gt;
+
+&lt;p&gt;下图展示了同一棵树在日出、正午、日落和夜晚四个时段的对比，从左到右依次是仅用图像颜色、加入时间与拍摄信息后的预测结果，以及 Ground Truth。可以看到，引入时间和拍摄元信息后，四个时段的光源角误差都明显下降，画面色调更接近真实场景。&lt;/p&gt;
+
+&lt;p&gt;&lt;img src=&quot;/notes/assets/2026-12-26-time-aware-awb/01-%E4%B8%8D%E5%90%8C%E6%97%B6%E9%97%B4%E6%AE%B5%E7%9A%84%E7%99%BD%E5%B9%B3%E8%A1%A1%E5%AF%B9%E6%AF%94.png&quot; alt=&quot;同一场景在日出、正午、日落和夜晚的白平衡对比（左：仅图像颜色；中：图像颜色+时间与拍摄信息；右：Ground Truth）&quot; /&gt;&lt;/p&gt;
+
+&lt;hr /&gt;
+
+&lt;h1 id=&quot;二论文内容&quot;&gt;二、论文内容&lt;/h1&gt;
+
+&lt;h2 id=&quot;1-时间与拍摄信息编码&quot;&gt;1. 时间与拍摄信息编码&lt;/h2&gt;
+
+&lt;p&gt;如果直接把“几点几分”送进网络，会受到季节和纬度的影响——冬天和夏天的下午五点，太阳高度和自然光色温差得很远。下图统计了论文数据集中不同拍摄时段的光源相关色温（CCT）分布，圆点代表自然光，方块代表人造光。可以看到，自然光的色温随太阳所处阶段有明显的聚集规律，而人造光则跨时段集中在低色温区间。&lt;/p&gt;
+
+&lt;p&gt;&lt;img src=&quot;/notes/assets/2026-12-26-time-aware-awb/02-%E6%8B%8D%E6%91%84%E6%97%B6%E9%97%B4%E4%B8%8E%E8%89%B2%E6%B8%A9%E5%88%86%E5%B8%83.png&quot; alt=&quot;数据集在不同拍摄时间下的光源相关色温（CCT）分布，圆点为自然光，方块为人造光&quot; /&gt;&lt;/p&gt;
+
+&lt;p&gt;为了消除季节和地域差异，作者利用拍摄时间戳、日期和 GPS 经纬度，先通过天文计算得到当天当地的 6 个太阳时刻：&lt;strong&gt;黎明（Dawn）、日出（Sunrise）、正午（Noon）、日落（Sunset）、黄昏（Dusk）、午夜（Midnight）&lt;/strong&gt;，再将拍摄时间编码为 &lt;strong&gt;12 维时间特征 $\mathbf{p}$&lt;/strong&gt;：&lt;/p&gt;
+
+&lt;ul&gt;
+  &lt;li&gt;&lt;strong&gt;前 6 维&lt;/strong&gt;：当前时间相对这 6 个太阳时刻的接近程度；&lt;/li&gt;
+  &lt;li&gt;&lt;strong&gt;后 6 维&lt;/strong&gt;：6 个 0/1 二值标记，表示当前时间位于各个太阳时刻之前还是之后。&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;p&gt;不过仅靠时间无法区分室内外——正午也可能在拉着窗帘的室内，夜晚也可能在强灯光球场里。因此作者又拼接了一组拍摄与噪声元信息，包括 &lt;strong&gt;ISO、快门速度、闪光灯状态、噪声估计 $\mathbf{n}$ 以及信噪比（SNR）统计量 $\mathbf{r}$&lt;/strong&gt;，用来帮助网络隐式判断场景的亮暗和室内外属性。&lt;/p&gt;
+
+&lt;h2 id=&quot;2-图像特征与网络结构&quot;&gt;2. 图像特征与网络结构&lt;/h2&gt;
+
+&lt;p&gt;为了满足手机端实时运行，网络没有直接吃整张图像，而是延续直方图 AWB 的路线：从 RAW 图中分别统计图像色度直方图 $H_c$ 和边缘色度直方图 $H_e$（分辨率 $48 \times 48$，按训练集色度分位数设定边界），再拼接 $u/v$ 位置坐标通道，组成 &lt;strong&gt;$48 \times 48 \times 4$&lt;/strong&gt; 的紧凑输入。&lt;/p&gt;
+
+&lt;p&gt;整体采用双分支轻量结构，参数量约 &lt;strong&gt;5K&lt;/strong&gt;，数据流如下图所示：&lt;/p&gt;
+
+&lt;p&gt;&lt;img src=&quot;/notes/assets/2026-12-26-time-aware-awb/03-%E7%BD%91%E7%BB%9C%E7%BB%93%E6%9E%84%E5%9B%BE.png&quot; alt=&quot;Time-Aware AWB 轻量双分支网络结构图&quot; /&gt;&lt;/p&gt;
+
+&lt;p&gt;图中上方为图像分支：直方图输入经过 3 层 $3\times 3$ 卷积（通道数 $8 \to 8 \to 16$，ELU 激活）、二维自适应平均池化和一层线性映射，压缩成 16 维特征 $\mathbf{v}_h$。下方为上下文分支：时间与拍摄元信息经预处理归一化和线性层，映射为 16 维特征 $\mathbf{v}_t$。两路特征拼成 32 维向量 $\mathbf{v}$ 后送入 4 层 MLP，输出二维光源色度 $\ell_c = (R/G, B/G)$，最后还原为三通道光源 RGB 并换算成 AWB Gain。&lt;/p&gt;
+
+&lt;blockquote&gt;
+  &lt;p&gt;训练时，作者用这套相同结构分别监督训练了两个独立模型，分别对应中性光源和偏好光源估计。&lt;/p&gt;
+&lt;/blockquote&gt;
+
+&lt;h2 id=&quot;3-数据集与双-gt-构建&quot;&gt;3. 数据集与双 GT 构建&lt;/h2&gt;
+
+&lt;p&gt;论文采集了一套包含 &lt;strong&gt;3,224 张 RAW 图像&lt;/strong&gt; 的手机数据集，全部由 Samsung Galaxy S24 Ultra 主摄在不同时段、天气和室内外场景下拍摄。每张图提供两套标注：&lt;/p&gt;
+
+&lt;ul&gt;
+  &lt;li&gt;&lt;strong&gt;Neutral GT&lt;/strong&gt;：通过在场景中放置色卡（ColorChecker）实测得到客观中性光源；&lt;/li&gt;
+  &lt;li&gt;&lt;strong&gt;Preference GT&lt;/strong&gt;：由专业摄影师使用标注工具，在三星机内原生 AWB 与中性白平衡之间调节得到更符合视觉偏好的目标光源。&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;p&gt;统计结果显示，在整套数据集上，&lt;strong&gt;Preference GT 与三星原生 AWB 的平均角误差为 $1.34^\circ$，而与 Neutral GT 的平均角误差为 $2.67^\circ$&lt;/strong&gt;。为了验证偏好标注的有效性，作者挑选了 100 张 Neutral 与 Preference 差异较明显的图像，组织 20 名受试者进行盲测（测试时提供了拍摄时段信息），结果有 &lt;strong&gt;71.95%&lt;/strong&gt; 的选择偏向 Preference GT。&lt;/p&gt;
+
+&lt;h2 id=&quot;4-实验结果&quot;&gt;4. 实验结果&lt;/h2&gt;
+
+&lt;p&gt;在测试集上（正文 Table 1，模型参数量 5.03K），完整方法在 Neutral AWB 上达到平均角误差 &lt;strong&gt;$1.84^\circ$&lt;/strong&gt;（中位数 $1.20^\circ$，最大 $35.42^\circ$），在 Preference AWB 上达到平均角误差 &lt;strong&gt;$1.20^\circ$&lt;/strong&gt;（中位数 $0.77^\circ$，最大 $12.71^\circ$）。在验证集消融（正文 Table 4，无掩码）中，加入时间特征 $\mathbf{p}$ 后，Neutral 平均角误差从 $1.89^\circ$ 降到 $1.66^\circ$，&lt;strong&gt;最差 5% 样本从 $9.41^\circ$ 降到 $6.95^\circ$&lt;/strong&gt;，说明外部上下文对尾部困难样本的纠偏更明显。&lt;/p&gt;
+
+&lt;p&gt;下图给出了测试集上几种代表性方法在不同误差分位下的视觉对比（每张图左半边为 Neutral 结果，右半边为 Preference 结果）。可以看到，在常规与中后分位场景中本文方法与 Ground Truth 更接近，但在最底行这类颜色极其单一的极端样本（Worst 5%）上，各方法仍会出现较大误差。&lt;/p&gt;
+
+&lt;p&gt;&lt;img src=&quot;/notes/assets/2026-12-26-time-aware-awb/04-%E6%95%88%E6%9E%9C%E5%AE%9A%E6%80%A7%E5%AF%B9%E6%AF%94.png&quot; alt=&quot;测试集上不同 AWB 方法的定性效果对比（每张图左半边为 Neutral AWB，右半边为 Preference AWB）&quot; /&gt;&lt;/p&gt;
+
+&lt;p&gt;补充材料 Table 5 进一步拆解了各输入特征在验证集（带多光源掩码）上的贡献：&lt;/p&gt;
+
+&lt;table&gt;
+  &lt;thead&gt;
+    &lt;tr&gt;
+      &lt;th&gt;输入特征组合&lt;/th&gt;
+      &lt;th style=&quot;text-align: right&quot;&gt;Neutral 平均角误差&lt;/th&gt;
+      &lt;th style=&quot;text-align: right&quot;&gt;Preference 平均角误差&lt;/th&gt;
+    &lt;/tr&gt;
+  &lt;/thead&gt;
+  &lt;tbody&gt;
+    &lt;tr&gt;
+      &lt;td&gt;仅时间特征 $\mathbf{p}$&lt;/td&gt;
+      &lt;td style=&quot;text-align: right&quot;&gt;5.28°&lt;/td&gt;
+      &lt;td style=&quot;text-align: right&quot;&gt;4.20°&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td&gt;时间 $\mathbf{p}$ + 噪声 $\mathbf{n}$&lt;/td&gt;
+      &lt;td style=&quot;text-align: right&quot;&gt;2.34°&lt;/td&gt;
+      &lt;td style=&quot;text-align: right&quot;&gt;1.66°&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td&gt;去掉时间 $\mathbf{p}$（直方图 + 曝光 + 噪声）&lt;/td&gt;
+      &lt;td style=&quot;text-align: right&quot;&gt;1.83°&lt;/td&gt;
+      &lt;td style=&quot;text-align: right&quot;&gt;1.13°&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td&gt;&lt;strong&gt;完整输入（直方图 + 曝光 + 噪声 + 时间）&lt;/strong&gt;&lt;/td&gt;
+      &lt;td style=&quot;text-align: right&quot;&gt;&lt;strong&gt;1.63°&lt;/strong&gt;&lt;/td&gt;
+      &lt;td style=&quot;text-align: right&quot;&gt;&lt;strong&gt;1.09°&lt;/strong&gt;&lt;/td&gt;
+    &lt;/tr&gt;
+  &lt;/tbody&gt;
+&lt;/table&gt;
+
+&lt;p&gt;这组消融有两个值得注意的结果：一是仅靠时间特征误差很大，但叠加上噪声统计 $\mathbf{n}$ 后误差直接减半以上，说明亮暗与噪声线索本身携带了很强的场景先验；二是在“直方图 + 曝光 + 噪声”基础上再加入时间特征 $\mathbf{p}$，Neutral 误差从 $1.83^\circ$ 降到 $1.63^\circ$，而 Preference 误差仅从 $1.13^\circ$ 降到 $1.09^\circ$（变化 $0.04^\circ$）。&lt;/p&gt;
+
+&lt;p&gt;另外，原文在补充材料中也交代了两点实验边界：&lt;/p&gt;
+&lt;ul&gt;
+  &lt;li&gt;&lt;strong&gt;室内外差异&lt;/strong&gt;（Table 6）：仅用时间特征预测时，室外平均误差为 $3.47^\circ$，室内则高达 $9.39^\circ$，时间先验主要在室外自然光下起作用；&lt;/li&gt;
+  &lt;li&gt;&lt;strong&gt;相机依赖性&lt;/strong&gt;：主模型绑定单一相机（S24 Ultra），跨相机使用需要额外做颜色与元数据标定映射（补充材料在 S25 Ultra 长焦的 257 个场景上验证了标定迁移）。&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;p&gt;端侧耗时方面，该模型在 Galaxy S24 Ultra 上单次推理耗时为 &lt;strong&gt;0.80 ms（CPU） / 0.25 ms（DSP）&lt;/strong&gt;，具备直接部署到手机 ISP 的计算条件。&lt;/p&gt;
+
+&lt;hr /&gt;
+
+&lt;h1 id=&quot;三个人总结&quot;&gt;三、个人总结&lt;/h1&gt;
+
+&lt;hr /&gt;
+
+&lt;h1 id=&quot;参考论文&quot;&gt;参考论文&lt;/h1&gt;
+
+&lt;ul&gt;
+  &lt;li&gt;Mahmoud Afifi, Luxi Zhao, Abhijith Punnappurath, Mohammed A. Abdelsalam, Ran Zhang, Michael S. Brown, ICCV 2025. &lt;a href=&quot;https://arxiv.org/abs/2504.05623&quot;&gt;Time-Aware Auto White Balance in Mobile Photography&lt;/a&gt;&lt;/li&gt;
+  &lt;li&gt;官方代码仓库：&lt;a href=&quot;https://github.com/SamsungLabs/time-aware-awb&quot;&gt;SamsungLabs/time-aware-awb&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;</content><author><name>aleaf</name></author><category term="公众号" /><summary type="html">一、前言</summary></entry><entry><title type="html">博冠光学一面｜色彩科学工程师</title><link href="https://aleaf-s.github.io/notes/%E5%8D%9A%E5%86%A0%E5%85%89%E5%AD%A6%E4%B8%80%E9%9D%A2" rel="alternate" type="text/html" title="博冠光学一面｜色彩科学工程师" /><published>2026-12-16T00:00:00+08:00</published><updated>2026-12-16T00:00:00+08:00</updated><id>https://aleaf-s.github.io/notes/%E5%8D%9A%E5%86%A0%E5%85%89%E5%AD%A6%E4%B8%80%E9%9D%A2</id><content type="html" xml:base="https://aleaf-s.github.io/notes/%E5%8D%9A%E5%86%A0%E5%85%89%E5%AD%A6%E4%B8%80%E9%9D%A2">&lt;p&gt;下面按回忆整理了六道原题，回答是面试后补充的复习笔记。前两题还需要核对项目细节。&lt;/p&gt;
+
+&lt;h2 id=&quot;1-你们用的是什么-soc&quot;&gt;1. 你们用的是什么 SoC？&lt;/h2&gt;
+
+&lt;p&gt;&lt;strong&gt;回答思路&lt;/strong&gt;　先报主控芯片的完整型号，再说搭配的 Sensor 和自己负责的模块。SoC 是相机主控，Sensor 是图像传感器，两者的型号要分开讲。&lt;/p&gt;
+
+&lt;blockquote&gt;
+  &lt;p&gt;这款产品用的是海思平台，AWB 和 CCM 由团队自研。我主要负责 AWB、CCM、CLUT 和 CA 的色彩调优与效果验证。&lt;/p&gt;
+&lt;/blockquote&gt;
+
+&lt;p&gt;&lt;strong&gt;待确认&lt;/strong&gt;　从对应产品的板级配置或 SDK 编译配置核对 SoC 型号，再确认 Sensor 型号。之前查阅的海思开发文档只能用来理解接口，不能据此认定项目型号。&lt;/p&gt;
+
+&lt;h2 id=&quot;2-你们外接的自研-awb-是怎么接入海思-isp-的&quot;&gt;2. 你们外接的自研 AWB 是怎么接入海思 ISP 的？&lt;/h2&gt;
+
+&lt;p&gt;&lt;strong&gt;如果项目采用海思自定义 3A 库接口，可以这样回答。&lt;/strong&gt;&lt;/p&gt;
+
+&lt;blockquote&gt;
+  &lt;p&gt;初始化时，把自研 AWB 库的回调函数注册到对应的 ISP 通道。运行时，ISP 把全局和分块统计传给算法。算法筛选白点、估计光源、计算目标增益，再做时域平滑，把结果交回 ISP，由 ISP 配置硬件。我的工作主要是调优和验证这套算法的实际效果。&lt;/p&gt;
+&lt;/blockquote&gt;
+
+&lt;p&gt;以海思 Hi3403 的公开 SDK 为例，注册入口是 &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;ss_mpi_isp_awb_lib_reg_callback&lt;/code&gt;，四个回调分别负责初始化、运行、控制和退出。重点记住运行回调 &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;pfn_awb_run&lt;/code&gt; 的输入和输出。&lt;/p&gt;
+
+&lt;table&gt;
+  &lt;thead&gt;
+    &lt;tr&gt;
+      &lt;th&gt;环节&lt;/th&gt;
+      &lt;th&gt;数据与职责&lt;/th&gt;
+    &lt;/tr&gt;
+  &lt;/thead&gt;
+  &lt;tbody&gt;
+    &lt;tr&gt;
+      &lt;td&gt;ISP 提供统计&lt;/td&gt;
+      &lt;td&gt;&lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;ot_isp_awb_info&lt;/code&gt; 包含帧计数、全局及分块统计等信息&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td&gt;自研算法决策&lt;/td&gt;
+      &lt;td&gt;根据候选白点估计光源，计算目标增益，控制收敛速度&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td&gt;返回结果&lt;/td&gt;
+      &lt;td&gt;&lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;ot_isp_awb_result&lt;/code&gt; 可携带白平衡增益、色温和 CCM 等参数&lt;/td&gt;
+    &lt;/tr&gt;
+  &lt;/tbody&gt;
+&lt;/table&gt;
+
+&lt;p&gt;&lt;strong&gt;二面前核对&lt;/strong&gt;　项目是注册 AWB 回调，还是应用层主动读取统计、计算后手动下发增益？算法实际跑在哪里？CCM 是否随 AWB 结果一起下发？“参考 MTK 的算法思路”和“运行在什么平台上”要分开回答。&lt;/p&gt;
+
+&lt;p&gt;参考 &lt;a href=&quot;https://docs.hisilicon.com/repos/pegasus/zh-CN/master/ISP%20%E5%BC%80%E5%8F%91%E5%8F%82%E8%80%83/ISP%20%E5%BC%80%E5%8F%91%E5%8F%82%E8%80%83%EF%BC%881--2%EF%BC%89.html&quot;&gt;海思《ISP 开发参考》中的自定义 AWB 库及回调接口&lt;/a&gt;。&lt;/p&gt;
+
+&lt;h2 id=&quot;3-了解-ccm-吗想让肤色红润一点怎么调-ccm以什么为标准&quot;&gt;3. 了解 CCM 吗？想让肤色红润一点，怎么调 CCM？以什么为标准？&lt;/h2&gt;
+
+&lt;blockquote&gt;
+  &lt;p&gt;CCM 通常用一个 3×3 矩阵，把白平衡后的线性相机 RGB 映射到目标线性 RGB。我会先看灰阶和其他颜色是否也偏色。灰阶正常、只想让肤色更红润时，我会先确定目标肤色，再提高肤色色块的拟合权重，同时约束灰阶和其他颜色的误差。若全局矩阵影响了太多其他颜色，就用 3D LUT 在肤色附近做局部调整。&lt;/p&gt;
+&lt;/blockquote&gt;
+
+&lt;p&gt;&lt;strong&gt;如果面试官要求具体说改哪个系数？&lt;/strong&gt;&lt;/p&gt;
+
+&lt;p&gt;以列向量写法为例，输出红通道为 &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;R′ = m11·R + m12·G + m13·B&lt;/code&gt;。可以试着把第一行的 &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;m11&lt;/code&gt; 增加 ε，同时把 &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;m12&lt;/code&gt; 减少 ε。这样红通道的变化量就是 &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;ε·(R−G)&lt;/code&gt;。&lt;/p&gt;
+
+&lt;ul&gt;
+  &lt;li&gt;对中性灰，R = G，红通道不变，矩阵这一行的系数和也不变。&lt;/li&gt;
+  &lt;li&gt;对 R &amp;gt; G 的肤色样本，红通道会增加。但同样满足条件的木头、橙色衣服也会受影响，亮度也可能改变。&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;p&gt;这个例子用来说明调整方向。实际标定时要看完整输出，尤其要检查高光是否剪切、其他颜色有没有偏移。&lt;/p&gt;
+
+&lt;p&gt;&lt;strong&gt;“红润”以什么为标准？&lt;/strong&gt;&lt;/p&gt;
+
+&lt;ol&gt;
+  &lt;li&gt;&lt;strong&gt;还原准确性&lt;/strong&gt;　固定光源、曝光和白平衡，在统一参考白下，比较色卡实拍值与参考值的 ΔE00，单独看灰阶、肤色色块和全卡误差。&lt;/li&gt;
+  &lt;li&gt;&lt;strong&gt;肤色偏好&lt;/strong&gt;　用真人样片在校准显示器上做成对主观评价，选出目标样片。再看同一脸颊区域的 Lab 变化，重点看 a* 是否适度增加，同时检查 L* 和 b*，避免变暗、偏紫或偏橙。&lt;/li&gt;
+  &lt;li&gt;&lt;strong&gt;验证泛化&lt;/strong&gt;　换肤色、光源、曝光和机位复测。提高肤色色块权重只会让结果更接近设定的目标，目标仍是原始参考值时，无法保证肤色会更红润。&lt;/li&gt;
+&lt;/ol&gt;
+
+&lt;p&gt;参考 &lt;a href=&quot;https://docs.imatest.com/docs/colormatrix&quot;&gt;Imatest 的 CCM 拟合与色差评价说明&lt;/a&gt;。&lt;/p&gt;
+
+&lt;h2 id=&quot;4-了解哪些色彩空间比如-bt709&quot;&gt;4. 了解哪些色彩空间？比如 BT.709？&lt;/h2&gt;
+
+&lt;blockquote&gt;
+  &lt;p&gt;我会从三原色色度坐标、白点和传递函数来介绍 RGB 色彩空间。BT.709 常用于高清 SDR 视频，BT.2020 面向超高清电视。两者都采用 D65 白点，BT.2020 的三原色围成的色域更大。两者都是视频系统标准，除了色域，还规定了其他信号参数。&lt;/p&gt;
+&lt;/blockquote&gt;
+
+&lt;p&gt;&lt;strong&gt;结合 8K 摄像机怎么讲？&lt;/strong&gt;　8K 描述空间分辨率，色域描述能表示的颜色范围，动态范围描述可记录或呈现的明暗范围。一台摄像机能输出 BT.2020 编码的视频，仍需实测它在不同光源下的色彩还原能力。&lt;/p&gt;
+
+&lt;p&gt;&lt;strong&gt;如果要从 BT.2020 SDR 转到 BT.709 SDR&lt;/strong&gt;，先按源传递函数解码到线性 RGB，通过 XYZ 或等效矩阵转换原色，处理超出目标色域的颜色，最后按目标传递函数编码。直接裁剪越界通道可能导致色相偏移和高饱和区域细节丢失。&lt;/p&gt;
+
+&lt;h2 id=&quot;5-知道-gammaoetfeotf-吗和-bt2020-有什么关系&quot;&gt;5. 知道 Gamma、OETF、EOTF 吗？和 BT.2020 有什么关系？&lt;/h2&gt;
+
+&lt;blockquote&gt;
+  &lt;p&gt;OETF 描述场景线性光信号如何编码成视频信号，EOTF 描述视频信号如何变成显示光。Gamma 常用来描述幂函数的指数，具体标准里的曲线还可能包含线性段和偏移量。拍摄到显示的整体关系叫 OOTF，所以 OETF 和 EOTF 不一定互为反函数。&lt;/p&gt;
+&lt;/blockquote&gt;
+
+&lt;table&gt;
+  &lt;thead&gt;
+    &lt;tr&gt;
+      &lt;th&gt;常见追问&lt;/th&gt;
+      &lt;th&gt;速记&lt;/th&gt;
+    &lt;/tr&gt;
+  &lt;/thead&gt;
+  &lt;tbody&gt;
+    &lt;tr&gt;
+      &lt;td&gt;BT.709 的 OETF 是多少？&lt;/td&gt;
+      &lt;td&gt;暗部为 4.5L，L ≥ 0.018 时为 1.099L^0.45 − 0.099，L 是归一化场景线性信号&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td&gt;为什么又经常听到 2.4？&lt;/td&gt;
+      &lt;td&gt;BT.1886 规定 SDR 参考显示器的 EOTF，在理想黑位下可简化为 2.4 次幂&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td&gt;BT.2020 就是 HDR 吗？&lt;/td&gt;
+      &lt;td&gt;BT.2020 也规定了 SDR 编码曲线，形式与 BT.709 相近。BT.2100 沿用 BT.2020 的原色和 D65 白点，定义了 PQ 和 HLG 两种 HDR 系统&lt;/td&gt;
+    &lt;/tr&gt;
+  &lt;/tbody&gt;
+&lt;/table&gt;
+
+&lt;p&gt;标准原文见 &lt;a href=&quot;https://www.itu.int/rec/R-REC-BT.709/en&quot;&gt;BT.709&lt;/a&gt;、&lt;a href=&quot;https://www.itu.int/rec/R-REC-BT.1886/en&quot;&gt;BT.1886&lt;/a&gt;、&lt;a href=&quot;https://www.itu.int/rec/R-REC-BT.2020/en&quot;&gt;BT.2020&lt;/a&gt; 和 &lt;a href=&quot;https://www.itu.int/rec/R-REC-BT.2100/en&quot;&gt;BT.2100&lt;/a&gt;。&lt;/p&gt;
+
+&lt;h2 id=&quot;6-了解厂商自定义的编码函数吗比如-sony-s-logdji-d-log&quot;&gt;6. 了解厂商自定义的编码函数吗？比如 Sony S-Log、DJI D-Log？&lt;/h2&gt;
+
+&lt;blockquote&gt;
+  &lt;p&gt;这类 Log 曲线主要用于拍摄和后期制作。它把场景线性信号的大范围明暗变化压缩到有限码值里，在对数段，曝光每增加一档，对应的码值增量大致相同。这样便于保留高光层次、给后期调色留余地。传感器本身能采到的动态范围仍由硬件和曝光决定。&lt;/p&gt;
+&lt;/blockquote&gt;
+
+&lt;p&gt;&lt;strong&gt;曲线和色域要配对。&lt;/strong&gt; 例如 Sony 的 S-Log3 可以搭配 S-Gamut3.Cine 或 S-Gamut3，DJI 的 D-Log 可以搭配 D-Gamut。前者描述编码曲线，后者描述原色和白点。&lt;/p&gt;
+
+&lt;p&gt;&lt;strong&gt;为什么 Log 直出看起来发灰？&lt;/strong&gt;　直接在普通 SDR 显示器上看时，缺少从拍摄编码到显示目标的转换。监看时可以使用与输入曲线、色域和输出目标匹配的技术 LUT。后期也可以先把素材转换到统一工作空间，再针对 BT.709 SDR 或 HDR 做输出变换。&lt;/p&gt;
+
+&lt;p&gt;&lt;strong&gt;多机位追问&lt;/strong&gt;　如果两台机器都拍 Log，先确认各自的曲线、色域、码值范围和曝光基准。用同场灰卡对齐曝光与白平衡，再比较色卡和真人肤色，最后在同一监看条件下判断机位间的差异。&lt;/p&gt;
+
+&lt;p&gt;参考 &lt;a href=&quot;https://www.sony.com/electronics/support/business-professional-professional-cameras/articles/00258100&quot;&gt;Sony 的 S-Gamut3 与 S-Log3 技术资料&lt;/a&gt; 和 &lt;a href=&quot;https://www.dji.com/downloads/products/zenmuse-x7&quot;&gt;DJI Zenmuse X7 下载页中的 D-Log / D-Gamut 白皮书&lt;/a&gt;。&lt;/p&gt;</content><author><name>aleaf</name></author><category term="秋招" /><summary type="html">下面按回忆整理了六道原题，回答是面试后补充的复习笔记。前两题还需要核对项目细节。</summary></entry><entry><title type="html">面试复习-博冠广电</title><link href="https://aleaf-s.github.io/notes/%E9%9D%A2%E8%AF%95%E5%A4%8D%E4%B9%A0-%E5%8D%9A%E5%86%A0%E5%B9%BF%E7%94%B5" rel="alternate" type="text/html" title="面试复习-博冠广电" /><published>2026-12-13T00:00:00+08:00</published><updated>2026-12-13T00:00:00+08:00</updated><id>https://aleaf-s.github.io/notes/%E9%9D%A2%E8%AF%95%E5%A4%8D%E4%B9%A0-%E5%8D%9A%E5%86%A0%E5%B9%BF%E7%94%B5</id><content type="html" xml:base="https://aleaf-s.github.io/notes/%E9%9D%A2%E8%AF%95%E5%A4%8D%E4%B9%A0-%E5%8D%9A%E5%86%A0%E5%B9%BF%E7%94%B5">&lt;ol&gt;
+  &lt;li&gt;先简单介绍一下你自己。
+面试官您好，我的研究方向是颜色科学与颜色管理，比较熟悉色度学、色貌模型和色域映射。&lt;/li&gt;
+&lt;/ol&gt;
+
+&lt;p&gt;我的工作主要是相机 ISP 色彩模块的调试与优化，包括 AWB、CCM、CLUT 和 CA。&lt;/p&gt;
+
+&lt;p&gt;此前在传感器测试实习期间，我主要参照 EMVA 1288 标准，参与传感器噪声、动态范围、量子效率等指标的测试与分析，也协助过 MTF 测试。&lt;/p&gt;
+
+&lt;p&gt;在显示设备预研项目中，我主要做设备特征化和色域映射算法研究。&lt;/p&gt;
+
+&lt;ol&gt;
+  &lt;li&gt;相机色彩调优主要负责什么工作？
+我目前主要负责 ISP 色彩模块的图像质量调优，包括 AWB、CCM、CLUT 和 CA，其中 AWB 和 CCM 是公司自研的算法。&lt;/li&gt;
+&lt;/ol&gt;
+
+&lt;p&gt;日常工作主要根据场景问题和客户反馈，分析图像偏色的原因，调整算法参数和标定数据，以达到更好的色彩还原效果。&lt;/p&gt;
+
+&lt;p&gt;最近也在做肤色优化相关的工作，包括肤色偏好的调研和实验，以及如何通过 ISP 色彩模块实现目标肤色的再现。&lt;/p&gt;
+
+&lt;ol&gt;
+  &lt;li&gt;为什么考虑新的工作机会？&lt;/li&gt;
+&lt;/ol&gt;
+
+&lt;p&gt;主要还是出于个人长期职业发展的考虑。&lt;/p&gt;
+
+&lt;p&gt;我希望结合颜色科学的研究基础和产品调试经验，进一步参与算法设计和验证。&lt;/p&gt;
+
+&lt;p&gt;例如，遇到同一套参数在不同光源下表现不一致时，我希望能继续分析模型假设，设计验证实验。&lt;/p&gt;
+
+&lt;p&gt;这个岗位覆盖从采集到显示的色彩管理流程，与我的发展方向契合。&lt;/p&gt;
+
+&lt;ol&gt;
+  &lt;li&gt;你现在做的是 ISP 调试，为什么想来做颜色科学算法？&lt;/li&gt;
+&lt;/ol&gt;
+
+&lt;p&gt;其实颜色科学算法一直是我的主要研究方向，也是我个人比较感兴趣的方向。&lt;/p&gt;
+
+&lt;p&gt;后续我希望能够结合自己的理论基础和实际调试经验，进一步参与算法的设计与优化。&lt;/p&gt;
+
+&lt;ol&gt;
+  &lt;li&gt;你如何看待算法研发和效果调试之间的区别？&lt;/li&gt;
+&lt;/ol&gt;
+
+&lt;p&gt;我认为两者的工作侧重点有所不同。算法研发更加关注如何对问题进行数学建模、设计算法以及实现工程落地，而效果调试更加关注算法在实际产品和不同场景下的表现。&lt;/p&gt;
+
+&lt;p&gt;比如 AWB，算法研发需要考虑如何估计光源、如何计算白平衡增益，而调试则需要解决实际场景中的混淆色、混合光源以及收敛稳定性等问题。&lt;/p&gt;
+
+&lt;p&gt;两者是相辅相成的，调试过程中发现的算法局限性，也可以进一步指导算法的改进。&lt;/p&gt;
+
+&lt;ol&gt;
+  &lt;li&gt;你对我们公司的产品有什么了解？
+我之前有了解过贵公司的产品，尤其是 8K 超高清摄像机，比如 B1 和 G1 Pro，以及面向广播电视领域的讯道摄像系统。&lt;/li&gt;
+&lt;/ol&gt;
+
+&lt;p&gt;我比较关注的是 B1 对 BT.2020 广色域、HLG 和 HDR10 的支持，以及多机位直播场景下的色彩一致性问题。这些都涉及我之前研究的颜色管理、色域映射以及现在从事的 ISP 色彩优化，所以我对这方面的工作也比较感兴趣。&lt;/p&gt;
+
+&lt;p&gt;面试前可以再看一下博冠 B1 产品介绍和博冠广播电视讯道系统。&lt;/p&gt;
+
+&lt;ol&gt;
+  &lt;li&gt;专业摄像机和消费级相机在色彩要求上有什么区别？
+这道题最能够体现你的专业理解，建议从三个方面回答。
+我认为主要有三个方面的区别。&lt;/li&gt;
+&lt;/ol&gt;
+
+&lt;p&gt;第一是色彩还原的目标。消费级相机通常更加关注用户直观看到的色彩效果和主观偏好，而专业摄像机更加重视色彩还原的准确性、可控性以及后期调色的空间。&lt;/p&gt;
+
+&lt;p&gt;第二是色彩标准。专业摄像机需要适配更加复杂的广色域和 HDR 制作流程，比如 BT.709、BT.2020、PQ 和 HLG 等。&lt;/p&gt;
+
+&lt;p&gt;第三是色彩一致性和稳定性。尤其是在广播电视和多机位直播场景下，需要保证不同设备之间的颜色一致性，以及拍摄过程中白平衡、肤色和整体色彩的时间稳定性。&lt;/p&gt;
+
+&lt;p&gt;如果想再加一点自己的思考，可以补充一句：
+比如在舞台灯光场景下，如果白平衡算法把导演刻意营造的暖色或者彩色灯光全部校正成中性，那么即使从某些客观指标来看效果很好，也可能违背了实际的创作意图。&lt;/p&gt;
+
+&lt;ol&gt;
+  &lt;li&gt;你目前负责哪些产品？具体承担哪些工作？
+我目前主要负责公司相机产品的 ISP 色彩调优工作，涉及 AWB、CCM、CLUT 和 CA 等模块。&lt;/li&gt;
+&lt;/ol&gt;
+
+&lt;p&gt;日常工作主要包括实验室客观色彩指标测试、室外实景效果验证，以及针对不同场景下出现的偏色问题进行模块定位和参数优化。最近也在开展肤色偏好方面的调研和优化工作。&lt;/p&gt;
+
+&lt;p&gt;日常工作主要根据场景问题和客户反馈，分析图像偏色的原因，调整算法参数和标定数据，以达到更好的色彩还原效果。&lt;/p&gt;
+
+&lt;p&gt;最近也在做肤色优化相关的工作，包括肤色偏好的调研和实验，以及如何通过 ISP 色彩模块实现目标肤色的再现。&lt;/p&gt;
+
+&lt;ol&gt;
+  &lt;li&gt;AWB 和 CCM 是你们自己研发的吗？你参与了哪些算法开发工作？
+是的，AWB 和 CCM 都是公司自研的，整体算法思路和 MTK 平台比较类似。&lt;/li&gt;
+&lt;/ol&gt;
+
+&lt;p&gt;核心算法由公司的算法团队负责，我主要负责算法原理的理解、参数调优以及实际场景验证。当现有参数无法解决某些场景问题时，也需要从算法逻辑上分析原因，并与算法工程师讨论改进方案。&lt;/p&gt;
+
+&lt;p&gt;如果确实参与过具体的算法改进，可以再补充一个实际案例。&lt;/p&gt;
+
+&lt;ol&gt;
+  &lt;li&gt;你的技能栏写了 MTK、海思平台，这两个平台的调试有什么区别？
+从色彩调试的角度来看，两个平台的基本原理是相通的，主要区别在于具体的算法架构、参数开放程度以及调试工具。&lt;/li&gt;
+&lt;/ol&gt;
+
+&lt;p&gt;比如 MTK 的 AWB，我比较熟悉的是它的光源区域划分、光源概率估计以及多种增益融合机制。不同平台虽然参数组织方式有所不同，但最终都是围绕光源估计的准确性、场景适应性以及时域稳定性进行优化。&lt;/p&gt;
+
+&lt;p&gt;这道题一定要结合你实际接触过的海思模块补充一个具体差异。如果只是学习过 MTK 的算法文档，也要区分理论研究和实际项目调试经验。&lt;/p&gt;
+&lt;ol&gt;
+  &lt;li&gt;你目前的工作主要是修改参数，还是也会涉及算法设计和代码实现？
+目前工作还是以 IQ 调优和效果优化为主，但实际调试过程中需要深入理解各个模块的算法原理和参数之间的关联。&lt;/li&gt;
+&lt;/ol&gt;
+
+&lt;p&gt;例如 CCM 的调整，需要结合矩阵变换原理分析不同系数对色相、彩度以及灰轴的影响。另外，我在研究项目和显示设备实习中也有独立进行算法设计、复现和代码实现的经历，所以这方面也是我希望进一步发展的方向。&lt;/p&gt;
+
+&lt;ol&gt;
+  &lt;li&gt;蓝天调试
+比如之前在进行户外蓝天场景的调试时，遇到过两个问题，一个是当蓝天占比较大时，整个画面容易出现偏暖的现象，另外一个是蓝天本身的颜色存在一定的偏青以及饱和度不足的问题。&lt;/li&gt;
+&lt;/ol&gt;
+
+&lt;p&gt;针对第一个问题，我首先通过 AWB 的调试工具分析了当前场景的统计点分布以及光源估计结果，发现部分蓝天的统计点进入了高色温的判白区域，导致 AWB 的统计结果受到干扰。&lt;/p&gt;
+
+&lt;p&gt;因此，我通过 Extra Color 模块，对蓝天这种特殊的混淆色进行检测，并结合场景亮度、统计块数量等信息，对受到干扰的光源权重或者统计增益权重进行调整，从而改善大面积蓝天下的白平衡表现。&lt;/p&gt;
+
+&lt;p&gt;在解决全局白平衡问题之后，针对蓝天本身的颜色表现，我进一步通过 CLUT 模块，对蓝天对应的颜色区域进行局部色相以及饱和度调整，使天空的颜色更加自然、通透。&lt;/p&gt;
+
+&lt;p&gt;最后，我还会针对不同天气、不同蓝天占比以及其他蓝色物体进行回归测试，确保在改善蓝天表现的同时，尽可能减少对其他场景的影响。&lt;/p&gt;
+
+&lt;h2 id=&quot;二面实问研发负责人&quot;&gt;二面实问（研发负责人）&lt;/h2&gt;
+
+&lt;p&gt;以下四组问题按面试回忆整理。回答中涉及的测试流程和光源是复习示例，具体设备、软件分工和标定光源以当时项目为准。&lt;/p&gt;
+
+&lt;h3 id=&quot;13-在实验室怎么测传感器的各项指标软件是自己写的吗mtf-是什么怎么测&quot;&gt;13. 在实验室怎么测传感器的各项指标？软件是自己写的吗？MTF 是什么，怎么测？&lt;/h3&gt;
+
+&lt;p&gt;我在实验室主要参与传感器性能测试，自己写过自动采图和测试脚本。介绍软件时，我会具体说明自己负责的采集控制、数据处理或结果输出环节，区分自己写的脚本和已有的测试平台。&lt;/p&gt;
+
+&lt;p&gt;&lt;strong&gt;传感器指标怎么测？&lt;/strong&gt; 以 &lt;a href=&quot;https://www.emva.org/wp-content/uploads/EMVA1288Linear_4.0Release.pdf&quot;&gt;EMVA 1288 Linear&lt;/a&gt; 为例，固定增益和温度，在均匀照明下改变曝光量，每档采集同条件的亮帧和对应暗帧。用线性 RAW 数据统计信号均值和时域方差。&lt;/p&gt;
+
+&lt;table&gt;
+  &lt;thead&gt;
+    &lt;tr&gt;
+      &lt;th&gt;指标&lt;/th&gt;
+      &lt;th&gt;测量思路&lt;/th&gt;
+    &lt;/tr&gt;
+  &lt;/thead&gt;
+  &lt;tbody&gt;
+    &lt;tr&gt;
+      &lt;td&gt;时域暗噪声&lt;/td&gt;
+      &lt;td&gt;遮光拍两张独立暗帧，逐像素相减，差分图的标准差除以 √2。差分可以抵消固定图样的影响。&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td&gt;系统增益&lt;/td&gt;
+      &lt;td&gt;在散粒噪声主导的线性区，用扣除暗噪声方差后的时域方差对净信号均值拟合，斜率给出系统增益 K，单位为 DN/e⁻。&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td&gt;量子效率&lt;/td&gt;
+      &lt;td&gt;在已知波长下，用标定过的辐照度、曝光时间和像元面积算入射光子数。净信号除以 K 得到光电子数，再除以入射光子数。&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td&gt;信噪比&lt;/td&gt;
+      &lt;td&gt;每档用亮帧均值减暗帧均值得到净信号，再除以亮帧的时域噪声标准差。&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td&gt;动态范围&lt;/td&gt;
+      &lt;td&gt;找出饱和曝光对应的入射光子数和信噪比为 1 时的入射光子数，取二者之比。换算为 dB 时取比值的常用对数再乘 20。&lt;/td&gt;
+    &lt;/tr&gt;
+  &lt;/tbody&gt;
+&lt;/table&gt;
+
+&lt;p&gt;&lt;strong&gt;MTF 怎么测？&lt;/strong&gt; MTF 是调制传递函数，描述成像系统对不同空间频率的对比度保留能力。我参与过这项测试，常用的&lt;a href=&quot;https://www.imatest.com/2015/04/lsf-correction-factor-for-slanted-edge-mtf-measurements/&quot;&gt;斜边法&lt;/a&gt;可以分三步讲。&lt;/p&gt;
+
+&lt;ol&gt;
+  &lt;li&gt;均匀照明，固定机位、光圈和焦点，拍摄略微倾斜的黑白边缘，避免亮暗两侧截断。尽量使用线性数据，记录锐化、降噪等处理状态。&lt;/li&gt;
+  &lt;li&gt;根据像素到边缘的垂直距离，把多行采样合成过采样的边缘扩散函数 ESF。对 ESF 求导得到线扩散函数 LSF。&lt;/li&gt;
+  &lt;li&gt;对 LSF 做傅里叶变换，取幅值并按零频归一化，得到 MTF 曲线。MTF50 是响应降到低频参考值 50% 时的空间频率，常用 cycles/pixel 表示。&lt;/li&gt;
+&lt;/ol&gt;
+
+&lt;p&gt;&lt;strong&gt;追问　为什么要斜着拍？&lt;/strong&gt; 斜边让各行像素在不同位置采到边缘过渡，合起来能更细地描述边缘轮廓。用镜头拍卡得到的结果包含镜头、传感器和图像处理的共同影响。&lt;/p&gt;
+
+&lt;h3 id=&quot;14-工作中色彩模块怎么标定awb-标哪些光源怎么判断准不准落点都要在色温曲线上吗&quot;&gt;14. 工作中色彩模块怎么标定？AWB 标哪些光源？怎么判断准不准？落点都要在色温曲线上吗？&lt;/h3&gt;
+
+&lt;p&gt;我会先做白平衡标定，再在白平衡后的线性数据上标定 CCM，最后用实拍确认 CLUT 和 CA 的效果。基础标定和自动算法的表现要分开验证。&lt;/p&gt;
+
+&lt;p&gt;&lt;strong&gt;标哪些光源？&lt;/strong&gt; 一般选覆盖低、中、高色温的代表光源，例如 A 光源、D50、D65，再按使用场景补充 TL84 或常用 LED。不同灯具即使相关色温相近，光谱也可能差很多。&lt;/p&gt;
+
+&lt;p&gt;&lt;strong&gt;怎么得到标定点？&lt;/strong&gt; 在均匀照明下拍中性灰卡，固定曝光和增益，扣除黑电平，排除过曝和过暗区域。以 G 通道为基准，记录灰块的 R/G、B/G。若目标是把灰块校正到三通道相等，参考增益就是 G/R、1、G/B。&lt;/p&gt;
+
+&lt;p&gt;&lt;strong&gt;怎么判断准不准？&lt;/strong&gt; 我会分三次验证。&lt;/p&gt;
+
+&lt;ol&gt;
+  &lt;li&gt;回拍标定光源，手动应用参考增益，看不同灰阶的 R/G、B/G 是否接近 1，检查重复测量是否稳定。&lt;/li&gt;
+  &lt;li&gt;换成没参与标定的中间色温和不同光谱 LED，比较自动估计增益与灰卡参考增益，检查插值和光源判断。&lt;/li&gt;
+  &lt;li&gt;固定照明，改变画面里蓝天、绿植、人脸的占比，再做光源切换，观察中性物是否漂移、收敛是否平稳。&lt;/li&gt;
+&lt;/ol&gt;
+
+&lt;p&gt;&lt;strong&gt;落点一定要在色温曲线上吗？&lt;/strong&gt; 我会先确认面试官指的是哪张图。&lt;/p&gt;
+
+&lt;ul&gt;
+  &lt;li&gt;在 CIE 色度图上，黑体轨迹描述不同温度的黑体。日光、荧光灯和 LED 的色度点都可能偏离它，相关色温相同也可能有不同的绿偏或品红偏。&lt;/li&gt;
+  &lt;li&gt;在相机的 R/G–B/G 统计图上，参考轨迹与传感器光谱响应、镜头和标定光源有关。实测灰点可以偏离拟合曲线。先排查混光、黑电平、曝光和光源稳定性。如果偏离可重复且来自光谱差异，可考虑单独建参考点或调整判白区域。&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;p&gt;这里要分清&lt;strong&gt;校正前的光源落点&lt;/strong&gt;和&lt;strong&gt;校正后的灰点&lt;/strong&gt;。前者用于识别光源，后者在中性还原目标下才希望接近 (1, 1)。&lt;/p&gt;
+
+&lt;h3 id=&quot;15-一张-33-ccm-没办法把所有颜色都校正好怎么办&quot;&gt;15. 一张 3×3 CCM 没办法把所有颜色都校正好，怎么办？&lt;/h3&gt;
+
+&lt;p&gt;我会先看误差集中在哪些颜色、哪些光源下，再决定改哪一层。3×3 矩阵对所有颜色共用同一组线性系数，单独改善肤色时，也可能带动红衣和木墙发生变化。&lt;/p&gt;
+
+&lt;ul&gt;
+  &lt;li&gt;&lt;strong&gt;灰阶也偏&lt;/strong&gt;　先查黑电平、白平衡、曝光和参考色卡数据，避免让矩阵补偿前面环节的错误。&lt;/li&gt;
+  &lt;li&gt;&lt;strong&gt;关键颜色误差大&lt;/strong&gt;　用加权最小二乘提高肤色等关键色块的权重，约束灰轴，同时检查其他颜色付出的代价。&lt;/li&gt;
+  &lt;li&gt;&lt;strong&gt;换灯后才偏&lt;/strong&gt;　按代表光源分别拟合 CCM，验证中间光源的插值。相近色温的 LED 若残差方向不同，还要结合光源类别判断。&lt;/li&gt;
+  &lt;li&gt;&lt;strong&gt;局部颜色仍有稳定残差&lt;/strong&gt;　再用 RGB 三维 CLUT 做平滑补偿，拿独立色卡和实景检查色差、渐变、肤色及视频切换。&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;p&gt;&lt;strong&gt;追问　换成 3D LUT 就一定能解决吗？&lt;/strong&gt; 如果两个物体在相机上产生相同的 RGB，目标颜色却不同，同一张 LUT 也只能给出一个结果。这时需要额外的光源、光谱或场景信息，或者根据产品目标做取舍。&lt;/p&gt;
+
+&lt;h3 id=&quot;16-除了-bt709还了解哪些色彩空间&quot;&gt;16. 除了 BT.709，还了解哪些色彩空间？&lt;/h3&gt;
+
+&lt;p&gt;我会按工作中用它解决什么问题来讲。做相机标定时会接触线性相机 RGB、CIE XYZ 和 Lab，做显示与视频输出时会接触 sRGB、P3 和 BT.2020，做 ISP 调试还经常接触 Y′CbCr。&lt;/p&gt;
+
+&lt;table&gt;
+  &lt;thead&gt;
+    &lt;tr&gt;
+      &lt;th&gt;空间或标准&lt;/th&gt;
+      &lt;th&gt;怎么介绍&lt;/th&gt;
+    &lt;/tr&gt;
+  &lt;/thead&gt;
+  &lt;tbody&gt;
+    &lt;tr&gt;
+      &lt;td&gt;CIE XYZ、xyY&lt;/td&gt;
+      &lt;td&gt;XYZ 用来表示三刺激值，xyY 把色度坐标和亮度量分开，方便看白点和基色位置。&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td&gt;CIELAB、LCh&lt;/td&gt;
+      &lt;td&gt;相对参考白描述颜色。Lab 便于做色差分析，LCh 把同一颜色写成明度、彩度和色相角，方便讨论肤色偏黄还是偏淡。&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td&gt;sRGB&lt;/td&gt;
+      &lt;td&gt;常见于网页和图片。与 BT.709 采用相同的基色和 D65 白点，传递函数及使用条件有区别。&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td&gt;DCI-P3、Display P3&lt;/td&gt;
+      &lt;td&gt;两者基色相同。影院 DCI-P3 和消费显示常用的 Display P3 在白点、传递函数上有区别。&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td&gt;BT.2020、BT.2100&lt;/td&gt;
+      &lt;td&gt;BT.2020 的基色范围比 BT.709 更广。BT.2100 沿用这组基色，定义 PQ、HLG 两套 HDR 系统。&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td&gt;Y′CbCr&lt;/td&gt;
+      &lt;td&gt;把非线性 RGB 转换成亮度信号和两个色差信号。做视频转换时要核对矩阵系数和电平范围。&lt;/td&gt;
+    &lt;/tr&gt;
+  &lt;/tbody&gt;
+&lt;/table&gt;
+
+&lt;p&gt;&lt;strong&gt;追问　S-Log3 算色彩空间吗？&lt;/strong&gt; S-Log3 是编码曲线，S-Gamut3.Cine 是可以与之搭配的色域。实际处理素材时要同时确认这两项。&lt;/p&gt;
+
+&lt;h2 id=&quot;二面前准备的模拟追问与谈薪&quot;&gt;二面前准备的模拟追问与谈薪&lt;/h2&gt;
+
+&lt;h3 id=&quot;1-你现在主要做调试怎么证明自己能做算法研发&quot;&gt;1. 你现在主要做调试，怎么证明自己能做算法研发？&lt;/h3&gt;
+
+&lt;p&gt;我在相机项目中负责色彩标定、调优和验证，AWB、CCM 的核心算法由团队研发。要讲我自己做过的建模工作，我会举显示器特征化的例子。我用 CA-410 测量屏幕输出，先用 GOG 模型预测颜色，发现部分设备误差较大，后来补测混色样本，尝试用 3D LUT 建模。&lt;/p&gt;
+
+&lt;p&gt;如果要证明改善来自模型本身，我会固定独立验证集，在相同采样预算下比较两种模型，再单独增加采样点，看看误差下降多少、测量成本增加多少。&lt;/p&gt;
+
+&lt;h3 id=&quot;2-你说用-ccm-让肤色红润具体改哪两个系数怎么验收&quot;&gt;2. 你说用 CCM 让肤色红润，具体改哪两个系数？怎么验收？&lt;/h3&gt;
+
+&lt;p&gt;假设灰轴正常，RGB 用列向量表示。我会把红输出行中 R 的系数加 ε，G 的系数减 ε。这样红输出的变化量是 &lt;strong&gt;ε(R−G)&lt;/strong&gt;。中性灰不变，R 大于 G 的肤色样本会增加一点红分量。&lt;/p&gt;
+
+&lt;p&gt;我会先和产品确认目标样片，再对比同一张脸的明度、红绿和黄蓝方向变化，用不同肤色、不同光源的真人视频做盲评。还要检查红衣、木墙有没有跟着变。若只希望影响人脸，就需要额外的区域信息。&lt;/p&gt;
+
+&lt;h3 id=&quot;3-如果让你给我们的摄像机设计一条-log-曲线你会怎么做&quot;&gt;3. 如果让你给我们的摄像机设计一条 Log 曲线，你会怎么做？&lt;/h3&gt;
+
+&lt;p&gt;先用曝光阶梯测出噪声底和高光饱和点，结合记录位深确定中灰位置和上下各留几档。暗部可以用线性段，中高亮度用对数段，保证衔接平滑。&lt;/p&gt;
+
+&lt;p&gt;对数段的好处是，输入曝光每翻一倍，输出增加的码值大致相同。最后我会用灰阶、肤色和高光渐变检查量化误差、色带和层次，再用配套的监看 LUT 跑一遍实际后期流程。&lt;/p&gt;
+
+&lt;h3 id=&quot;4-两台-8k-摄像机拍同一位主持人灰卡都正常为什么切机时脸会偏红&quot;&gt;4. 两台 8K 摄像机拍同一位主持人，灰卡都正常，为什么切机时脸会偏红？&lt;/h3&gt;
+
+&lt;p&gt;灰卡只能说明中性颜色的表现，两台机器对肤色的响应仍可能不同。我会先把两路信号送到同一台监视器，核对曝光、色域、传递曲线和监看 LUT。再让两台机器在相同照明下对拍真人和彩卡，逐级对比 CCM 和风格处理前后的画面，找出偏差最先出现的位置。&lt;/p&gt;
+
+&lt;p&gt;验收时既看两台机器的肤色差异，也要反复播放切机片段，确认观众能否察觉跳变。&lt;/p&gt;
+
+&lt;h3 id=&quot;5-如果岗位也需要大量调试你怎么看&quot;&gt;5. 如果岗位也需要大量调试，你怎么看？&lt;/h3&gt;
+
+&lt;p&gt;可以接受做标定和调试的一些工作，我并不反感调试，但是除此之外，我希望能够参与到算法层面的优化以及落地等，而不仅仅是参数层面的调试。&lt;/p&gt;
+
+&lt;h3 id=&quot;6-如果研发负责人压薪怎么谈&quot;&gt;6. 如果研发负责人压薪，怎么谈？&lt;/h3&gt;
+
+&lt;p&gt;&lt;strong&gt;“你的工作年限比较短，期望能不能降一点？”&lt;/strong&gt;&lt;/p&gt;
+
+&lt;blockquote&gt;
+  &lt;p&gt;我理解您会考虑工作年限。我现在能直接接手模组标定、实拍偏色定位和色彩验证，也有显示端建模的经验。按今天聊到的职责，我希望先按之前和 HR 沟通的预期争取。您觉得差距主要在岗位预算，还是对我能独立承担的工作还有顾虑？&lt;/p&gt;
+&lt;/blockquote&gt;
+
+&lt;p&gt;如果对方担心能力，用一个亲手做过的项目回应。如果是预算限制，问清固定月薪、固定薪数、奖金兑现条件和公积金缴存基数及比例。说完先听对方回应，不主动报第二个更低的数字。&lt;/p&gt;
+
+&lt;p&gt;&lt;strong&gt;“比你现在的月薪已经涨了不少，为什么还觉得低？”&lt;/strong&gt;&lt;/p&gt;
+
+&lt;blockquote&gt;
+  &lt;p&gt;比较两个方案时，我会一起考虑固定薪数和福利。方便先确认全年固定收入以及奖金的计算方式吗？&lt;/p&gt;
+&lt;/blockquote&gt;
+
+&lt;p&gt;&lt;strong&gt;“年终一般都有，进来以后还可以调薪。”&lt;/strong&gt;&lt;/p&gt;
+
+&lt;blockquote&gt;
+  &lt;p&gt;我想确认一下，年终奖有没有保底，第一年怎么折算？如果转正后有调薪安排，能否把评估时间、条件和对应薪资写进录用通知？&lt;/p&gt;
+&lt;/blockquote&gt;
+
+&lt;p&gt;&lt;strong&gt;“最低多少能来？”&lt;/strong&gt;&lt;/p&gt;
+
+&lt;blockquote&gt;
+  &lt;p&gt;我对岗位挺有兴趣，还是希望优先按之前的预期谈。您看这个职级能争取到的完整方案是多少？我拿到方案后可以尽快给您明确回复。&lt;/p&gt;
+&lt;/blockquote&gt;
+
+&lt;p&gt;自己比较时，先算全年固定现金，再单列浮动奖金、单位公积金和一次性补贴。奖金没确定，就先算零奖金时能否接受。若月薪确实封顶，依次争取固定额外薪数、试用期全薪或一次性入职补贴。&lt;/p&gt;</content><author><name>aleaf</name></author><category term="秋招" /><summary type="html">先简单介绍一下你自己。 面试官您好，我的研究方向是颜色科学与颜色管理，比较熟悉色度学、色貌模型和色域映射。</summary></entry><entry><title type="html">相机 ISO：双增益输出（DGO）与双转换增益（DCG）</title><link href="https://aleaf-s.github.io/notes/%E5%8F%8C%E5%A2%9E%E7%9B%8A%E8%BE%93%E5%87%BA%E4%B8%8E%E5%8F%8C%E8%BD%AC%E6%8D%A2%E5%A2%9E%E7%9B%8A" rel="alternate" type="text/html" title="相机 ISO：双增益输出（DGO）与双转换增益（DCG）" /><published>2026-12-13T00:00:00+08:00</published><updated>2026-12-13T00:00:00+08:00</updated><id>https://aleaf-s.github.io/notes/%E5%8F%8C%E5%A2%9E%E7%9B%8A%E8%BE%93%E5%87%BA%E4%B8%8E%E5%8F%8C%E8%BD%AC%E6%8D%A2%E5%A2%9E%E7%9B%8A</id><content type="html" xml:base="https://aleaf-s.github.io/notes/%E5%8F%8C%E5%A2%9E%E7%9B%8A%E8%BE%93%E5%87%BA%E4%B8%8E%E5%8F%8C%E8%BD%AC%E6%8D%A2%E5%A2%9E%E7%9B%8A">&lt;blockquote&gt;
+  &lt;p&gt;视频笔记 · 范金子、致远 Neon &lt;a href=&quot;https://www.bilibili.com/video/BV1CK7pzbEpM/?t=495&quot;&gt;《相机 ISO，从 CMOS 结构到双增益技术原理》&lt;/a&gt;。从约 08:15 回看双增益部分。ISO 800 的例子来自视频，噪声计算和具体电路实现为补充。&lt;/p&gt;
+&lt;/blockquote&gt;
+
+&lt;p&gt;同一个像素收集到相同数量的电子，为什么有的相机调高一档 ISO，暗部反而更干净？又为什么有些相机拍一次，就能同时保住窗外的云和室内的人脸？&lt;/p&gt;
+
+&lt;p&gt;看懂这两个问题，先找出增益发生在读出链路的哪一步。&lt;/p&gt;
+
+&lt;p&gt;&lt;strong&gt;光电二极管积累电子 → 浮动扩散节点（FD）把电荷转成电压 → 模拟放大 → 模数转换（ADC）→ RAW 码值&lt;/strong&gt;&lt;/p&gt;
+
+&lt;table&gt;
+  &lt;thead&gt;
+    &lt;tr&gt;
+      &lt;th&gt;对比项&lt;/th&gt;
+      &lt;th&gt;双转换增益 DCG&lt;/th&gt;
+      &lt;th&gt;双增益输出 DGO&lt;/th&gt;
+    &lt;/tr&gt;
+  &lt;/thead&gt;
+  &lt;tbody&gt;
+    &lt;tr&gt;
+      &lt;td&gt;英文&lt;/td&gt;
+      &lt;td&gt;Dual Conversion Gain&lt;/td&gt;
+      &lt;td&gt;Dual Gain Output&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td&gt;改变哪一步&lt;/td&gt;
+      &lt;td&gt;电荷转电压时，每个电子产生多少电压&lt;/td&gt;
+      &lt;td&gt;电压读出时，同一信号用高、低两种增益分别放大&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td&gt;视频中的典型用法&lt;/td&gt;
+      &lt;td&gt;随 ISO 档位切换高、低转换增益&lt;/td&gt;
+      &lt;td&gt;同一次曝光取得两路读数，再合成一帧&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td&gt;主要取舍&lt;/td&gt;
+      &lt;td&gt;弱信号分辨能力与饱和电荷量&lt;/td&gt;
+      &lt;td&gt;用高增益读暗部，用低增益保高光&lt;/td&gt;
+    &lt;/tr&gt;
+  &lt;/tbody&gt;
+&lt;/table&gt;
+
+&lt;p&gt;光线充足时：保证动态范围、提升画质&lt;/p&gt;
+
+&lt;h2 id=&quot;一双转换增益-dcg&quot;&gt;一、双转换增益 DCG&lt;/h2&gt;
+
+&lt;h3 id=&quot;为什么小电容更适合读暗部&quot;&gt;为什么小电容更适合读暗部？&lt;/h3&gt;
+
+&lt;p&gt;曝光结束后，像素把收集到的电子转移到 FD。若电子数为 \(N_e\)，元电荷为 \(q\)，FD 节点的有效电容为 \(C_{\mathrm{FD}}\)，则电压变化量的绝对值为&lt;/p&gt;
+
+\[\lvert\Delta V\rvert=\frac{N_e q}{C_{\mathrm{FD}}},\qquad
+\mathrm{CG}=\frac{\lvert\Delta V\rvert}{N_e}=\frac{q}{C_{\mathrm{FD}}}.\]
+
+&lt;p&gt;转换增益 CG 的常用单位是微伏每电子（μV/e⁻）。可以把电容想象成量筒的横截面积。同样一滴水落进细量筒，水位变化更明显，但量筒也更容易装满。&lt;/p&gt;
+
+&lt;p&gt;常见的 &lt;a href=&quot;https://wandell.github.io/FISE-git/chapters/sensors-03-parameters.html&quot;&gt;DCG 像素&lt;/a&gt; 用开关控制一只附加电容。&lt;/p&gt;
+
+&lt;table&gt;
+  &lt;thead&gt;
+    &lt;tr&gt;
+      &lt;th&gt;开关状态&lt;/th&gt;
+      &lt;th&gt;转换增益&lt;/th&gt;
+      &lt;th&gt;同样数量的电子&lt;/th&gt;
+      &lt;th&gt;在相同可用电压摆幅下&lt;/th&gt;
+    &lt;/tr&gt;
+  &lt;/thead&gt;
+  &lt;tbody&gt;
+    &lt;tr&gt;
+      &lt;td&gt;接入附加电容&lt;/td&gt;
+      &lt;td&gt;低转换增益 LCG&lt;/td&gt;
+      &lt;td&gt;电压变化小&lt;/td&gt;
+      &lt;td&gt;FD 可容纳更多电子，高光余量大&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td&gt;断开附加电容&lt;/td&gt;
+      &lt;td&gt;高转换增益 HCG&lt;/td&gt;
+      &lt;td&gt;电压变化大&lt;/td&gt;
+      &lt;td&gt;微弱信号更容易读出，FD 更早饱和&lt;/td&gt;
+    &lt;/tr&gt;
+  &lt;/tbody&gt;
+&lt;/table&gt;
+
+&lt;p&gt;若 FD 可用的电压摆幅是 \(V_{\max}\)，它能表示的最大电子数约为 \(V_{\max}/\mathrm{CG}\)。这里说的是 &lt;strong&gt;FD 的读出上限&lt;/strong&gt;。整颗像素何时饱和，还要看光电二极管的满阱容量和后级电路的量程。&lt;/p&gt;
+
+&lt;h3 id=&quot;视频里的-iso-800为什么同样放大-8-倍噪声却不同&quot;&gt;视频里的 ISO 800，为什么同样放大 8 倍，噪声却不同？&lt;/h3&gt;
+
+&lt;p&gt;沿用视频的简化例子，假设第一档基准 ISO 为 100，转换增益为 10 μV/e⁻。到 ISO 800 时，希望每个电子在可编程增益放大器（PGA）输出端对应 80 μV。两种方案都能做到。&lt;/p&gt;
+
+&lt;table&gt;
+  &lt;thead&gt;
+    &lt;tr&gt;
+      &lt;th&gt;方案&lt;/th&gt;
+      &lt;th style=&quot;text-align: right&quot;&gt;FD 转换增益&lt;/th&gt;
+      &lt;th style=&quot;text-align: right&quot;&gt;PGA 倍率&lt;/th&gt;
+      &lt;th style=&quot;text-align: right&quot;&gt;10 个电子在 PGA 输出端产生的信号&lt;/th&gt;
+    &lt;/tr&gt;
+  &lt;/thead&gt;
+  &lt;tbody&gt;
+    &lt;tr&gt;
+      &lt;td&gt;保持 LCG，靠 PGA 放大&lt;/td&gt;
+      &lt;td style=&quot;text-align: right&quot;&gt;10 μV/e⁻&lt;/td&gt;
+      &lt;td style=&quot;text-align: right&quot;&gt;8×&lt;/td&gt;
+      &lt;td style=&quot;text-align: right&quot;&gt;800 μV&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td&gt;切到 HCG，PGA 保持单位增益&lt;/td&gt;
+      &lt;td style=&quot;text-align: right&quot;&gt;80 μV/e⁻&lt;/td&gt;
+      &lt;td style=&quot;text-align: right&quot;&gt;1×&lt;/td&gt;
+      &lt;td style=&quot;text-align: right&quot;&gt;800 μV&lt;/td&gt;
+    &lt;/tr&gt;
+  &lt;/tbody&gt;
+&lt;/table&gt;
+
+&lt;p&gt;&lt;strong&gt;差别出在噪声加入的位置。&lt;/strong&gt; 假设电荷转成电压之后、进入 PGA 之前，读出电路引入了均方根值为 40 μV 的电压噪声，且两种模式下这项噪声相同。&lt;/p&gt;
+
+&lt;ul&gt;
+  &lt;li&gt;&lt;strong&gt;LCG + 8×&lt;/strong&gt; 时，PGA 将这项噪声也放大到 320 μV。折算到输入端，相当于 320 ÷ 80 = &lt;strong&gt;4 个电子&lt;/strong&gt;。&lt;/li&gt;
+  &lt;li&gt;&lt;strong&gt;HCG + 1×&lt;/strong&gt; 时，这项噪声保持在 40 μV。折算到输入端，相当于 40 ÷ 80 = &lt;strong&gt;0.5 个电子&lt;/strong&gt;。&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;p&gt;两路的有用信号都是 800 μV，后者受这项噪声的影响更小。这解释了为什么固定光圈、快门和照明，把 RAW 调到相同亮度比较时，跨过第二档基准 ISO，暗部可能突然变干净。&lt;/p&gt;
+
+&lt;p&gt;40 μV 是为说明原理假设的数值。降低 8 倍的只是这一项等效读出噪声。光子散粒噪声仍然存在，整张照片的噪声也不会按同一比例下降。ISO 800 是示例，具体切换点取决于机型和拍摄模式。&lt;/p&gt;
+
+&lt;h2 id=&quot;二双增益输出-dgo&quot;&gt;二、双增益输出 DGO&lt;/h2&gt;
+
+&lt;h3 id=&quot;拍一次为什么能得到两路读数&quot;&gt;拍一次，为什么能得到两路读数？&lt;/h3&gt;
+
+&lt;p&gt;以窗边逆光人像为例。室内人脸偏暗，窗外云层很亮。像素完成一次曝光后，同一个像素的电压信号按两种增益读出。&lt;/p&gt;
+
+&lt;div class=&quot;language-plaintext highlighter-rouge&quot;&gt;&lt;div class=&quot;highlight&quot;&gt;&lt;pre class=&quot;highlight&quot;&gt;&lt;code&gt;                        ┌─ 高增益 → ADC → 暗部读数 ─┐
+同一次曝光 → 电荷转电压 ─┤                          ├→ 对齐亮度尺度 → 融合
+                        └─ 低增益 → ADC → 高光读数 ─┘
+&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;/div&gt;
+
+&lt;ul&gt;
+  &lt;li&gt;&lt;strong&gt;室内人脸&lt;/strong&gt;的信号很弱。高增益让它在进入 ADC 前占用更多码值，减小后级噪声和量化误差折算到输入端的影响。&lt;/li&gt;
+  &lt;li&gt;&lt;strong&gt;窗外云层&lt;/strong&gt;的信号很强。高增益一路可能已经到顶，低增益一路还保留着云层的明暗层次。&lt;/li&gt;
+  &lt;li&gt;&lt;strong&gt;亮暗交界&lt;/strong&gt;处，两路都有可用信息。先扣除各自的黑电平，再按增益比例换算到同一尺度，最后在重叠区平滑过渡。&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;p&gt;举个简化的融合例子。假设 ADC 上限为 4095，两路增益比为 8∶1，表中读数都已扣除黑电平。&lt;/p&gt;
+
+&lt;table&gt;
+  &lt;thead&gt;
+    &lt;tr&gt;
+      &lt;th&gt;场景&lt;/th&gt;
+      &lt;th style=&quot;text-align: right&quot;&gt;低增益读数&lt;/th&gt;
+      &lt;th style=&quot;text-align: right&quot;&gt;高增益读数&lt;/th&gt;
+      &lt;th&gt;换算到低增益尺度&lt;/th&gt;
+    &lt;/tr&gt;
+  &lt;/thead&gt;
+  &lt;tbody&gt;
+    &lt;tr&gt;
+      &lt;td&gt;暗处人脸&lt;/td&gt;
+      &lt;td style=&quot;text-align: right&quot;&gt;20&lt;/td&gt;
+      &lt;td style=&quot;text-align: right&quot;&gt;160&lt;/td&gt;
+      &lt;td&gt;取高增益路，160 ÷ 8 = 20&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td&gt;窗外云层&lt;/td&gt;
+      &lt;td style=&quot;text-align: right&quot;&gt;1000&lt;/td&gt;
+      &lt;td style=&quot;text-align: right&quot;&gt;4095（已截断）&lt;/td&gt;
+      &lt;td&gt;取低增益路，保留 1000&lt;/td&gt;
+    &lt;/tr&gt;
+  &lt;/tbody&gt;
+&lt;/table&gt;
+
+&lt;p&gt;若把云层的高增益读数直接除以 8，只能得到约 512。超过 4095 的那部分已经丢失，低增益路保留下来的 1000 才能反映原有亮度。反过来，如果光电二极管在曝光时就已饱和，两路都无法恢复云层纹理。&lt;/p&gt;
+
+&lt;h3 id=&quot;两路读数一定需要两套放大器吗&quot;&gt;两路读数一定需要两套放大器吗？&lt;/h3&gt;
+
+&lt;p&gt;上图表示信号如何处理。具体电路有不同做法。&lt;a href=&quot;https://downloads.canon.com/cinemaeos/DGO-Sensor-White-Paper.pdf#page=7&quot;&gt;佳能 C300 Mark III 的 DGO 白皮书，第 7 页图 5&lt;/a&gt; 展示了先在列存储器中保存像素信号，再用同一个放大器按两种增益读出的方案。&lt;a href=&quot;https://www.arri.com/en/learn/arri-camera-technology/alev-sensors&quot;&gt;ARRI ALEV 的双增益架构&lt;/a&gt; 则为每个像素提供两条并行读出路径。&lt;/p&gt;
+
+&lt;p&gt;两种做法都利用同一次曝光，因此没有长短两次曝光之间的运动错位。高、低增益两路共享这次曝光产生的光子散粒噪声，也无法靠融合消除它。&lt;/p&gt;
+
+&lt;h2 id=&quot;三双原生-isodcg-和-dgo-怎么区分&quot;&gt;三、双原生 ISO、DCG 和 DGO 怎么区分？&lt;/h2&gt;
+
+&lt;p&gt;读相机规格时，可以分开问三个问题。&lt;/p&gt;
+
+&lt;ol&gt;
+  &lt;li&gt;&lt;strong&gt;相机标了几个基准 ISO？&lt;/strong&gt; 双原生 ISO 描述机身提供的两档基准感光度。仅凭两个 ISO 数字，无法判断内部电路或是否有双路融合。&lt;/li&gt;
+  &lt;li&gt;&lt;strong&gt;每个电子产生的电压能不能变？&lt;/strong&gt; 如果通过改变 FD 有效电容来切换 μV/e⁻，这就是典型的 DCG。&lt;/li&gt;
+  &lt;li&gt;&lt;strong&gt;一帧里有没有同时利用两种增益的读数？&lt;/strong&gt; DGO 利用同一次曝光的两路读数做融合。部分 &lt;a href=&quot;https://oro.open.ac.uk/88670/1/88670AAM.pdf&quot;&gt;DCG 像素设计&lt;/a&gt; 也能在一次曝光后依次得到两种转换增益的读数，用于 HDR。&lt;/li&gt;
+&lt;/ol&gt;
+
+&lt;p&gt;因此，看到 ISO 曲线上的读出噪声突然下降，可以进一步检查转换增益的切换点。看到单曝光 HDR，则要再看高、低两路信号是怎样取得和融合的。&lt;/p&gt;</content><author><name>aleaf</name></author><category term="ISP" /><category term="ISP" /><category term="CMOS" /><category term="ISO" /><category term="DGO" /><category term="DCG" /><category term="动态范围" /><summary type="html">视频笔记 · 范金子、致远 Neon 《相机 ISO，从 CMOS 结构到双增益技术原理》。从约 08:15 回看双增益部分。ISO 800 的例子来自视频，噪声计算和具体电路实现为补充。</summary></entry><entry><title type="html">低色温人像 AWB：保留背景暖色，减轻肤色偏黄</title><link href="https://aleaf-s.github.io/notes/%E4%BD%8E%E8%89%B2%E6%B8%A9%E4%BA%BA%E5%83%8Fawb-%E4%BF%9D%E7%95%99%E8%83%8C%E6%99%AF%E6%9A%96%E8%89%B2-%E5%87%8F%E8%BD%BB%E8%82%A4%E8%89%B2%E5%81%8F%E9%BB%84" rel="alternate" type="text/html" title="低色温人像 AWB：保留背景暖色，减轻肤色偏黄" /><published>2026-12-13T00:00:00+08:00</published><updated>2026-12-13T00:00:00+08:00</updated><id>https://aleaf-s.github.io/notes/%E4%BD%8E%E8%89%B2%E6%B8%A9%E4%BA%BA%E5%83%8FAWB:%E4%BF%9D%E7%95%99%E8%83%8C%E6%99%AF%E6%9A%96%E8%89%B2,%E5%87%8F%E8%BD%BB%E8%82%A4%E8%89%B2%E5%81%8F%E9%BB%84</id><content type="html" xml:base="https://aleaf-s.github.io/notes/%E4%BD%8E%E8%89%B2%E6%B8%A9%E4%BA%BA%E5%83%8Fawb-%E4%BF%9D%E7%95%99%E8%83%8C%E6%99%AF%E6%9A%96%E8%89%B2-%E5%87%8F%E8%BD%BB%E8%82%A4%E8%89%B2%E5%81%8F%E9%BB%84">&lt;p&gt;餐厅里，人脸和背景都由同一盏 2800 K 暖灯照亮。相机已经找准白点，但为了保留灯光氛围，AWB 又给整张画面加回了一些暖色。木桌和墙面看起来自然了，人脸却显得偏黄。此时如果检测到人脸就降低全局保留色，人物一入画，整间餐厅都会跟着变冷。&lt;/p&gt;
+
+&lt;p&gt;&lt;strong&gt;让全局 AWB 继续保留原有暖色，只在可信的皮肤区域撤回一部分人为加上的暖色。&lt;/strong&gt; 补偿量可以从同一次 AWB 计算中得到，无需再用肤色独立估一次光源。&lt;/p&gt;
+
+&lt;blockquote&gt;
+  &lt;p&gt;这是一份待验证的 ISP 设计方案。下文的 Gain 和补偿强度用于演示计算，尚未经过实机调参。&lt;/p&gt;
+&lt;/blockquote&gt;
+
+&lt;h2 id=&quot;一先判断偏黄从哪里来&quot;&gt;一、先判断偏黄从哪里来&lt;/h2&gt;
+
+&lt;p&gt;固定同一帧 RAW、同一份光源预测和后续 ISP 参数，只切换低色温保留色，比较两张输出。&lt;/p&gt;
+
+&lt;table&gt;
+  &lt;thead&gt;
+    &lt;tr&gt;
+      &lt;th&gt;对照结果&lt;/th&gt;
+      &lt;th&gt;建议处理&lt;/th&gt;
+    &lt;/tr&gt;
+  &lt;/thead&gt;
+  &lt;tbody&gt;
+    &lt;tr&gt;
+      &lt;td&gt;关闭保留色后肤色自然，开启后肤色偏黄&lt;/td&gt;
+      &lt;td&gt;适合尝试局部撤回保留色&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td&gt;关闭后人脸和灰卡仍然一起偏黄&lt;/td&gt;
+      &lt;td&gt;先检查白点预测、标定和颜色校正&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td&gt;一侧脸偏黄，另一侧正常，或脸与背景受不同灯光照射&lt;/td&gt;
+      &lt;td&gt;先判断是否存在混合光源，单组偏好增益无法解释区域差异&lt;/td&gt;
+    &lt;/tr&gt;
+  &lt;/tbody&gt;
+&lt;/table&gt;
+
+&lt;p&gt;人脸旁放一张灰卡、背景再放一张，有助于判断两处是否受同种光源照射。灰卡用于核对光源，肤色是否自然仍需单独评价。&lt;/p&gt;
+
+&lt;h2 id=&quot;二从同一份光源预测得到两组-gain&quot;&gt;二、从同一份光源预测得到两组 Gain&lt;/h2&gt;
+
+&lt;p&gt;假设两组增益都在相同的线性 RGB 域，以 G 通道归一化。下文的乘除均按通道计算。&lt;/p&gt;
+
+&lt;ul&gt;
+  &lt;li&gt;\(G_0\) 为仅关闭目标暖色偏好后得到的参考增益。保留传感器校准、光源判断和其他必要校正。&lt;/li&gt;
+  &lt;li&gt;\(G_p\) 为开启暖色偏好后实际用于整幅画面的增益。&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;div class=&quot;language-text highlighter-rouge&quot;&gt;&lt;div class=&quot;highlight&quot;&gt;&lt;pre class=&quot;highlight&quot;&gt;&lt;code&gt;固定当前帧的光源预测、候选权重和历史状态
+  ├─ 关闭目标暖色偏好 → G₀ ──┐
+  └─ 保留正常暖色偏好 → Gₚ ──┴─→ 计算补偿比例 G₀ / Gₚ
+                       │                  ↓
+                       │          皮肤掩码 × 补偿强度
+                       ↓                  ↓
+                   全局白平衡    ×    局部增益图
+                                ↓
+                            输出图像
+&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;/div&gt;
+
+&lt;p&gt;接入 &lt;a href=&quot;/notes/mtk-awb-%E7%90%86%E8%AE%BA%E5%AD%A6%E4%B9%A0&quot;&gt;MTK AWB 流程笔记&lt;/a&gt; 时，先确认低色温保留色加在哪一步。如果各候选光源先乘各自的 Preference Gain，再按概率混合，直接把最终增益除以某一个候选的偏好系数就会出错。可以复用同一组候选和权重，分别计算开启、关闭目标偏好时的输出。两路共用同一帧的历史状态，只让正式输出更新一次时域状态。&lt;/p&gt;
+
+&lt;h2 id=&quot;三用皮肤掩码控制撤回多少&quot;&gt;三、用皮肤掩码控制撤回多少&lt;/h2&gt;
+
+&lt;p&gt;设 \(M(x,y)\) 为皮肤软掩码，\(c\) 为本帧皮肤区域的可靠程度，\(\alpha\) 为希望撤回的暖色增益比例。三者都在 0 到 1 之间。&lt;/p&gt;
+
+\[w(x,y)=M(x,y)\,c\,\alpha\]
+
+&lt;p&gt;若全局已经应用了 \(G_p\)，局部模块只需再乘一个补偿系数：&lt;/p&gt;
+
+\[C(x,y)=1+w(x,y)\left(\frac{G_0}{G_p}-1\right)\]
+
+&lt;p&gt;将两步合并，就能看出该像素最终使用的增益：&lt;/p&gt;
+
+\[G_{\mathrm{final}}(x,y)=G_p\,C(x,y)=(1-w)G_p+wG_0\]
+
+&lt;p&gt;背景处 \(w=0\)，局部系数为 1，保留原始全局效果。皮肤处 \(w=1\)，恢复到关闭暖色偏好时的结果。若原本就没有暖色偏好，\(G_0=G_p\)，整幅画面保持不变。&lt;/p&gt;
+
+&lt;h3 id=&quot;2800-k-算例&quot;&gt;2800 K 算例&lt;/h3&gt;
+
+&lt;p&gt;假设 \(G_0=(1.20,1.00,2.80)\)，\(G_p=(1.32,1.00,2.52)\)。完整撤回时，R 通道需要乘约 0.909，B 通道需要乘约 1.111。先试着在脸颊中心撤回一半，边缘再衰减。&lt;/p&gt;
+
+&lt;table&gt;
+  &lt;thead&gt;
+    &lt;tr&gt;
+      &lt;th&gt;位置或对照&lt;/th&gt;
+      &lt;th style=&quot;text-align: right&quot;&gt;有效权重 w&lt;/th&gt;
+      &lt;th style=&quot;text-align: right&quot;&gt;最终 R Gain&lt;/th&gt;
+      &lt;th style=&quot;text-align: right&quot;&gt;最终 G Gain&lt;/th&gt;
+      &lt;th style=&quot;text-align: right&quot;&gt;最终 B Gain&lt;/th&gt;
+    &lt;/tr&gt;
+  &lt;/thead&gt;
+  &lt;tbody&gt;
+    &lt;tr&gt;
+      &lt;td&gt;背景&lt;/td&gt;
+      &lt;td style=&quot;text-align: right&quot;&gt;0&lt;/td&gt;
+      &lt;td style=&quot;text-align: right&quot;&gt;1.32&lt;/td&gt;
+      &lt;td style=&quot;text-align: right&quot;&gt;1.00&lt;/td&gt;
+      &lt;td style=&quot;text-align: right&quot;&gt;2.52&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td&gt;皮肤边缘&lt;/td&gt;
+      &lt;td style=&quot;text-align: right&quot;&gt;0.25&lt;/td&gt;
+      &lt;td style=&quot;text-align: right&quot;&gt;1.29&lt;/td&gt;
+      &lt;td style=&quot;text-align: right&quot;&gt;1.00&lt;/td&gt;
+      &lt;td style=&quot;text-align: right&quot;&gt;2.59&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td&gt;脸颊中心&lt;/td&gt;
+      &lt;td style=&quot;text-align: right&quot;&gt;0.50&lt;/td&gt;
+      &lt;td style=&quot;text-align: right&quot;&gt;1.26&lt;/td&gt;
+      &lt;td style=&quot;text-align: right&quot;&gt;1.00&lt;/td&gt;
+      &lt;td style=&quot;text-align: right&quot;&gt;2.66&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td&gt;完整撤回对照&lt;/td&gt;
+      &lt;td style=&quot;text-align: right&quot;&gt;1.00&lt;/td&gt;
+      &lt;td style=&quot;text-align: right&quot;&gt;1.20&lt;/td&gt;
+      &lt;td style=&quot;text-align: right&quot;&gt;1.00&lt;/td&gt;
+      &lt;td style=&quot;text-align: right&quot;&gt;2.80&lt;/td&gt;
+    &lt;/tr&gt;
+  &lt;/tbody&gt;
+&lt;/table&gt;
+
+&lt;p&gt;&lt;strong&gt;撤回一半指增益差值减半。&lt;/strong&gt; 人眼感受到的暖色变化还取决于 CCM、色调映射和显示环境。调参时要看整幅人像，避免单独看脸很自然，放回暖光环境却显得过冷。&lt;/p&gt;
+
+&lt;h2 id=&quot;四在-isp-里怎么做&quot;&gt;四、在 ISP 里怎么做&lt;/h2&gt;
+
+&lt;ol&gt;
+  &lt;li&gt;&lt;strong&gt;先做离线验证。&lt;/strong&gt; 对同一帧线性图像使用手工皮肤掩码，固定全局结果，扫描补偿强度。先确认画质收益，再引入自动分割和跟踪。&lt;/li&gt;
+  &lt;li&gt;&lt;strong&gt;让补偿跟随皮肤。&lt;/strong&gt; 在人脸框内筛除头发、眼睛、嘴唇和背景。对同一光照下的耳朵、脖子、手臂检查肤色连续性。低照度、过曝、遮挡或掩码不稳时降低可靠度，失去可信区域时让补偿平滑回到 1。&lt;/li&gt;
+  &lt;li&gt;&lt;strong&gt;选择空间增益的落点。&lt;/strong&gt; 若 ISP 支持动态网格白平衡或 LSC，可将补偿图按覆盖率缩小到硬件网格，再与当前帧原始校准表逐通道相乘。每帧都从原始表计算，避免反复累乘。应核对增益上限、定点精度、裁切坐标和生效帧。小脸只占少数网格时，优先检查背景串色。&lt;/li&gt;
+  &lt;li&gt;&lt;strong&gt;保持时域一致。&lt;/strong&gt; 平滑补偿强度，跟踪掩码位置，检查快移和人脸进出画面时的拖影。若开启 Face Assist 后全局 Gain 也在变化，要单独排查全局分支。局部权重为零只能保证该模块不改背景。&lt;/li&gt;
+&lt;/ol&gt;
+
+&lt;p&gt;&lt;a href=&quot;https://patents.google.com/patent/US20230017498A1/en&quot;&gt;高通公开专利的图 9～11&lt;/a&gt; 展示了全局白平衡、肤色区域局部调整和 LSC 网格过渡。这里借鉴其空间补偿方式，局部调整量取自同一光源估计下两套偏好输出的比值。具体平台能否复用 LSC 仍需确认。&lt;/p&gt;
+
+&lt;h2 id=&quot;五怎么验证值得做&quot;&gt;五、怎么验证值得做&lt;/h2&gt;
+
+&lt;p&gt;先拍一组低色温、均匀照明的人像，保持曝光、白点预测和后续处理一致。用同一帧 RAW 输出四个版本。&lt;/p&gt;
+
+&lt;table&gt;
+  &lt;thead&gt;
+    &lt;tr&gt;
+      &lt;th&gt;版本&lt;/th&gt;
+      &lt;th&gt;处理方式&lt;/th&gt;
+      &lt;th&gt;主要观察&lt;/th&gt;
+    &lt;/tr&gt;
+  &lt;/thead&gt;
+  &lt;tbody&gt;
+    &lt;tr&gt;
+      &lt;td&gt;A&lt;/td&gt;
+      &lt;td&gt;全局关闭暖色偏好&lt;/td&gt;
+      &lt;td&gt;肤色参考，背景损失了多少暖意&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td&gt;B&lt;/td&gt;
+      &lt;td&gt;全局保留暖色&lt;/td&gt;
+      &lt;td&gt;背景参考，肤色偏黄程度&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td&gt;C&lt;/td&gt;
+      &lt;td&gt;全局撤回一半&lt;/td&gt;
+      &lt;td&gt;传统折中方案对背景的影响&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td&gt;D&lt;/td&gt;
+      &lt;td&gt;背景沿用 B，皮肤局部撤回一半&lt;/td&gt;
+      &lt;td&gt;脸颊能否接近 C，同时背景保持 B&lt;/td&gt;
+    &lt;/tr&gt;
+  &lt;/tbody&gt;
+&lt;/table&gt;
+
+&lt;p&gt;&lt;strong&gt;最有用的对照是 C 和 D。&lt;/strong&gt; 在皮肤中心有效权重同为 0.5 时，两者应得到相同的线性增益。此时只看背景，就能判断局部方案带来了多少额外收益。&lt;/p&gt;
+
+&lt;ul&gt;
+  &lt;li&gt;&lt;strong&gt;数值检查&lt;/strong&gt;　在局部补偿模块输出端比较 D 和 B。掩码外、远离网格插值边界的固定背景应一致，允许硬件量化误差。再检查最终成片是否因后续自适应处理发生变化。&lt;/li&gt;
+  &lt;li&gt;&lt;strong&gt;主观检查&lt;/strong&gt;　将完整人像随机并排，分别评价肤色自然度、背景暖意和人物与环境的协调感。覆盖不同肤色、脸部大小、妆容和光照强度。&lt;/li&gt;
+  &lt;li&gt;&lt;strong&gt;视频检查&lt;/strong&gt;　让人物入画、转头、遮挡再离开。跟踪固定背景区域的 R/G、B/G，观察是否随人脸检测跳变，并回看脸颈交界和轮廓附近有无色斑。&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;p&gt;第一轮只调一个量，即可信皮肤区域的撤回比例。若不同场景的偏好差异稳定存在，再按色温与场景亮度建立插值表。可参考 &lt;a href=&quot;https://library.imaging.org/admin/apis/public/api/ist/website/downloadArticle/cic/33/1/5&quot;&gt;CIC 2025 的混合光照肤色偏好研究&lt;/a&gt; 设计主观实验，文中的色适应系数与这里的增益插值权重含义不同，不能直接换算。&lt;/p&gt;</content><author><name>aleaf</name></author><category term="ISP" /><category term="ISP" /><category term="AWB" /><category term="Face Assist" /><category term="肤色" /><category term="低色温" /><summary type="html">餐厅里，人脸和背景都由同一盏 2800 K 暖灯照亮。相机已经找准白点，但为了保留灯光氛围，AWB 又给整张画面加回了一些暖色。木桌和墙面看起来自然了，人脸却显得偏黄。此时如果检测到人脸就降低全局保留色，人物一入画，整间餐厅都会跟着变冷。</summary></entry><entry><title type="html">ISP 基础理论</title><link href="https://aleaf-s.github.io/notes/isp%E5%9F%BA%E7%A1%80%E7%90%86%E8%AE%BA" rel="alternate" type="text/html" title="ISP 基础理论" /><published>2026-12-12T00:00:00+08:00</published><updated>2026-12-12T00:00:00+08:00</updated><id>https://aleaf-s.github.io/notes/ISP%E5%9F%BA%E7%A1%80%E7%90%86%E8%AE%BA</id><content type="html" xml:base="https://aleaf-s.github.io/notes/isp%E5%9F%BA%E7%A1%80%E7%90%86%E8%AE%BA">&lt;h2 id=&quot;一色彩科学&quot;&gt;一、色彩科学&lt;/h2&gt;
+
+&lt;h3 id=&quot;同色异谱&quot;&gt;同色异谱&lt;/h3&gt;
+
+&lt;p&gt;在指定照明体、观察者和观察条件下，两个光谱分布不同的颜色刺激如果产生相同的三刺激值，就构成同色异谱匹配，二者互为同色异谱色。&lt;/p&gt;
+
+&lt;p&gt;参考资料：GTI Graphic Technology Inc.，&lt;em&gt;What Is Metamerism?&lt;/em&gt;&lt;/p&gt;
+
+&lt;p&gt;&lt;strong&gt;为什么不同的光谱能呈现相同的颜色？&lt;/strong&gt;&lt;/p&gt;
+
+&lt;p&gt;光源的光谱功率分布、物体的反射率和观察者的颜色匹配函数都随波长变化。将光谱信息归纳为三个刺激值时，不同光谱可能得到同一组结果。&lt;/p&gt;
+
+&lt;p&gt;用三刺激值表示如下：&lt;/p&gt;
+
+\[X=\int{E(\lambda)\rho(\lambda)\bar{x}(\lambda)}d\lambda\]
+
+&lt;p&gt;Y、Z 同理。\(\rho(\lambda)\) 为物体反射率， \(E(\lambda)\)为光源 SPD，\(\bar{x}(\lambda)\)是观察者颜色匹配函数。&lt;/p&gt;
+
+&lt;h3 id=&quot;色温分布温度与相关色温&quot;&gt;色温、分布温度与相关色温&lt;/h3&gt;
+
+&lt;p&gt;色温用于描述光源的色度特征，本质上是把光源的颜色与黑体辐射的颜色联系起来。主要包括以下几个概念：&lt;/p&gt;
+
+&lt;ul&gt;
+  &lt;li&gt;色温（Color Temperature）&lt;/li&gt;
+  &lt;li&gt;相关色温（Correlated Color Temperature，CCT）&lt;/li&gt;
+  &lt;li&gt;分布温度（Distribution Temperature）&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;h4 id=&quot;色温&quot;&gt;色温&lt;/h4&gt;
+
+&lt;p&gt;当光源的色度与温度为 \(T_c\) 的黑体色度相同时，该黑体的温度就是光源的色温。&lt;/p&gt;
+
+&lt;p&gt;色温估算公式见下图。&lt;/p&gt;
+
+&lt;p&gt;&lt;img src=&quot;/notes/assets/2026-12-12-ISP%E5%9F%BA%E7%A1%80%E7%90%86%E8%AE%BA/2026-12-12-11-34-25.png&quot; alt=&quot;色温估算公式&quot; /&gt;&lt;/p&gt;
+
+&lt;p&gt;其中 \(A=(x-0.329)/(y-0.187)\)。&lt;/p&gt;
+
+&lt;h4 id=&quot;分布温度&quot;&gt;分布温度&lt;/h4&gt;
+
+&lt;p&gt;分布温度比较的是光谱功率分布（SPD）。当光源的相对光谱功率分布与某一温度下的黑体相同或足够接近时，该黑体的温度称为光源的分布温度。它对光谱相似度的要求更高。&lt;/p&gt;
+
+&lt;h4 id=&quot;相关色温&quot;&gt;相关色温&lt;/h4&gt;
+
+&lt;p&gt;实际应用很难找到满足以上条件的光源，因此我们常用的一般都是相关色温。&lt;/p&gt;
+
+&lt;p&gt;当某光源的颜色与普朗克轨迹上某一温度黑体的颜色最接近时，该黑体温度称为该光源的相关色温。&lt;/p&gt;
+
+&lt;p&gt;对于寻找相关色温一般采用等温线确定。如下图。&lt;/p&gt;
+
+&lt;p&gt;&lt;img src=&quot;/notes/assets/2026-12-12-ISP%E5%9F%BA%E7%A1%80%E7%90%86%E8%AE%BA/%5B%E5%9B%BE%E7%89%87%5D.png&quot; alt=&quot;CIE 1960 UCS 等温线&quot; /&gt;&lt;/p&gt;
+
+&lt;p&gt;注意 CIE 是在 CIE 1960 UCS 中给出的等温线定义，在其他空间使用需要进行转换。&lt;/p&gt;
+
+&lt;h4 id=&quot;常用灯箱光源&quot;&gt;常用灯箱光源&lt;/h4&gt;
+
+&lt;table&gt;
+  &lt;thead&gt;
+    &lt;tr&gt;
+      &lt;th&gt;光源&lt;/th&gt;
+      &lt;th&gt;色温（K）&lt;/th&gt;
+      &lt;th&gt;说明&lt;/th&gt;
+    &lt;/tr&gt;
+  &lt;/thead&gt;
+  &lt;tbody&gt;
+    &lt;tr&gt;
+      &lt;td&gt;HZ&lt;/td&gt;
+      &lt;td&gt;约 2300&lt;/td&gt;
+      &lt;td&gt;—&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td&gt;A&lt;/td&gt;
+      &lt;td&gt;约 2856&lt;/td&gt;
+      &lt;td&gt;模拟钨丝灯&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td&gt;U30&lt;/td&gt;
+      &lt;td&gt;约 3000&lt;/td&gt;
+      &lt;td&gt;CIE F12&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td&gt;TL84&lt;/td&gt;
+      &lt;td&gt;约 4000&lt;/td&gt;
+      &lt;td&gt;CIE F11&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td&gt;CWF&lt;/td&gt;
+      &lt;td&gt;约 4150&lt;/td&gt;
+      &lt;td&gt;CIE F2&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td&gt;D65&lt;/td&gt;
+      &lt;td&gt;6504&lt;/td&gt;
+      &lt;td&gt;CIE 标准日光&lt;/td&gt;
+    &lt;/tr&gt;
+  &lt;/tbody&gt;
+&lt;/table&gt;
+
+&lt;h3 id=&quot;色彩空间&quot;&gt;色彩空间&lt;/h3&gt;
+
+&lt;h4 id=&quot;cie-xyz-与-xy-色度图&quot;&gt;CIE XYZ 与 xy 色度图&lt;/h4&gt;
+
+&lt;p&gt;CIEXYZ 是常用的设备无关色彩空间，主要作为不同色彩空间之间的中间连接空间，CIE xy 坐标空间将 CIEXYZ 的色度和亮度分开便于理解：&lt;/p&gt;
+
+\[x=\frac{X}{X+Y+Z},\qquad
+y=\frac{Y}{X+Y+Z},\quad
+z = 1 - x - y\]
+
+&lt;p&gt;以 \((x,y)\) 为坐标绘制的图称为 xy 色度图，也常叫作马蹄图。&lt;/p&gt;
+
+&lt;h4 id=&quot;cielab&quot;&gt;CIELAB&lt;/h4&gt;
+
+&lt;p&gt;CIELAB 是 1976 年 CIE 提出的近似感知均匀的色彩空间，其中 L 表示色彩明度，a、b 分别表示红绿与蓝黄轴以代表颜色的色彩信息。&lt;/p&gt;
+
+&lt;p&gt;基于该空间欧氏距离的色差公式为：&lt;/p&gt;
+
+\[\Delta E_{ab} =
+\sqrt{(\Delta L)^2+(\Delta a)^2+(\Delta b)^2}\]
+
+&lt;p&gt;但该空间均匀性仍存在一定不足，所以实际使用中常用 \(\Delta E_{00}\)，该色差公式与人眼感知更接近。&lt;/p&gt;
+
+&lt;p&gt;下图是 sRGB 色域在该色彩空间的分布。&lt;/p&gt;
+
+&lt;p&gt;&lt;img src=&quot;/notes/assets/2026-12-12-ISP%E5%9F%BA%E7%A1%80%E7%90%86%E8%AE%BA/2026-12-12-11-34-51.png&quot; alt=&quot;sRGB 在 CIELAB 中的分布&quot; /&gt;&lt;/p&gt;
+
+&lt;h4 id=&quot;常见编码色彩空间&quot;&gt;常见编码色彩空间&lt;/h4&gt;
+
+&lt;p&gt;在色度图上差异如下。&lt;/p&gt;
+
+&lt;p&gt;&lt;img src=&quot;/notes/assets/2026-12-12-ISP%E5%9F%BA%E7%A1%80%E7%90%86%E8%AE%BA/2026-12-12-11-35-10.png&quot; alt=&quot;不同色域的色度图对比&quot; /&gt;&lt;/p&gt;
+
+&lt;h3 id=&quot;色差公式&quot;&gt;色差公式&lt;/h3&gt;
+
+&lt;p&gt;色差公式用于量化两种颜色之间的视觉差异。以下三种公式都以 CIELAB 为基础。&lt;/p&gt;
+
+&lt;h4 id=&quot;cie76&quot;&gt;CIE76&lt;/h4&gt;
+
+&lt;p&gt;CIE76 的色差公式 \(\Delta E_{ab}\) 基于 CIELAB 空间的欧氏距离：&lt;/p&gt;
+
+\[\Delta E_{ab} =
+\sqrt{(\Delta L)^2+(\Delta a)^2+(\Delta b)^2}\]
+
+&lt;p&gt;&lt;strong&gt;特点&lt;/strong&gt;&lt;/p&gt;
+
+&lt;ul&gt;
+  &lt;li&gt;计算简单，便于快速分析。&lt;/li&gt;
+  &lt;li&gt;Lab 空间并非完全感知均匀，不同颜色区域的视觉一致性较差。&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;h4 id=&quot;cie94&quot;&gt;CIE94&lt;/h4&gt;
+
+&lt;p&gt;CIE94 将色差分解为明度、彩度和色相三部分：&lt;/p&gt;
+
+\[C=\sqrt{a^2+b^2}\]
+
+\[\Delta C = C_2-C_1\]
+
+\[\Delta H =
+\sqrt{
+(\Delta a)^2+(\Delta b)^2-
+(\Delta C)^2
+}\]
+
+&lt;p&gt;最终公式为：&lt;/p&gt;
+
+\[\Delta E_{94} =
+\sqrt{
+\left(\frac{\Delta L}{k_LS_L}\right)^2+\left(\frac{\Delta C}{k_CS_C}\right)^2+
+\left(\frac{\Delta H}{k_HS_H}\right)^2
+}\]
+
+&lt;p&gt;图像应用中通常取：&lt;/p&gt;
+
+\[k_L=k_C=k_H=1,\quad S_L=1,\quad
+S_C=1+0.045C_1,
+\quad S_H=1+0.015C_1\]
+
+&lt;p&gt;与 CIE76 相比，CIE94 更符合视觉感知。&lt;/p&gt;
+
+&lt;h4 id=&quot;ciede2000&quot;&gt;CIEDE2000&lt;/h4&gt;
+
+&lt;p&gt;CIEDE2000 在 CIE94 基础上进一步修正了 Lab 空间的非均匀性，主要包含：&lt;/p&gt;
+
+&lt;ol&gt;
+  &lt;li&gt;明度差。&lt;/li&gt;
+  &lt;li&gt;彩度差。&lt;/li&gt;
+  &lt;li&gt;色相差。&lt;/li&gt;
+  &lt;li&gt;不同色相区域的权重修正。&lt;/li&gt;
+  &lt;li&gt;蓝色区域修正。&lt;/li&gt;
+  &lt;li&gt;彩度与色相之间的交互项。&lt;/li&gt;
+&lt;/ol&gt;
+
+&lt;p&gt;其总体形式为：&lt;/p&gt;
+
+\[\Delta E_{00} =
+\sqrt{
+\left(\frac{\Delta L&apos;}{k_LS_L}\right)^2+
+\left(\frac{\Delta C&apos;}{k_CS_C}\right)^2+
+\left(\frac{\Delta H&apos;}{k_HS_H}\right)^2+
+R_T
+\left(\frac{\Delta C&apos;}{k_CS_C}\right)
+\left(\frac{\Delta H&apos;}{k_HS_H}\right)
+}\]
+
+&lt;p&gt;其中：&lt;/p&gt;
+
+&lt;ul&gt;
+  &lt;li&gt;\(S_L,S_C,S_H\) ：明度、彩度和色相权重。&lt;/li&gt;
+  &lt;li&gt;\(R_T\)：蓝紫色区域的旋转修正项。&lt;/li&gt;
+  &lt;li&gt;常规测试通常设置  \(k_L=k_C=k_H=1\)。&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;p&gt;&lt;strong&gt;特点&lt;/strong&gt;&lt;/p&gt;
+
+&lt;ul&gt;
+  &lt;li&gt;与人眼主观感知的一致性通常优于 CIE76 和 CIE94。&lt;/li&gt;
+  &lt;li&gt;计算复杂。&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;h3 id=&quot;colorchecker-24-色卡&quot;&gt;ColorChecker 24 色卡&lt;/h3&gt;
+
+&lt;p&gt;&lt;img src=&quot;/notes/assets/2026-12-12-ISP%E5%9F%BA%E7%A1%80%E7%90%86%E8%AE%BA/2026-12-12-11-35-24.png&quot; alt=&quot;ColorChecker 24 色卡&quot; /&gt;&lt;/p&gt;
+
+&lt;h4 id=&quot;第一行自然物象与基础色块&quot;&gt;第一行：自然物象与基础色块&lt;/h4&gt;
+
+&lt;table&gt;
+  &lt;thead&gt;
+    &lt;tr&gt;
+      &lt;th&gt;编号&lt;/th&gt;
+      &lt;th&gt;色块&lt;/th&gt;
+      &lt;th&gt;用途与特征&lt;/th&gt;
+    &lt;/tr&gt;
+  &lt;/thead&gt;
+  &lt;tbody&gt;
+    &lt;tr&gt;
+      &lt;td&gt;1&lt;/td&gt;
+      &lt;td&gt;深肤色 (Dark skin)&lt;/td&gt;
+      &lt;td&gt;模拟深色人种皮肤的反射率，用于人像肤色还原测试。&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td&gt;2&lt;/td&gt;
+      &lt;td&gt;浅肤色 (Light skin)&lt;/td&gt;
+      &lt;td&gt;模拟浅色人种皮肤，测试相机对高光或白皙肤色的细腻表现。&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td&gt;3&lt;/td&gt;
+      &lt;td&gt;蓝天 (Blue sky)&lt;/td&gt;
+      &lt;td&gt;模拟真实天空的蓝色，评估冷色调与饱和度。&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td&gt;4&lt;/td&gt;
+      &lt;td&gt;树叶 (Foliage)&lt;/td&gt;
+      &lt;td&gt;模拟绿色植物与叶片的反射，测试绿平衡与色彩偏移。&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td&gt;5&lt;/td&gt;
+      &lt;td&gt;蓝花 (Blue flower)&lt;/td&gt;
+      &lt;td&gt;代表带紫调的蓝色花卉，测试复杂蓝紫区间的还原。&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td&gt;6&lt;/td&gt;
+      &lt;td&gt;蓝绿 (Bluish green)&lt;/td&gt;
+      &lt;td&gt;介于蓝和绿之间的过渡色，检查色相轴的线性。&lt;/td&gt;
+    &lt;/tr&gt;
+  &lt;/tbody&gt;
+&lt;/table&gt;
+
+&lt;h4 id=&quot;第二行高饱和与特色色块&quot;&gt;第二行：高饱和与特色色块&lt;/h4&gt;
+
+&lt;table&gt;
+  &lt;thead&gt;
+    &lt;tr&gt;
+      &lt;th&gt;编号&lt;/th&gt;
+      &lt;th&gt;色块&lt;/th&gt;
+      &lt;th&gt;用途与特征&lt;/th&gt;
+    &lt;/tr&gt;
+  &lt;/thead&gt;
+  &lt;tbody&gt;
+    &lt;tr&gt;
+      &lt;td&gt;7&lt;/td&gt;
+      &lt;td&gt;橙色 (Orange)&lt;/td&gt;
+      &lt;td&gt;高饱和度的暖色代表，测试橘黄色阶的分离度。&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td&gt;8&lt;/td&gt;
+      &lt;td&gt;紫蓝 (Purplish blue)&lt;/td&gt;
+      &lt;td&gt;偏紫的蓝色块，用于检查暗部或冷色交界处的色彩串扰。&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td&gt;9&lt;/td&gt;
+      &lt;td&gt;中度红 (Moderate red)&lt;/td&gt;
+      &lt;td&gt;标准红色参考，评估红通道是否容易过饱和溢出。&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td&gt;10&lt;/td&gt;
+      &lt;td&gt;紫色 (Purple)&lt;/td&gt;
+      &lt;td&gt;测试光谱中高阶紫色的纯度与还原力。&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td&gt;11&lt;/td&gt;
+      &lt;td&gt;黄绿 (Yellow green)&lt;/td&gt;
+      &lt;td&gt;黄绿色调的过渡代表，常用于识别绿色通道的降噪或偏色。&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td&gt;12&lt;/td&gt;
+      &lt;td&gt;橙黄 (Orange yellow)&lt;/td&gt;
+      &lt;td&gt;介于黄与橙之间的暖调，评估暖色过渡的细腻度。&lt;/td&gt;
+    &lt;/tr&gt;
+  &lt;/tbody&gt;
+&lt;/table&gt;
+
+&lt;h4 id=&quot;第三行三原色与补色&quot;&gt;第三行：三原色与补色&lt;/h4&gt;
+
+&lt;table&gt;
+  &lt;thead&gt;
+    &lt;tr&gt;
+      &lt;th&gt;编号&lt;/th&gt;
+      &lt;th&gt;色块&lt;/th&gt;
+      &lt;th&gt;用途与特征&lt;/th&gt;
+    &lt;/tr&gt;
+  &lt;/thead&gt;
+  &lt;tbody&gt;
+    &lt;tr&gt;
+      &lt;td&gt;13&lt;/td&gt;
+      &lt;td&gt;蓝色 (Blue)&lt;/td&gt;
+      &lt;td&gt;加色/减色体系中的基础纯蓝。&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td&gt;14&lt;/td&gt;
+      &lt;td&gt;绿色 (Green)&lt;/td&gt;
+      &lt;td&gt;基础纯绿，检测绿通道响应。&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td&gt;15&lt;/td&gt;
+      &lt;td&gt;红色 (Red)&lt;/td&gt;
+      &lt;td&gt;基础纯红，检测红通道饱和度。&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td&gt;16&lt;/td&gt;
+      &lt;td&gt;黄色 (Yellow)&lt;/td&gt;
+      &lt;td&gt;基础纯黄，检测高明度暖色的溢出。&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td&gt;17&lt;/td&gt;
+      &lt;td&gt;品红 (Magenta)&lt;/td&gt;
+      &lt;td&gt;减色基础品红色。&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td&gt;18&lt;/td&gt;
+      &lt;td&gt;青色 (Cyan)&lt;/td&gt;
+      &lt;td&gt;减色基础青色。&lt;/td&gt;
+    &lt;/tr&gt;
+  &lt;/tbody&gt;
+&lt;/table&gt;
+
+&lt;h4 id=&quot;第四行六级中性灰阶&quot;&gt;第四行：六级中性灰阶&lt;/h4&gt;
+
+&lt;table&gt;
+  &lt;thead&gt;
+    &lt;tr&gt;
+      &lt;th&gt;编号&lt;/th&gt;
+      &lt;th&gt;色块&lt;/th&gt;
+      &lt;th&gt;用途与特征&lt;/th&gt;
+    &lt;/tr&gt;
+  &lt;/thead&gt;
+  &lt;tbody&gt;
+    &lt;tr&gt;
+      &lt;td&gt;19&lt;/td&gt;
+      &lt;td&gt;白色 (White)&lt;/td&gt;
+      &lt;td&gt;高光点参考（光密度约0.05）。&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td&gt;20&lt;/td&gt;
+      &lt;td&gt;中性灰 8 (Neutral 8)&lt;/td&gt;
+      &lt;td&gt;浅灰参考（光密度约0.23）。&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td&gt;21&lt;/td&gt;
+      &lt;td&gt;中性灰 6.5 (Neutral 6.5)&lt;/td&gt;
+      &lt;td&gt;中浅灰参考（光密度约0.44）。&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td&gt;22&lt;/td&gt;
+      &lt;td&gt;中性灰 5 (Neutral 5)&lt;/td&gt;
+      &lt;td&gt;中间灰参考（光密度约0.70，常用于检测自动白平衡偏移）。&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td&gt;23&lt;/td&gt;
+      &lt;td&gt;中性灰 3.5 (Neutral 3.5)&lt;/td&gt;
+      &lt;td&gt;深灰参考（光密度约1.05）。&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td&gt;24&lt;/td&gt;
+      &lt;td&gt;黑色 (Black)&lt;/td&gt;
+      &lt;td&gt;阴影/黑点参考（光密度约1.50）。&lt;/td&gt;
+    &lt;/tr&gt;
+  &lt;/tbody&gt;
+&lt;/table&gt;
+
+&lt;h2 id=&quot;二isp-成像原理&quot;&gt;二、ISP 成像原理&lt;/h2&gt;
+
+&lt;h3 id=&quot;raw-数据与存储格式&quot;&gt;RAW 数据与存储格式&lt;/h3&gt;
+
+&lt;p&gt;RAW 记录传感器采集的原始图像数据。读取时需要先确认位深、打包方式和字节序。&lt;/p&gt;
+
+&lt;ul&gt;
+  &lt;li&gt;&lt;strong&gt;Plain RAW&lt;/strong&gt; 常用于内存处理。例如，10 位或 12 位的像素可按 16 位存放，便于逐像素读取。&lt;/li&gt;
+  &lt;li&gt;&lt;strong&gt;MIPI RAW&lt;/strong&gt; 采用紧凑打包以节省带宽。RAW10 每 4 个像素占 5 字节，RAW12 每 2 个像素占 3 字节。&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;p&gt;读取未打包的 RAW 数据时，还要确认大端或小端字节序。字节序选错会导致图像显示异常。&lt;/p&gt;
+
+&lt;h3 id=&quot;坏点校正dpc&quot;&gt;坏点校正（DPC）&lt;/h3&gt;
+
+&lt;h4 id=&quot;成因&quot;&gt;成因&lt;/h4&gt;
+
+&lt;p&gt;在生产环节，由于工艺精度问题，造成某些像素点出现损坏，这个称为静态坏点；感光元器件在使用过程中，温度，湿度，光强发生变化时，随着使用时间的增加也会有一定几率出现亮度变化不均匀，表现的过亮，过暗，甚至损坏，这个一般称为动态坏点。&lt;/p&gt;
+
+&lt;h4 id=&quot;静态坏点校正&quot;&gt;静态坏点校正&lt;/h4&gt;
+
+&lt;p&gt;通常由 CMOS 厂商在生产后进行标定，把所有坏点的坐标位置记录下来，然后矫正的时候直接通过查表方式找到坏点进行矫正。这种方法无法适应因长期使用造成的后期瑕疵情况，并且查找表的存储还会占用一部分存储空间，所以一般都是采用动态坏点校正方式。&lt;/p&gt;
+
+&lt;h4 id=&quot;动态坏点校正&quot;&gt;动态坏点校正&lt;/h4&gt;
+
+&lt;p&gt;动态坏点校正一般分为两步：坏点检测 + 坏点校正。&lt;/p&gt;
+
+&lt;p&gt;延伸阅读：&lt;a href=&quot;https://zhuanlan.zhihu.com/p/588685892&quot;&gt;动态坏点校正算法（知乎）&lt;/a&gt;。&lt;/p&gt;
+
+&lt;h3 id=&quot;绿色通道不平衡green-imbalance&quot;&gt;绿色通道不平衡（Green Imbalance）&lt;/h3&gt;
+
+&lt;p&gt;Bayer pattern 下的\(g_r,g_b\)实际应用时输出可能并不一致，此时会导致迷宫纹。所以需要进一步调试修改。&lt;/p&gt;
+
+&lt;blockquote&gt;
+  &lt;p&gt;待核对：原笔记的绿色通道差异指标为 \(I&apos; = \lvert g_r/g_b - (g_r+g_b)/2\rvert\)。两项分别为比值和均值，使用前需确认归一化方式。&lt;/p&gt;
+&lt;/blockquote&gt;
+
+&lt;p&gt;可生成如下热点图。&lt;/p&gt;
+
+&lt;p&gt;&lt;img src=&quot;/notes/assets/2026-12-12-ISP%E5%9F%BA%E7%A1%80%E7%90%86%E8%AE%BA/2026-12-12-11-35-37.png&quot; alt=&quot;绿色通道差异热力图&quot; /&gt;&lt;/p&gt;
+
+&lt;p&gt;该图可作为后续调试重要参考。&lt;/p&gt;
+
+&lt;h3 id=&quot;黑电平校正blc&quot;&gt;黑电平校正（BLC）&lt;/h3&gt;
+
+&lt;h4 id=&quot;成因-1&quot;&gt;成因&lt;/h4&gt;
+
+&lt;p&gt;理想情况下，场景无光时 sensor 输出应该为 0，但现实传感器会受到暗电流、噪声、放大器和 ADC 偏置等影响，因此暗场中的像素值通常仍大于 0。这个无光条件下的输出值就是黑电平。&lt;/p&gt;
+
+&lt;p&gt;即：黑电平 ≈ 暗电流 + 放大器偏置 + ADC 偏置 + 其他固定偏移。&lt;/p&gt;
+
+&lt;p&gt;黑电平中有一个人为添加的固定偏置，叫做 pedestal。传感器噪声会围绕真实信号上下波动，这样就会导致实际输出可能会小于 0。所以一般会人为加入一个基准称为 pedestal，其目的是避免黑位附近发生截断，并保留暗部细节和真实噪声分布。&lt;/p&gt;
+
+&lt;h4 id=&quot;黑电平测量与校正&quot;&gt;黑电平测量与校正&lt;/h4&gt;
+
+&lt;p&gt;传感器通常会保留不接收光线的遮光像素，即 Optical Black 像素，用它们估计当前帧的黑电平。实验中也可以遮住镜头或在全黑环境下拍摄暗场图，统计暗场区域的平均像素值。对于 Bayer RAW，通常需要分别估计 R、Gr、Gb、B 四个通道。&lt;/p&gt;
+
+&lt;p&gt;校正公式：&lt;/p&gt;
+
+\[P_{\text{corrected}}=\max(P_{\text{raw}}-BL,0)\]
+
+&lt;h4 id=&quot;黑电平校正偏差&quot;&gt;黑电平校正偏差&lt;/h4&gt;
+
+&lt;p&gt;黑电平扣除不足时，暗部会整体抬高，表现为黑色发灰、对比度下降。&lt;/p&gt;
+
+&lt;p&gt;扣除过度时，则会导致暗部细节丢失。&lt;/p&gt;
+
+&lt;h4 id=&quot;对-awb-的影响&quot;&gt;对 AWB 的影响&lt;/h4&gt;
+
+&lt;h3 id=&quot;镜头阴影校正lsc&quot;&gt;镜头阴影校正（LSC）&lt;/h3&gt;
+
+&lt;p&gt;Lens shading 包括 luma shading（亮度偏差，上图）和 color shading（色彩偏差，下图）。&lt;/p&gt;
+
+&lt;h4 id=&quot;亮度不均luma-shading&quot;&gt;亮度不均（Luma Shading）&lt;/h4&gt;
+
+&lt;p&gt;主要是由于镜头遮挡光照导致到达 sensor 中间的光子比周边高，如下图所示。&lt;/p&gt;
+
+&lt;p&gt;&lt;img src=&quot;/notes/assets/2026-12-12-ISP%E5%9F%BA%E7%A1%80%E7%90%86%E8%AE%BA/2026-12-12-11-35-53.png&quot; alt=&quot;亮度不均示例&quot; /&gt;&lt;/p&gt;
+
+&lt;h4 id=&quot;颜色不均color-shading&quot;&gt;颜色不均（Color Shading）&lt;/h4&gt;
+
+&lt;p&gt;该 shading 主要是由于镜头对不同波长的光具有不同的折射率导致的（可想象牛顿的三棱镜实验），如下图。&lt;/p&gt;
+
+&lt;p&gt;&lt;img src=&quot;/notes/assets/2026-12-12-ISP%E5%9F%BA%E7%A1%80%E7%90%86%E8%AE%BA/2026-12-12-11-35-59.png&quot; alt=&quot;颜色不均示例&quot; /&gt;&lt;/p&gt;
+
+&lt;h4 id=&quot;网格校正&quot;&gt;网格校正&lt;/h4&gt;
+
+&lt;p&gt;可以通过拍摄一张均匀板，将拍摄图像划分多个均匀网格，随后在每个网格计算中心与边缘的增益偏置。&lt;/p&gt;
+
+&lt;p&gt;海思就是采用这种 Mesh 网格校正方法，将 raw 图划分为 32×32 个网格，在数据处理过程中，算法将分别对 RAW 域中的每个通道进行处理。&lt;/p&gt;
+
+&lt;p&gt;&lt;img src=&quot;/notes/assets/2026-12-12-ISP%E5%9F%BA%E7%A1%80%E7%90%86%E8%AE%BA/2026-12-12-11-36-05.png&quot; alt=&quot;镜头阴影校正网格&quot; /&gt;&lt;/p&gt;
+
+&lt;h3 id=&quot;自动白平衡awb&quot;&gt;自动白平衡（AWB）&lt;/h3&gt;
+
+&lt;p&gt;AWB 的本质是：消除光源色温对物体真实颜色的影响，使图像符合人眼的色彩恒常性。&lt;/p&gt;
+
+&lt;h4 id=&quot;白点法&quot;&gt;白点法&lt;/h4&gt;
+
+&lt;p&gt;假设：场景中高亮、低饱和度的区域最接近光源本色。通过寻找这些白点来估计光源。&lt;/p&gt;
+
+&lt;p&gt;算法通过寻找图像中高亮、低饱和且可信的白色区域，估计当前光源。&lt;/p&gt;
+
+&lt;p&gt;&lt;strong&gt;计算流程&lt;/strong&gt;&lt;/p&gt;
+
+&lt;ol&gt;
+  &lt;li&gt;提取高亮、低饱和候选区域白点。&lt;/li&gt;
+  &lt;li&gt;将候选点映射到 R/G，B/G 的色度空间。只有靠近普朗克曲线的点可作为白点估计。&lt;/li&gt;
+  &lt;li&gt;根据白点增益，计算出图像增益。&lt;/li&gt;
+&lt;/ol&gt;
+
+&lt;p&gt;&lt;strong&gt;优缺点&lt;/strong&gt;&lt;/p&gt;
+
+&lt;ul&gt;
+  &lt;li&gt;存在白墙、白纸等可靠参考物时，收敛快、精度高。&lt;/li&gt;
+  &lt;li&gt;将彩色高光误判为白点。&lt;/li&gt;
+  &lt;li&gt;单色场景中不存在真实白色物体。&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;h4 id=&quot;灰度世界法&quot;&gt;灰度世界法&lt;/h4&gt;
+
+&lt;p&gt;假设：场景中的颜色足够丰富，进而使得整幅图像的平均颜色应接近中性灰。&lt;/p&gt;
+
+&lt;p&gt;&lt;strong&gt;计算流程&lt;/strong&gt;&lt;/p&gt;
+
+&lt;ol&gt;
+  &lt;li&gt;计算全图有效区域的 RGB 均值 \(R_{ave},G_{ave},B_{ave}\)，以及目标灰度值 \(K = (R_{ave}+G_{ave}+B_{ave})/3\)&lt;/li&gt;
+  &lt;li&gt;计算图像增益： \(Gain_{R} = K/R_{ave}\)，其他通道同理。&lt;/li&gt;
+&lt;/ol&gt;
+
+&lt;p&gt;&lt;strong&gt;优缺点&lt;/strong&gt;&lt;/p&gt;
+
+&lt;ul&gt;
+  &lt;li&gt;计算简单，硬件成本低。&lt;/li&gt;
+  &lt;li&gt;大面积蓝天、草地、红墙会拉偏全局均值。&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;h4 id=&quot;改进方法&quot;&gt;改进方法&lt;/h4&gt;
+
+&lt;ul&gt;
+  &lt;li&gt;&lt;strong&gt;加权灰度世界&lt;/strong&gt;：给不同区域分配权重。比如中间区域权重高，边缘权重低；或者亮度适中的像素权重高，避免过曝点干扰均值。&lt;/li&gt;
+  &lt;li&gt;&lt;strong&gt;多算法融合策略&lt;/strong&gt;：同时运行白点法和灰度世界，并结合场景识别（通过 AI 或亮度/对比度特征判断是在室内还是室外），对两者的增益结果进行加权融合。&lt;/li&gt;
+  &lt;li&gt;&lt;strong&gt;色温限制曲线&lt;/strong&gt;：在 R/G，B/G 色度坐标中设定一个区域。算出的增益点如果离普朗克曲线太远，说明估算不可靠，需要将其强行拉回到曲线边缘，防止图像出现极端怪异的颜色。&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;h3 id=&quot;从传感器-rgb-到-cie-xyz&quot;&gt;从传感器 RGB 到 CIE XYZ&lt;/h3&gt;
+
+&lt;p&gt;AWB 调整了各通道的增益，得到的 RGB 仍属于传感器自身的色彩空间。传感器各通道的光谱响应与人眼视锥细胞的响应不同，因此还需要用颜色校正矩阵（CCM）将传感器 RGB 映射到目标空间。实际调试中常用 24 色卡拟合一个 3 × 3 矩阵。&lt;/p&gt;
+
+&lt;p&gt;下面两图分别给出传感器的量子效率（QE）曲线和人眼的 LMS 响应曲线。&lt;/p&gt;
+
+&lt;p&gt;&lt;img src=&quot;/notes/assets/2026-12-12-ISP%E5%9F%BA%E7%A1%80%E7%90%86%E8%AE%BA/2026-12-12-11-36-16.png&quot; alt=&quot;传感器量子效率曲线&quot; /&gt;&lt;/p&gt;
+
+&lt;p&gt;&lt;img src=&quot;/notes/assets/2026-12-12-ISP%E5%9F%BA%E7%A1%80%E7%90%86%E8%AE%BA/2026-12-12-11-36-22.png&quot; alt=&quot;人眼 LMS 响应曲线&quot; /&gt;&lt;/p&gt;
+
+&lt;p&gt;下面以 CIE XYZ 为目标空间，推导转换矩阵。&lt;/p&gt;
+
+&lt;h4 id=&quot;光谱响应模型&quot;&gt;光谱响应模型&lt;/h4&gt;
+
+&lt;p&gt;设物体反射率为 \(\rho(\lambda)\)，光源光谱为 \(E(\lambda)\)，传感器响应为：&lt;/p&gt;
+
+\[\mathbf c= \int E(\lambda)\rho(\lambda) \begin{bmatrix}s_R(\lambda)\\s_G(\lambda)\\s_B(\lambda)\end{bmatrix}d\lambda\]
+
+&lt;p&gt;CIE XYZ 定义为：&lt;/p&gt;
+
+\[\mathbf x= k\int E(\lambda)\rho(\lambda) \begin{bmatrix}\bar x(\lambda)\\\bar y(\lambda)\\\bar z(\lambda)\end{bmatrix}d\lambda\]
+
+&lt;h4 id=&quot;用色卡拟合转换矩阵&quot;&gt;用色卡拟合转换矩阵&lt;/h4&gt;
+
+&lt;p&gt;用矩阵 \(\mathbf M\) 近似描述两种空间的关系。&lt;/p&gt;
+
+\[\mathbf x\approx \mathbf M\mathbf c\]
+
+&lt;p&gt;将色卡的 \(N\) 个色块按列排列，每一列对应一个色块。&lt;/p&gt;
+
+\[\mathbf C=[\mathbf c_1,\dots,\mathbf c_N],\quad \mathbf X=[\mathbf x_1,\dots,\mathbf x_N]\]
+
+&lt;p&gt;求解：&lt;/p&gt;
+
+\[\min_{\mathbf M}\|\mathbf M\mathbf C-\mathbf X\|_F^2\]
+
+&lt;p&gt;令导数为零：&lt;/p&gt;
+
+\[\mathbf M\mathbf C\mathbf C^T=\mathbf X\mathbf C^T\]
+
+&lt;p&gt;若 \(\mathbf C\mathbf C^T\) 可逆，则有：&lt;/p&gt;
+
+\[\mathbf M=\mathbf X\mathbf C^T (\mathbf C\mathbf C^T)^{-1}\]
+
+&lt;p&gt;也就是伪逆解 \(\mathbf M=\mathbf X\mathbf C^+\)。&lt;/p&gt;
+
+&lt;h3 id=&quot;去马赛克demosaic&quot;&gt;去马赛克（Demosaic）&lt;/h3&gt;
+
+&lt;p&gt;传感器通过彩色滤光阵列交错采样不同的颜色分量。去马赛克的任务是利用邻域信息，为每个像素补全缺失的两个分量。&lt;/p&gt;
+
+&lt;p&gt;以常见 Bayer RGGB 为例：&lt;/p&gt;
+
+\[\begin{matrix}
+R &amp;amp; G \\
+G &amp;amp; B
+\end{matrix}\]
+
+&lt;p&gt;每个感光像素只采集一种颜色：R 像素只记录红色；G 像素只记录绿色；B 像素只记录蓝色。&lt;/p&gt;
+
+&lt;p&gt;每个 RGGB 单元包含两个绿色采样点、一个红色采样点和一个蓝色采样点。绿色通道采样更密，有助于保留亮度细节。下图的对比敏感度函数（CSF）反映了人眼对亮度细节和颜色细节的敏感度差异。&lt;/p&gt;
+
+&lt;p&gt;&lt;img src=&quot;/notes/assets/2026-12-12-ISP%E5%9F%BA%E7%A1%80%E7%90%86%E8%AE%BA/2026-12-12-11-36-36.png&quot; alt=&quot;亮度与色度对比敏感度曲线&quot; /&gt;&lt;/p&gt;
+
+&lt;h4 id=&quot;最近邻与双线性插值&quot;&gt;最近邻与双线性插值&lt;/h4&gt;
+
+&lt;p&gt;&lt;strong&gt;最近邻插值&lt;/strong&gt;直接复制附近同色像素的值，容易出现锯齿、色块、分辨率下降和彩色伪影。&lt;/p&gt;
+
+&lt;p&gt;&lt;strong&gt;双线性插值&lt;/strong&gt;取附近同色像素的均值。例如，在红色像素位置估计绿色分量时，有&lt;/p&gt;
+
+\[G=\frac{G_{上}+G_{下}+G_{左}+G_{右}}{4}\]
+
+&lt;p&gt;优点是这种方法速度快，但不理解图像边缘，容易把不同物体的颜色混在一起。&lt;/p&gt;
+
+&lt;h4 id=&quot;局部色差恒定假设&quot;&gt;局部色差恒定假设&lt;/h4&gt;
+
+&lt;p&gt;该算法先恢复完整的 G 通道，再利用局部色差 R−G、B−G 较平滑的特点恢复 R、B。&lt;/p&gt;
+
+&lt;p&gt;这是因为自然图像中，相邻像素的亮度变化通常比颜色变化快。&lt;/p&gt;
+
+&lt;p&gt;具体过程：&lt;/p&gt;
+
+&lt;ol&gt;
+  &lt;li&gt;在 R、B 位置插值出缺失的 G。&lt;/li&gt;
+  &lt;li&gt;在已有 R、B 采样的位置分别计算色差 \(R-G\) 和 \(B-G\)。&lt;/li&gt;
+  &lt;li&gt;对邻域内的色差进行插值，再加回该位置的 G 值，恢复 R 和 B。&lt;/li&gt;
+&lt;/ol&gt;
+
+\[\hat R=G+\widehat{(R-G)},\qquad \hat B=G+\widehat{(B-G)}\]
+
+&lt;p&gt;该算法优势是用 G 保留亮度和边缘，用色差补颜色，因此比直接插值 R、B 更不容易模糊和产生彩边。&lt;/p&gt;
+
+&lt;h4 id=&quot;自适应插值&quot;&gt;自适应插值&lt;/h4&gt;
+
+&lt;p&gt;该算法核心是不再固定平均周围像素，而是先判断局部边缘方向，再沿变化较平缓的方向插值。&lt;/p&gt;
+
+&lt;p&gt;例如在 R 像素位置恢复缺失的 G，分别计算水平和垂直方向的变化量：&lt;/p&gt;
+
+\[D_H=|G_L-G_R|\]
+
+\[D_V=|G_U-G_D|\]
+
+&lt;ul&gt;
+  &lt;li&gt;若 \(D_H &amp;lt; D_V\)，优先沿水平方向插值，\(\hat G=(G_L+G_R)/2\)。&lt;/li&gt;
+  &lt;li&gt;若 \(D_V &amp;lt; D_H\)，优先沿垂直方向插值，\(\hat G=(G_U+G_D)/2\)。&lt;/li&gt;
+  &lt;li&gt;若两者接近，可以四个方向共同加权。&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;p&gt;这样做是因为跨越边缘平均会把两个不同区域混合，导致模糊、锯齿和彩边；沿着边缘方向插值，通常能更好地保持轮廓。&lt;/p&gt;
+
+&lt;p&gt;恢复 G 后，R、B 往往继续结合前面讲的色差方法：&lt;/p&gt;
+
+\[\hat R=G+\widehat{(R-G)}\]
+
+\[\hat B=G+\widehat{(B-G)}\]
+
+&lt;p&gt;相比固定双线性插值，它能减少边缘模糊和拉链伪影；但在噪声、高频纹理和复杂斜边处，方向判断错误仍可能产生伪色或迷宫纹。&lt;/p&gt;
+
+&lt;h3 id=&quot;颜色校正矩阵ccm&quot;&gt;颜色校正矩阵（CCM）&lt;/h3&gt;
+
+&lt;p&gt;颜色校正矩阵（Color Correction Matrix，CCM）用于修正传感器 RGB 响应与目标颜色空间之间的偏差。&lt;/p&gt;
+
+&lt;p&gt;一般 CCM 是一个\(3\times3\) 矩阵：&lt;/p&gt;
+
+\[\begin{bmatrix}
+R_{out}\\
+G_{out}\\
+B_{out}
+\end{bmatrix} =
+\begin{bmatrix}
+m_{11} &amp;amp; m_{12} &amp;amp; m_{13}\\
+m_{21} &amp;amp; m_{22} &amp;amp; m_{23}\\
+m_{31} &amp;amp; m_{32} &amp;amp; m_{33}
+\end{bmatrix}
+\begin{bmatrix}
+R_{in}\\
+G_{in}\\
+B_{in}
+\end{bmatrix}\]
+
+&lt;p&gt;其中，对角线系数表示当前颜色通道自身的贡献，非对角线系数表示其他通道对该通道的补偿。&lt;/p&gt;
+
+&lt;p&gt;当非对角线出现负数意味着从目标通道中扣除其他通道的部分响应，以补偿传感器通道之间的光谱交叠。&lt;/p&gt;
+
+&lt;h4 id=&quot;ccm-与-awb-的区别&quot;&gt;CCM 与 AWB 的区别&lt;/h4&gt;
+
+&lt;p&gt;AWB 它主要解决不同光源造成的整体色温偏移，使灰色或白色物体恢复中性。&lt;/p&gt;
+
+&lt;p&gt;CCM 则允许三个颜色通道相互混合，主要解决传感器光谱响应与目标颜色空间不匹配的问题。&lt;/p&gt;
+
+&lt;h4 id=&quot;用标准色卡标定-ccm&quot;&gt;用标准色卡标定 CCM&lt;/h4&gt;
+
+&lt;p&gt;CCM 通常使用 ColorChecker 等标准色卡进行标定。首先，在指定光源下拍摄色卡，并获取经过黑电平校正、去马赛克和白平衡后的线性 RGB 数据。然后计算每个色块中心区域的平均 RGB 值，得到传感器测量值：&lt;/p&gt;
+
+\[C_{sensor}=
+\begin{bmatrix}
+R_1&amp;amp;G_1&amp;amp;B_1\\
+R_2&amp;amp;G_2&amp;amp;B_2\\
+\vdots&amp;amp;\vdots&amp;amp;\vdots\\
+R_n&amp;amp;G_n&amp;amp;B_n
+\end{bmatrix}\]
+
+&lt;p&gt;将同一光源下的标准色卡反射率数据转换到目标颜色空间（如线性 sRGB），按相同顺序排列各色块。&lt;/p&gt;
+
+\[C_{target}=
+\begin{bmatrix}
+R&apos;_1&amp;amp;G&apos;_1&amp;amp;B&apos;_1\\
+R&apos;_2&amp;amp;G&apos;_2&amp;amp;B&apos;_2\\
+\vdots&amp;amp;\vdots&amp;amp;\vdots\\
+R&apos;_n&amp;amp;G&apos;_n&amp;amp;B&apos;_n
+\end{bmatrix}\]
+
+&lt;p&gt;这里每个色块占一行，而前文的矩阵作用于列向量。因此拟合时要在右侧乘以 \(M^T\)。&lt;/p&gt;
+
+\[\hat M=\arg\min_M\left\|C_{\mathrm{sensor}}M^T-C_{\mathrm{target}}\right\|_F^2\]
+
+&lt;h3 id=&quot;量子效率与光子噪声&quot;&gt;量子效率与光子噪声&lt;/h3&gt;
+
+&lt;p&gt;数字图像传感器的基本作用，是将在曝光时间内到达像素的光子转换为数字信号。光子首先会在像素中产生电荷，然后经过电压转换、放大和模数转换这些，最终形成输出信号。对于一个像素，曝光时间平均接收的光子数记为 \(\mu_p\)，产生的平均电荷单位数记为 \(\mu_e\)。&lt;/p&gt;
+
+&lt;p&gt;总量子效率可以定义为：&lt;/p&gt;
+
+\[\eta(\lambda)=\frac{\mu_e}{\mu_p}\]
+
+&lt;p&gt;该公式表示波长为 \(\lambda\) 的入射光子中，有多少光子被转化为电荷。&lt;/p&gt;
+
+&lt;p&gt;像素单元在曝光期间接收的平均光子数为：&lt;/p&gt;
+
+\[\mu_p=\frac{AE t_{\mathrm{exp}}}{h\nu}
+=\frac{AE t_{\mathrm{exp}}\lambda}{hc}\]
+
+&lt;p&gt;其中，\(A\) 是像素面积，\(E\) 是光源的辐照度，\(t_{\mathrm{exp}}\) 是曝光时间，\(h\nu=hc/\lambda\) 是单个光子的能量。&lt;/p&gt;
+
+&lt;p&gt;所以测量相机量子效率时，可以打个已知波段的单色光，然后测量他的辐射度，记录曝光时间。和 sensor 的像元大小。理论上就可以测出该 sensor 对当前单色光的量子效率响应了，如下图。&lt;/p&gt;
+
+&lt;p&gt;&lt;img src=&quot;/notes/assets/2026-12-12-ISP%E5%9F%BA%E7%A1%80%E7%90%86%E8%AE%BA/2026-12-12-11-36-47.png&quot; alt=&quot;量子效率测量示例&quot; /&gt;&lt;/p&gt;
+
+&lt;p&gt;数字信号和光子之间的关系可以写为下式：&lt;/p&gt;
+
+\[\mu_y-\mu_{y,\mathrm{dark}}=R(\mu_p)\]
+
+&lt;p&gt;其中 \(R\) 表示传感器从入射光子到数字输出的响应，包含电压转换、放大和模数转换等环节。&lt;/p&gt;
+
+&lt;h4 id=&quot;光子散粒噪声与信噪比&quot;&gt;光子散粒噪声与信噪比&lt;/h4&gt;
+
+&lt;p&gt;另外光子本身具有随机性，其概率分布服从泊松分布，所以光子散粒噪声满足：&lt;/p&gt;
+
+\[\sigma_{p,\mathrm{shot}}^2=\mu_p\]
+
+&lt;p&gt;光子数的标准差为 \(\sqrt{\mu_p}\)。例如，平均接收 10 000 个光子时，标准差为 100 个光子。&lt;/p&gt;
+
+&lt;p&gt;忽略读取噪声和量化噪声等其他噪声源，理想信噪比为&lt;/p&gt;
+
+\[SNR_{p,\mathrm{ideal}}
+=\frac{\mu_p}{\sqrt{\mu_p}}
+=\sqrt{\mu_p}\]
+
+&lt;p&gt;光子数增加时，理想信噪比按光子数的平方根增长。&lt;/p&gt;
+
+&lt;p&gt;&lt;img src=&quot;/notes/assets/2026-12-12-ISP%E5%9F%BA%E7%A1%80%E7%90%86%E8%AE%BA/2026-12-12-11-36-56.png&quot; alt=&quot;光子数与信噪比&quot; /&gt;&lt;/p&gt;
+
+&lt;h2 id=&quot;三图像与视频基础&quot;&gt;三、图像与视频基础&lt;/h2&gt;
+
+&lt;h3 id=&quot;相机成像管线camera-pipeline&quot;&gt;相机成像管线（Camera Pipeline）&lt;/h3&gt;
+
+&lt;p&gt;&lt;img src=&quot;/notes/assets/2026-12-12-ISP%E5%9F%BA%E7%A1%80%E7%90%86%E8%AE%BA/2026-12-12-11-37-01.png&quot; alt=&quot;相机成像管线&quot; /&gt;&lt;/p&gt;
+
+&lt;ul&gt;
+  &lt;li&gt;VI：视频输入、接收 Sensor 数据。&lt;/li&gt;
+  &lt;li&gt;VPSS：对 YUV/RGB 图像做缩放、裁剪、分流等。&lt;/li&gt;
+  &lt;li&gt;VENC：将原始视频压缩成 H.264/H.265/MJPEG。&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;p&gt;所以说整个 ISP 成像管线大概可以总结为：&lt;/p&gt;
+
+&lt;div class=&quot;language-text highlighter-rouge&quot;&gt;&lt;div class=&quot;highlight&quot;&gt;&lt;pre class=&quot;highlight&quot;&gt;&lt;code&gt;Sensor
+  ↓ RAW
+VI
+  ↓
+ISP
+  │ AE / AWB / CCM / NR...
+  ↓
+YUV
+  ↓
+VPSS
+  │ Resize / Crop / Channel
+  │
+  ├── NV12 → Display / AI
+  │
+  └── NV12
+       ↓
+      VENC
+       ↓
+ H.264 / H.265 / MJPEG
+       ↓
+   网络 / 存储
+&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;/div&gt;
+
+&lt;h3 id=&quot;视频处理子系统vpss&quot;&gt;视频处理子系统（VPSS）&lt;/h3&gt;
+
+&lt;p&gt;VPSS（Video Processing Sub-System） 是 ISP 后端的视频处理子系统。&lt;/p&gt;
+
+&lt;p&gt;它通常处理 ISP 输出的 YUV/RGB 图像，主要功能包括：&lt;/p&gt;
+
+&lt;ul&gt;
+  &lt;li&gt;缩放（Resize / Scale）。&lt;/li&gt;
+  &lt;li&gt;裁剪（Crop）。&lt;/li&gt;
+  &lt;li&gt;镜像、翻转与旋转（Mirror / Flip / Rotate）。&lt;/li&gt;
+  &lt;li&gt;Pixel Format 转换。&lt;/li&gt;
+  &lt;li&gt;多路输出。&lt;/li&gt;
+  &lt;li&gt;部分平台还支持 CSC、NR、LDC 等。&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;table&gt;
+  &lt;thead&gt;
+    &lt;tr&gt;
+      &lt;th&gt;输出通道&lt;/th&gt;
+      &lt;th&gt;分辨率&lt;/th&gt;
+      &lt;th&gt;用途&lt;/th&gt;
+    &lt;/tr&gt;
+  &lt;/thead&gt;
+  &lt;tbody&gt;
+    &lt;tr&gt;
+      &lt;td&gt;CH0&lt;/td&gt;
+      &lt;td&gt;3840 × 2160&lt;/td&gt;
+      &lt;td&gt;VENC 编码&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td&gt;CH1&lt;/td&gt;
+      &lt;td&gt;1920 × 1080&lt;/td&gt;
+      &lt;td&gt;显示&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td&gt;CH2&lt;/td&gt;
+      &lt;td&gt;640 × 640&lt;/td&gt;
+      &lt;td&gt;AI 处理&lt;/td&gt;
+    &lt;/tr&gt;
+  &lt;/tbody&gt;
+&lt;/table&gt;
+
+&lt;h3 id=&quot;视频输入vi&quot;&gt;视频输入（VI）&lt;/h3&gt;
+
+&lt;p&gt;VI 负责接收传感器数据并管理输入通路。&lt;/p&gt;
+
+&lt;ul&gt;
+  &lt;li&gt;Sensor/MIPI 数据接收。&lt;/li&gt;
+  &lt;li&gt;视频帧进入 SoC。&lt;/li&gt;
+  &lt;li&gt;数据通路和 Buffer 管理等。&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;h3 id=&quot;yuy2-格式&quot;&gt;YUY2 格式&lt;/h3&gt;
+
+&lt;p&gt;YUY2 采用打包的 YUV 4:2:2 格式。两个水平相邻的像素各有一个 Y 样本，共用一组 U、V 样本。按每个样本 8 位计算，两个像素共占 4 字节，平均每像素 2 字节，比 4:4:4 节省约三分之一。&lt;/p&gt;
+
+&lt;p&gt;延伸阅读：&lt;a href=&quot;https://zhuanlan.zhihu.com/p/248116694&quot;&gt;YUV 像素格式（知乎）&lt;/a&gt;。&lt;/p&gt;
+
+&lt;p&gt;&lt;img src=&quot;/notes/assets/2026-12-12-ISP%E5%9F%BA%E7%A1%80%E7%90%86%E8%AE%BA/2026-12-12-11-37-21.png&quot; alt=&quot;YUY2 采样布局&quot; /&gt;&lt;/p&gt;
+
+&lt;h4 id=&quot;以-1080p30-帧秒为例&quot;&gt;以 1080p、30 帧/秒为例&lt;/h4&gt;
+
+\[1920 \times 1080 \times 2 \times 30 = 124\,416\,000\ \mathrm{B/s} \approx 995\ \mathrm{Mbit/s}\]
+
+&lt;p&gt;仅图像数据就接近 1 Gbit/s。本地播放时要考虑 USB 接口的实际可用带宽。&lt;/p&gt;
+
+&lt;p&gt;&lt;img src=&quot;/notes/assets/2026-12-12-ISP%E5%9F%BA%E7%A1%80%E7%90%86%E8%AE%BA/2026-12-12-11-37-29.png&quot; alt=&quot;USB 传输带宽&quot; /&gt;&lt;/p&gt;
+
+&lt;p&gt;网络直播通常需要先做视频压缩。下表按每个样本 8 位计算，未计入行对齐和协议开销。&lt;/p&gt;
+
+&lt;table&gt;
+  &lt;thead&gt;
+    &lt;tr&gt;
+      &lt;th&gt;采样方式&lt;/th&gt;
+      &lt;th&gt;色度采样&lt;/th&gt;
+      &lt;th&gt;平均字节数/像素&lt;/th&gt;
+    &lt;/tr&gt;
+  &lt;/thead&gt;
+  &lt;tbody&gt;
+    &lt;tr&gt;
+      &lt;td&gt;4:4:4&lt;/td&gt;
+      &lt;td&gt;每个像素一组 U、V&lt;/td&gt;
+      &lt;td&gt;3&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td&gt;4:2:2（YUY2）&lt;/td&gt;
+      &lt;td&gt;水平相邻两个像素共用一组 U、V&lt;/td&gt;
+      &lt;td&gt;2&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td&gt;4:2:0（NV12）&lt;/td&gt;
+      &lt;td&gt;每个 2 × 2 区域共用一组 U、V&lt;/td&gt;
+      &lt;td&gt;1.5&lt;/td&gt;
+    &lt;/tr&gt;
+  &lt;/tbody&gt;
+&lt;/table&gt;
+
+&lt;h3 id=&quot;nv12-与-nv21-格式&quot;&gt;NV12 与 NV21 格式&lt;/h3&gt;
+
+&lt;p&gt;NV12 采用半平面（Semi-Planar）YUV 4:2:0 格式。每个 2 × 2 区域含 4 个 Y、1 个 U 和 1 个 V，共 6 字节，数据量为同位深 4:4:4 的一半。&lt;/p&gt;
+
+&lt;h4 id=&quot;nv12-内存布局&quot;&gt;NV12 内存布局&lt;/h4&gt;
+
+&lt;ul&gt;
+  &lt;li&gt;&lt;strong&gt;平面格式（Planar）&lt;/strong&gt; 将 Y、U、V 分成三个独立平面存放。&lt;/li&gt;
+  &lt;li&gt;&lt;strong&gt;打包格式（Packed）&lt;/strong&gt; 将亮度与色度样本按固定顺序交错存放。&lt;/li&gt;
+  &lt;li&gt;&lt;strong&gt;半平面格式（Semi-Planar）&lt;/strong&gt; 将 Y 单独存放，U 和 V 在另一个平面交错存放。NV12 的布局如下图所示。&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;p&gt;&lt;img src=&quot;/notes/assets/2026-12-12-ISP%E5%9F%BA%E7%A1%80%E7%90%86%E8%AE%BA/2026-12-12-11-38-15.png&quot; alt=&quot;NV12 分量布局&quot; /&gt;&lt;/p&gt;
+
+&lt;p&gt;拓展一下，对于连续存储的内存布局是这样的：&lt;/p&gt;
+
+&lt;p&gt;&lt;img src=&quot;/notes/assets/2026-12-12-ISP%E5%9F%BA%E7%A1%80%E7%90%86%E8%AE%BA/2026-12-12-11-38-20.png&quot; alt=&quot;NV12 连续内存布局&quot; /&gt;&lt;/p&gt;
+
+&lt;p&gt;NV12 的色度顺序是 &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;UVUV…&lt;/code&gt;，NV21 则是 &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;VUVU…&lt;/code&gt;。两者混用会导致明显偏色。&lt;/p&gt;
+
+&lt;h3 id=&quot;mjpeg&quot;&gt;MJPEG&lt;/h3&gt;
+
+&lt;p&gt;MJPEG（Motion JPEG）将每一帧独立压缩为 JPEG 图像。与未压缩的 YUY2、NV12 相比，它能降低传输带宽，方便本地播放和逐帧测试。由于没有利用帧间冗余，相同画质下的码率通常高于 H.264。&lt;/p&gt;
+
+&lt;h3 id=&quot;h264-视频编码&quot;&gt;H.264 视频编码&lt;/h3&gt;
+
+&lt;p&gt;H.264 / AVC 是视频压缩编码标准。核心思想是预测当前图像，只保存预测结果与真实图像之间的差异，然后进一步压缩。&lt;/p&gt;
+
+&lt;h4 id=&quot;宏块划分&quot;&gt;宏块划分&lt;/h4&gt;
+
+&lt;p&gt;H.264 经典结构中以 16×16 为处理单位，并可以进一步拆成更小的预测块。&lt;/p&gt;
+
+&lt;div class=&quot;language-text highlighter-rouge&quot;&gt;&lt;div class=&quot;highlight&quot;&gt;&lt;pre class=&quot;highlight&quot;&gt;&lt;code&gt;Frame
+┌────┬────┬────┐
+│ MB │ MB │ MB │
+├────┼────┼────┤
+│ MB │ MB │ MB │
+└────┴────┴────┘
+&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;/div&gt;
+
+&lt;p&gt;编码器对不同区域分别寻找最合适的预测方式。&lt;/p&gt;
+
+&lt;h4 id=&quot;帧内预测&quot;&gt;帧内预测&lt;/h4&gt;
+
+&lt;p&gt;帧内预测只利用当前帧已经编码的周围像素。&lt;/p&gt;
+
+&lt;h4 id=&quot;帧间预测&quot;&gt;帧间预测&lt;/h4&gt;
+
+&lt;p&gt;连续帧往往有大量相似内容。编码器通过运动估计（Motion Estimation）在参考帧中寻找匹配区域，再通过运动补偿（Motion Compensation）生成预测块。&lt;/p&gt;
+
+&lt;h4 id=&quot;残差变换量化与熵编码&quot;&gt;残差、变换、量化与熵编码&lt;/h4&gt;
+
+&lt;p&gt;当前块与预测块之差称为残差。对残差进行整数变换，可以将信息集中到少数变换系数中，其思路与 DCT 类似。&lt;/p&gt;
+
+&lt;h2 id=&quot;四调试工具与操作&quot;&gt;四、调试工具与操作&lt;/h2&gt;
+
+&lt;h3 id=&quot;常用命令与编辑操作&quot;&gt;常用命令与编辑操作&lt;/h3&gt;
+
+&lt;h4 id=&quot;linux-常用命令&quot;&gt;Linux 常用命令&lt;/h4&gt;
+
+&lt;table&gt;
+  &lt;thead&gt;
+    &lt;tr&gt;
+      &lt;th&gt;命令&lt;/th&gt;
+      &lt;th&gt;作用&lt;/th&gt;
+    &lt;/tr&gt;
+  &lt;/thead&gt;
+  &lt;tbody&gt;
+    &lt;tr&gt;
+      &lt;td&gt;&lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;grep -niE -e black -e blc -e offset 文件名&lt;/code&gt;&lt;/td&gt;
+      &lt;td&gt;搜索相关参数并显示行号。&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td&gt;&lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;cp 源文件 目标位置&lt;/code&gt;&lt;/td&gt;
+      &lt;td&gt;复制文件。&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td&gt;&lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;sync&lt;/code&gt;&lt;/td&gt;
+      &lt;td&gt;强制把缓存数据写入文件系统。&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td&gt;&lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;rm -f 文件名&lt;/code&gt;&lt;/td&gt;
+      &lt;td&gt;强制删除文件&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td&gt;&lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;reboot&lt;/code&gt;&lt;/td&gt;
+      &lt;td&gt;重启设备，使新参数重新加载。&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td&gt;&lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;ls&lt;/code&gt; / &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;ls -l&lt;/code&gt;&lt;/td&gt;
+      &lt;td&gt;列出目录内容，&lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;-l&lt;/code&gt; 显示权限、所有者、大小和修改时间等。&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td&gt;&lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;cat&lt;/code&gt;&lt;/td&gt;
+      &lt;td&gt;查看、创建或合并文件。&lt;/td&gt;
+    &lt;/tr&gt;
+  &lt;/tbody&gt;
+&lt;/table&gt;
+
+&lt;h4 id=&quot;vim-快捷键&quot;&gt;Vim 快捷键&lt;/h4&gt;
+
+&lt;table&gt;
+  &lt;thead&gt;
+    &lt;tr&gt;
+      &lt;th&gt;按键或命令&lt;/th&gt;
+      &lt;th&gt;作用&lt;/th&gt;
+    &lt;/tr&gt;
+  &lt;/thead&gt;
+  &lt;tbody&gt;
+    &lt;tr&gt;
+      &lt;td&gt;&lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;Ctrl+F&lt;/code&gt;&lt;/td&gt;
+      &lt;td&gt;向下翻页&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td&gt;&lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;Ctrl+B&lt;/code&gt;&lt;/td&gt;
+      &lt;td&gt;向上翻页&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td&gt;&lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;i&lt;/code&gt;&lt;/td&gt;
+      &lt;td&gt;进入插入模式&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td&gt;&lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;A&lt;/code&gt;&lt;/td&gt;
+      &lt;td&gt;在行末追加&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td&gt;&lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;Esc&lt;/code&gt;&lt;/td&gt;
+      &lt;td&gt;返回普通模式&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td&gt;&lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;/string&lt;/code&gt;&lt;/td&gt;
+      &lt;td&gt;向下搜索字符串，按 &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;n&lt;/code&gt; 查找下一处，按 &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;N&lt;/code&gt; 反向查找&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td&gt;&lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;:w&lt;/code&gt;&lt;/td&gt;
+      &lt;td&gt;保存&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td&gt;&lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;:w!&lt;/code&gt;&lt;/td&gt;
+      &lt;td&gt;尝试强制保存&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td&gt;&lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;:q&lt;/code&gt;&lt;/td&gt;
+      &lt;td&gt;退出&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td&gt;&lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;:q!&lt;/code&gt;&lt;/td&gt;
+      &lt;td&gt;放弃修改并退出&lt;/td&gt;
+    &lt;/tr&gt;
+  &lt;/tbody&gt;
+&lt;/table&gt;
+
+&lt;p&gt;&lt;img src=&quot;/notes/assets/2026-12-12-ISP%E5%9F%BA%E7%A1%80%E7%90%86%E8%AE%BA/2026-12-12-11-38-35.png&quot; alt=&quot;编辑器操作示例&quot; /&gt;&lt;/p&gt;
+
+&lt;h4 id=&quot;windows-命令提示符&quot;&gt;Windows 命令提示符&lt;/h4&gt;
+
+&lt;ul&gt;
+  &lt;li&gt;&lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;cd /d C:\Users\remo&lt;/code&gt; 切换盘符并进入指定目录。&lt;/li&gt;
+  &lt;li&gt;&lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;cd \&lt;/code&gt; 回到当前盘的根目录。&lt;/li&gt;
+  &lt;li&gt;&lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;cd ..&lt;/code&gt; 返回上一级目录。&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;p&gt;&lt;img src=&quot;/notes/assets/2026-12-12-ISP%E5%9F%BA%E7%A1%80%E7%90%86%E8%AE%BA/2026-12-12-11-38-44.png&quot; alt=&quot;命令行操作示例&quot; /&gt;&lt;/p&gt;
+
+&lt;h3 id=&quot;通过-nfs-读写设备参数&quot;&gt;通过 NFS 读写设备参数&lt;/h3&gt;
+
+&lt;h4 id=&quot;1-在电脑上配置-nfs&quot;&gt;1. 在电脑上配置 NFS&lt;/h4&gt;
+
+&lt;p&gt;在电脑上创建共享目录：&lt;/p&gt;
+
+&lt;div class=&quot;language-text highlighter-rouge&quot;&gt;&lt;div class=&quot;highlight&quot;&gt;&lt;pre class=&quot;highlight&quot;&gt;&lt;code&gt;D:\Me\nfsd\nfs
+&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;/div&gt;
+
+&lt;p&gt;修改 NFS 软件目录中的 &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;exports&lt;/code&gt; 文件。&lt;/p&gt;
+
+&lt;div class=&quot;language-text highlighter-rouge&quot;&gt;&lt;div class=&quot;highlight&quot;&gt;&lt;pre class=&quot;highlight&quot;&gt;&lt;code&gt;D:\Me\nfsd\nfs -name:nfs -public
+&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;/div&gt;
+
+&lt;p&gt;其中：&lt;/p&gt;
+
+&lt;ul&gt;
+  &lt;li&gt;&lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;D:\Me\nfsd\nfs&lt;/code&gt;：电脑上的实际目录。&lt;/li&gt;
+  &lt;li&gt;&lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;-name:nfs&lt;/code&gt;：设备端使用的共享名称 /nfs。&lt;/li&gt;
+  &lt;li&gt;&lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;-public&lt;/code&gt;：允许客户端访问。&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;p&gt;保存配置后重新启动 NFS 服务。&lt;/p&gt;
+
+&lt;p&gt;共享目录也可在 NFS 打开后在界面修改。&lt;/p&gt;
+
+&lt;h4 id=&quot;2-在设备上挂载共享目录&quot;&gt;2. 在设备上挂载共享目录&lt;/h4&gt;
+
+&lt;p&gt;通过 SecureCRT 登录设备，在 root Shell 中将电脑上的共享目录挂载到 &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;/mnt&lt;/code&gt;。&lt;/p&gt;
+
+&lt;div class=&quot;language-bash highlighter-rouge&quot;&gt;&lt;div class=&quot;highlight&quot;&gt;&lt;pre class=&quot;highlight&quot;&gt;&lt;code&gt;mount &lt;span class=&quot;nt&quot;&gt;-t&lt;/span&gt; nfs &lt;span class=&quot;nt&quot;&gt;-o&lt;/span&gt; nolock 192.168.88.20:/nfs /mnt
+&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;/div&gt;
+
+&lt;h4 id=&quot;3-确认设备参数文件&quot;&gt;3. 确认设备参数文件&lt;/h4&gt;
+
+&lt;p&gt;查看 Sensor 0 的全部 .ini 参数：&lt;/p&gt;
+
+&lt;div class=&quot;language-bash highlighter-rouge&quot;&gt;&lt;div class=&quot;highlight&quot;&gt;&lt;pre class=&quot;highlight&quot;&gt;&lt;code&gt;find /config/iqfile/sensor0/iq_param/ &lt;span class=&quot;nt&quot;&gt;-maxdepth&lt;/span&gt; 1 &lt;span class=&quot;nt&quot;&gt;-name&lt;/span&gt; &lt;span class=&quot;s2&quot;&gt;&quot;*.ini&quot;&lt;/span&gt;
+&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;/div&gt;
+
+&lt;h4 id=&quot;4-将参数文件复制到电脑&quot;&gt;4. 将参数文件复制到电脑&lt;/h4&gt;
+
+&lt;div class=&quot;language-bash highlighter-rouge&quot;&gt;&lt;div class=&quot;highlight&quot;&gt;&lt;pre class=&quot;highlight&quot;&gt;&lt;code&gt;&lt;span class=&quot;nb&quot;&gt;cp&lt;/span&gt; /config/iqfile/sensor0/iq_param/config_iq_4kp30.ini /mnt/config_iq_4kp30.ini
+&lt;span class=&quot;nb&quot;&gt;sync&lt;/span&gt;
+&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;/div&gt;
+
+&lt;p&gt;检查：&lt;/p&gt;
+
+&lt;div class=&quot;language-bash highlighter-rouge&quot;&gt;&lt;div class=&quot;highlight&quot;&gt;&lt;pre class=&quot;highlight&quot;&gt;&lt;code&gt;&lt;span class=&quot;nb&quot;&gt;ls&lt;/span&gt; &lt;span class=&quot;nt&quot;&gt;-lh&lt;/span&gt; /mnt/config_iq_4kp30&lt;span class=&quot;k&quot;&gt;*&lt;/span&gt;.ini
+&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;/div&gt;
+
+&lt;h3 id=&quot;clut-数据的-ini-格式转换&quot;&gt;CLUT 数据的 INI 格式转换&lt;/h3&gt;
+
+&lt;p&gt;将海思导出的多行 CLUT 数据合并为一行时，在编辑器中启用正则表达式，查找 &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;[\s\r\n]+&lt;/code&gt;，替换内容留空。该表达式会删除所有空白字符，使用前确认数值之间另有分隔符。&lt;/p&gt;
+
+&lt;h3 id=&quot;imatest&quot;&gt;Imatest&lt;/h3&gt;
+
+&lt;h4 id=&quot;白平衡误差&quot;&gt;白平衡误差&lt;/h4&gt;
+
+&lt;p&gt;&lt;img src=&quot;/notes/assets/2026-12-12-ISP%E5%9F%BA%E7%A1%80%E7%90%86%E8%AE%BA/2026-12-12-11-39-01.png&quot; alt=&quot;Imatest 灰阶白平衡误差&quot; /&gt;&lt;/p&gt;
+
+&lt;p&gt;最外层是相机实际拍摄到的灰阶颜色；中间色块是经过亮度校正后的理想中性灰，主要用来测试色偏；最内层是未经亮度校正的标准灰阶值。&lt;/p&gt;
+
+&lt;ol&gt;
+  &lt;li&gt;\(\Delta C_{2000}\) 用于评估灰阶偏色。图中亮部误差较大，暗部误差较小。&lt;/li&gt;
+  &lt;li&gt;HSV 中饱和度 S： 表示灰阶偏离中性灰的程度。S 越接近 0，偏色越轻。图中数值整体较低，说明偏色不算严重。&lt;/li&gt;
+  &lt;li&gt;相关色温误差 CCT： 表示灰阶偏色相当于多少开尔文的色温变化。负值说明低于目标色温暖偏。&lt;/li&gt;
+  &lt;li&gt;Mireds：是色温的倒数表达。相比直接使用 K 值，Mired 在不同色温区间内更接近人眼对冷暖变化的感知尺度。图中为正值，与负的 Kelvin 误差一致，都说明存在暖偏。&lt;/li&gt;
+&lt;/ol&gt;
+
+&lt;h4 id=&quot;视频处理&quot;&gt;视频处理&lt;/h4&gt;
+
+&lt;p&gt;导入文件时，直接选择视频格式。&lt;/p&gt;
+
+&lt;p&gt;本次测试中有两点需要注意。&lt;/p&gt;
+
+&lt;ol&gt;
+  &lt;li&gt;当前环境无法直接分析 MKV 文件。&lt;/li&gt;
+  &lt;li&gt;灰阶卡与 36 色块视频需要在 Multitest 中选择相应图卡后分析，无法直接使用灰阶卡模块。&lt;/li&gt;
+&lt;/ol&gt;
+
+&lt;h4 id=&quot;色彩空间-1&quot;&gt;色彩空间&lt;/h4&gt;
+
+&lt;p&gt;&lt;img src=&quot;/notes/assets/2026-12-12-ISP%E5%9F%BA%E7%A1%80%E7%90%86%E8%AE%BA/2026-12-12-11-39-18.png&quot; alt=&quot;Imatest 色彩空间设置&quot; /&gt;&lt;/p&gt;
+
+&lt;h4 id=&quot;色差图&quot;&gt;色差图&lt;/h4&gt;
+
+&lt;p&gt;&lt;img src=&quot;/notes/assets/2026-12-12-ISP%E5%9F%BA%E7%A1%80%E7%90%86%E8%AE%BA/2026-12-12-11-39-27.png&quot; alt=&quot;Imatest 色差图&quot; /&gt;&lt;/p&gt;
+
+&lt;ol&gt;
+  &lt;li&gt;其中椭圆是放大四倍后的效果。&lt;/li&gt;
+  &lt;li&gt;灰线表示 sRGB 在 HSL 明度为 50% 时的截面。&lt;/li&gt;
+  &lt;li&gt;其中落点是在 ab 平面的投影，这个问题在这个模块：Color/Tone Interactive 被解决了，可以看三维色差图。&lt;/li&gt;
+  &lt;li&gt;原笔记记录的恰可察觉差异（JND）为 1，另记有 Gaurav Sharma 使用的 2.3。具体色差公式与测试条件待核对。&lt;/li&gt;
+  &lt;li&gt;平均饱和度等于相机色块平均彩度除以标准色块彩度均值：&lt;/li&gt;
+&lt;/ol&gt;
+
+&lt;p&gt;&lt;img src=&quot;/notes/assets/2026-12-12-ISP%E5%9F%BA%E7%A1%80%E7%90%86%E8%AE%BA/2026-12-12-11-39-33.png&quot; alt=&quot;平均饱和度计算&quot; /&gt;&lt;/p&gt;
+
+&lt;p&gt;校正色差是消除相机与标准色块之间的饱和度差异后得到的色差。&lt;/p&gt;
+
+&lt;p&gt;&lt;img src=&quot;/notes/assets/2026-12-12-ISP%E5%9F%BA%E7%A1%80%E7%90%86%E8%AE%BA/2026-12-12-11-39-37.png&quot; alt=&quot;校正色差示例&quot; /&gt;&lt;/p&gt;
+
+&lt;h4 id=&quot;colortone-显示选项&quot;&gt;Color/Tone 显示选项&lt;/h4&gt;
+
+&lt;p&gt;&lt;img src=&quot;/notes/assets/2026-12-12-ISP%E5%9F%BA%E7%A1%80%E7%90%86%E8%AE%BA/2026-12-12-11-39-42.png&quot; alt=&quot;Color Tone 预览设置&quot; /&gt;&lt;/p&gt;
+
+&lt;table&gt;
+  &lt;thead&gt;
+    &lt;tr&gt;
+      &lt;th&gt;显示选项&lt;/th&gt;
+      &lt;th&gt;右上角预览内容&lt;/th&gt;
+    &lt;/tr&gt;
+  &lt;/thead&gt;
+  &lt;tbody&gt;
+    &lt;tr&gt;
+      &lt;td&gt;&lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;Input image-whole&lt;/code&gt;&lt;/td&gt;
+      &lt;td&gt;整张原始照片，包括色卡和周围背景。&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td&gt;&lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;Input image-crop&lt;/code&gt;&lt;/td&gt;
+      &lt;td&gt;裁剪后的原始照片，只看包含全部色块的区域。照片里的阴影、反光和纹理仍然可见。&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td&gt;&lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;Ideal/Input split &amp;gt; sRGB&lt;/code&gt;&lt;/td&gt;
+      &lt;td&gt;参考色与实拍色的对比图。每个色块沿对角线分成两半，一半是 Ref 给出的参考颜色，另一半是从照片测得的颜色。两者都映射到 sRGB 后显示。这是文档推荐的默认选项。&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td&gt;&lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;Ideal/Input split patches&lt;/code&gt;&lt;/td&gt;
+      &lt;td&gt;同样将参考色和实拍色各显示半格，直接使用原色彩空间的数值绘制。对于广色域图像，屏幕上看到的颜色可能不准确。&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td&gt;&lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;Input &amp;gt; sRGB monitor&lt;/code&gt;&lt;/td&gt;
+      &lt;td&gt;只看实拍色。用照片里测得的颜色填满每个色块，并映射到 sRGB 显示。&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td&gt;&lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;Input patches&lt;/code&gt;&lt;/td&gt;
+      &lt;td&gt;只看实拍色。直接用测得的色块数值绘制，跳过 sRGB 映射。&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td&gt;&lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;Ideal &amp;gt; sRGB monitor&lt;/code&gt;&lt;/td&gt;
+      &lt;td&gt;只看参考色。用 Ref 中的参考颜色填满每个色块，并映射到 sRGB 显示。&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td&gt;&lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;Ideal patches&lt;/code&gt;&lt;/td&gt;
+      &lt;td&gt;只看参考色。直接用参考色块数值绘制，跳过 sRGB 映射。&lt;/td&gt;
+    &lt;/tr&gt;
+  &lt;/tbody&gt;
+&lt;/table&gt;
+
+&lt;p&gt;&lt;img src=&quot;/notes/assets/2026-12-12-ISP%E5%9F%BA%E7%A1%80%E7%90%86%E8%AE%BA/2026-12-12-11-40-12.png&quot; alt=&quot;色块预览效果&quot; /&gt;&lt;/p&gt;
+
+&lt;h3 id=&quot;securecrt-连接排查&quot;&gt;SecureCRT 连接排查&lt;/h3&gt;
+
+&lt;p&gt;连接原笔记中标为“88”的设备失败时，按以下顺序检查。&lt;/p&gt;
+
+&lt;ol&gt;
+  &lt;li&gt;设备上电之后，USB 线连接电脑。&lt;/li&gt;
+  &lt;li&gt;PC 端会枚举出 RNDIS 网卡。&lt;/li&gt;
+  &lt;li&gt;设置 PC 端 RNDIS 网络地址。&lt;/li&gt;
+&lt;/ol&gt;
+
+&lt;h3 id=&quot;ini-文件中的静态-clut-配置&quot;&gt;INI 文件中的静态 CLUT 配置&lt;/h3&gt;
+
+&lt;p&gt;原配置中，&lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;[static_clut]&lt;/code&gt; 段的 &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;enable=1&lt;/code&gt;。排查时需要区分 &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;bStaticClut&lt;/code&gt; 与 &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;Static&lt;/code&gt; 段中的 &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;enable&lt;/code&gt;。&lt;/p&gt;</content><author><name>aleaf</name></author><category term="ISP" /><category term="ISP" /><category term="色彩科学" /><category term="AWB" /><category term="CCM" /><category term="视频编码" /><summary type="html">一、色彩科学</summary></entry><entry><title type="html">颜色管理：色彩空间与色适应</title><link href="https://aleaf-s.github.io/notes/%E9%A2%9C%E8%89%B2%E7%AE%A1%E7%90%86-%E8%89%B2%E9%80%82%E5%BA%94%E4%B8%8E%E5%B8%B8%E7%94%A8%E8%89%B2%E5%BD%A9%E7%A9%BA%E9%97%B4" rel="alternate" type="text/html" title="颜色管理：色彩空间与色适应" /><published>2026-12-12T00:00:00+08:00</published><updated>2026-12-12T00:00:00+08:00</updated><id>https://aleaf-s.github.io/notes/%E9%A2%9C%E8%89%B2%E7%AE%A1%E7%90%86:%E8%89%B2%E9%80%82%E5%BA%94%E4%B8%8E%E5%B8%B8%E7%94%A8%E8%89%B2%E5%BD%A9%E7%A9%BA%E9%97%B4</id><content type="html" xml:base="https://aleaf-s.github.io/notes/%E9%A2%9C%E8%89%B2%E7%AE%A1%E7%90%86-%E8%89%B2%E9%80%82%E5%BA%94%E4%B8%8E%E5%B8%B8%E7%94%A8%E8%89%B2%E5%BD%A9%E7%A9%BA%E9%97%B4">&lt;h1 id=&quot;一前言&quot;&gt;一、前言&lt;/h1&gt;
+
+&lt;p&gt;上篇色域映射文章看的人还挺多的，接着上一篇继续聊聊颜色管理中的色彩空间和色适应是怎么个事。&lt;/p&gt;
+
+&lt;h1 id=&quot;二cie-xyz&quot;&gt;二、CIE XYZ&lt;/h1&gt;
+
+&lt;p&gt;这个空间应该是最常见的了，该空间是在 1931 年 CIE 通过颜色匹配实验推导出的一个标准颜色空间。如常见的马蹄图，下图，就是该空间的投影图。很多常见标准色域，比如 sRGB、Adobe RGB、DCI-P3 等，都是在该空间下定义的。&lt;/p&gt;
+
+&lt;p&gt;那为什么一些常见色彩算法，一般很少在该空间下进行呢？&lt;/p&gt;
+
+&lt;p&gt;原因很简单，XYZ 空间并不是一个均匀空间。均匀空间简单来说就是在该空间中，两个颜色之间差异变化应该保持和人眼感知一致。&lt;/p&gt;
+
+&lt;p&gt;&lt;img src=&quot;https://fastly.jsdelivr.net/gh/bucketio/img8@main/2026/12/12/1797070371124-c6f6e02b-3905-4457-9fda-c140f943138a.png&quot; alt=&quot;CIE 1931 xy 色度图（马蹄图）&quot; /&gt;&lt;/p&gt;
+
+&lt;p&gt;以下面两个不同空间下的灰阶为例。上下分别在 CIE XYZ 和 CIELAB 色彩空间下均匀采样的亮度值，可以看到 CIE XYZ 视觉上并不均匀。&lt;/p&gt;
+
+&lt;p&gt;比如在 CIE XYZ 空间下我要将亮度 100，做 50% 的缩放，在人眼看起来可能就没有多大变化。同理色度也是一样。&lt;/p&gt;
+
+&lt;p&gt;&lt;img src=&quot;https://fastly.jsdelivr.net/gh/bucketio/img1@main/2026/12/12/1797070507038-cb8a1d37-c388-4247-8606-e26c4eed64d0.png&quot; alt=&quot;CIE XYZ 与 CIELAB 等间隔采样的灰阶对比&quot; /&gt;&lt;/p&gt;
+
+&lt;h1 id=&quot;三cielab&quot;&gt;三、CIELAB&lt;/h1&gt;
+
+&lt;p&gt;再看上图的第二排，灰阶之间的变化就均匀多了。这就是目前最常见一种均匀颜色空间 CIELAB。它是基于人眼感知均匀性设计的颜色空间。&lt;/p&gt;
+
+&lt;p&gt;L 表示明度，a 表示绿-红，b 表示蓝-黄。&lt;/p&gt;
+
+&lt;p&gt;该空间其实是从 CIE 1931 XYZ 空间，期间经过几十年的修修改改，最终在 1976 年 CIE 发布的一个均匀颜色空间。&lt;/p&gt;
+
+&lt;p&gt;&lt;img src=&quot;https://fastly.jsdelivr.net/gh/bucketio/img8@main/2026/12/12/1797070595094-e1145efa-c362-4cfb-8672-b9d1df6744e1.png&quot; alt=&quot;CIELAB 色彩空间示意图&quot; /&gt;&lt;/p&gt;
+
+&lt;p&gt;先来简单看一下他是如何从 XYZ 空间转换过来的。&lt;/p&gt;
+
+\[\begin{aligned}
+L^\ast &amp;amp;=116f(Y/Y_n)-16\\
+a^\ast &amp;amp;=500[f(X/X_n)-f(Y/Y_n)]\\
+b^\ast &amp;amp;=200[f(Y/Y_n)-f(Z/Z_n)]
+\end{aligned}\]
+
+&lt;p&gt;令 $\delta=6/29$，则&lt;/p&gt;
+
+\[f(t)=
+\begin{cases}
+\sqrt[3]{t}, &amp;amp; t&amp;gt;\delta^3\\
+\dfrac{t}{3\delta^2}+\dfrac{4}{29}, &amp;amp; t\leq\delta^3
+\end{cases}\]
+
+&lt;p&gt;&lt;strong&gt;下标 n 表示参考白。比如显示器的参考白是 D65，那么 $(X_n,Y_n,Z_n)$ 就是 D65 的 XYZ 值。&lt;/strong&gt;&lt;/p&gt;
+
+&lt;p&gt;下图是 CIE XYZ 和 CIELAB 在色度上对应的麦克亚当椭圆。&lt;/p&gt;
+
+&lt;p&gt;色度学上一般用椭圆的长轴和短轴来表示人眼对不同方向的颜色差异敏感度。最理想的是每个椭圆都呈现一个等圆形，说明在每个维度上变化都是均匀的。&lt;/p&gt;
+
+&lt;p&gt;如果不看蓝紫色区域，LAB 空间均匀性相比 CIE XYZ 还是有比较大的改善的。但尽管如此，仍不是一个很均匀的空间。&lt;/p&gt;
+
+&lt;p&gt;&lt;img src=&quot;https://fastly.jsdelivr.net/gh/bucketio/img11@main/2026/12/12/1797070698610-04645688-ef16-412a-bf15-c8665ff12935.png&quot; alt=&quot;xy 色度图与 CIELAB 平面上的麦克亚当椭圆&quot; /&gt;&lt;/p&gt;
+
+&lt;p&gt;色彩空间还有很多，介绍不完的。但常用的认识前面这两个就足够了。遇到新的再查阅资料，比如 ITP、OkLAB（上篇介绍的）、CAM02-UCS，还有用于 HDR 的 ICtCp 等等。&lt;/p&gt;
+
+&lt;p&gt;下面介绍色彩空间中另一个很重要的东西，色适应。&lt;/p&gt;
+
+&lt;h1 id=&quot;四色适应与-cat02&quot;&gt;四、色适应与 CAT02&lt;/h1&gt;
+
+&lt;p&gt;前面算 Lab 时一直有个前提，得先选一个参考白，在计算时输入再除以这个参考白。这个白点有什么用？其实就是人眼适应白点，完成人眼的色适应。&lt;/p&gt;
+
+&lt;p&gt;从室外走进开着暖灯的房间，刚进去觉得桌上的纸有点黄，待一会儿再看，纸看起来就相对白了不少（不是完全白）。此时适应白点就暖灯的颜色。&lt;/p&gt;
+
+&lt;p&gt;举个栗子。把标准 sRGB 图像的白色转到 XYZ，得到约 $(95.05,100,108.88)$。以 D65 为参考白，算出来的 Lab 就是 $(100,0,0)$，色度分量全是 0。&lt;/p&gt;
+
+&lt;p&gt;&lt;img src=&quot;https://fastly.jsdelivr.net/gh/bucketio/img6@main/2026/12/12/1797070797450-0c3593e0-ceaa-46c6-9e3a-1bc1d0a418dc.png&quot; alt=&quot;不同色适应条件下的白色示例&quot; /&gt;&lt;/p&gt;
+
+&lt;p&gt;回到一开始说的人眼色适应是不完全的（保留一定的光源色）。所以说，直接除以参考白的方式，并不能完全模拟人眼的色适应。于是就有了更高级的色适应模型，比如 CAT02。&lt;/p&gt;
+
+&lt;hr /&gt;
+
+&lt;p&gt;首先大概了解一下人眼是如何做色适应的。人眼有三种不同类型的视锥细胞，分别对长波（L）、中波（M）、短波（S）段的光线最为敏感。&lt;/p&gt;
+
+&lt;p&gt;当光源变化时，比如换了个偏暖的光源，长、中波段的光相对增强了，人眼就会自动降低 L、M 视锥细胞的敏感度，从而使得人眼感知到的颜色相对稳定，如下图。&lt;/p&gt;
+
+&lt;p&gt;&lt;img src=&quot;https://fastly.jsdelivr.net/gh/bucketio/img17@main/2026/12/12/1797070842365-c54aba53-6f3a-4a25-a097-627931942076.png&quot; alt=&quot;L、M、S 通道响应变化示意图&quot; /&gt;&lt;/p&gt;
+
+&lt;p&gt;CAT02 就是基于这个原理，研究人员通过大量的对应色实验数据，优化出一个矩阵 $M_{\mathrm{CAT02}}$ 来将 XYZ 转换到一个类似 LMS 的空间（这里把三个通道记为 R、G、B），如下图。其中 HPE 可以简单理解为对人眼 LMS 视锥细胞响应的近似。&lt;/p&gt;
+
+&lt;p&gt;&lt;img src=&quot;https://fastly.jsdelivr.net/gh/bucketio/img19@main/2026/12/12/1797070880174-47e51e2c-2a9a-426a-8644-6e7c7ea5b2b1.png&quot; alt=&quot;CAT02 与 HPE 光谱响应曲线对比&quot; /&gt;&lt;/p&gt;
+
+&lt;p&gt;然后在该空间内通过 von Kries 模型来处理色适应。这里多了个适应因子 D 来控制适应程度，表达式：&lt;/p&gt;
+
+\[\begin{aligned}
+R_c &amp;amp;= \left[(1-D)+D\frac{100}{R_w}\right]R \\
+G_c &amp;amp;= \left[(1-D)+D\frac{100}{G_w}\right]G \\
+B_c &amp;amp;= \left[(1-D)+D\frac{100}{B_w}\right]B
+\end{aligned}\]
+
+&lt;p&gt;其中 $R_w$、$G_w$、$B_w$ 分别表示参考白在 CAT02 空间中的三个通道响应。比如 sRGB 图像中的白点 $(255,255,255)$，先转成 XYZ，再乘上面的 CAT02 矩阵。&lt;/p&gt;
+
+&lt;p&gt;当 D = 1 时，表示完全适应，D = 0 时表示不适应。&lt;/p&gt;
+
+&lt;blockquote&gt;
+  &lt;p&gt;其中适应因子 D 的计算也较为繁琐，可以简单理解为场景亮度越高，D 越大，即适应程度越高&lt;/p&gt;
+&lt;/blockquote&gt;
+
+&lt;p&gt;仔细看一下该公式，可以发现，如果输入颜色 RGB 正好是纯白点且 D = 1 时，此时 $R_c=G_c=B_c=100$，这是 CIECAM02 的一个规定，代表此时适应到了等能白点（就是光源的各个波段能量都一样）。&lt;/p&gt;
+
+&lt;p&gt;一般像我们实际使用时，比如颜色管理中，这个等能白点一般可以换为 D65、D50 等标准光源，具体取决于你想要的效果。&lt;/p&gt;
+
+&lt;p&gt;最后再通过 $M_{\mathrm{CAT02}}$ 的逆矩阵将适应后的三个通道响应转换回 XYZ 空间。把三个通道的增益（就是上面的色适应）写成对角矩阵 $K$，整个色适应过程可以写为：&lt;/p&gt;
+
+\[\mathbf{XYZ}_{\mathrm{out}}=M_{\mathrm{CAT02}}^{-1}K M_{\mathrm{CAT02}}\mathbf{XYZ}_{\mathrm{in}}\]
+
+\[K = \begin{bmatrix}
+k_R &amp;amp; 0 &amp;amp; 0 \\
+0 &amp;amp; k_G &amp;amp; 0 \\
+0 &amp;amp; 0 &amp;amp; k_B
+\end{bmatrix}\]
+
+&lt;p&gt;其中，$k_R$、$k_G$、$k_B$ 就是前面三个公式中方括号里的增益，统一写成&lt;/p&gt;
+
+\[k_q=(1-D)+D\frac{100}{q_w},\quad q\in\{R,G,B\}\]
+
+&lt;h1 id=&quot;五ciecam02--ciecam16&quot;&gt;五、CIECAM02 &amp;amp; CIECAM16&lt;/h1&gt;
+
+&lt;p&gt;那么哪些色彩模型使用了 CAT02 了呢？答：CIECAM02。&lt;/p&gt;
+
+&lt;p&gt;这是 CIE 在 2002 年发布的一个相对比较先进的色貌模型。除了使用了 CAT02 来处理色适应，还加入了并优化了很多人眼对亮度、色调、彩度等感知的计算。&lt;/p&gt;
+
+&lt;p&gt;计算较为复杂就暂且不展开了，主要是为了更准确的预测人眼对颜色的感知，比如上篇介绍的 Windows 的颜色管理就是基于 CIECAM02 的。&lt;/p&gt;
+
+&lt;p&gt;CIECAM02 虽说已经比较先进了，但仍然存在一些问题，比如在做色适应和响应压缩时，使用了两套不同的空间，导致需要进行两次矩阵变换，计算量大，并且在某些颜色计算上不稳定。&lt;/p&gt;
+
+&lt;p&gt;所以 CIE 在 2022 年又发布了 CIECAM16，解决了这些问题。&lt;/p&gt;
+
+&lt;p&gt;总的来说这些模型虽然比较完善，但是输入的条件变量也很多，计算较为复杂，所以很多时候在做颜色管理时，仍然会选择使用 CIELAB 空间来进行色彩计算。毕竟 CIELAB 空间计算简单，且在大部分情况下，预测的结果和人眼感知还是比较接近的。&lt;/p&gt;</content><author><name>aleaf</name></author><category term="公众号" /><summary type="html">一、前言</summary></entry></feed>

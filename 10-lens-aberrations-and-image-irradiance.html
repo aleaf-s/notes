@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="html" data-theme="light"><head>
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <title>
+    
+      10.Lens aberrations and image irradiance
+    
+  </title>
+
+  <!-- Begin Jekyll SEO tag v2.7.3 -->
+<meta name="generator" content="Jekyll v4.2.2" />
+<meta property="og:title" content="10.Lens aberrations and image irradiance" />
+<meta name="author" content="aleaf" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="10.1 引言" />
+<meta property="og:description" content="10.1 引言" />
+<link rel="canonical" href="https://aleaf-s.github.io/notes/10-lens-aberrations-and-image-irradiance" />
+<meta property="og:url" content="https://aleaf-s.github.io/notes/10-lens-aberrations-and-image-irradiance" />
+<meta property="og:site_name" content="光色手记" />
+<meta property="og:type" content="article" />
+<meta property="article:published_time" content="2026-06-04T00:00:00+08:00" />
+<meta name="twitter:card" content="summary" />
+<meta property="twitter:title" content="10.Lens aberrations and image irradiance" />
+<script type="application/ld+json">
+{"url":"https://aleaf-s.github.io/notes/10-lens-aberrations-and-image-irradiance","author":{"@type":"Person","name":"aleaf"},"@type":"BlogPosting","description":"10.1 引言","headline":"10.Lens aberrations and image irradiance","dateModified":"2026-06-04T00:00:00+08:00","datePublished":"2026-06-04T00:00:00+08:00","mainEntityOfPage":{"@type":"WebPage","@id":"https://aleaf-s.github.io/notes/10-lens-aberrations-and-image-irradiance"},"@context":"https://schema.org"}</script>
+<!-- End Jekyll SEO tag -->
+
+  <link type="application/atom+xml" rel="alternate" href="https://aleaf-s.github.io/notes/feed.xml" title="光色手记" />
+
+  <!-- Favicon -->
+  <link rel="apple-touch-icon" sizes="180x180" href="/notes/assets/images/favicon/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/notes/assets/images/favicon/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/notes/assets/images/favicon/favicon-16x16.png">
+  <link rel="manifest" href="/notes/assets/images/favicon/site.webmanifest">
+  <link rel="mask-icon" href="/notes/assets/images/favicon/safari-pinned-tab.svg" color="#5bbad5">
+  <link rel="shortcut icon" href="/notes/assets/images/favicon/favicon.ico">
+  <meta name="msapplication-TileColor" content="#00aba9">
+  <meta name="msapplication-config" content="/notes/assets/images/favicon/browserconfig.xml">
+  <meta name="theme-color" content="#ffffff">
+  <!-- Favicon -->
+
+  <link rel="stylesheet" href="/notes/assets/css/main.css" />
+  
+    <script type="text/javascript">
+  window.addEventListener('load', themeChange);
+  const currentTheme = localStorage.getItem('theme') ? localStorage.getItem('theme') : null;
+  if (currentTheme)
+    document.documentElement.setAttribute('data-theme', currentTheme);
+
+  function themeChange() {
+    let button = document.querySelector('.theme-toggle');
+
+    button.addEventListener('click', function (e) {
+      let currentTheme = document.documentElement.getAttribute('data-theme');
+      if (currentTheme === 'dark') {
+        transition();
+        document.documentElement.setAttribute('data-theme', 'light');
+        localStorage.setItem('theme', 'light');
+      } else {
+        transition();
+        document.documentElement.setAttribute('data-theme', 'dark');
+        localStorage.setItem('theme', 'dark');
+      }
+    });
+
+    let transition = () => {
+      document.documentElement.classList.add('transition');
+      window.setTimeout(() => {
+        document.documentElement.classList.remove('transition');
+      }, 1000);
+    }
+  }
+</script>
+
+
+  <script type="text/x-mathjax-config">
+  MathJax.Hub.Config({
+    messageStyle: "none",
+    tex2jax: {
+      inlineMath: [['$', '$'], ['\\(', '\\)']],
+      displayMath: [['$$', '$$'], ['\\[', '\\]']],
+      processEscapes: true,
+      processEnvironments: true,
+      skipTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+    },
+    TeX: {
+      extensions: ["AMSmath.js", "AMSsymbols.js"]
+    }
+  });
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.9/MathJax.js?config=TeX-AMS-MML_HTMLorMML" type="text/javascript"></script>
+
+<link rel="stylesheet" href="/notes/assets/css/custom.css">
+</head>
+<body>
+    <div class="ambient-starfield" data-ambient-starfield aria-hidden="true">
+      <canvas class="ambient-starfield-canvas" data-ambient-starfield-canvas></canvas>
+    </div>
+    <main class="page-content page-post" aria-label="Content">
+      <div class="w">
+        <div class="reading-progress" aria-hidden="true">
+  <div class="reading-progress-bar" data-reading-progress></div>
+</div>
+
+
+<a href="/notes/blog.html">返回上一层</a>
+<h1 class="post-title" tabindex="-1">10.Lens aberrations and image irradiance</h1>
+
+<p class="post-date text-bold">
+  
+  
+    <span class="text-upcase">2026-06-04</span>
+  
+
+
+  <span class="post-reading-time" data-post-reading-time data-post-body-reader>
+    <span data-post-reading-text>计算中…</span>
+    <span data-post-reading-count></span>
+  </span>
+
+</p>
+
+
+  <div class="">
+    
+  </div>
+
+
+
+
+<div class="post-reading-layout">
+  <aside class="post-toc" aria-label="本文目录">
+    <div class="post-toc-title">目录</div>
+    <nav class="post-toc-nav" data-post-toc></nav>
+  </aside>
+
+  <article class="post-body" data-post-body>
+    <h1 id="101-引言">10.1 引言</h1>
+
+<p>在本章中，我们将研究镜头像差及其对像面上光分布的影响。我们希望计算给定光学成像系统的像面辐照度，特别是存在离焦（对焦误差）的情况，因为这是消费级图像中最常见的问题。首先，我们推导无镜头像差且完美对焦的理想光学成像系统的场景辐射度与像面辐照度之间的关系。接下来，我们研究光学成像过程中的某些缺陷如何影响像面上的光分布。我们将建立波前像差理论，并用其计算存在对焦误差时的点扩散函数（PSF）和光学传递函数（OTF）。并将对几何光学和物理光学的结果进行比较。</p>
+
+<p>在讨论图像光分布时，有一些术语非常常用。然而，不同作者对它们的定义有时会有所不同。在此，我们将根据 ISO 9334 国际标准来定义其中的一些术语。理想点物体的像在定义了坐标 $(x,y)$ 的像面上是一个二维函数 $f(x,y)$。如果我们对该函数进行归一化，使其积分等于 1，则归一化后的 $f(x,y)$ 即为该成像系统的<strong>点扩散函数（PSF</strong>）。PSF 的傅里叶变换是<strong>光学传递函数</strong>（OTF），记作 $F(\nu_x,\nu_y)$，其中 $\nu_x$ 和 $\nu_y$ 分别是像面上的水平和垂直空间频率。根据 PSF 的定义，OTF 在零频率处等于 1，即 $F(0,0) = 1$ (因为PSF归一化为1)。</p>
+
+<p>~ 零频率（直流分量，DC component）代表图像的平均亮度和总能量。将 OTF(0,0) 归一化为 1，意味着成像系统在传输图像时保留了总的光能量。其他非零频率的传递函数值通常小于 1（代表高频细节在通过光学系统时会受到不同程度的衰减或模糊）。</p>
+
+<p>OTF 可以是复值函数。OTF 的模（即绝对值）被称为<strong>调制传递函数（MTF）</strong>，其辐角（即相位）被称为相位传递函数（PTF）。理想线（无限长且无宽度）的归一化像被称为线扩散函数（LSF）。它被定义为 PSF 沿线方向的积分。例如，如果理想线沿 $y$ 方向，则：</p>
+
+\[LSF(x) = \int_{-\infty}^{\infty} PSF(x,y)\text{d}y. \qquad (10.1)\]
+
+<p>理想阶跃边缘（归一化后，一侧为 0，另一侧为 1）的归一化像被称为边缘扩散函数（ESF）。它被定义为 LSF 的积分。例如，如果阶跃边缘沿 $y$ 方向，则 $ESF(x)$ 定义为：</p>
+
+\[ESF(x) = \int_{-\infty}^{x} LSF(x')\text{d}x'. \qquad (10.2)\]
+
+<p><img src="/notes/assets/2026-06-04-10.Lens%20aberrations%20and%20image%20irradiance/2026-06-04-18-37-37.png" alt="10.Lens aberrations and image irradiance — 图 1" loading="lazy" decoding="async" /></p>
+
+<p>严格来说，这些函数仅对线性空间不变（位移不变）系统最有用且最有意义。然而，对于固定的工作点以及具有小到中等调制度（例如 35% 对比度）的信号，MTF 的概念也常用于表征非线性系统。例如，胶片的摄影 MTF（ANSI/PIMA IT2.39-1988）经常在产品数据手册中给出。对于这些应用，使用具有可比性的测量程序来比较数据至关重要。</p>
+
+<hr />
+
+<h1 id="102-成像辐射度学">10.2 成像辐射度学</h1>
+
+<p>成像中最关键的关系之一是场景辐射度 $L$ 与像面辐照度 $E’$ 之间的辐射度学关系。我们将这一关系称为 <em>像面辐照度方程</em>。由于该方程非常有用，我们在通过高斯光学推导它之前，先简要总结该关系中的一些关键点。当物距远大于系统焦距时，存在以下关系：</p>
+
+<ul>
+  <li>对于给定的成像系统，像面辐照度 $E’$ 与场景辐射度 $L$ 成正比。（物体越亮，照片越亮。注意辐射度（radiance）是单位面积单位立体角的辐射通量；而辐照度（irradiance）是单位面积的辐射通量。）</li>
+  <li>对于平行于透镜的朗伯表面，像面辐照度按 $\cos^4 \theta$ 衰减，其中 $\theta$ 是物体的轴外角。（斜着看会变暗（cos4θ 定律）：）</li>
+  <li>像面辐照度与成像系统入射光瞳（入瞳）的大小成正比。（入射光瞳越大，相机收集的光线就越多。）</li>
+  <li>像面辐照度与成像系统焦距的平方成反比（简单理解就是边长和面积关系）。（横向放大率与焦距成正比。焦距越长，收集到的光通量分布的像面面积就越大。）（焦距越长，照片越暗越大；变焦镜头）</li>
+</ul>
+
+<p><img src="/notes/assets/2026-06-04-10.Lens%20aberrations%20and%20image%20irradiance/2026-06-04-18-41-06.png" alt="10.Lens aberrations and image irradiance — 图 2" loading="lazy" decoding="async" /></p>
+
+<p>成像系统收集从物空间中面积元 $\text{d}A$ 辐射出的、指向入射光瞳的锥形光线束。图 10.1 展示了辐射能流经成像系统的几何关系。假设面积元 $\text{d}A$ 为辐射度为 $L$ 的朗伯源，且其表面法线与系统的光轴平行。面积元 $\text{d}A$ 位于距离光轴 $h$ 处。其像 $\text{d}A’$ 位于轴外距离 $h’$ 处。设 $s$ 为 $\text{d}A$ 到入射光瞳的距离，$s’$ 为 $\text{d}A’$ 到出射光瞳的距离。设 $n$ 和 $n’$ 分别为物空间和像空间的折射率。设 $\theta$ 和 $\theta’$ 分别为物空间和像空间中主光线与光轴之间的夹角。设 $a$ 和 $a’$ 分别为入射光瞳和出射光瞳的半径。入射光瞳从 $\text{d}A$ 收集的总光通量 $\text{d}\Phi_{\text{en}}$ 可以通过对圆环上的微元面积在 $\psi$ 和 $r$ 上进行积分来计算。从 $\text{d}A$ 到该微元环状面积的向量 $\mathbf{v}$ 为 $[r \cos \psi, r \sin \psi - h, s]^\text{T}$。因此， $z$ 轴（垂直于光瞳面和 $\text{d}A$）与向量 $\mathbf{v}$ 之间的夹角 $\beta$ 的余弦值可以通过 $\cos \beta = s / |\mathbf{v}|$ 计算，其中 $|\mathbf{v}|$ 为向量 $\mathbf{v}$ 的长度。收集的总光通量 $\text{d}\Phi_{\text{en}}$ 为：</p>
+
+\[\begin{aligned}
+\text{d}\Phi_{\text{en}} &amp;= L \int_{r=0}^{a} \int_{\psi=0}^{2\pi} \frac{r\,\text{d}\psi\,\text{d}r \cdot \cos\beta}{\|\mathbf{v}\|^2} \cdot \text{d}A \cdot \cos\beta \\
+&amp;= L \cdot \text{d}A \cdot \int_{r=0}^{a} \int_{\psi=0}^{2\pi} \frac{r s^2\,\text{d}\psi\,\text{d}r}{[r^2 \cos^2\psi + (r \sin\psi - h)^2 + s^2]^2} \\
+&amp;= L \cdot \text{d}A \cdot \int_{r=0}^{a} \frac{2\pi(s^2 + h^2 + r^2)r s^2\,\text{d}r}{[(s^2 + h^2 + r^2)^2 - 4h^2 r^2]^{3/2}} \\
+&amp;= \frac{\pi L}{2} \left[ 1 - \frac{s^2 + h^2 - a^2}{\sqrt{(s^2 + h^2 + a^2)^2 - 4h^2 a^2}} \right] \text{d}A.
+\end{aligned}\]
+
+<p>我们也可以在像空间中写出类似的方程：</p>
+
+\[\text{d}\Phi_{\text{ex}} = \frac{\pi L'}{2} \left[ 1 - \frac{s'^2 + h'^2 - a'^2}{\sqrt{(s'^2 + h'^2 + a'^2)^2 - 4h'^2 a'^2}} \right] \text{d}A'. \qquad (10.3)\]
+
+<p>假设成像系统无损耗，则有 $\text{d}\Phi_{\text{ex}} = \text{d}\Phi_{\text{en}}$，此时在 $\text{d}A’$ 处的像面辐照度 $E’$ 为：</p>
+
+\[E' = \frac{\text{d}\Phi_{\text{ex}}}{\text{d}A'} = \frac{\text{d}\Phi_{\text{en}}}{\text{d}A'} = \frac{\pi L}{2} \left[ 1 - \frac{s^2 + h^2 - a^2}{\sqrt{(s^2 + h^2 + a^2)^2 - 4h^2 a^2}} \right] \frac{\text{d}A}{\text{d}A'}, \qquad (10.4)\]
+
+<p>或者等价地表示为：</p>
+
+\[E' = \frac{\text{d}\Phi_{\text{ex}}}{\text{d}A'} = \frac{\pi L'}{2} \left[ 1 - \frac{s'^2 + h'^2 - a'^2}{\sqrt{(s'^2 + h'^2 + a'^2)^2 - 4h'^2 a'^2}} \right]. \qquad (10.5)\]
+
+<p>根据第 3.4 节中的辐射度定理，我们知道基准辐射度 $L/n^2$ 在无损介质中传播时是守恒的，即有 $L/n^2 = L’/n’^2$。因此：</p>
+
+\[E' = \frac{\pi L}{2} \left( \frac{n'}{n} \right)^2 \left[ 1 - \frac{s'^2 + h'^2 - a'^2}{\sqrt{(s'^2 + h'^2 + a'^2)^2 - 4h'^2 a'^2}} \right]. \qquad (10.6)\]
+
+<p>上述方程具有相当的普适性，但其中所需的物理量不易直接测量。出于实用目的，像面辐照度方程有两个更为有用的特例。我们将在接下来的两节中对它们进行讨论。</p>
+
+<h2 id="1021-轴上像面辐照度">10.2.1 轴上像面辐照度</h2>
+
+<p>公式 (10.6) 的首个特例是物点位于光轴上（即 $h = 0$ 且 $h’ = 0$）：</p>
+
+\[E' = \pi L \left(\frac{n'}{n}\right)^2 \left[\frac{a'^2}{s'^2 + a'^2}\right] = \pi \left(\frac{L}{n^2}\right) (n' \sin \alpha')^2, \qquad (10.7)\]
+
+<p>其中</p>
+
+\[\sin \alpha' = \frac{a'}{\sqrt{s'^2 + a'^2}}, \qquad (10.8)\]
+
+<p>式中，$\alpha’$ 为出射光瞳到轴上像点的会聚光锥半角。根据公式 (10.7)，像面辐照度与 $n’ \sin \alpha’$ 的平方成正比。该物理量即系统的<strong>数值孔径</strong>（$NA$）：</p>
+
+\[NA = n' \sin \alpha'. \qquad (10.9)\]
+
+<p>数值孔径越大，图像越亮，因此常用于表征成像系统的集光本领（speed）。另一个常用于量化集光能力的物理量是相对孔径 $\mathcal{F}$（俗称 <strong>$f$ 数</strong>），定义为：</p>
+
+\[\mathcal{F} = \frac{1}{2n' \sin \alpha'} = \frac{1}{2(NA)}. \qquad (10.10)\]
+
+<p>当物点在无穷远处，出瞳到像点的距离 $s’$ 通常近似为像方焦距 $f’$，此时：</p>
+
+\[F = \frac{1}{2n' \sin \alpha'} \approx \frac{1}{2n' \sin[\tan^{-1}(a'/f')]} \approx \frac{1}{n'} \left(\frac{f'}{2a'}\right) = \frac{1}{m_p n'} \left(\frac{f}{2a}\right), \qquad (10.11)\]
+
+<p>其中 $m_p = a’/a$ 为光瞳放大率。（注：一般情况下的相对孔径用 $\mathcal{F}$ 表示，物在无穷远时的特例用 $F$ 表示。）</p>
+
+<p>若物、像空间介质均为空气（即 $n = n’ \approx 1$），则 $F \approx f’/D’$（$D’ = 2a’$ 为出瞳直径）。此外，它也常定义为 $F = f/D$（$D$ 为入瞳直径）。显然，这仅在 $m_p \approx 1$ 时成立，而多数成像系统并不满足该条件。这里隐含的假设是将 $m_p$ 视为系统需校准的一个比例常数。</p>
+
+<p>需要指出，上述数值孔径和相对孔径描述的是会聚于像点的光束属性，而非成像系统本身。因为聚焦像点的光锥大小取决于物距。为避免歧义，两者通常针对无穷远物点定义。此时，公式 (10.7) 可写为：</p>
+
+\[E' = \pi \left(\frac{L}{n^2}\right)(NA)^2 = \frac{\pi}{4F^2}\left(\frac{L}{n^2}\right) = \left(\frac{\pi D^2}{4}\right)\left(\frac{m_p}{f}\right)^2 L. \qquad (10.12)\]
+
+<p>由此可见，$E’$ 与场景辐射度 $L$ 及入瞳面积 $\pi D^2/4$ 成正比。此外，镜头焦距越长，画面越暗。</p>
+
+<p>对于近距物点，出瞳到像点的距离 $s’$ 明显偏离 $f’$，须用公式 (10.7) 计算像面辐照度。若出瞳位置未知，常用像面到像方主面的距离来近似代替 $s’$，即 $s’ \approx (m - 1)f’$（$m$ 为横向放大率，常为负数）。此时，公式 (10.7) 可表示为：</p>
+
+\[E' = \frac{\pi}{4F^2(m - 1)^2 q} \left(\frac{L}{n^2}\right) \approx \frac{\pi}{4F^2(m - 1)^2} \left(\frac{L}{n^2}\right), \qquad (10.13)\]
+
+<p>其中 $q = 1 + 1/[4(m - 1)^2 F^2 n’^2]$ 是一个接近于 1 的修正因子。例如，当 $n’ = 1$ 且光圈为 $f/2.8$（即 $F = 2.8$）时，$q \approx 1.03$。</p>
+
+<hr />
+
+<h2 id="1022-轴外像面辐照度">10.2.2 轴外像面辐照度</h2>
+
+<p>公式 (10.4) 的另一个特例是物距远大于入瞳半径的情形（即 $s \gg a$）。此时，公式 (10.4) 可简化为：</p>
+
+\[E' \approx \pi L \frac{s^2 a^2}{(s^2 + a^2 + h^2)^2} \frac{\text{d}A}{\text{d}A'} \approx \pi L \frac{s^2 a^2}{(s^2 + h^2)^2} \frac{\text{d}A}{\text{d}A'}. \qquad (10.14)\]
+
+<p>轴外角 $\theta$ 的几何关系为：</p>
+
+\[\cos \theta = \frac{s}{\sqrt{s^2 + h^2}}. \qquad (10.15)\]
+
+<p>因此：</p>
+
+\[E' \approx \pi L \frac{a^2}{s^2} (\cos^4 \theta) \frac{\text{d}A}{\text{d}A'}. \qquad (10.16)\]
+
+<p>设 $m$ 为横向放大率，则 $\text{d}A’ / \text{d}A = m^2$。又因 $ms = s’ = (m - 1)f’$，故：</p>
+
+\[E' \approx \pi L \frac{a^2}{(m-1)^2 f'^2} \cos^4 \theta = \frac{\pi \cos^4 \theta}{4F^2(m - 1)^2 m_p^2} \left(\frac{L}{n^2}\right). \qquad (10.17)\]
+
+<p>余弦四次方（$\cos^4 \theta$）衰减导致的边缘失光非常显著。以 50 mm 镜头配合 35 mm 画幅（$24\text{ mm} \times 36\text{ mm}$）为例，假设镜头透过率为 100% 且无渐晕，画面边缘边角处的照度甚至不足中心区域的 71%。不过，镜头厂商通常会通过优化镜片表面形状来补偿这种衰减。因此，实际相机的暗角表现并不完全符合 $\cos^4 \theta$ 定律。</p>
+
+<h2 id="1023-一般情况下的像面辐照度">10.2.3 一般情况下的像面辐照度</h2>
+
+<p>公式 (10.13) 和 (10.17) 的推导基于一个理想假设：所有进入入瞳的光线都会从出瞳射出，并最终会聚在像点上。但在实际成像中，由于存在以下光损耗，该假设并不成立：</p>
+
+<ol>
+  <li>镜片表面及其他界面的反射和散射；</li>
+  <li>镜片材料对光的吸收；</li>
+  <li>渐晕 [507, pp. 212–213]。</li>
+</ol>
+
+<p>前两种损耗对所有像点均有影响；第三种（渐晕）则主要影响轴外像点，且越偏离光轴，像面辐照度衰减越严重。渐晕的起因是：对于轴外像点，部分成像光束被镜筒等机械结构遮挡，导致画面边缘的实际亮度甚至低于 $\cos^4 \theta$ 定律计算的理论值。</p>
+
+<p>综合考虑上述因素后，通用的像面辐照度公式为：</p>
+
+\[E'(x', y') = \frac{k\pi T V(x', y') \cos^4 \theta}{4F^2(m - 1)^2} \left[ \frac{L(x, y)}{n'^2} \right] + g(x', y'), \qquad (10.18)\]
+
+<p>式中：</p>
+<ul>
+  <li>$(x, y)$ 与 $(x’, y’)$ 分别为物方和像方坐标；</li>
+  <li>$T$ 为镜头透过率；</li>
+  <li>$V(x’, y’)$ 为渐晕衰减因子；</li>
+  <li>$g(x’, y’)$ 为镜片、机身及传感器等散射产生的杂散光（如眩光、耀斑）成分；</li>
+  <li>比例常数 $k$ 可通过校准引入，用以补偿光瞳放大率等其他因素。</li>
+</ul>
+
+<p>由公式 (10.16) 还可推导出该公式的另一常用形式：</p>
+
+\[E'(x', y') = \frac{k\pi T V(x', y') f^2 \cos^4 \theta}{4F^2 v^2} \left[ \frac{L(x, y)}{n'^2} \right] + g(x', y'), \qquad (10.19)\]
+
+<p>式中，$f$ 为物方焦距，$v$ 为像距。</p>
+
+<h1 id="103-镜头像差引起的光分布">10.3 镜头像差引起的光分布</h1>
+
+<p>第 9 章已表明，光学传递函数（OTF）可通过（广义）光瞳函数 $P$ 的自相关计算得到。对于理想的衍射受限系统，光瞳函数在出瞳内部恒为 1.0，其余区域为 0。然而，实际镜头的光瞳函数通常十分复杂，包含多种像差。传统上常用多项式来近似光瞳函数的分布，多项式中的各项则对应不同的像差名称。在给定波长下，光瞳函数偏离常数的部分称为<strong>单色像差</strong>；另一类像差则由镜片色散引起，称为<strong>色差</strong>。</p>
+
+<hr />
+
+<h2 id="1031-单色像差">10.3.1 单色像差</h2>
+
+<p>首先回顾波前像差的定义。在衍射受限系统中，出射至出瞳处的波前应为完美的球面波，并会聚于该球面的球心（即像点）。该球面称为<strong>参考球面</strong>，设其半径为 $R$。出瞳处的出射球面波形式为 $\text{e}^{-ikR}/R$。若出射波不是完美球面，则波前函数可写为：</p>
+
+\[P(\xi, \eta; x', y') \frac{\text{e}^{-ikR}}{R} \qquad (10.20)\]
+
+<p>式中，$P(\xi, \eta; x’, y’)$ 表示波前偏离以像面上 $(x’, y’)$ 为球心的参考球面的偏差，$\xi$ 和 $\eta$ 为出瞳坐标（见图 10.2）。因此，函数 $P(\xi, \eta; x’, y’)$ 被称为<strong>广义光瞳函数</strong>。其相位称为系统的<strong>波前像差函数</strong> $W$（见图 10.3）；其振幅（也称<strong>切幅函数</strong>，apodization function） $A$ 则用于表征出射波的不均匀性。对于像差函数为 $W$ 的镜头，有：</p>
+
+\[P(\xi, \eta; x', y') = A(\xi, \eta; x', y') \exp[ikW(\xi, \eta; x', y')]\]
+
+<p>对于相机镜头，切幅函数 $A(\xi, \eta; x’, y’)$ 通常恒等于 1。对于无像差镜头，当 $\xi^2 + \eta^2 \le a^2$（$a$ 为出瞳半径）时，$P(\xi, \eta; x’, y’) = 1$。</p>
+
+<p>对于旋转对称系统，像面上的像点位置可用单变量 $r = \sqrt{(x’)^2 + (y’)^2}$ 表示；出瞳上的点则可用径向和方位角坐标 $\rho$ 与 $\theta$ 表示，其中 $\xi = a\rho \sin\theta$，$\eta = a\rho \cos\theta$，且 $0 \le \rho \le 1$。不失一般性，假设所研究的像点位于 $y’$ 轴上（即 $x’ = 0$）。此时，方位角 $\theta$ 是相对于该像点定义的，且 $\eta$ 轴与 $y’$ 轴平行。基于对称性分析，此类系统的波前像差函数仅包含三个变量：$r^2$、$\rho^2$ 和 $r\rho \cos\theta$（关于对称性论证的详细讨论，参见文献 [682, pp. 206–7]）。</p>
+
+<p>波前像差函数 $W$ 可对上述三个变量展开为幂级数。另一种常用方法是用 Zernike 圆多项式来展开 $W$（参见文献 [124, pp. 464–8]）。幂级数展开式如下：</p>
+
+\[\begin{aligned} W(r^2, \rho^2, r\rho\cos\theta) &amp;= W_{020}\rho^2 + W_{111}r\rho\cos\theta \\ &amp;+ W_{040}\rho^4 + W_{222}r^2\rho^2\cos^2\theta + W_{220}r^2\rho^2 + W_{131}r\rho^3\cos\theta \\ &amp;+ W_{311}r^3\rho\cos\theta + W_{060}\rho^6 + \cdots \end{aligned} \qquad (10.21)\]
+
+<p>式中，下角标依次代表 $r$、$\rho$ 和 $\cos\theta$ 的幂次。前两项分别代表<strong>离焦</strong>和<strong>倾斜</strong>。接下来的五项对应五种三阶像差（赛德尔像差，Seidel aberrations）：<strong>球差</strong>、<strong>像散</strong>、<strong>场曲</strong>、<strong>彗差</strong>和<strong>畸变</strong>。在镜头设计软件中，还会考虑更高阶的像差。通过精心调整系统的物理参数（如镜片形状、厚度、间距、玻璃材料及光阑位置），通常可以最大程度地减小这些像差。</p>
+
+<p>下面简要介绍这五种赛德尔像差及其对应的特征图像图案（这些图案可由对应的多项式项推导得出）。设 $(\xi, \eta) = (a\rho \sin\theta, a\rho \cos\theta)$ 为出瞳上的一点，$(x’, y’)$ 为像面上的一点。追踪一条从物点射出、并穿过出瞳处 $(\xi, \eta)$ 点的任意光线。若无像差，该光线会精确穿过高斯像点 $G(x’, y’)$。若存在像差，光线将交于像面上的另一点 $Q(x’ + \Delta x’, y’ + \Delta y’)$。$G$ 点与 $Q$ 点之间的距离称为<strong>几何像差</strong>（ray aberration）。文献 [682, pp. 212–20] 表明，几何像差 $(\Delta x’, \Delta y’)$ 与波前像差函数 $W(\xi, \eta; x’, y’)$ 的近似关系如下：</p>
+
+\[\Delta x' = -\frac{R}{n'} \frac{\partial W}{\partial \xi}, \qquad (10.22)\]
+
+\[\Delta y' = -\frac{R}{n'} \frac{\partial W}{\partial \eta}, \qquad (10.23)\]
+
+<p>式中，$R$ 为参考球面半径（即 $G$ 到出瞳中心的距离），$n’$ 为像空间折射率。根据这两个公式，可以大致确定由像差引起的像点图案（这些图案基于光线追踪得出，属几何光学的预测结果）。在解释五种赛德尔像差的图 10.4 至 10.8 中，为了直观展示物点射出的不同光线如何因像差偏离高斯光路，图中用单透镜代替出瞳进行示意。在实际分析中，图中的透镜应替换为出瞳。</p>
+
+<h4 id="球差-w_040rho4">球差 ($W_{040}\rho^4$)</h4>
+<p>理想情况下，平行于光轴的光线经透镜折射后应会聚于同一点（即像方焦点）。但在存在（校正不足的）球差的透镜中，离光轴较远的光线会聚在比近轴光线更近的位置（见图 10.4）。因此，像点无法清晰聚焦。通过收缩光圈（减小孔径）可以使成像更锐利。在人像摄影中，有时会特意使用大光圈以保留较多球差，使画面呈现出柔焦效果。</p>
+
+<p>球差引起的像点图案推导如下：</p>
+
+\[\Delta x' = -\frac{R}{n'} \frac{\partial W}{\partial \xi} = -\frac{R}{n'} \frac{\partial(W_{040}\rho^4)}{\partial \xi} = -\frac{W_{040} R}{n' a^2} 4\rho^2 \xi, \qquad (10.24)\]
+
+\[\Delta y' = -\frac{R}{n'a^2} \frac{\partial W}{\partial \eta} = -\frac{R}{n'a^2} \frac{\partial(W_{040}\rho^4)}{\partial \eta} = -\frac{W_{040} R}{n' a^2} 4\rho^2 \eta. \qquad (10.25)\]
+
+<p>由此可得：</p>
+
+\[(\Delta x')^2 + (\Delta y')^2 = \left[\frac{4W_{040} R}{n' a}\right]^2 \rho^6\]
+
+<p>这意味着，出瞳上半径为 $\rho$ 的圆环所射出的光线，交于像面上仍是一个圆环，其半径为：</p>
+
+\[\left[\frac{4W_{040} R}{n' a}\right]\rho^3\]
+
+  </article>
+</div>
+
+<button class="back-to-top" type="button" data-back-to-top aria-label="返回页面顶部" aria-hidden="true" tabindex="-1">
+  <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false">
+    <path d="M12 19V5m-6 6 6-6 6 6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+  </svg>
+  <span class="back-to-top-label">顶部</span>
+</button>
+
+<script src="https://giscus.app/client.js"
+        data-repo="aleaf-s/notes"
+        data-repo-id="R_kgDOWpy_2A"
+        data-category="Announcements"
+        data-category-id="DIC_kwDOWpy_2M4DO5VZ"
+        data-mapping="pathname"
+        data-strict="0"
+        data-reactions-enabled="1"
+        data-emit-metadata="0"
+        data-input-position="top"
+        data-theme="preferred_color_scheme"
+        data-lang="zh-CN"
+        crossorigin="anonymous"
+        async>
+</script>
+<script src="/notes/assets/js/post-toc.js" defer></script>
+<script src="/notes/assets/js/reading-tools.js" defer></script>
+
+<script>
+(function () {
+  var body = document.querySelector("[data-post-body]");
+  var readingTime = document.querySelector("[data-post-reading-time]");
+  if (!body || !readingTime) {
+    return;
+  }
+
+  var text = body.innerText || body.textContent || "";
+
+  // 移除空白字符，统计「有效字符」数
+  var compact = text.replace(/\s+/g, "");
+
+  // 统计中文字符数
+  var cjk = (compact.match(/[\u4e00-\u9fff\u3400-\u4dbf\uf900-\ufaff]/g) || []).length;
+
+  // 统计英文单词数（连续的字母）
+  var latinWords = (text.match(/[A-Za-z]{2,}/g) || []).length;
+
+  // 统计数字（连续的数字串算1个单位）
+  var digits = (text.match(/\d+/g) || []).length;
+
+  // 有效字数 = 中文字符 + 英文字数 + 数字串；其余符号（如标点）不计
+  var total = cjk + latinWords + digits;
+
+  var countEl = readingTime.querySelector("[data-post-reading-count]");
+  var textEl = readingTime.querySelector("[data-post-reading-text]");
+  if (countEl) {
+    countEl.textContent = "约 " + total + " 字, ";
+  }
+  if (textEl) {
+    // 按每分钟 300 字估算阅读时间
+    var minutes = Math.max(1, Math.round(total / 300));
+    textEl.textContent = minutes + " 分钟阅读，";
+  }
+})();
+</script>
+
+        
+          <button title="Toggle Theme" class="theme-toggle">
+  <svg viewBox="0 0 32 32" width="24" height="24" fill="currentcolor">
+    <circle cx="16" cy="16" r="14" fill="none" stroke="currentcolor" stroke-width="4"></circle>
+    <path d="
+             M 16 0
+             A 16 16 0 0 0 16 32
+             z">
+    </path>
+  </svg>
+</button>
+
+        
+        <div class="credits">&copy;&nbsp;2027&nbsp;aleaf
+            &nbsp;&middot;&nbsp;Theme&nbsp;<a href="https://github.com/abhinavs/moonwalk" target="_blank" rel="noreferrer">Moonwalk</a>
+        </div>
+      </div>
+    </main>
+    <script src="/notes/assets/js/tables.js" defer></script>
+    <script src="/notes/assets/js/ambient-starfield.js" defer></script>
+  </body>
+</html>

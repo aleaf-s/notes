@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="html" data-theme="light"><head>
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <title>
+    
+      低色温人像 AWB：保留背景暖色，减轻肤色偏黄
+    
+  </title>
+
+  <!-- Begin Jekyll SEO tag v2.7.3 -->
+<meta name="generator" content="Jekyll v4.2.2" />
+<meta property="og:title" content="低色温人像 AWB：保留背景暖色，减轻肤色偏黄" />
+<meta name="author" content="aleaf" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="餐厅里，人脸和背景都由同一盏 2800 K 暖灯照亮。相机已经找准白点，但为了保留灯光氛围，AWB 又给整张画面加回了一些暖色。木桌和墙面看起来自然了，人脸却显得偏黄。此时如果检测到人脸就降低全局保留色，人物一入画，整间餐厅都会跟着变冷。" />
+<meta property="og:description" content="餐厅里，人脸和背景都由同一盏 2800 K 暖灯照亮。相机已经找准白点，但为了保留灯光氛围，AWB 又给整张画面加回了一些暖色。木桌和墙面看起来自然了，人脸却显得偏黄。此时如果检测到人脸就降低全局保留色，人物一入画，整间餐厅都会跟着变冷。" />
+<link rel="canonical" href="https://aleaf-s.github.io/notes/%E4%BD%8E%E8%89%B2%E6%B8%A9%E4%BA%BA%E5%83%8Fawb-%E4%BF%9D%E7%95%99%E8%83%8C%E6%99%AF%E6%9A%96%E8%89%B2-%E5%87%8F%E8%BD%BB%E8%82%A4%E8%89%B2%E5%81%8F%E9%BB%84" />
+<meta property="og:url" content="https://aleaf-s.github.io/notes/%E4%BD%8E%E8%89%B2%E6%B8%A9%E4%BA%BA%E5%83%8Fawb-%E4%BF%9D%E7%95%99%E8%83%8C%E6%99%AF%E6%9A%96%E8%89%B2-%E5%87%8F%E8%BD%BB%E8%82%A4%E8%89%B2%E5%81%8F%E9%BB%84" />
+<meta property="og:site_name" content="光色手记" />
+<meta property="og:type" content="article" />
+<meta property="article:published_time" content="2026-12-13T00:00:00+08:00" />
+<meta name="twitter:card" content="summary" />
+<meta property="twitter:title" content="低色温人像 AWB：保留背景暖色，减轻肤色偏黄" />
+<script type="application/ld+json">
+{"url":"https://aleaf-s.github.io/notes/%E4%BD%8E%E8%89%B2%E6%B8%A9%E4%BA%BA%E5%83%8Fawb-%E4%BF%9D%E7%95%99%E8%83%8C%E6%99%AF%E6%9A%96%E8%89%B2-%E5%87%8F%E8%BD%BB%E8%82%A4%E8%89%B2%E5%81%8F%E9%BB%84","author":{"@type":"Person","name":"aleaf"},"@type":"BlogPosting","description":"餐厅里，人脸和背景都由同一盏 2800 K 暖灯照亮。相机已经找准白点，但为了保留灯光氛围，AWB 又给整张画面加回了一些暖色。木桌和墙面看起来自然了，人脸却显得偏黄。此时如果检测到人脸就降低全局保留色，人物一入画，整间餐厅都会跟着变冷。","headline":"低色温人像 AWB：保留背景暖色，减轻肤色偏黄","dateModified":"2026-12-13T00:00:00+08:00","datePublished":"2026-12-13T00:00:00+08:00","mainEntityOfPage":{"@type":"WebPage","@id":"https://aleaf-s.github.io/notes/%E4%BD%8E%E8%89%B2%E6%B8%A9%E4%BA%BA%E5%83%8Fawb-%E4%BF%9D%E7%95%99%E8%83%8C%E6%99%AF%E6%9A%96%E8%89%B2-%E5%87%8F%E8%BD%BB%E8%82%A4%E8%89%B2%E5%81%8F%E9%BB%84"},"@context":"https://schema.org"}</script>
+<!-- End Jekyll SEO tag -->
+
+  <link type="application/atom+xml" rel="alternate" href="https://aleaf-s.github.io/notes/feed.xml" title="光色手记" />
+
+  <!-- Favicon -->
+  <link rel="apple-touch-icon" sizes="180x180" href="/notes/assets/images/favicon/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/notes/assets/images/favicon/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/notes/assets/images/favicon/favicon-16x16.png">
+  <link rel="manifest" href="/notes/assets/images/favicon/site.webmanifest">
+  <link rel="mask-icon" href="/notes/assets/images/favicon/safari-pinned-tab.svg" color="#5bbad5">
+  <link rel="shortcut icon" href="/notes/assets/images/favicon/favicon.ico">
+  <meta name="msapplication-TileColor" content="#00aba9">
+  <meta name="msapplication-config" content="/notes/assets/images/favicon/browserconfig.xml">
+  <meta name="theme-color" content="#ffffff">
+  <!-- Favicon -->
+
+  <link rel="stylesheet" href="/notes/assets/css/main.css" />
+  
+    <script type="text/javascript">
+  window.addEventListener('load', themeChange);
+  const currentTheme = localStorage.getItem('theme') ? localStorage.getItem('theme') : null;
+  if (currentTheme)
+    document.documentElement.setAttribute('data-theme', currentTheme);
+
+  function themeChange() {
+    let button = document.querySelector('.theme-toggle');
+
+    button.addEventListener('click', function (e) {
+      let currentTheme = document.documentElement.getAttribute('data-theme');
+      if (currentTheme === 'dark') {
+        transition();
+        document.documentElement.setAttribute('data-theme', 'light');
+        localStorage.setItem('theme', 'light');
+      } else {
+        transition();
+        document.documentElement.setAttribute('data-theme', 'dark');
+        localStorage.setItem('theme', 'dark');
+      }
+    });
+
+    let transition = () => {
+      document.documentElement.classList.add('transition');
+      window.setTimeout(() => {
+        document.documentElement.classList.remove('transition');
+      }, 1000);
+    }
+  }
+</script>
+
+
+  <script type="text/x-mathjax-config">
+  MathJax.Hub.Config({
+    messageStyle: "none",
+    tex2jax: {
+      inlineMath: [['$', '$'], ['\\(', '\\)']],
+      displayMath: [['$$', '$$'], ['\\[', '\\]']],
+      processEscapes: true,
+      processEnvironments: true,
+      skipTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+    },
+    TeX: {
+      extensions: ["AMSmath.js", "AMSsymbols.js"]
+    }
+  });
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.9/MathJax.js?config=TeX-AMS-MML_HTMLorMML" type="text/javascript"></script>
+
+<link rel="stylesheet" href="/notes/assets/css/custom.css">
+</head>
+<body>
+    <div class="ambient-starfield" data-ambient-starfield aria-hidden="true">
+      <canvas class="ambient-starfield-canvas" data-ambient-starfield-canvas></canvas>
+    </div>
+    <main class="page-content page-post" aria-label="Content">
+      <div class="w">
+        <div class="reading-progress" aria-hidden="true">
+  <div class="reading-progress-bar" data-reading-progress></div>
+</div>
+
+
+<a href="/notes/blog.html">返回上一层</a>
+<h1 class="post-title" tabindex="-1">低色温人像 AWB：保留背景暖色，减轻肤色偏黄</h1>
+
+<p class="post-date text-bold">
+  
+  
+    <span class="text-upcase">2026-12-13</span>
+  
+
+
+  <span class="post-reading-time" data-post-reading-time data-post-body-reader>
+    <span data-post-reading-text>计算中…</span>
+    <span data-post-reading-count></span>
+  </span>
+
+</p>
+
+
+  <div class="">
+    
+    <span class="tag">ISP</span>
+    
+    <span class="tag">AWB</span>
+    
+    <span class="tag">Face Assist</span>
+    
+    <span class="tag">肤色</span>
+    
+    <span class="tag">低色温</span>
+    
+  </div>
+
+
+
+
+<div class="post-reading-layout">
+  <aside class="post-toc" aria-label="本文目录">
+    <div class="post-toc-title">目录</div>
+    <nav class="post-toc-nav" data-post-toc></nav>
+  </aside>
+
+  <article class="post-body" data-post-body>
+    <p>餐厅里，人脸和背景都由同一盏 2800 K 暖灯照亮。相机已经找准白点，但为了保留灯光氛围，AWB 又给整张画面加回了一些暖色。木桌和墙面看起来自然了，人脸却显得偏黄。此时如果检测到人脸就降低全局保留色，人物一入画，整间餐厅都会跟着变冷。</p>
+
+<p><strong>让全局 AWB 继续保留原有暖色，只在可信的皮肤区域撤回一部分人为加上的暖色。</strong> 补偿量可以从同一次 AWB 计算中得到，无需再用肤色独立估一次光源。</p>
+
+<blockquote>
+  <p>这是一份待验证的 ISP 设计方案。下文的 Gain 和补偿强度用于演示计算，尚未经过实机调参。</p>
+</blockquote>
+
+<h2 id="一先判断偏黄从哪里来">一、先判断偏黄从哪里来</h2>
+
+<p>固定同一帧 RAW、同一份光源预测和后续 ISP 参数，只切换低色温保留色，比较两张输出。</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>对照结果</th>
+      <th>建议处理</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>关闭保留色后肤色自然，开启后肤色偏黄</td>
+      <td>适合尝试局部撤回保留色</td>
+    </tr>
+    <tr>
+      <td>关闭后人脸和灰卡仍然一起偏黄</td>
+      <td>先检查白点预测、标定和颜色校正</td>
+    </tr>
+    <tr>
+      <td>一侧脸偏黄，另一侧正常，或脸与背景受不同灯光照射</td>
+      <td>先判断是否存在混合光源，单组偏好增益无法解释区域差异</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>人脸旁放一张灰卡、背景再放一张，有助于判断两处是否受同种光源照射。灰卡用于核对光源，肤色是否自然仍需单独评价。</p>
+
+<h2 id="二从同一份光源预测得到两组-gain">二、从同一份光源预测得到两组 Gain</h2>
+
+<p>假设两组增益都在相同的线性 RGB 域，以 G 通道归一化。下文的乘除均按通道计算。</p>
+
+<ul>
+  <li>\(G_0\) 为仅关闭目标暖色偏好后得到的参考增益。保留传感器校准、光源判断和其他必要校正。</li>
+  <li>\(G_p\) 为开启暖色偏好后实际用于整幅画面的增益。</li>
+</ul>
+
+<div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code>固定当前帧的光源预测、候选权重和历史状态
+  ├─ 关闭目标暖色偏好 → G₀ ──┐
+  └─ 保留正常暖色偏好 → Gₚ ──┴─→ 计算补偿比例 G₀ / Gₚ
+                       │                  ↓
+                       │          皮肤掩码 × 补偿强度
+                       ↓                  ↓
+                   全局白平衡    ×    局部增益图
+                                ↓
+                            输出图像
+</code></pre></div></div>
+
+<p>接入 <a href="/notes/mtk-awb-%E7%90%86%E8%AE%BA%E5%AD%A6%E4%B9%A0">MTK AWB 流程笔记</a> 时，先确认低色温保留色加在哪一步。如果各候选光源先乘各自的 Preference Gain，再按概率混合，直接把最终增益除以某一个候选的偏好系数就会出错。可以复用同一组候选和权重，分别计算开启、关闭目标偏好时的输出。两路共用同一帧的历史状态，只让正式输出更新一次时域状态。</p>
+
+<h2 id="三用皮肤掩码控制撤回多少">三、用皮肤掩码控制撤回多少</h2>
+
+<p>设 \(M(x,y)\) 为皮肤软掩码，\(c\) 为本帧皮肤区域的可靠程度，\(\alpha\) 为希望撤回的暖色增益比例。三者都在 0 到 1 之间。</p>
+
+\[w(x,y)=M(x,y)\,c\,\alpha\]
+
+<p>若全局已经应用了 \(G_p\)，局部模块只需再乘一个补偿系数：</p>
+
+\[C(x,y)=1+w(x,y)\left(\frac{G_0}{G_p}-1\right)\]
+
+<p>将两步合并，就能看出该像素最终使用的增益：</p>
+
+\[G_{\mathrm{final}}(x,y)=G_p\,C(x,y)=(1-w)G_p+wG_0\]
+
+<p>背景处 \(w=0\)，局部系数为 1，保留原始全局效果。皮肤处 \(w=1\)，恢复到关闭暖色偏好时的结果。若原本就没有暖色偏好，\(G_0=G_p\)，整幅画面保持不变。</p>
+
+<h3 id="2800-k-算例">2800 K 算例</h3>
+
+<p>假设 \(G_0=(1.20,1.00,2.80)\)，\(G_p=(1.32,1.00,2.52)\)。完整撤回时，R 通道需要乘约 0.909，B 通道需要乘约 1.111。先试着在脸颊中心撤回一半，边缘再衰减。</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>位置或对照</th>
+      <th style="text-align: right">有效权重 w</th>
+      <th style="text-align: right">最终 R Gain</th>
+      <th style="text-align: right">最终 G Gain</th>
+      <th style="text-align: right">最终 B Gain</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>背景</td>
+      <td style="text-align: right">0</td>
+      <td style="text-align: right">1.32</td>
+      <td style="text-align: right">1.00</td>
+      <td style="text-align: right">2.52</td>
+    </tr>
+    <tr>
+      <td>皮肤边缘</td>
+      <td style="text-align: right">0.25</td>
+      <td style="text-align: right">1.29</td>
+      <td style="text-align: right">1.00</td>
+      <td style="text-align: right">2.59</td>
+    </tr>
+    <tr>
+      <td>脸颊中心</td>
+      <td style="text-align: right">0.50</td>
+      <td style="text-align: right">1.26</td>
+      <td style="text-align: right">1.00</td>
+      <td style="text-align: right">2.66</td>
+    </tr>
+    <tr>
+      <td>完整撤回对照</td>
+      <td style="text-align: right">1.00</td>
+      <td style="text-align: right">1.20</td>
+      <td style="text-align: right">1.00</td>
+      <td style="text-align: right">2.80</td>
+    </tr>
+  </tbody>
+</table>
+
+<p><strong>撤回一半指增益差值减半。</strong> 人眼感受到的暖色变化还取决于 CCM、色调映射和显示环境。调参时要看整幅人像，避免单独看脸很自然，放回暖光环境却显得过冷。</p>
+
+<h2 id="四在-isp-里怎么做">四、在 ISP 里怎么做</h2>
+
+<ol>
+  <li><strong>先做离线验证。</strong> 对同一帧线性图像使用手工皮肤掩码，固定全局结果，扫描补偿强度。先确认画质收益，再引入自动分割和跟踪。</li>
+  <li><strong>让补偿跟随皮肤。</strong> 在人脸框内筛除头发、眼睛、嘴唇和背景。对同一光照下的耳朵、脖子、手臂检查肤色连续性。低照度、过曝、遮挡或掩码不稳时降低可靠度，失去可信区域时让补偿平滑回到 1。</li>
+  <li><strong>选择空间增益的落点。</strong> 若 ISP 支持动态网格白平衡或 LSC，可将补偿图按覆盖率缩小到硬件网格，再与当前帧原始校准表逐通道相乘。每帧都从原始表计算，避免反复累乘。应核对增益上限、定点精度、裁切坐标和生效帧。小脸只占少数网格时，优先检查背景串色。</li>
+  <li><strong>保持时域一致。</strong> 平滑补偿强度，跟踪掩码位置，检查快移和人脸进出画面时的拖影。若开启 Face Assist 后全局 Gain 也在变化，要单独排查全局分支。局部权重为零只能保证该模块不改背景。</li>
+</ol>
+
+<p><a href="https://patents.google.com/patent/US20230017498A1/en">高通公开专利的图 9～11</a> 展示了全局白平衡、肤色区域局部调整和 LSC 网格过渡。这里借鉴其空间补偿方式，局部调整量取自同一光源估计下两套偏好输出的比值。具体平台能否复用 LSC 仍需确认。</p>
+
+<h2 id="五怎么验证值得做">五、怎么验证值得做</h2>
+
+<p>先拍一组低色温、均匀照明的人像，保持曝光、白点预测和后续处理一致。用同一帧 RAW 输出四个版本。</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>版本</th>
+      <th>处理方式</th>
+      <th>主要观察</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>A</td>
+      <td>全局关闭暖色偏好</td>
+      <td>肤色参考，背景损失了多少暖意</td>
+    </tr>
+    <tr>
+      <td>B</td>
+      <td>全局保留暖色</td>
+      <td>背景参考，肤色偏黄程度</td>
+    </tr>
+    <tr>
+      <td>C</td>
+      <td>全局撤回一半</td>
+      <td>传统折中方案对背景的影响</td>
+    </tr>
+    <tr>
+      <td>D</td>
+      <td>背景沿用 B，皮肤局部撤回一半</td>
+      <td>脸颊能否接近 C，同时背景保持 B</td>
+    </tr>
+  </tbody>
+</table>
+
+<p><strong>最有用的对照是 C 和 D。</strong> 在皮肤中心有效权重同为 0.5 时，两者应得到相同的线性增益。此时只看背景，就能判断局部方案带来了多少额外收益。</p>
+
+<ul>
+  <li><strong>数值检查</strong>　在局部补偿模块输出端比较 D 和 B。掩码外、远离网格插值边界的固定背景应一致，允许硬件量化误差。再检查最终成片是否因后续自适应处理发生变化。</li>
+  <li><strong>主观检查</strong>　将完整人像随机并排，分别评价肤色自然度、背景暖意和人物与环境的协调感。覆盖不同肤色、脸部大小、妆容和光照强度。</li>
+  <li><strong>视频检查</strong>　让人物入画、转头、遮挡再离开。跟踪固定背景区域的 R/G、B/G，观察是否随人脸检测跳变，并回看脸颈交界和轮廓附近有无色斑。</li>
+</ul>
+
+<p>第一轮只调一个量，即可信皮肤区域的撤回比例。若不同场景的偏好差异稳定存在，再按色温与场景亮度建立插值表。可参考 <a href="https://library.imaging.org/admin/apis/public/api/ist/website/downloadArticle/cic/33/1/5">CIC 2025 的混合光照肤色偏好研究</a> 设计主观实验，文中的色适应系数与这里的增益插值权重含义不同，不能直接换算。</p>
+
+  </article>
+</div>
+
+<button class="back-to-top" type="button" data-back-to-top aria-label="返回页面顶部" aria-hidden="true" tabindex="-1">
+  <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false">
+    <path d="M12 19V5m-6 6 6-6 6 6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+  </svg>
+  <span class="back-to-top-label">顶部</span>
+</button>
+
+<script src="https://giscus.app/client.js"
+        data-repo="aleaf-s/notes"
+        data-repo-id="R_kgDOWpy_2A"
+        data-category="Announcements"
+        data-category-id="DIC_kwDOWpy_2M4DO5VZ"
+        data-mapping="pathname"
+        data-strict="0"
+        data-reactions-enabled="1"
+        data-emit-metadata="0"
+        data-input-position="top"
+        data-theme="preferred_color_scheme"
+        data-lang="zh-CN"
+        crossorigin="anonymous"
+        async>
+</script>
+<script src="/notes/assets/js/post-toc.js" defer></script>
+<script src="/notes/assets/js/reading-tools.js" defer></script>
+
+<script>
+(function () {
+  var body = document.querySelector("[data-post-body]");
+  var readingTime = document.querySelector("[data-post-reading-time]");
+  if (!body || !readingTime) {
+    return;
+  }
+
+  var text = body.innerText || body.textContent || "";
+
+  // 移除空白字符，统计「有效字符」数
+  var compact = text.replace(/\s+/g, "");
+
+  // 统计中文字符数
+  var cjk = (compact.match(/[\u4e00-\u9fff\u3400-\u4dbf\uf900-\ufaff]/g) || []).length;
+
+  // 统计英文单词数（连续的字母）
+  var latinWords = (text.match(/[A-Za-z]{2,}/g) || []).length;
+
+  // 统计数字（连续的数字串算1个单位）
+  var digits = (text.match(/\d+/g) || []).length;
+
+  // 有效字数 = 中文字符 + 英文字数 + 数字串；其余符号（如标点）不计
+  var total = cjk + latinWords + digits;
+
+  var countEl = readingTime.querySelector("[data-post-reading-count]");
+  var textEl = readingTime.querySelector("[data-post-reading-text]");
+  if (countEl) {
+    countEl.textContent = "约 " + total + " 字, ";
+  }
+  if (textEl) {
+    // 按每分钟 300 字估算阅读时间
+    var minutes = Math.max(1, Math.round(total / 300));
+    textEl.textContent = minutes + " 分钟阅读，";
+  }
+})();
+</script>
+
+        
+          <button title="Toggle Theme" class="theme-toggle">
+  <svg viewBox="0 0 32 32" width="24" height="24" fill="currentcolor">
+    <circle cx="16" cy="16" r="14" fill="none" stroke="currentcolor" stroke-width="4"></circle>
+    <path d="
+             M 16 0
+             A 16 16 0 0 0 16 32
+             z">
+    </path>
+  </svg>
+</button>
+
+        
+        <div class="credits">&copy;&nbsp;2027&nbsp;aleaf
+            &nbsp;&middot;&nbsp;Theme&nbsp;<a href="https://github.com/abhinavs/moonwalk" target="_blank" rel="noreferrer">Moonwalk</a>
+        </div>
+      </div>
+    </main>
+    <script src="/notes/assets/js/tables.js" defer></script>
+    <script src="/notes/assets/js/ambient-starfield.js" defer></script>
+  </body>
+</html>

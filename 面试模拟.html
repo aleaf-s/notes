@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="html" data-theme="light"><head>
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <title>
+    
+      面试模拟
+    
+  </title>
+
+  <!-- Begin Jekyll SEO tag v2.7.3 -->
+<meta name="generator" content="Jekyll v4.2.2" />
+<meta property="og:title" content="面试模拟" />
+<meta name="author" content="aleaf" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="面试场景模拟：荣耀影像效果调优及评测工程师（一面）" />
+<meta property="og:description" content="面试场景模拟：荣耀影像效果调优及评测工程师（一面）" />
+<link rel="canonical" href="https://aleaf-s.github.io/notes/%E9%9D%A2%E8%AF%95%E6%A8%A1%E6%8B%9F" />
+<meta property="og:url" content="https://aleaf-s.github.io/notes/%E9%9D%A2%E8%AF%95%E6%A8%A1%E6%8B%9F" />
+<meta property="og:site_name" content="光色手记" />
+<meta property="og:type" content="article" />
+<meta property="article:published_time" content="2025-10-10T00:00:00+08:00" />
+<meta name="twitter:card" content="summary" />
+<meta property="twitter:title" content="面试模拟" />
+<script type="application/ld+json">
+{"url":"https://aleaf-s.github.io/notes/%E9%9D%A2%E8%AF%95%E6%A8%A1%E6%8B%9F","author":{"@type":"Person","name":"aleaf"},"@type":"BlogPosting","description":"面试场景模拟：荣耀影像效果调优及评测工程师（一面）","headline":"面试模拟","dateModified":"2025-10-10T00:00:00+08:00","datePublished":"2025-10-10T00:00:00+08:00","mainEntityOfPage":{"@type":"WebPage","@id":"https://aleaf-s.github.io/notes/%E9%9D%A2%E8%AF%95%E6%A8%A1%E6%8B%9F"},"@context":"https://schema.org"}</script>
+<!-- End Jekyll SEO tag -->
+
+  <link type="application/atom+xml" rel="alternate" href="https://aleaf-s.github.io/notes/feed.xml" title="光色手记" />
+
+  <!-- Favicon -->
+  <link rel="apple-touch-icon" sizes="180x180" href="/notes/assets/images/favicon/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/notes/assets/images/favicon/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/notes/assets/images/favicon/favicon-16x16.png">
+  <link rel="manifest" href="/notes/assets/images/favicon/site.webmanifest">
+  <link rel="mask-icon" href="/notes/assets/images/favicon/safari-pinned-tab.svg" color="#5bbad5">
+  <link rel="shortcut icon" href="/notes/assets/images/favicon/favicon.ico">
+  <meta name="msapplication-TileColor" content="#00aba9">
+  <meta name="msapplication-config" content="/notes/assets/images/favicon/browserconfig.xml">
+  <meta name="theme-color" content="#ffffff">
+  <!-- Favicon -->
+
+  <link rel="stylesheet" href="/notes/assets/css/main.css" />
+  
+    <script type="text/javascript">
+  window.addEventListener('load', themeChange);
+  const currentTheme = localStorage.getItem('theme') ? localStorage.getItem('theme') : null;
+  if (currentTheme)
+    document.documentElement.setAttribute('data-theme', currentTheme);
+
+  function themeChange() {
+    let button = document.querySelector('.theme-toggle');
+
+    button.addEventListener('click', function (e) {
+      let currentTheme = document.documentElement.getAttribute('data-theme');
+      if (currentTheme === 'dark') {
+        transition();
+        document.documentElement.setAttribute('data-theme', 'light');
+        localStorage.setItem('theme', 'light');
+      } else {
+        transition();
+        document.documentElement.setAttribute('data-theme', 'dark');
+        localStorage.setItem('theme', 'dark');
+      }
+    });
+
+    let transition = () => {
+      document.documentElement.classList.add('transition');
+      window.setTimeout(() => {
+        document.documentElement.classList.remove('transition');
+      }, 1000);
+    }
+  }
+</script>
+
+
+  <script type="text/x-mathjax-config">
+  MathJax.Hub.Config({
+    messageStyle: "none",
+    tex2jax: {
+      inlineMath: [['$', '$'], ['\\(', '\\)']],
+      displayMath: [['$$', '$$'], ['\\[', '\\]']],
+      processEscapes: true,
+      processEnvironments: true,
+      skipTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+    },
+    TeX: {
+      extensions: ["AMSmath.js", "AMSsymbols.js"]
+    }
+  });
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.9/MathJax.js?config=TeX-AMS-MML_HTMLorMML" type="text/javascript"></script>
+
+<link rel="stylesheet" href="/notes/assets/css/custom.css">
+</head>
+<body>
+    <div class="ambient-starfield" data-ambient-starfield aria-hidden="true">
+      <canvas class="ambient-starfield-canvas" data-ambient-starfield-canvas></canvas>
+    </div>
+    <main class="page-content page-post" aria-label="Content">
+      <div class="w">
+        <div class="reading-progress" aria-hidden="true">
+  <div class="reading-progress-bar" data-reading-progress></div>
+</div>
+
+
+<a href="/notes/blog.html">返回上一层</a>
+<h1 class="post-title" tabindex="-1">面试模拟</h1>
+
+<p class="post-date text-bold">
+  
+  
+    <span class="text-upcase">2025-10-10</span>
+  
+
+
+  <span class="post-reading-time" data-post-reading-time data-post-body-reader>
+    <span data-post-reading-text>计算中…</span>
+    <span data-post-reading-count></span>
+  </span>
+
+</p>
+
+
+  <div class="">
+    
+  </div>
+
+
+
+
+<div class="post-reading-layout">
+  <aside class="post-toc" aria-label="本文目录">
+    <div class="post-toc-title">目录</div>
+    <nav class="post-toc-nav" data-post-toc></nav>
+  </aside>
+
+  <article class="post-body" data-post-body>
+    <h3 id="面试场景模拟荣耀影像效果调优及评测工程师一面"><strong>面试场景模拟：荣耀影像效果调优及评测工程师（一面）</strong></h3>
+
+<h3 id="面试模拟回答"><strong>面试模拟回答</strong></h3>
+
+<p><strong>面试官：</strong> “那我们正式开始。首先，能请你用三到五分钟的时间，简单介绍一下你自己吗？请侧重于你认为与我们‘影像效果调优及评测工程师’岗位最相关的部分。”</p>
+
+<p><strong>我 :</strong>
+“面试官您好，我的研究方向是色彩科学。</p>
+
+<ul>
+  <li>
+    <p><strong>在实践方面</strong>，我做过显示画质算法实习。主要工作是为他们的显示器产品建立一套完整的颜色管理流程，核心是负责色域映射算法的研究与实现，在底层为他们的显示画质做一个改善。</p>
+  </li>
+  <li>
+    <p><strong>在项目方面</strong>，我参与过一个关于显示设备的色彩自适应调节项目。在这个项目中项目采用一套在有限的屏幕亮度下，通过算法调节图像色彩的方式，来解决高亮环境光下屏幕可视性下降的问题。</p>
+  </li>
+  <li>
+    <p><strong>在专业技能方面</strong>，我熟练掌握色彩科学、图像处理还有ISP等专业知识，并能熟练使用C++开发语言，以及Matlab和Unity等开发平台。”</p>
+  </li>
+</ul>
+
+<p><strong>面试官：</strong> “好的，谢谢你的介绍。我们来深入聊聊你的显示设备实习项目…你提到独立负责色彩测量并构建3DLUT模型，能详细讲讲这个过程吗？比如你用了什么设备，遇到了哪些挑战？”</p>
+
+<p><strong>我:</strong>
+“好的。这项工作的目标是对显示器进行一个设备特征化。</p>
+
+<p>它的意思就是说将设备相关的色彩空间给映射到设备无关色彩空间中，比如CIEXYZ。因为不同显示设备他们的显色能力会有不同程度的差异，因此我们评估对比不同显示设备特性或者做一些算法操作时，我们首先需要将他们给映射到一个统一的设备无关空间中，比如CIEXYZ或者CIELAB色彩空间。来确保后续的算法或测试操作都是在与设备无关的色度值下进行，这和ISP中的CCM校正比较很类似。</p>
+
+<p><strong>过程与设备</strong>：在这个过程中我是在每台显示器上生成了有五百多个色块， 然后使用公司提供的色度计测量每个色块的色度值， 然后记录下这些色块的rgb以及对应的色度值数据。 然后再使用这些记录的数据，通过3DLUT（三维查找表）的方式为每台设备进行设备特征化建模，将设备相关的驱动值（如RGB）转换到设备无关的CIEXYZ色彩空间。</p>
+
+<blockquote>
+  <p>3DLUT就是一个3维查找表，类似于一个字典，通过将测量的输入输出数据填充到这个查找表中。当我们想要查找某一个输入时，就可以在查找表中查找是否存在这样一个输入节点，如果存在就可以直接输出他所对应的一个输出，如果不存在可以通过当前输入点他所在邻域所对应的八个邻接点进行插值获取。插值的话有好几种选择比如最临近插值、三线性插值或者四面体插值等</p>
+</blockquote>
+
+<p><strong>面试官：</strong> 遇到的挑战</p>
+
+<p>一个难点在于，我一开始是尝试使用传统的GOG（Gamma-Offset-Gain）模型进行特征化建模，但在部分显示器上验证时，发现最大色差ΔE高达10左右，效果很差。经过分析查阅原论文，发现GOG模型是适用于传统的CRT显示器，对于现在的液晶显示器的光电转换没有办法很好的模拟。</p>
+
+<blockquote>
+  <p>后来这里我也是验证了一下，通过测量数据拟合发现他们公司显示器的光电转换函数并不是呈现一个完美的Gamma曲线形状，在高亮区域呈现一个平滑过渡的一个形状，在中低亮度是Gamma形状的，也就是一个类似S形状。因传统的GOG模型是假定的显示器的…都是Gamma曲线形状所以自然就导致最后的结果不太准确</p>
+</blockquote>
+
+<p>为了解决这个问题，我转而采用3DLUT的建模方式，这种方式最大优点就是简单、准确，但是对样本点数据量比较高，这里我是手动重新测量大量色块，但最终效果很理想，所有设备的色差都降到了1以内。</p>
+
+<p><strong>面试官</strong>：讲一下色域映射</p>
+
+<p>好的，色域映射主要是为了解决不同显示设备之间色域大小不匹配的问题。比如说我想将一个广色域的图像再现到小色域显示设备中时，由于色域大小不匹配此时就会导致超出目标设备色域的色彩发生裁剪，进而导致再现的图像出现细节丢失或者色调偏移。</p>
+
+<p>这其实和Tone Mapping很类似，Tone mapping是为了解决亮度上的不匹配的问题，而Gamut Mapping是为了解决色域上的不匹配问题</p>
+
+<p>另外色域映射在ISP中处理Raw图数据的时候也应该用到这个技术，因为拍摄到的Raw图色域一般都是要比传统的标准色域要大，所以在CCM校正模块，就需要这样一个技术来将Raw色域映射到目标色域，不过目前ISP中是没有考虑这个问题的，一般就是直接将超出sRGB色域的色彩给裁剪到设备色域内</p>
+
+<p><strong>面试官：</strong> “这个项目里另一个我们很感兴趣的点，是你为色域映射算法设计了一套主观评测方案。你是如何从零开始设计这个方案来保证其科学性的？”</p>
+
+<p><strong>我:</strong>
+“是的。在调研并复现了多种色域映射算法后，为了客观地评估它们的效果，我是根据论文以及我们自己实验室的一个实验流程设计了一套主观评测方案。</p>
+
+<p>首先是环境设置，要在全黑条件下，排除环境光的一个影响。</p>
+
+<p>然后是实验人员的选择，首先需要通过色异常检测排除掉色弱或者色盲人员对实验的影响，人数不用太多一般设置在10-20人之内就可以了。不过一般实际可能并找不到这么多人，也是可以稍微少搞一点人</p>
+
+<p>然后是具体实验内容的设计，这里在显示器中间放测试图像的原图，然后原图的两侧方式不同的算法映射后的图像，然后让实验人员选择这两个图像与原图相比那个更符合他们的喜好然后点击。这里评价标准一般分为两个维度，一个是图像细节，另一个是色彩喜好性</p>
+
+<p>最后是实验分析，当对所有算法测试完成之后，就可以列一个表格，其中记录每个算法相对于其他算法被选出的次数，然后统计其总得分，通过比较分数了解不同算法之间的效果差异</p>
+
+<p><strong>面试官：</strong> “好的，我们再看看你那个关于显示设备自适应调节的项目…能具体讲讲你是如何建模人眼在高亮环境下的感知色域的吗？这项工作最终申请了专利，它的核心创新点是什么？”</p>
+
+<p><strong>我：</strong>
+“恩，好的。我们这个项目是在有限的屏幕亮度下，通过调节图像的亮度和色彩，来改善屏幕可视性下降的问题。</p>
+
+<p>因为我们目的是如何将高亮环境下的屏幕色彩尽可能的保持与标准环境下屏幕色彩一致。
+所以整个问题我们可以建模成一个色彩再现问题，即将标准环境下的屏幕图像色彩，尽可能保持不变的，给再现到户外高亮环境下的屏幕色域中（目标色域）。</p>
+
+<p>这个色彩再现过程我们是使用的色域映射技术。</p>
+
+<p>首先需要进行人眼对于屏幕的色觉感知建模。对于目标色域，也就是人眼在户外真实感知到的屏幕色彩范围，我们认为它会受到两个核心因素的影响：屏幕自身的发光，以及环境光在屏幕上的漫反射光。我们将这两部分的光进行叠加，就得到了目标色域的边界。对于源色域这里我们是直接采用的屏幕的自身色域，即不考虑环境光照的一个影响</p>
+
+<ul>
+  <li><strong>色彩补偿方法</strong>：在确定了源色域和目标色域后，我们通过色域映射算法，将标准图像的色彩补偿性地映射到目标色域中。考虑到人眼对亮度和色调的变化比较敏感，我们采用了能同时保持亮度和色调不变的压缩方式，来保证映射前后色彩的视觉一致性</li>
+</ul>
+
+<p><strong>解释一下为什么可视性下降</strong></p>
+
+<p>主要原因是由于户外强光的影响，导致此时人眼的适应白点强度大幅度变高。在这样较高的一个白点下，屏幕的色彩范围在人眼看起来就相对的被压缩了，体现到图像上就是变暗变淡。</p>
+
+<p>所以说在这个问题中，我们就将受到白点影响的色域进行建模</p>
+
+<blockquote>
+  <p>当然也有一些其他原因，比如说屏幕自发光叠加环境光之后，会导致最终反射到人眼的色彩偏色以及变淡</p>
+</blockquote>
+
+<p><strong>这个项目中遇到的难点</strong></p>
+
+<p>在这个项目中，最核心的难点确实是色域映射策略的设计。如何把标准环境下的色彩尽可能保持不变的给映射到目标色域中去。</p>
+
+<p>在这个过程中，我们尝试了多种方案，比如最小色差裁剪</p>
+
+<p>考虑到人眼对亮度对比度的变化非常敏感，同时对<strong>色调（Hue）</strong>的偏移容忍度很低。</p>
+
+<p>这里的策略是分两步走： 第一，我们没有保持亮度恒定，而是设计了一个 S型查找表（S-LUT） 对亮度进行非线性映射，这样能更好地保留高光和暗部的对比度细节 。 第二，在保持色调角（Hue Angle）不变的前提下 ，朝着亮度轴上的中心点进行分段压缩。</p>
+
+<p>这样做的结果是，既保证了颜色不偏色（色调不变），又解决了高亮环境下人眼对画面‘生动性’感知的需求。</p>
+
+<hr />
+
+<p><strong>面试官：介绍一下你知道的白平衡算法</strong></p>
+
+<p>白平衡算法的目的是估计场景的光源颜色，并通过调整 RGB 通道的增益，使图像整体看起来色温正确、无偏色。</p>
+
+<p>常见的两种经典算法是灰度世界法和完美反射法：</p>
+<ul>
+  <li><strong>灰度世界法</strong>假设整幅图像的平均颜色是中性灰，通过计算 R、G、B 通道的均值来估计光源偏色，然后反向调整，使平均值回到中性。</li>
+  <li>缺点是如果图像中大面积是单一色，比如蓝天或绿色草地，会导致估计不准。</li>
+  <li>另一种是<strong>完美反射法</strong>，假设场景中最亮的像素就是光源颜色。一般通过计算 RGB 最大值后，将其归一化为白点。</li>
+  <li>缺点是当最亮物体本身有色彩时，会造成偏差。
+改进版本：</li>
+</ul>
+
+<ol>
+  <li>加权灰度世界法 (Weighted Gray World)： 对“灰度世界法”的改进。它认为不是所有像素都同等重要，饱和度越低（越接近灰色）的像素，应该给予越高的权重。</li>
+  <li>Patch完美反射法”是“完美反射法”的一种改进算法。它不再是简单地寻找R, G, B三个通道的各自最大值，而是先找出图像中“最亮的一个小区域（Patch）”（例如亮度排名前1%的像素），然后计算这个区域内所有像素的R, G, B平均值，并以此作为光源颜色来校正图像。一句话总结：<strong>它用“最亮区域的平均值”替代了“最亮的单个值”，大大提高了算法对噪点和彩色高光的抵抗能力，结果更稳定。</strong></li>
+</ol>
+
+<p><strong>面试官：</strong> “好的，我对你的情况基本了解了…最后，你有什么想问的</p>
+
+<p>日常任务一般是什么</p>
+
+<p>后续的面试流程，大概还会有几轮</p>
+
+  </article>
+</div>
+
+<button class="back-to-top" type="button" data-back-to-top aria-label="返回页面顶部" aria-hidden="true" tabindex="-1">
+  <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false">
+    <path d="M12 19V5m-6 6 6-6 6 6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+  </svg>
+  <span class="back-to-top-label">顶部</span>
+</button>
+
+<script src="https://giscus.app/client.js"
+        data-repo="aleaf-s/notes"
+        data-repo-id="R_kgDOWpy_2A"
+        data-category="Announcements"
+        data-category-id="DIC_kwDOWpy_2M4DO5VZ"
+        data-mapping="pathname"
+        data-strict="0"
+        data-reactions-enabled="1"
+        data-emit-metadata="0"
+        data-input-position="top"
+        data-theme="preferred_color_scheme"
+        data-lang="zh-CN"
+        crossorigin="anonymous"
+        async>
+</script>
+<script src="/notes/assets/js/post-toc.js" defer></script>
+<script src="/notes/assets/js/reading-tools.js" defer></script>
+
+<script>
+(function () {
+  var body = document.querySelector("[data-post-body]");
+  var readingTime = document.querySelector("[data-post-reading-time]");
+  if (!body || !readingTime) {
+    return;
+  }
+
+  var text = body.innerText || body.textContent || "";
+
+  // 移除空白字符，统计「有效字符」数
+  var compact = text.replace(/\s+/g, "");
+
+  // 统计中文字符数
+  var cjk = (compact.match(/[\u4e00-\u9fff\u3400-\u4dbf\uf900-\ufaff]/g) || []).length;
+
+  // 统计英文单词数（连续的字母）
+  var latinWords = (text.match(/[A-Za-z]{2,}/g) || []).length;
+
+  // 统计数字（连续的数字串算1个单位）
+  var digits = (text.match(/\d+/g) || []).length;
+
+  // 有效字数 = 中文字符 + 英文字数 + 数字串；其余符号（如标点）不计
+  var total = cjk + latinWords + digits;
+
+  var countEl = readingTime.querySelector("[data-post-reading-count]");
+  var textEl = readingTime.querySelector("[data-post-reading-text]");
+  if (countEl) {
+    countEl.textContent = "约 " + total + " 字, ";
+  }
+  if (textEl) {
+    // 按每分钟 300 字估算阅读时间
+    var minutes = Math.max(1, Math.round(total / 300));
+    textEl.textContent = minutes + " 分钟阅读，";
+  }
+})();
+</script>
+
+        
+          <button title="Toggle Theme" class="theme-toggle">
+  <svg viewBox="0 0 32 32" width="24" height="24" fill="currentcolor">
+    <circle cx="16" cy="16" r="14" fill="none" stroke="currentcolor" stroke-width="4"></circle>
+    <path d="
+             M 16 0
+             A 16 16 0 0 0 16 32
+             z">
+    </path>
+  </svg>
+</button>
+
+        
+        <div class="credits">&copy;&nbsp;2027&nbsp;aleaf
+            &nbsp;&middot;&nbsp;Theme&nbsp;<a href="https://github.com/abhinavs/moonwalk" target="_blank" rel="noreferrer">Moonwalk</a>
+        </div>
+      </div>
+    </main>
+    <script src="/notes/assets/js/tables.js" defer></script>
+    <script src="/notes/assets/js/ambient-starfield.js" defer></script>
+  </body>
+</html>

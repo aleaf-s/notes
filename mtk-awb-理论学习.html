@@ -1,0 +1,1694 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="html" data-theme="light"><head>
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <title>
+    
+      MTK_AWB：理论学习
+    
+  </title>
+
+  <!-- Begin Jekyll SEO tag v2.7.3 -->
+<meta name="generator" content="Jekyll v4.2.2" />
+<meta property="og:title" content="MTK_AWB：理论学习" />
+<meta name="author" content="aleaf" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="一、联发科AWB Flow" />
+<meta property="og:description" content="一、联发科AWB Flow" />
+<link rel="canonical" href="https://aleaf-s.github.io/notes/mtk-awb-%E7%90%86%E8%AE%BA%E5%AD%A6%E4%B9%A0" />
+<meta property="og:url" content="https://aleaf-s.github.io/notes/mtk-awb-%E7%90%86%E8%AE%BA%E5%AD%A6%E4%B9%A0" />
+<meta property="og:site_name" content="光色手记" />
+<meta property="og:type" content="article" />
+<meta property="article:published_time" content="2026-11-21T00:00:00+08:00" />
+<meta name="twitter:card" content="summary" />
+<meta property="twitter:title" content="MTK_AWB：理论学习" />
+<script type="application/ld+json">
+{"url":"https://aleaf-s.github.io/notes/mtk-awb-%E7%90%86%E8%AE%BA%E5%AD%A6%E4%B9%A0","author":{"@type":"Person","name":"aleaf"},"@type":"BlogPosting","description":"一、联发科AWB Flow","headline":"MTK_AWB：理论学习","dateModified":"2026-11-21T00:00:00+08:00","datePublished":"2026-11-21T00:00:00+08:00","mainEntityOfPage":{"@type":"WebPage","@id":"https://aleaf-s.github.io/notes/mtk-awb-%E7%90%86%E8%AE%BA%E5%AD%A6%E4%B9%A0"},"@context":"https://schema.org"}</script>
+<!-- End Jekyll SEO tag -->
+
+  <link type="application/atom+xml" rel="alternate" href="https://aleaf-s.github.io/notes/feed.xml" title="光色手记" />
+
+  <!-- Favicon -->
+  <link rel="apple-touch-icon" sizes="180x180" href="/notes/assets/images/favicon/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/notes/assets/images/favicon/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/notes/assets/images/favicon/favicon-16x16.png">
+  <link rel="manifest" href="/notes/assets/images/favicon/site.webmanifest">
+  <link rel="mask-icon" href="/notes/assets/images/favicon/safari-pinned-tab.svg" color="#5bbad5">
+  <link rel="shortcut icon" href="/notes/assets/images/favicon/favicon.ico">
+  <meta name="msapplication-TileColor" content="#00aba9">
+  <meta name="msapplication-config" content="/notes/assets/images/favicon/browserconfig.xml">
+  <meta name="theme-color" content="#ffffff">
+  <!-- Favicon -->
+
+  <link rel="stylesheet" href="/notes/assets/css/main.css" />
+  
+    <script type="text/javascript">
+  window.addEventListener('load', themeChange);
+  const currentTheme = localStorage.getItem('theme') ? localStorage.getItem('theme') : null;
+  if (currentTheme)
+    document.documentElement.setAttribute('data-theme', currentTheme);
+
+  function themeChange() {
+    let button = document.querySelector('.theme-toggle');
+
+    button.addEventListener('click', function (e) {
+      let currentTheme = document.documentElement.getAttribute('data-theme');
+      if (currentTheme === 'dark') {
+        transition();
+        document.documentElement.setAttribute('data-theme', 'light');
+        localStorage.setItem('theme', 'light');
+      } else {
+        transition();
+        document.documentElement.setAttribute('data-theme', 'dark');
+        localStorage.setItem('theme', 'dark');
+      }
+    });
+
+    let transition = () => {
+      document.documentElement.classList.add('transition');
+      window.setTimeout(() => {
+        document.documentElement.classList.remove('transition');
+      }, 1000);
+    }
+  }
+</script>
+
+
+  <script type="text/x-mathjax-config">
+  MathJax.Hub.Config({
+    messageStyle: "none",
+    tex2jax: {
+      inlineMath: [['$', '$'], ['\\(', '\\)']],
+      displayMath: [['$$', '$$'], ['\\[', '\\]']],
+      processEscapes: true,
+      processEnvironments: true,
+      skipTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+    },
+    TeX: {
+      extensions: ["AMSmath.js", "AMSsymbols.js"]
+    }
+  });
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.9/MathJax.js?config=TeX-AMS-MML_HTMLorMML" type="text/javascript"></script>
+
+<link rel="stylesheet" href="/notes/assets/css/custom.css">
+</head>
+<body>
+    <div class="ambient-starfield" data-ambient-starfield aria-hidden="true">
+      <canvas class="ambient-starfield-canvas" data-ambient-starfield-canvas></canvas>
+    </div>
+    <main class="page-content page-post" aria-label="Content">
+      <div class="w">
+        <div class="reading-progress" aria-hidden="true">
+  <div class="reading-progress-bar" data-reading-progress></div>
+</div>
+
+
+<a href="/notes/blog.html">返回上一层</a>
+<h1 class="post-title" tabindex="-1">MTK_AWB：理论学习</h1>
+
+<p class="post-date text-bold">
+  
+  
+    <span class="text-upcase">2026-11-21</span>
+  
+
+
+  <span class="post-reading-time" data-post-reading-time data-post-body-reader>
+    <span data-post-reading-text>计算中…</span>
+    <span data-post-reading-count></span>
+  </span>
+
+</p>
+
+
+  <div class="">
+    
+  </div>
+
+
+
+
+<div class="post-reading-layout">
+  <aside class="post-toc" aria-label="本文目录">
+    <div class="post-toc-title">目录</div>
+    <nav class="post-toc-nav" data-post-toc></nav>
+  </aside>
+
+  <article class="post-body" data-post-body>
+    <h1 id="一联发科awb-flow">一、联发科AWB Flow</h1>
+
+<p><img src="/notes/assets/ISP/awb-theory/awb-flow.png" alt="AWB 从硬件统计到输出增益的流程" loading="lazy" decoding="async" /></p>
+
+<h2 id="ahw-statistic">A、HW Statistic</h2>
+
+<p><code class="language-plaintext highlighter-rouge">HW Statistic</code> 是 AWB 的前端数据采集模块，决定后续算法能够获得怎样的颜色信息。</p>
+
+<p>主要包括：</p>
+
+<div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code>Sensor RAW
+→ 应用 AWB PreGain1
+→ 图像分块统计
+→ 过滤暗像素、饱和像素和异常像素
+→ 输出各窗口 RGB 数据
+→ 转换为 XrYr
+→ 送入光源估计模块
+</code></pre></div></div>
+
+<p>核心内容包括：</p>
+
+<ul>
+  <li>
+    <p><strong>PreGain1 校正</strong>：补偿不同 Sensor 模组的 R、G、B 响应差异，使相同光源在 AWB 坐标中的位置尽量一致。它主要用于模组一致性校准，不宜用于修正单一场景偏色。</p>
+  </li>
+  <li>
+    <p><strong>分块统计</strong>：画面被划分为大量统计窗口，文档示例为 <code class="language-plaintext highlighter-rouge">120×90</code>，每个窗口分别统计 R、G、B 和异常像素信息。</p>
+  </li>
+  <li>
+    <p><strong>像素有效性过滤</strong>：通过 RGB 高、低阈值排除过暗和近饱和像素，避免暗噪声、黑电平误差和通道饱和破坏颜色比例。</p>
+  </li>
+  <li>
+    <p><strong>Error Pixel Ratio</strong>：控制一个窗口内允许存在多少异常像素。数值增大可保留更多窗口，但污染风险增加；数值减小则统计更严格，但暗场可能缺少有效数据。</p>
+  </li>
+  <li>
+    <p><strong>Linear Statistics</strong>：AWB v5.0 的重要改进。当窗口异常像素较多时，剔除异常像素并重新计算 RGB，从而在低照度下增加有效统计块，同时减小噪声对颜色结果的影响。</p>
+  </li>
+  <li>
+    <p><strong>RGB 转 XrYr</strong>：将统计 RGB 转换为 AWB 使用的二维色度坐标，便于后续判断统计点属于 Tungsten、CWF、Daylight、Shade 等光源区域。</p>
+  </li>
+</ul>
+
+<h2 id="blight-source-estimation"><strong>B、Light Source Estimation</strong></h2>
+
+<div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code>RAW硬件统计
+→ Child Block光源分类
+→ Parent Block投票
+→ 各光源统计
+→ 计算Statistic Gain和光源概率
+→ 与Spatial/Temporal Gain融合
+→ 输出Final AWB Gain
+</code></pre></div></div>
+
+<h3 id="child-block与parent-block"><strong>Child Block与Parent Block</strong></h3>
+
+<ul>
+  <li>
+    <p>整幅图划分为 <code class="language-plaintext highlighter-rouge">120×90</code> 个 Child Block，共10800个。</p>
+  </li>
+  <li>
+    <p>每 <code class="language-plaintext highlighter-rouge">5×5</code> 个 Child Block组成1个 Parent Block。</p>
+  </li>
+  <li>
+    <p>最终得到 <code class="language-plaintext highlighter-rouge">24×18=432</code> 个 Parent Block。</p>
+  </li>
+  <li>
+    <p>Analyzer中的散点主要反映Child Block的色度分布。</p>
+  </li>
+</ul>
+
+<h3 id="pregain的作用"><strong>Pregain的作用</strong></h3>
+
+<p><code class="language-plaintext highlighter-rouge">Pregain1 / Pregain1M / Pregain1L</code>主要用来校正不同模组在同一标准光源下的响应偏差。</p>
+
+<ul>
+  <li>
+    <p><code class="language-plaintext highlighter-rouge">Pregain1L</code>：低色温段；</p>
+  </li>
+  <li>
+    <p><code class="language-plaintext highlighter-rouge">Pregain1M</code>：中色温段；</p>
+  </li>
+  <li>
+    <p><code class="language-plaintext highlighter-rouge">Pregain1</code>：高色温段。</p>
+  </li>
+</ul>
+
+<h3 id="child-block光源分类"><strong>Child Block光源分类</strong></h3>
+
+<p>每个Child Block根据RGB统计转换到AWB坐标，再判断属于哪一个光源：T、WF、F、CWF、Daylight、Shade、DF或者判为Error、Non-Neutral。</p>
+
+<p>一个Parent Block内有25个Child Block。</p>
+
+<ol>
+  <li>
+    <p>分别统计各光源个数；</p>
+  </li>
+  <li>
+    <p>某光源个数大于阈值 <code class="language-plaintext highlighter-rouge">T0</code>，Parent Block归为该光源；</p>
+  </li>
+  <li>
+    <p>只累加属于该主导光源的Child Block RGB；</p>
+  </li>
+  <li>
+    <p>若没有光源超过 <code class="language-plaintext highlighter-rouge">T0</code>，则归为 <code class="language-plaintext highlighter-rouge">AWB_LIGHT_NONE</code>。</p>
+  </li>
+</ol>
+
+<blockquote>
+  <p><code class="language-plaintext highlighter-rouge">T0</code>大约等于每个Parent Block有效Child Block数量的一半。</p>
+</blockquote>
+
+<h3 id="light-source-statistics"><strong>Light Source Statistics</strong></h3>
+
+<p>432个Parent Block按照7类光源分别累计：</p>
+
+\[WeightedSumR[Light] += SumR[i]\times Weight[i]\]
+
+<p>G、B同理。即使是在同一个Light下的PB，他们的权重或者重要程度也是不一样的，每个PB其权重计算有以下三种方式：</p>
+
+<p>Mode 1：和亮度相关</p>
+
+<p>公式：</p>
+
+\[Weight_i =
+1 +
+\frac{R_{avg,i}+G_{avg,i}+B_{avg,i}}{2^{factor}}\]
+
+<p>其中factor取值如下：</p>
+
+<p><img src="/notes/assets/ISP/awb-theory/scaling-factor.png" alt="亮度缩放因子与统计权重范围" loading="lazy" decoding="async" /></p>
+
+<p>Mode 2：LUT by different color temperature</p>
+
+<p>这种方式就是给不同色温赋予不同的权重</p>
+
+<p>Mode 3：LUT by LV</p>
+
+<p>如下图，对不同亮度赋予不同的LUT。</p>
+
+<p><img src="/notes/assets/ISP/awb-theory/block-weight.png" alt="不同亮度区间的统计块权重插值" loading="lazy" decoding="async" /></p>
+
+<p>这种方式有个好处就是可以避免高亮区域赋予太高的权重</p>
+
+<p>还有一个Mode2和Mode3想结合的方式</p>
+
+<p><img src="/notes/assets/ISP/awb-theory/block-weight-lut.png" alt="Gamma 查表和统计块权重映射" loading="lazy" decoding="async" /></p>
+
+<p>实例：</p>
+
+<p><img src="/notes/assets/ISP/awb-theory/block-weight-example.png" alt="Parent Block 权重模式与查找表示例" loading="lazy" decoding="async" /></p>
+
+<h3 id="p0p1p2"><strong>P0、P1、P2</strong></h3>
+
+<p>给每个光源概率 \(P(L_i)\)，概率越高该光源越可信，反之越低</p>
+
+<p><strong>P0：统计支持度</strong></p>
+
+<p>有多少加权 Parent Block 支持该光源。</p>
+
+\[P0(L_i)=\frac{WPBN(L_i)}{\sum WPBN}\]
+
+<ul>
+  <li>
+    <p><code class="language-plaintext highlighter-rouge">WPBN</code>：前一节计算的加权 Parent Block 数量。</p>
+  </li>
+  <li>
+    <p>PB越多、PB权重越大，P0越高。</p>
+  </li>
+</ul>
+
+<p>P0 Stability：删除或压低很小的P0，避免少量误判光源干扰结果。如下</p>
+
+<p><img src="/notes/assets/ISP/awb-theory/probability-stability.png" alt="对低支持度光源的概率进行抑制和重映射" loading="lazy" decoding="async" /></p>
+
+<hr />
+
+<p><strong>P1：场景亮度先验</strong></p>
+
+<p>当前场景亮度下，该光源出现是否合理。</p>
+
+\[LV=EV-\log_2\left(\frac{ISO}{100}\right)\]
+
+<p>根据当前LV查询每种光源的P1 LUT。P1越低：当前亮度下越不相信该光源。</p>
+
+<p>如高LV场景通常会压低Tungsten、WF等人工暖光的P1。</p>
+
+<p><img src="/notes/assets/ISP/awb-theory/brightness-prior.png" alt="钨丝灯光源的亮度先验随 LV 变化" loading="lazy" decoding="async" /></p>
+
+<blockquote>
+  <p>调试 P1 时，可以先固定整体曲线，再针对有明确 LV 或色温规律的偏差做局部调整。</p>
+
+  <p><strong>低色温调试</strong></p>
+
+  <p>真实光源用 D50/D65/Daylight 等<strong>高色温光源</strong>，但画面里主动加入：</p>
+
+  <p>黄色墙、橙色墙、木板、咖啡色物体、暖色家具等容易落入 T/WF 区域的物体。</p>
+
+  <p>然后覆盖不同 LV：</p>
+
+  <div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code>High-CT真实光源
+      +
+黄色/橙色等低色温混淆物
+      ↓
+LV 20 / 40 / 60 / 80 ...
+      ↓
+观察 P0_T/WF、P1_T/WF、P2、Final P_T/WF
+</code></pre></div>  </div>
+
+  <p>如果某一 LV 下黄色墙让 <code class="language-plaintext highlighter-rouge">P_WF</code> 异常高，就逐渐降低该 LV 附近的 <code class="language-plaintext highlighter-rouge">P1_WF</code>，直到 <strong>WF 不再因为混淆色错误占主导</strong>。</p>
+</blockquote>
+
+<hr />
+
+<p><strong>P2：绿偏／洋红偏可信度</strong></p>
+
+<p>该光源统计相对光源曲线（普朗克曲线）的偏移是否合理。</p>
+
+<p>根据Offset查询Weight LUT，Offset越大，P2通常越低。如在大面积草地场景</p>
+
+<p>P2 Stability：当以下情况出现时，会减弱P2的抑制作用，将P2向100拉回，目的是为了防止统计不足时，P2把真正的主导光源压得过低。</p>
+
+<ul>
+  <li>
+    <p>Neutral PB数量少；</p>
+  </li>
+  <li>
+    <p>LV较低；</p>
+  </li>
+  <li>
+    <p>该光源P0较高。</p>
+  </li>
+</ul>
+
+<p>最终这三者进行相乘得到最终 \(P(L_i)\)</p>
+
+<p>每种光源先计算：\(Score(L_i)=P0(L_i)\times P1(L_i)\times P2(L_i)\)</p>
+
+<p>再对所有光源归一化： \(P(L_i)=\frac{Score(L_i)}{\sum Score}\times100\)</p>
+
+<p><strong>总结</strong></p>
+
+<p>P0：统计数量，P1：场景亮度，P2：绿洋红偏移</p>
+
+<blockquote>
+  <p>注意这里的P1亮度统计与前面PB中weight的亮度权重区别。前面的亮度是这个统计块是否合理；P1是这种光源在当前整体亮度环境下是否合理。</p>
+</blockquote>
+
+<h2 id="cpredict-awb-gain-by-light-source-info"><strong>C、Predict AWB Gain by Light Source Info</strong></h2>
+
+<h3 id="overview">Overview</h3>
+
+<p>这一阶段接收上一节 <code class="language-plaintext highlighter-rouge">Light Source Estimation</code> 的结果进行融合后再乘以概率P输出Mix Gain：</p>
+
+<p><img src="/notes/assets/ISP/awb-theory/gain-prediction.png" alt="光源增益预测在 AWB 流程中的位置" loading="lazy" decoding="async" /></p>
+
+<p><img src="/notes/assets/ISP/awb-theory/gain-mixing.png" alt="各类光源的增益修正与加权融合" loading="lazy" decoding="async" /></p>
+
+<hr />
+
+<h3 id="spatial-gain">Spatial Gain</h3>
+
+<p><code class="language-plaintext highlighter-rouge">Spatial Gain</code>是为每种光源预设的一组Gain值。具体Spatial Gain的值可以由图像帧亮度根据以下三种模式计算</p>
+
+<p><img src="/notes/assets/ISP/awb-theory/spatial-gain.png" alt="三种随场景亮度变化的空间增益曲线" loading="lazy" decoding="async" /></p>
+
+<p>注意spatial gain不一定比Statistic Gain更准确，但当前光源统计块较少或容易波动时，Spatial Gain通常会表现更加稳定。</p>
+
+<p>实际的Spatial Gain的设置还是比较复杂且很重要的</p>
+
+<p>调试技巧：</p>
+
+<p>R 降太多 → 偏青</p>
+
+<p>B 加太多 → 偏蓝</p>
+
+<hr />
+
+<h3 id="sunset-compensation">Sunset Compensation</h3>
+
+<p>日落场景可能被归入Daylight类别，设个小框来针对性的改善日落场景。</p>
+
+<p>在Daylight框（D65）内设定一个小框，该小框应包含日落主要落点。然后基于该小框内的落点再计算一个statistic gain，然后在该sunset gain和整个D65框的落点gain之间进行一个插值融合。该模块出发条件</p>
+
+<ol>
+  <li>
+    <p>场景LV达到设定范围；</p>
+  </li>
+  <li>
+    <p>大量日落天空点落入到4框（D65）</p>
+  </li>
+  <li>
+    <p>日落区域中的统计块数量达到阈值；</p>
+  </li>
+  <li>
+    <p>日落统计块占整框比率比较高；</p>
+  </li>
+</ol>
+
+<p><img src="/notes/assets/ISP/awb-theory/sunset-window.png" alt="日落场景在日光色温框内的统计区域" loading="lazy" decoding="async" /></p>
+
+<hr />
+
+<h3 id="equivalent-gain">Equivalent Gain</h3>
+
+<p>最终Spatial Gain会通过一组权重与Statistic Gain进行融合</p>
+
+\[EqvGain(L_i) = W_i\cdot StatisticGain(L_i) +
+(1-W_i)\cdot SpatialGain(L_i)\]
+
+<p>该权重通过查找表得到，一般图像亮度越高Spatial Gain的占比越大。</p>
+
+<p>如下表所示：</p>
+
+<p><img src="/notes/assets/ISP/awb-theory/daylight-lut.png" alt="不同光源和亮度下的日光轨迹概率示例" loading="lazy" decoding="async" /></p>
+
+<blockquote>
+  <p>但后续仍有其他模块可以对该权重进一步修订。</p>
+</blockquote>
+
+<hr />
+
+<h3 id="awb-noise-reduction">AWB Noise Reduction</h3>
+
+<p>当PB少时降低上一节统计权重，赋予Spatial Gain更高的权重。因为当前场景光源统计信息量太少，可靠性低，所以降低该统计光源权重</p>
+
+<p>如下面右图所示，通过估计只发现有右上角几个PB被统计为光源块，少数的误分类块会对Statistic Gain的影响较大。所不靠谱！</p>
+
+<p>因此需要通过左图所示对权重进行降低。</p>
+
+<p><img src="/notes/assets/ISP/awb-theory/sparse-statistics.png" alt="有效统计块较少时降低统计增益的权重" loading="lazy" decoding="async" /></p>
+
+<p>数学表达式：</p>
+
+\[W_{eqv} = W_{base}\times
+\min(1, \frac{CurrentPBNum}{PB_Thr})\]
+
+<hr />
+
+<h3 id="fcwf-subwindow-preference">F/CWF Subwindow Preference</h3>
+
+<p>该模块主要用于处理户外混淆色落入F和CWF框导致场景发冷蓝色。和P2一样都是为了解决混淆色问题。但该模块是为了解决P2无法筛去落入框内部的混淆色，如绿植及泥土等。</p>
+
+<p>算法在F/CWF光源框内部再定义一个子区间。当满足以下条件时：</p>
+
+<ul>
+  <li>
+    <p>有一定比例的F/CWF Parent Block落入Subwindow；</p>
+  </li>
+  <li>
+    <p>Parent Block靠近设定的强作用位置；</p>
+  </li>
+  <li>
+    <p>整帧LV达到启用范围；</p>
+  </li>
+</ul>
+
+<p>算法会降低该光源的Daylight Locus Probability，进而增加Spatial Gain的权重。</p>
+
+<p>具体影响会受到PB个数以及场景亮度的影响：</p>
+
+<p><img src="/notes/assets/ISP/awb-theory/subwindow-weight.png" alt="子窗口统计块数量和场景亮度对日光轨迹概率的影响" loading="lazy" decoding="async" /></p>
+
+<p>其中<code class="language-plaintext highlighter-rouge">Daylight_prob</code>是一个可调参数，越大代表原始统计日光占比越大，即前面的混合权重越大，spatial gain占比越小。</p>
+
+<p>它可以避免把草地、土壤等具有固有颜色的区域过度校正成中性。</p>
+
+<blockquote>
+  <p>CWF：阴天绿草/绿植；F：阴天泥土、树干</p>
+</blockquote>
+
+<p><img src="/notes/assets/ISP/awb-theory/subwindow.png" alt="子窗口补偿强度对植被颜色的影响" loading="lazy" decoding="async" /></p>
+
+<blockquote>
+  <p>注意与前面的P2区别。P2 是距离判别，Shade CWF/F 是区域特征判别。</p>
+</blockquote>
+
+<hr />
+
+<h3 id="preference-gain">Preference Gain</h3>
+
+<p>对Gain的最终风格微调。</p>
+
+<p><img src="/notes/assets/ISP/awb-theory/preference-gain.png" alt="偏好增益在混合前的应用位置" loading="lazy" decoding="async" /></p>
+
+<hr />
+
+<h3 id="最终输出">最终输出</h3>
+
+<p>每种光源再得到上述加权后的Gain后，都会得到自己的修正后候选 \(EqvGain(L_i)\)。最后按照上一节得到的光源概率 \(P(L_i)\) 加权：</p>
+
+\[MixGain=
+\sum_i P(L_i)\cdot EqvGain(L_i)\]
+
+<hr />
+
+<p>整体流程</p>
+
+<div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code>每种光源的Statistic Gain
+→ Prefer Color（T/WF/Shade）
+→ Statistic Gain Constraint
+→ 与Spatial Gain按Daylight Locus Probability融合
+→ Equivalent Gain
+→ × Preference Gain
+→ 按光源概率P融合七类候选Gain
+→ Mix Gain
+</code></pre></div></div>
+
+<h2 id="dspatial--temporal-predictor">D、<strong>Spatial \&amp; Temporal Predictor</strong></h2>
+
+<p>该模块是在当前帧白点统计不可靠时使用的备用增益预测模块，输出Non-Reliable Gain，再交给后续模块与 Reliable Gain 选择或融合。</p>
+
+<p>大概核心是：当前帧缺少可靠信息时，一是参考亮度预设，二是参考历史可靠帧。</p>
+
+<h3 id="spatial-predictor">Spatial Predictor</h3>
+
+<p>根据当前亮度查预设增益</p>
+
+<p><img src="/notes/assets/ISP/awb-theory/spatial-predictor.png" alt="根据场景亮度估计空间增益" loading="lazy" decoding="async" /></p>
+
+<h3 id="temporal-predictor">Temporal Predictor</h3>
+
+<p>利用历史可靠帧预测，当前帧只有满足以下条件才进入 Temporal Queue：</p>
+
+<ul>
+  <li>
+    <p>NeutralParentBlkNum&gt;i4Neutral_ParentBlk_Thr</p>
+  </li>
+  <li>
+    <p>CWFBlkNum &lt; i4CWFDF_LUTThr(LV) * 24 * 18/100</p>
+  </li>
+  <li>
+    <p>DFBlkNum &lt; i4CWFDF_LUTThr(LV) * 24 * 18 /100</p>
+  </li>
+</ul>
+
+<p><img src="/notes/assets/ISP/awb-theory/temporal-threshold.png" alt="历史帧筛选中的中性块阈值与亮度查找表" loading="lazy" decoding="async" /></p>
+
+<blockquote>
+  <p>这个 LUT 的设计还没看懂。</p>
+</blockquote>
+
+<p>Temporal Gain 的计算分为三步。</p>
+
+<ol>
+  <li>从历史队列中选择与当前帧 LV 最接近的 4 帧。</li>
+  <li>再依据中性 Parent Block 数量排序。</li>
+  <li>对其 <code class="language-plaintext highlighter-rouge">Xr、Yr</code> 按下图示例中的权重（8、4、2、2）进行加权。</li>
+</ol>
+
+<p><img src="/notes/assets/ISP/awb-theory/temporal-gain.png" alt="历史候选帧的权重分配示例" loading="lazy" decoding="async" /></p>
+
+<h3 id="spatial-与-temporal-的融合">Spatial 与 Temporal 的融合</h3>
+
+<p>通过 <code class="language-plaintext highlighter-rouge">NonNeutralProb LUT</code> 决定 Temporal Gain 的占比：</p>
+
+\[G_{NonReliable}
+=(1-w_T)G_{Spatial}+w_TG_{Temporal}\]
+
+<p><img src="/notes/assets/ISP/awb-theory/predictor-mix.png" alt="空间和时间预测增益的混合权重表" loading="lazy" decoding="async" /></p>
+
+<blockquote>
+  <p>注意实际运算要除以100。 这个LUT设计没看懂，为什么中间亮度越高temporal权重越高</p>
+</blockquote>
+
+<h2 id="eget-awb-output-gain"><strong>E、Get AWB Output Gain</strong></h2>
+
+<p>该模块根据当前帧的有效中性块数量，判断 AWB Reliable Gain 还是 Non-Reliable Gain ，并在它俩之间之间进行选择混合。</p>
+
+<p>该模块根据NPB（neutral parent block）数量，来决定采用哪种reliable 模式，一共有以下三种</p>
+
+<p><img src="/notes/assets/ISP/awb-theory/output-gain.png" alt="中性统计块数量与三种输出模式的关系" loading="lazy" decoding="async" /></p>
+
+<p>即分为以下三种情况：</p>
+
+<ul>
+  <li>
+    <p>当NPB = 0时， 完全采用Non-Reliable Gain</p>
+  </li>
+  <li>
+    <p>当NPB &gt;=阈值时，完全采用Reliable Gain</p>
+  </li>
+  <li>
+    <p>当介于这两者之间时，在 Non-Reliable Gain 与 Reliable Gain 之间进行混合输出</p>
+  </li>
+</ul>
+
+<blockquote>
+  <p>增大阈值<code class="language-plaintext highlighter-rouge">i4AWBNonneutralBlkThr</code>光源估计会更偏保守、更依赖预测增益；减小的话会更加依赖当前统计结果</p>
+</blockquote>
+
+<h1 id="二statistic-gain-constraint">二、Statistic Gain Constraint</h1>
+
+<h2 id="概括">概括</h2>
+
+<p>为了提升 AWB 稳定性，需要适当扩大 Light Area、纳入更多白点；但扩大后容易把 Confusion Color 也统计进来，因此对偏离合理范围过远的统计点做约束，避免它把 AWB 拉偏。</p>
+
+<p>整体流程如下：</p>
+
+<p><img src="/notes/assets/ISP/awb-theory/constraint-flow.png" alt="统计增益约束的两种投影流程" loading="lazy" decoding="async" /></p>
+
+<p>主要两个作用：</p>
+
+<p>① 把 Statistic Gain 往合理范围拉回来
+② 降低 Statistic Gain 在 EQV Gain 中的权重</p>
+
+<hr />
+
+<h2 id="参数定义">参数定义</h2>
+
+<h3 id="i4limity"><strong><code class="language-plaintext highlighter-rouge">i4LimitY</code></strong></h3>
+
+<p><strong><code class="language-plaintext highlighter-rouge">i4LimitY</code></strong>判断某光源的Statistic点在 Yr 方向<strong>离 D65 有多远</strong>。</p>
+
+<p>例如 CWF：</p>
+
+<div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code>D65_Yr        = -389
+Statistic_Yr  = -556
+i4LimitY[CWF] = 123
+</code></pre></div></div>
+
+<p>先算超出允许范围多少：</p>
+
+\[LIMIT_{CWF} = |StatisticYr-D65Yr|-i4LimitY\]
+
+<h3 id="i4projweight"><strong><code class="language-plaintext highlighter-rouge">i4ProjWeight</code></strong></h3>
+
+<p>当 Statistic 点超出 <code class="language-plaintext highlighter-rouge">i4LimitY</code> 后，即 \(LIMIT_{CWF}\)＞0，会把它往限制边界方向投影。</p>
+
+<p>投影强度由参数<strong><code class="language-plaintext highlighter-rouge">i4ProjWeight</code></strong>决定：</p>
+
+<ul>
+  <li>
+    <p>16 = 完整投影</p>
+  </li>
+  <li>
+    <p>8  = 部分投影</p>
+  </li>
+  <li>
+    <p>0  = 不投影</p>
+  </li>
+</ul>
+
+<p><img src="/notes/assets/ISP/awb-theory/constraint-limit.png" alt="CWF 统计点到 D65 的纵向距离及投影边界" loading="lazy" decoding="async" /></p>
+
+<blockquote>
+  <p>其中AWB_tag_AVG_YR_CWF就是某光源的原始统计点坐标。</p>
+</blockquote>
+
+<h3 id="i4weightreduce"><strong><code class="language-plaintext highlighter-rouge">i4WeightReduce</code></strong></h3>
+
+<p>当判断超出设置i4LimitY距离后，就需要进行投影了，其中<strong><code class="language-plaintext highlighter-rouge">i4WeightReduce</code></strong>是用于控制投影权重参数</p>
+
+\[ReduceProb=
+LIMIT_{CWF}\times\frac{i4WeightReduce[X]}{16}\]
+
+<blockquote>
+  <p>可以看到该权重是0-16的一个范围权重</p>
+</blockquote>
+
+<p>最终计算得到<code class="language-plaintext highlighter-rouge">ReduceProb</code>后，即可以应用到最终光源概率<strong><code class="language-plaintext highlighter-rouge">Locus Probability</code></strong>上了，减去即可</p>
+
+<hr />
+
+<h3 id="mode">Mode</h3>
+
+<p>该模块除了通过降低光源概率外，还有个光源点统计方式，也就是当前色温框下统计点的位置计算方式</p>
+
+<p>Mode 1对每个 Light Source 的平均 Statistic Xr/Yr做一次判断和投影。</p>
+
+<p>Mode 2对每一个 Parent Block分别做 Constraint，再进行统计。</p>
+
+<p><img src="/notes/assets/ISP/awb-theory/constraint-modes.png" alt="先求均值与逐块投影的效果对比" loading="lazy" decoding="async" /></p>
+
+<blockquote>
+  <p>图中投影强度为 16，超出范围的点会投影到边界上。</p>
+</blockquote>
+
+<p>投影后的统计结果参与后续的 <code class="language-plaintext highlighter-rouge">Equivalent Gain</code> 计算。</p>
+
+<hr />
+
+<h2 id="实操">实操</h2>
+
+<p>改 <code class="language-plaintext highlighter-rouge">ProjectWeight</code> → 应主要看到 STA_GAIN_DF变化；</p>
+
+<p>改 <code class="language-plaintext highlighter-rouge">WeightReduce</code> → 应主要看到 DAYLIGHT_PROB_WITH_LIMIT_DF下降，EQV_GAIN向Spatial靠近；</p>
+
+<h1 id="三extra-color-compensation">三、Extra Color Compensation</h1>
+
+<p>该模块用来解决 Confusion Color误导 AWB的问题，例如大面积绿植、青色玻璃、粉色/咖啡色物体等。</p>
+
+<p>这些物体的统计点可能进入 AWB Light Area，被当成白点，导致光源概率或 Statistic Gain 被拉偏。Extra Color 会先识别这种特殊颜色，再针对 AWB 做补偿。</p>
+
+<h2 id="参数定义-1">参数定义</h2>
+
+<p>一组 Extra Color 主要由下面几个条件共同决定：</p>
+
+<ul>
+  <li>
+    <p>Left/Right/Upper/Lower Bound：定义 Xr/Yr 的特殊颜色区域</p>
+  </li>
+  <li>
+    <p>Green Level：只有 G 落在范围内的 PB 才计数</p>
+  </li>
+  <li>
+    <p>rLv_L / rLv_H：控制什么 LV 下生效</p>
+  </li>
+  <li>
+    <p>rCount_L / rCount_H：控制需要多少特殊颜色 PB</p>
+  </li>
+  <li>
+    <p>i4ConfThld：连续多少帧检测到后达到完整作用</p>
+  </li>
+  <li>
+    <p><strong><code class="language-plaintext highlighter-rouge">i4ModeWeight</code></strong>[0~2]：Mode0/1/2 各自最大作用强度</p>
+  </li>
+  <li>
+    <p>Select Light Source：Mode1/2 要作用于哪些光源</p>
+  </li>
+</ul>
+
+<p>大致流程是：XrYr命中 → G满足 → Count足够 → LV满足 → Confidence建立 → 产生 Extra Weight。</p>
+
+<hr />
+
+<h2 id="extra-weight-初始权重">Extra Weight 初始权重</h2>
+
+<p>在进行最终权重计算时，他们首先统一会计算一个初始权重</p>
+
+<p>该初始权重由<strong>亮度、PB个数、自定义强度</strong>共同决定</p>
+
+<p>上一步得到的weight是下一步插值的最大值：</p>
+
+<p><img src="/notes/assets/ISP/awb-theory/extra-weight.png" alt="亮度、统计块数量与连续帧数对补偿权重的影响" loading="lazy" decoding="async" /></p>
+
+<ol>
+  <li>初始权重</li>
+</ol>
+
+<p>自定义<code class="language-plaintext highlighter-rouge">ModeWeight</code>结合以上最终得到的weighting，得到初始权重：</p>
+
+\[W_{mode} =
+\frac{ModeWeight}{256}
+\times Weighting\]
+
+<p>其中 <code class="language-plaintext highlighter-rouge">ModeWeight</code> 分别取 Mode0、Mode1、Mode2 自己的配置值。因此根据不同mode设置不同的权重ModeWeight，可得到他们各自所对应的初始权重</p>
+
+<h2 id="extra-最终影响">Extra 最终影响</h2>
+
+<h3 id="mode-0">Mode 0</h3>
+
+<p>提前配置： GainR,    GainG,    GainB</p>
+
+<p>用上一节计算得到的初始权重 \(W_{mode0}\)控制当前 AWB Gain 向这个预设 Gain 补偿。</p>
+
+<p>使用场景场景：Neutral PB 非常少，正常 AWB 已经没有足够白点。</p>
+
+<p>注意该mode的作用位置非常靠后，影响相对较大，如无必要尽量不用</p>
+
+<h3 id="mode-1">Mode 1</h3>
+
+<p>该模式降低指定光源的 <strong>P2</strong>。</p>
+
+<p>公式：</p>
+
+\[P2_{new} =
+P2_{original}
+\times
+\frac{100-W_{mode1}}{100}\]
+
+<p>即降低该光源的可信度，进而降低它的最终光源 Probability。</p>
+
+<p>适用于<strong>多光源，</strong>比如降低酒吧霓虹灯的影响:)</p>
+
+<hr />
+
+<h3 id="mode-2">Mode 2</h3>
+
+<p>该模式降低指定光源内部的 <code class="language-plaintext highlighter-rouge">Daylight Probability</code>，让当前光源向spatial gain进行偏移（当然，spatial gain要正确）</p>
+
+<p>公式：</p>
+
+\[DLProb_{new} =
+DLProb_{original}
+\times
+\frac{100-W_{mode2}}{100}\]
+
+<p>适合于光源判断本身不一定错，但大量 Neutral PB 都是混淆色，导致 Statistic Gain 不可信。</p>
+
+<hr />
+
+<p>总结：</p>
+
+<ul>
+  <li>
+    <p>Mode0：AWB无法计算，交给预设Gain来；</p>
+  </li>
+  <li>
+    <p>Mode1：光源判断错误，降低当前光源概率；多光源</p>
+  </li>
+  <li>
+    <p>Mode2：光源没有判断错误，但光源的Gain受到其他物体影响，所以降低当前光源Gain-&gt;spatial Gain</p>
+  </li>
+</ul>
+
+<hr />
+
+<blockquote>
+  <p>Mode 2 与前面的 Subwindow 机制有相似之处，两者都会降低不可靠的统计增益对结果的影响。</p>
+</blockquote>
+
+<hr />
+
+<h1 id="四preference-color-compensation">四、Preference Color Compensation</h1>
+
+<h2 id="概述">概述</h2>
+
+<p>Preference Color Compensation 的核心作用是对 T / WF / Shade 光源控制收白程度，避免 AWB 把低色温或特殊光源的环境色完全消掉。</p>
+
+<p>例如暖色路灯下，如果完全 WB，画面会过冷、肤色饱和度下降；这个模块允许保留一定暖色。文档明确限定主要用于 Tungsten、WF、Shade。</p>
+
+<p><img src="/notes/assets/ISP/awb-theory/preference-flow.png" alt="偏好色补偿从偏移测量到增益融合的流程" loading="lazy" decoding="async" /></p>
+
+<h2 id="算法流程">算法流程</h2>
+
+<ul>
+  <li>
+    <p><code class="language-plaintext highlighter-rouge">DAY_LOCUS_OFFSET</code>：沿 Daylight Locus 方向的偏移</p>
+  </li>
+  <li>
+    <p><code class="language-plaintext highlighter-rouge">GM_OFFSET</code>：垂直于 Daylight Locus 的 Green/Magenta 偏移</p>
+  </li>
+</ul>
+
+<p>然后根据设置阈值判断是否保留偏好色</p>
+
+<p>先看 <code class="language-plaintext highlighter-rouge">Offset Threshold</code>（日光），再看<code class="language-plaintext highlighter-rouge">GM_OFFSET_THR</code></p>
+
+<p>如果小于<code class="language-plaintext highlighter-rouge">Offset Threshold</code>则全部收白，否则进入Preference Color</p>
+
+<p><img src="/notes/assets/ISP/awb-theory/preference-axis.png" alt="沿日光轨迹和绿洋红方向分解白点偏移" loading="lazy" decoding="async" /></p>
+
+<p>然后偏移多少的<code class="language-plaintext highlighter-rouge">NewOffset</code> 要根据<code class="language-plaintext highlighter-rouge">i4OffsetMode</code> 来决定如何计算：</p>
+
+<p>如果<code class="language-plaintext highlighter-rouge">i4OffsetMode</code> = 0，那么<code class="language-plaintext highlighter-rouge">NewOffset</code> 只计算DLO的；如果为1 ，则<code class="language-plaintext highlighter-rouge">NewOffset</code>  = DLO+ GMO</p>
+
+<p>随后根据，如下方式对NewOffset做三次映射（繁琐！）</p>
+
+<ul>
+  <li>
+    <p>第一次映射是为了考虑进去<strong>NewOffset本身大小</strong>对最终偏好色的保留程度；</p>
+  </li>
+  <li>
+    <p>第二次映射是为了将当前<strong>场景亮度</strong>给考虑进去，亮度越高，偏好色保留越多；</p>
+  </li>
+  <li>
+    <p>第三次映射是为了添加一层<strong>人为tunning</strong></p>
+  </li>
+</ul>
+
+<blockquote>
+  <p>总结前两次主要是场景因素，第三次重映射是人为因素</p>
+</blockquote>
+
+<p><img src="/notes/assets/ISP/awb-theory/offset-mapping.png" alt="根据场景亮度和查找表重新映射偏移量" loading="lazy" decoding="async" /></p>
+
+<hr />
+
+<ol>
+  <li><strong>DLO_GAIN, GMO_GAIN</strong></li>
+</ol>
+
+<p>好现在得到了Final Offset，然后就可以通过一些神秘机制得到对应两组Offset_gain : DLO_GAIN, GMO_GAIN（DLO，GMO）。随后将两组Offset_gain进行融合，得到最终的offset_gain</p>
+
+<ol>
+  <li><strong>Preference gain</strong></li>
+</ol>
+
+<p>但是这还不是最终的Gain，该模块又又又加了一个人为可控tunning参数preference gain，该值可通过上面第二步（lv调节）得到的ratio_offset查表得到</p>
+
+<p><img src="/notes/assets/ISP/awb-theory/preference-lut.png" alt="根据偏移量查找偏好增益" loading="lazy" decoding="async" /></p>
+
+<p>该preference gain值其实是为了进一步控制Offset_gain的大小的，比如512是一倍增益不对原值改变。如大于512就是加强原Offset_gain的值（倍数关系）：</p>
+
+\[Final\_Gain = Offset\_Gain \times Preference\_ Gain/512\]
+
+<p>最后EQVGain * offset_gain就可以得到加入偏好色的混合增益了。</p>
+
+<hr />
+
+<ul>
+  <li>这里面还存在一些其他小机制，比如GM阈值大小的确定，这里是通过使用<strong>日光轨迹偏移量</strong>来动态决定GM阈值。</li>
+</ul>
+
+<p>即日光偏移越多，保留更多的GM方向偏好色</p>
+
+<p><img src="/notes/assets/ISP/awb-theory/green-magenta-threshold.png" alt="日光轨迹偏移量与绿洋红方向阈值的关系" loading="lazy" decoding="async" /></p>
+
+<ul>
+  <li>为避免偏移量在阈值附近波动时引起颜色突变，可以在边界附近做平滑过渡。</li>
+</ul>
+
+<p><img src="/notes/assets/ISP/awb-theory/offset-smoothing.png" alt="偏移阈值附近的平滑过渡" loading="lazy" decoding="async" /></p>
+
+<p>DLO 的实际补偿方向是朝向色温框与色温曲线的交点移动。</p>
+
+<h2 id="调试">调试</h2>
+
+<p>夜间路灯、餐厅等暖光场景适合观察 T 和 WF 的调节效果。希望保留更多环境色时，可以适当提高相应偏移量的保留比例。</p>
+
+<p><img src="/notes/assets/ISP/awb-theory/warm-light-example.png" alt="暖光场景下改变偏好色保留比例的效果" loading="lazy" decoding="async" /></p>
+
+<h1 id="五face-assisted-awb">五、Face Assisted AWB</h1>
+
+<h2 id="概述-1">概述</h2>
+
+<p>混光或大面积纯色背景容易干扰 Normal AWB 的光源判断。MTK 的 Face Assisted AWB 利用人脸区域的肤色信息独立估计光源和白平衡增益，再根据预测结果调整各候选光源的概率。</p>
+
+<h2 id="算法流程-1">算法流程</h2>
+
+<ol>
+  <li><strong>获取有效 Face Stats</strong></li>
+</ol>
+
+<p>输入主要包括：</p>
+
+<ul>
+  <li>
+    <p>Face ROI 的 R/G、B/G；</p>
+  </li>
+  <li>
+    <p>Face Glevel；</p>
+  </li>
+  <li>
+    <p>Hue；</p>
+  </li>
+  <li>
+    <p>ROI 内 AWB Stats 的分布；</p>
+  </li>
+  <li>
+    <p>Face Size、连续有效帧数；</p>
+  </li>
+  <li>
+    <p>当前曝光状态。</p>
+  </li>
+</ul>
+
+<p>先判断 Face 是否可信，如果曝光异常、ROI 与 AWB Stats 重叠不足、Face Stats 分布过散，则降低 Face Assist Confidence，严重时模块不生效。</p>
+
+<p>人脸区域混入背景、阴影或不同颜色的光照时，肤色统计点往往更加分散。这时可以降低人脸预测的权重。</p>
+
+<hr />
+
+<ol>
+  <li><strong>Glevel</strong></li>
+</ol>
+
+<p>每个标准光源可以有多个亮度节点及对应的参考肤色坐标。根据当前人脸 G 值，在相邻的两个节点之间插值。</p>
+
+<ol>
+  <li><strong>Light Source Weight</strong></li>
+</ol>
+
+<p>得到各 CT 当前对应的 Face Reference 后，将真实CurrentFaceXY和参考肤色进行位置/距离比较，计算当前 Face 更接近哪些标准光源。</p>
+
+<blockquote>
+  <p>这里权重计算时有两个模式Mode0、Mode1，Mode 1比0多了几个非标准光源</p>
+</blockquote>
+
+<p><img src="/notes/assets/ISP/awb-theory/face-reference.png" alt="肤色落点与不同光源下参考点的距离" loading="lazy" decoding="async" /></p>
+
+<p>得到对应的参考肤色光源的权重后，将该权重同样应用与日光光源上，就可以得到理想日光光源坐标了</p>
+
+<p>实际光源不一定落在色温曲线上，因此还需要将观测肤色与参考肤色之间的偏移叠加到理想白点上。</p>
+
+\[IdealNeutralXY+FaceShiftXY\]
+
+<blockquote>
+  <p>如果 <code class="language-plaintext highlighter-rouge">Face-Shift-Y</code> 很大，则更可能意味着异常光源或 Face Stats 本身不可信。</p>
+</blockquote>
+
+<ol>
+  <li><strong>Face Predictor 修正 Normal AWB P3</strong></li>
+</ol>
+
+<p>得到人脸对应光源后，此时就可以筛选真正的光源了。</p>
+
+<p>在 MTK 的示例中，人脸预测的白点与某一候选光源相距越远，该光源的 P3 越低。将 P3 与原来的光源概率相乘，就能降低该光源对最终增益的影响。</p>
+
+<ol>
+  <li><strong>修正方式</strong></li>
+</ol>
+
+<p>可以只调整各光源的概率，也可以将人脸预测增益混入结果。两种方法对同一色温框内的偏差有不同的校正能力，详见第十章。</p>
+
+<h1 id="七sky-color-compensation">七、Sky Color Compensation</h1>
+
+<h2 id="1-概括">1. 概括</h2>
+
+<p>Sky Color Compensation 是 MTK 用于改善天空场景 AWB 偏色的独立补偿模块。主要通过颜色域检测 + 空间分布判断识别天空，再根据天空颜色、场景 LV、落点数量及连续检测帧数计算补偿 Gain，与原始 AWB Gain 混合得到最终增益。</p>
+
+<p>整体流程：Sky Color Window 筛选 → 空间分布检测 → 计算 Weighting → XrIndex 查表获得补偿 Gain → 混合原始 AWB Gain</p>
+
+<h2 id="2-sky-detection">2. Sky Detection</h2>
+
+<p><img src="/notes/assets/ISP/awb-theory/sky-detection.png" alt="天空候选区域的空间分布判定" loading="lazy" decoding="async" /></p>
+
+<h3 id="21-颜色域检测">2.1 颜色域检测</h3>
+
+<p>在 XrYr 空间中设置 Sky Color Window，筛选落入窗口且满足 GLevel 范围的统计块（PB）。</p>
+
+<p>参数：</p>
+
+<ul>
+  <li>
+    <p><code class="language-plaintext highlighter-rouge">i4LeftBound / RightBound</code>：天空颜色框 Xr 边界。</p>
+  </li>
+  <li>
+    <p><code class="language-plaintext highlighter-rouge">i4UpperBound / LowerBound</code>：天空颜色框 Yr 边界。</p>
+  </li>
+  <li>
+    <p><code class="language-plaintext highlighter-rouge">rGlevel</code>：有效统计块 GLevel 范围。</p>
+  </li>
+</ul>
+
+<h3 id="22-空间域检测">2.2 空间域检测</h3>
+
+<p>将画面划分为 Top、Bottom、Left、Right 四个 1/3 区域，分别计算：</p>
+
+<ul>
+  <li>
+    <p>计算四个区域的 Sky PB 数量，然后得到 MaxCount、MinCount、AvgCount。</p>
+  </li>
+  <li>
+    <p>各区域平均 B 值。</p>
+  </li>
+  <li>
+    <p>各区域 Sky PB 的平均 XrYr 坐标。</p>
+  </li>
+</ul>
+
+<p>需要同时满足以下三个条件，才会判定为 Sky Detected：</p>
+
+<ol>
+  <li>
+\[MaxCount-AvgCount&gt;rCount_L/2\]
+  </li>
+  <li>
+\[SceneLV\text{ 在有效范围内}\]
+  </li>
+  <li>
+\[MaxBAvgWin=MaxSkyCountWin\]
+  </li>
+</ol>
+
+<p>其中：</p>
+
+<ul>
+  <li>
+    <p><code class="language-plaintext highlighter-rouge">MaxCount - AvgCount</code>：判断天空颜色是否存在空间集中性。</p>
+  </li>
+  <li>
+    <p><code class="language-plaintext highlighter-rouge">MaxBAvgWin = MaxSkyCountWin</code>：平均 B 值最高的区域与天空候选落点最多的区域一致。</p>
+  </li>
+</ul>
+
+<h2 id="3-compensation">3. Compensation</h2>
+
+<p><img src="/notes/assets/ISP/awb-theory/sky-weight.png" alt="亮度、天空统计块数量与连续帧数对补偿权重的影响" loading="lazy" decoding="async" /></p>
+
+<p><img src="/notes/assets/ISP/awb-theory/sky-gain.png" alt="根据天空统计点的横坐标插值补偿增益" loading="lazy" decoding="async" /></p>
+
+<p><img src="/notes/assets/ISP/awb-theory/sky-mix.png" alt="按权重混合天空补偿增益与原始增益" loading="lazy" decoding="async" /></p>
+
+<h3 id="31-weighting">3.1 Weighting</h3>
+
+<p>最终补偿强度由三个因素共同决定：</p>
+
+<p>① SceneLV → i4Weighting1</p>
+
+<p>根据 LV 和 <code class="language-plaintext highlighter-rouge">rWeighting</code> 计算基础补偿强度。</p>
+
+<ul>
+  <li>
+    <p><code class="language-plaintext highlighter-rouge">i4LvRange != 0</code>：梯形权重曲线，LV 在 <code class="language-plaintext highlighter-rouge">rLv_L～rLv_H</code> 时达到最大权重，两侧通过 LvRange 平滑过渡。</p>
+  </li>
+  <li>
+    <p><code class="language-plaintext highlighter-rouge">i4LvRange = 0</code>：使用随 LV 增大而上升的权重曲线。</p>
+  </li>
+</ul>
+
+<p>② MaxCount → i4Weighting2</p>
+
+<p>根据 Sky PB 最大数量进一步调整强度。MaxCount 越大，补偿越强，达到 <code class="language-plaintext highlighter-rouge">rCount_H</code> 后不再增加。</p>
+
+<p>③ Confidence → i4Weighting</p>
+
+<p>根据连续检测到天空的帧数进行平滑：</p>
+
+\[Weighting=Weighting2\times \min\left(1,\frac{FrameCnt}{i4ConfThr}\right)\]
+
+<p>连续检测帧数达到 <code class="language-plaintext highlighter-rouge">i4ConfThr</code> 后使用完整补偿强度，避免天空检测状态变化时产生明显色彩跳变。</p>
+
+<h3 id="32-compensation-gain">3.2 Compensation Gain</h3>
+
+<p>选取 MaxSkyCountWin 区域内 Sky PB 的平均 Xr，将其归一化到 0～100：</p>
+
+\[XrIndex=\frac{Xr-XrL}{XrR-XrL}\times100\]
+
+<p>再根据 XrIndex 查询 Sky Gain LUT，通过插值得到对应的 R/B 补偿增益。</p>
+
+<p>MTK增益LUT：</p>
+
+<p>随着 XrIndex 增大，该示例 LUT 中 R Gain 逐渐减小，B Gain 逐渐增大，补偿方向整体趋冷。</p>
+
+<h3 id="33-最终-gain-混合">3.3 最终 Gain 混合</h3>
+
+<p>将 Sky Compensation Gain 与原始 Target Gain 根据 Weighting 混合：</p>
+
+\[Gain_{out}=(1-w)Gain_{in}+wGain_{sky}\]
+
+<p>其中 \(w=Weighting/100\)。</p>
+
+<ul>
+  <li>
+    <p>Weighting = 0：完全使用原始 AWB Gain。</p>
+  </li>
+  <li>
+    <p>Weighting = 100：完全使用 Sky Compensation Gain。</p>
+  </li>
+  <li>
+    <p>中间值：按比例混合两组 Gain。</p>
+  </li>
+</ul>
+
+<p>该补偿作用于全局 AWB Gain，而非仅改变天空区域的颜色。</p>
+
+<p><img src="/notes/assets/ISP/awb-theory/sky-parameters.png" alt="天空补偿参数及其在 AWB 流程中的位置" loading="lazy" decoding="async" /></p>
+
+<h1 id="八golden和unit校准">八、Golden和Unit校准</h1>
+
+<h2 id="原理">原理</h2>
+
+<p>AWB 校准的目的是：<strong>补偿不同相机模组的颜色响应差异，让基于 Golden 调好的参数能够适用于每台 Unit。</strong></p>
+
+<ol>
+  <li>
+    <p>采集标定数据
+Golden 与每台 Unit 分别在 5000K、3000K 光源下拍摄中性目标，获得配对的 R/G、B/G 坐标或对应中性增益。Golden 数据可作为公共参考保存，每台 Unit 单独标定。</p>
+  </li>
+  <li>
+    <p>建立对应关系
+将标定增益转换为落点坐标，利用两个光源的对应点，分别确定 R、B 两个维度的直线方程：</p>
+  </li>
+  <li>
+\[x_U=a_Rx_G+b_R,\quad y_U=a_By_G+b_B\]
+  </li>
+  <li>
+    <p>其中，斜率负责缩放，截距负责平移。</p>
+  </li>
+  <li>
+    <p>校准窗口与参考增益
+Golden 窗口的左右边界使用 X 变换，上下边界使用 Y 变换，生成适配 Unit 的判白窗口。参考增益则经过“增益 → 坐标 → 校准 → 增益”的转换。程序在相关步骤进行整数截断。</p>
+  </li>
+  <li>参与实际 AWB 计算
+Unit 使用校准后的窗口和参考参数进行判白、光源估计及后续增益计算。</li>
+</ol>
+
+<blockquote>
+  <p>Golden 建立参考标准 → 双光源测出 Unit 差异 → 缩放和平移参考坐标 → 让同一套 AWB 参数适配当前相机。</p>
+</blockquote>
+
+<h2 id="示例">示例</h2>
+
+<p>假设测得下面两组数据，坐标均按 R/G、B/G 放大 1000 倍表示：</p>
+
+<p>根据两个光源的对应关系，分别求直线方程：</p>
+
+<p>\(a_R=\frac{780-450}{700-400}=1.1\), \(b_R=450-1.1\times400=10\)</p>
+
+\[a_B=\frac{560-290}{600-300}=0.9,\qquad b_B=560-0.9\times600=20\]
+
+<p>因此，该设备 Unit 校准公式为：</p>
+
+\[\boxed{x_U=1.1x_G+10,\qquad y_U=0.9y_G+20}\]
+
+<h1 id="九收敛机制">九、收敛机制</h1>
+
+<h2 id="整体流程">整体流程</h2>
+
+<p>收敛的目标是让白平衡增益随光源变化平滑过渡，同时抑制静止场景中的小幅抖动。</p>
+
+<div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code>统计白点并估计目标增益
+→ 比较目标增益与当前增益的距离
+→ 判断是否需要继续调整
+→ 计算本帧步长，避免越过目标
+→ 输出更新后的增益，作为下一帧的起点
+</code></pre></div></div>
+
+<h2 id="距离及收敛判定">距离及收敛判定</h2>
+
+<p>以红、蓝两通道的增益为坐标，目标点与当前点之间的距离平方为</p>
+
+\[D^2 = (R_{\mathrm{target}} - R_{\mathrm{current}})^2
+    + (B_{\mathrm{target}} - B_{\mathrm{current}})^2\]
+
+<p>可以设置两个阈值形成滞回区间。进入收敛的阈值较小，退出收敛的阈值较大。</p>
+
+<ul>
+  <li>调整过程中，距离降到较小阈值以内时，停止调整。</li>
+  <li>已收敛时，距离增大到较大阈值才重新启动调整。</li>
+  <li>距离介于两者之间时，保留原状态。这样可以减少临界点附近的反复切换。</li>
+</ul>
+
+<h2 id="速度比例帧率与取整">速度比例、帧率与取整</h2>
+
+<p>每帧移动的比例越大，收敛越快。如果帧率提高而每帧步长不变，同样一段时间内的更新次数就会增加。为了保持相近的过渡时间，可以相应减小每帧的步长。</p>
+
+<p>增益用整数表示时，过小的步长可能被截断为零。接近目标时可设置最小步长，同时限制最后一步不超过剩余距离。</p>
+
+<h2 id="收敛过程">收敛过程</h2>
+
+<p>设目标增益为 <code class="language-plaintext highlighter-rouge">T</code>，本轮调整开始时的参考增益为 <code class="language-plaintext highlighter-rouge">A</code>，上一帧的输出为 <code class="language-plaintext highlighter-rouge">P</code>。在单个通道上，可以比较两种步长。</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>计算依据</th>
+      <th>步长</th>
+      <th>特点</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>初始偏差</td>
+      <td><code class="language-plaintext highlighter-rouge">α × (T − A)</code></td>
+      <td>目标不变时，步长基本恒定。</td>
+    </tr>
+    <tr>
+      <td>剩余偏差</td>
+      <td><code class="language-plaintext highlighter-rouge">α × (T − P)</code></td>
+      <td>越接近目标，步长越小。</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>其中 <code class="language-plaintext highlighter-rouge">α</code> 为每帧的调整比例。可以按以下顺序判断本帧使用哪种步长。</p>
+
+<ol>
+  <li>如果按初始偏差计算会越过目标，改用剩余偏差，避免过冲。</li>
+  <li>如果剩余距离仍大于或等于初始距离，按剩余偏差计算。</li>
+  <li>其余情况下，按初始偏差匀速靠近目标。</li>
+</ol>
+
+<h1 id="十face-assist人脸辅助光源预测">十、Face Assist（人脸辅助光源预测）</h1>
+
+<h2 id="作用">作用</h2>
+
+<p>当 Normal AWB 被混淆色误导时，Face Assist 可以利用人脸肤色辅助判断光源。整个过程分为四步。</p>
+
+<ol>
+  <li>从人脸区域提取可靠的肤色统计。</li>
+  <li>根据肤色预测环境光源和白平衡 Gain。</li>
+  <li>判断人脸预测的可信度。</li>
+  <li>按可信度修正 Normal AWB 的结果。</li>
+</ol>
+
+<p><strong>两种模式的差别在于是否直接混合 Gain。</strong> <code class="language-plaintext highlighter-rouge">Mode = 0</code> 通过降低与人脸预测不一致的 CT 概率，重新分配各色温框的权重。如果混淆色的统计 Gain 与人脸预测 Gain 落在同一个 CT，且 Normal AWB 的概率也集中在这个 CT，仅靠重分配权重能带来的改善就很有限。</p>
+
+<p><code class="language-plaintext highlighter-rouge">Mode = 1</code> 还会混入 Face Predictor Gain。即使两者落在同一个 CT，只要 Gain 有差异，仍有机会校正。</p>
+
+<h2 id="算法流程-2">算法流程</h2>
+
+<h3 id="1-人脸统计">1. 人脸统计</h3>
+
+<p><strong>曝光状态过滤</strong></p>
+
+<p>先等 AE 收敛，再用人脸 RGB 预测光源。这里涉及三个与曝光相关的参数。</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>参数</th>
+      <th>作用</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>曝光容差</td>
+      <td>限定当前画面亮度与目标亮度之间允许的偏差，用于判断 AE 是否收敛。</td>
+    </tr>
+    <tr>
+      <td>标定基准亮度</td>
+      <td>记录肤色标定时的曝光水平。</td>
+    </tr>
+    <tr>
+      <td>人脸亮度上限</td>
+      <td>判断人脸是否过曝。</td>
+    </tr>
+  </tbody>
+</table>
+
+<blockquote>
+  <p><strong>待确认</strong>　AE 的目标亮度是如何设置的？</p>
+</blockquote>
+
+<p><strong>ROI 筛选</strong></p>
+
+<p>人脸检测框通常包含头发、耳朵和背景。可以先向内裁剪四周，尽量保留肤色区域。</p>
+
+<p>再统计 Face ROI 内的白平衡统计块。对于只有一部分落在 ROI 内的边缘块，可根据重叠面积占整个块的比例，判断是否将其计入统计。</p>
+
+<p><strong>肤色框筛选</strong></p>
+
+<p>对通过面积筛选的统计块，再根据 R/G、B/G 判断其是否落在肤色范围内。只用筛选后留下的统计块估计肤色。</p>
+
+<blockquote>
+  <p><strong>待确认</strong>　这里是直接对筛选后的所有 Block 求均值，还是先在各个 Window 内求均值，再对多个 Window 的结果求均值？</p>
+</blockquote>
+
+<h3 id="2-肤色轨迹预测">2. 肤色轨迹预测</h3>
+
+<p>得到过滤后的 Face Rx/By 后，需要估计这组观测值对应哪种标准肤色，以及光源使肤色发生了怎样的偏移。</p>
+
+<p><strong>肤色坐标标定</strong></p>
+
+<p>分别标定浅肤色和深肤色在各个标准光源下的坐标，并选取参与预测的色温范围。</p>
+
+<p><strong>粗略估计</strong></p>
+
+<p>根据人脸 Glevel，在两套标准肤色之间插值得到当前肤色轨迹。亮度在过渡区间内的位置决定了深浅肤色的混合比例。</p>
+
+<p>我的理解是，插值前需要先考虑曝光差异。例如，可以用当前画面亮度与标定基准亮度的比值对 Glevel 做校正，让两次测得的亮度具有可比性。</p>
+
+<p><strong>精细估计</strong></p>
+
+<p>精细估计可以依据人脸亮度（Glevel），也可以依据色相（Hue）。</p>
+
+<p><strong>为什么粗估和精细估计都可以用 Glevel？</strong> 粗估时先插值出一条肤色轨迹，再将观测点投影到轨迹上，找到对应的光源索引。细估时只针对刚才找到的索引，再用 Glevel 对深浅两套肤色做一次插值。</p>
+
+<div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code>Face Rx/By
+→ 根据 Glevel 粗分肤色
+→ 得到粗略的 CTL
+→ 根据 Glevel 或 Hue 精细区分肤色
+→ 得到更准确的 CTL
+</code></pre></div></div>
+
+<p>CTL 中的 L 指 Locus（轨迹）。</p>
+
+<h3 id="3-理想光源预测">3. 理想光源预测</h3>
+
+<p>确定当前肤色和大致的 CTL 后，就可以根据标定的肤色轨迹反推出当前环境下的中性白点（Neutral White Point）。</p>
+
+<p><img src="/notes/assets/ISP/awb-theory/neutral-prediction.png" alt="将参考肤色的偏移量叠加到理想白点上" loading="lazy" decoding="async" /></p>
+
+<ol>
+  <li>将估计肤色 <code class="language-plaintext highlighter-rouge">FaceXY</code> 投影到上一步得到的 <code class="language-plaintext highlighter-rouge">Gface</code> 轨迹上。</li>
+  <li>根据投影点到各标准肤色点的距离计算权重。</li>
+  <li>将相同的权重应用到色温轨迹上的光源点，得到 <code class="language-plaintext highlighter-rouge">Ideal Neutral XY</code>。</li>
+  <li>在理想白点上叠加 <code class="language-plaintext highlighter-rouge">Face Shift</code>，得到 <code class="language-plaintext highlighter-rouge">Predicted Neutral XY</code>。</li>
+</ol>
+
+<p>还可以为不同色温设置偏好增益。为了避免预测结果突然跳变，可分多次更新逐步达到目标增益。更新次数乘以白平衡更新的帧间隔，即为过渡所需的帧数。</p>
+
+<h3 id="4-预测光源的生效强度p0p4">4. 预测光源的生效强度（P0–P4）</h3>
+
+<p>检测到人脸后，Face Assist 综合五项置信度，决定人脸预测对 Normal AWB 的影响程度。</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>置信度</th>
+      <th>判断依据</th>
+      <th>判断方法</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>P0</td>
+      <td>人脸大小</td>
+      <td>人脸占画面的比例越小，可用的肤色信息就越少。</td>
+    </tr>
+    <tr>
+      <td>P1</td>
+      <td>CT 与 LV</td>
+      <td>结合场景亮度判断色温的合理性。</td>
+    </tr>
+    <tr>
+      <td>P2</td>
+      <td>白点偏色程度</td>
+      <td>判断预测白点到普朗克曲线的距离是否合理。</td>
+    </tr>
+    <tr>
+      <td>P3</td>
+      <td>人脸稳定时间</td>
+      <td>连续检测到人脸的时间越长，置信度越高。</td>
+    </tr>
+    <tr>
+      <td>P4</td>
+      <td>人脸颜色统计的可靠性</td>
+      <td>综合考虑过曝程度、肤色色相和统计点的离散程度。</td>
+    </tr>
+  </tbody>
+</table>
+
+<p><strong>如何判断肤色统计是否可靠？</strong></p>
+
+<p>过曝会使通道比例失真，背景、头发和阴影也可能使统计点变得分散。这时可以结合人脸亮度、色相和统计点的分布降低置信度。</p>
+
+<p>其中，过曝保护按 Glevel 调整置信度。</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Glevel 范围</th>
+      <th>置信度</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">Glevel ≤ Low</code></td>
+      <td>100%</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">Low &lt; Glevel &lt; High</code></td>
+      <td>逐渐降低</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">Glevel ≥ High</code></td>
+      <td>0%</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>五项置信度合并后，得到当前人脸光源预测的生效强度 <code class="language-plaintext highlighter-rouge">confidence</code>。</p>
+
+<h3 id="5-修正-normal-awb">5. 修正 Normal AWB</h3>
+
+<p><strong>计算各色温框的 P3</strong></p>
+
+<p>Face Predictor 得到预测白点后，计算它与各 CT 统计增益坐标之间的距离。这里的 P3 表示各色温框的权重，与上一节衡量人脸稳定时间的 P3 含义不同。</p>
+
+<p>人脸预测的置信度决定修正强度。置信度较高时，与预测白点相距较远的候选光源会受到更强的抑制。距离较近的候选光源则保留较高的权重。</p>
+
+<p><strong>两种修正模式</strong></p>
+
+<ul>
+  <li><strong><code class="language-plaintext highlighter-rouge">Mode = 0</code></strong>　只根据 Face Predictor 调整各 CT 的 Final Prob，再重新计算 Gain。</li>
+  <li><strong><code class="language-plaintext highlighter-rouge">Mode = 1</code></strong>　在调整概率的基础上，进一步将 Face Predictor Gain 与各色温下的统计 Gain 混合。</li>
+</ul>
+
+<p>以 <code class="language-plaintext highlighter-rouge">Mode = 1</code> 为例，先计算 Face Gain 的混合权重。下式中，<code class="language-plaintext highlighter-rouge">i</code> 表示光源索引，概率按 0～1 表示。</p>
+
+\[P_{\mathrm{facePredictor}}
+= \sum_i P_0[i] P_1[i] P_2[i]
+- \sum_i P_0[i] P_1[i] P_2[i] P_3[i]\]
+
+<p>再融合 Normal AWB Gain 和 Face Gain。</p>
+
+\[G_{\mathrm{final}}
+= \sum_i P_0[i] P_1[i] P_2[i] P_3[i] \, G_{\mathrm{normal}}[i]
++ P_{\mathrm{facePredictor}} \, G_{\mathrm{face}}\]
+
+<h1 id="十一face-comp肤色补偿">十一、Face Comp（肤色补偿）</h1>
+
+<p>Face Comp 用于补偿光源引起的肤色偏移。它先比较当前肤色与目标肤色，再根据偏差和置信度调整 AWB Gain。</p>
+
+<div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code>计算当前肤色
+→ 选择目标肤色
+→ 根据容差与限幅确定补偿倍率
+→ 通过 P0–P4 控制生效强度
+→ 混合 AWB Gain
+→ 平滑输出
+</code></pre></div></div>
+
+<h2 id="1-计算当前肤色">1. 计算当前肤色</h2>
+
+<p>使用经过 Normal AWB 增益处理的人脸 RGB，计算当前肤色坐标，用于和标准肤色比较。</p>
+
+\[x = R/G, \qquad y = B/G\]
+
+<h2 id="2-选择目标肤色">2. 选择目标肤色</h2>
+
+<p>可以根据当前环境色温，在高、中、低色温下的目标肤色之间进行插值。</p>
+
+<h3 id="根据人脸-rb-和亮度插值">根据人脸 R/B 和亮度插值</h3>
+
+<ol>
+  <li>根据人脸 R/B 在设定区间内的位置，在中、低色温的目标值之间插值，得到中间目标。</li>
+  <li>根据场景亮度 LV，在中间目标和高色温目标之间插值，得到最终目标。</li>
+</ol>
+
+<h3 id="根据光源概率加权">根据光源概率加权</h3>
+
+<p>使用 Normal AWB 估计的高、中、低色温概率，对相应的目标值加权。</p>
+
+<h3 id="目标参数">目标参数</h3>
+
+<p>可以选择饱和度（Sat）或色相（Hue）作为补偿目标。</p>
+
+<h2 id="3-补偿范围">3. 补偿范围</h2>
+
+<table>
+  <thead>
+    <tr>
+      <th>参数</th>
+      <th>作用</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>容差带</td>
+      <td>当前值已经足够接近目标时，停止补偿。</td>
+    </tr>
+    <tr>
+      <td>过渡区间</td>
+      <td>离开容差带后，允许的补偿幅度逐渐增加。</td>
+    </tr>
+    <tr>
+      <td>补偿上限</td>
+      <td>按场景亮度查表，确定最大允许补偿幅度。</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>例如，假设最大补偿幅度为 5%，R、B 两个通道的补偿倍率就限制在以下范围内。</p>
+
+\[0.95 \le c_R, c_B \le 1.05\]
+
+<h2 id="4-补偿强度p0p4">4. 补偿强度（P0–P4）</h2>
+
+<p>将各项概率归一化到 0～1 后，相乘得到补偿强度。</p>
+
+\[P = P_0 \times P_1 \times P_2 \times P_3 \times P_4\]
+
+<h2 id="5-平滑输出">5. 平滑输出</h2>
+
+<p>先将补偿倍率乘到原 AWB Gain 上，得到候选增益。</p>
+
+\[G_{\mathrm{candidate}} = G_{\mathrm{normal}} \times c\]
+
+<p>再按置信度混合，得到目标增益。</p>
+
+\[G_{\mathrm{target}} = (1-P)G_{\mathrm{normal}} + P \, G_{\mathrm{candidate}}\]
+
+<p>通过多次更新让实际 AWB Gain 逐步靠近目标，避免颜色突变。</p>
+
+<p><img src="/notes/assets/ISP/awb-theory/face-gain-smoothing.png" alt="肤色补偿从比例步长切换到最小步长的过程" loading="lazy" decoding="async" /></p>
+
+<ul>
+  <li><strong>离目标较远时</strong>，每次移动剩余差距（目标值减去当前值）的 <code class="language-plaintext highlighter-rouge">Speed / 100</code>。</li>
+  <li><strong>离目标较近时</strong>，改用最小步长 <code class="language-plaintext highlighter-rouge">MinStep</code>，避免收敛过慢。</li>
+</ul>
+
+<p>两种步长的切换阈值为</p>
+
+\[\mathrm{MinRange} = \frac{\mathrm{MinStep} \times 100}{\mathrm{Speed}}\]
+
+<p>例如，<code class="language-plaintext highlighter-rouge">Speed = 10</code>、<code class="language-plaintext highlighter-rouge">MinStep = 2</code> 时，切换阈值为 20。差距大于 20 时，每次消除剩余差距的 10%。差距小于 20 时，每次按步长 2 靠近目标。</p>
+
+<p>人脸消失后，<code class="language-plaintext highlighter-rouge">ProbReduceStep</code> 控制补偿概率下降的速度。</p>
+
+<blockquote>
+  <p><strong>总结</strong>　Target 决定往哪调，Tolerance 决定何时调，Restrict 决定最多调多少，P0–P4 决定采用多少，Smooth 决定变化多快。</p>
+</blockquote>
+
+  </article>
+</div>
+
+<button class="back-to-top" type="button" data-back-to-top aria-label="返回页面顶部" aria-hidden="true" tabindex="-1">
+  <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false">
+    <path d="M12 19V5m-6 6 6-6 6 6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+  </svg>
+  <span class="back-to-top-label">顶部</span>
+</button>
+
+<script src="https://giscus.app/client.js"
+        data-repo="aleaf-s/notes"
+        data-repo-id="R_kgDOWpy_2A"
+        data-category="Announcements"
+        data-category-id="DIC_kwDOWpy_2M4DO5VZ"
+        data-mapping="pathname"
+        data-strict="0"
+        data-reactions-enabled="1"
+        data-emit-metadata="0"
+        data-input-position="top"
+        data-theme="preferred_color_scheme"
+        data-lang="zh-CN"
+        crossorigin="anonymous"
+        async>
+</script>
+<script src="/notes/assets/js/post-toc.js" defer></script>
+<script src="/notes/assets/js/reading-tools.js" defer></script>
+
+<script>
+(function () {
+  var body = document.querySelector("[data-post-body]");
+  var readingTime = document.querySelector("[data-post-reading-time]");
+  if (!body || !readingTime) {
+    return;
+  }
+
+  var text = body.innerText || body.textContent || "";
+
+  // 移除空白字符，统计「有效字符」数
+  var compact = text.replace(/\s+/g, "");
+
+  // 统计中文字符数
+  var cjk = (compact.match(/[\u4e00-\u9fff\u3400-\u4dbf\uf900-\ufaff]/g) || []).length;
+
+  // 统计英文单词数（连续的字母）
+  var latinWords = (text.match(/[A-Za-z]{2,}/g) || []).length;
+
+  // 统计数字（连续的数字串算1个单位）
+  var digits = (text.match(/\d+/g) || []).length;
+
+  // 有效字数 = 中文字符 + 英文字数 + 数字串；其余符号（如标点）不计
+  var total = cjk + latinWords + digits;
+
+  var countEl = readingTime.querySelector("[data-post-reading-count]");
+  var textEl = readingTime.querySelector("[data-post-reading-text]");
+  if (countEl) {
+    countEl.textContent = "约 " + total + " 字, ";
+  }
+  if (textEl) {
+    // 按每分钟 300 字估算阅读时间
+    var minutes = Math.max(1, Math.round(total / 300));
+    textEl.textContent = minutes + " 分钟阅读，";
+  }
+})();
+</script>
+
+        
+          <button title="Toggle Theme" class="theme-toggle">
+  <svg viewBox="0 0 32 32" width="24" height="24" fill="currentcolor">
+    <circle cx="16" cy="16" r="14" fill="none" stroke="currentcolor" stroke-width="4"></circle>
+    <path d="
+             M 16 0
+             A 16 16 0 0 0 16 32
+             z">
+    </path>
+  </svg>
+</button>
+
+        
+        <div class="credits">&copy;&nbsp;2027&nbsp;aleaf
+            &nbsp;&middot;&nbsp;Theme&nbsp;<a href="https://github.com/abhinavs/moonwalk" target="_blank" rel="noreferrer">Moonwalk</a>
+        </div>
+      </div>
+    </main>
+    <script src="/notes/assets/js/tables.js" defer></script>
+    <script src="/notes/assets/js/ambient-starfield.js" defer></script>
+  </body>
+</html>

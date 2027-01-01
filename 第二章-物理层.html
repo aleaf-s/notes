@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="html" data-theme="light"><head>
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <title>
+    
+      第二章：物理层
+    
+  </title>
+
+  <!-- Begin Jekyll SEO tag v2.7.3 -->
+<meta name="generator" content="Jekyll v4.2.2" />
+<meta property="og:title" content="第二章：物理层" />
+<meta name="author" content="aleaf" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="物理层的基本概念" />
+<meta property="og:description" content="物理层的基本概念" />
+<link rel="canonical" href="https://aleaf-s.github.io/notes/%E7%AC%AC%E4%BA%8C%E7%AB%A0-%E7%89%A9%E7%90%86%E5%B1%82" />
+<meta property="og:url" content="https://aleaf-s.github.io/notes/%E7%AC%AC%E4%BA%8C%E7%AB%A0-%E7%89%A9%E7%90%86%E5%B1%82" />
+<meta property="og:site_name" content="光色手记" />
+<meta property="og:type" content="article" />
+<meta property="article:published_time" content="2026-09-04T00:00:00+08:00" />
+<meta name="twitter:card" content="summary" />
+<meta property="twitter:title" content="第二章：物理层" />
+<script type="application/ld+json">
+{"url":"https://aleaf-s.github.io/notes/%E7%AC%AC%E4%BA%8C%E7%AB%A0-%E7%89%A9%E7%90%86%E5%B1%82","author":{"@type":"Person","name":"aleaf"},"@type":"BlogPosting","description":"物理层的基本概念","headline":"第二章：物理层","dateModified":"2026-09-04T00:00:00+08:00","datePublished":"2026-09-04T00:00:00+08:00","mainEntityOfPage":{"@type":"WebPage","@id":"https://aleaf-s.github.io/notes/%E7%AC%AC%E4%BA%8C%E7%AB%A0-%E7%89%A9%E7%90%86%E5%B1%82"},"@context":"https://schema.org"}</script>
+<!-- End Jekyll SEO tag -->
+
+  <link type="application/atom+xml" rel="alternate" href="https://aleaf-s.github.io/notes/feed.xml" title="光色手记" />
+
+  <!-- Favicon -->
+  <link rel="apple-touch-icon" sizes="180x180" href="/notes/assets/images/favicon/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/notes/assets/images/favicon/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/notes/assets/images/favicon/favicon-16x16.png">
+  <link rel="manifest" href="/notes/assets/images/favicon/site.webmanifest">
+  <link rel="mask-icon" href="/notes/assets/images/favicon/safari-pinned-tab.svg" color="#5bbad5">
+  <link rel="shortcut icon" href="/notes/assets/images/favicon/favicon.ico">
+  <meta name="msapplication-TileColor" content="#00aba9">
+  <meta name="msapplication-config" content="/notes/assets/images/favicon/browserconfig.xml">
+  <meta name="theme-color" content="#ffffff">
+  <!-- Favicon -->
+
+  <link rel="stylesheet" href="/notes/assets/css/main.css" />
+  
+    <script type="text/javascript">
+  window.addEventListener('load', themeChange);
+  const currentTheme = localStorage.getItem('theme') ? localStorage.getItem('theme') : null;
+  if (currentTheme)
+    document.documentElement.setAttribute('data-theme', currentTheme);
+
+  function themeChange() {
+    let button = document.querySelector('.theme-toggle');
+
+    button.addEventListener('click', function (e) {
+      let currentTheme = document.documentElement.getAttribute('data-theme');
+      if (currentTheme === 'dark') {
+        transition();
+        document.documentElement.setAttribute('data-theme', 'light');
+        localStorage.setItem('theme', 'light');
+      } else {
+        transition();
+        document.documentElement.setAttribute('data-theme', 'dark');
+        localStorage.setItem('theme', 'dark');
+      }
+    });
+
+    let transition = () => {
+      document.documentElement.classList.add('transition');
+      window.setTimeout(() => {
+        document.documentElement.classList.remove('transition');
+      }, 1000);
+    }
+  }
+</script>
+
+
+  <script type="text/x-mathjax-config">
+  MathJax.Hub.Config({
+    messageStyle: "none",
+    tex2jax: {
+      inlineMath: [['$', '$'], ['\\(', '\\)']],
+      displayMath: [['$$', '$$'], ['\\[', '\\]']],
+      processEscapes: true,
+      processEnvironments: true,
+      skipTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+    },
+    TeX: {
+      extensions: ["AMSmath.js", "AMSsymbols.js"]
+    }
+  });
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.9/MathJax.js?config=TeX-AMS-MML_HTMLorMML" type="text/javascript"></script>
+
+<link rel="stylesheet" href="/notes/assets/css/custom.css">
+</head>
+<body>
+    <div class="ambient-starfield" data-ambient-starfield aria-hidden="true">
+      <canvas class="ambient-starfield-canvas" data-ambient-starfield-canvas></canvas>
+    </div>
+    <main class="page-content page-post" aria-label="Content">
+      <div class="w">
+        <div class="reading-progress" aria-hidden="true">
+  <div class="reading-progress-bar" data-reading-progress></div>
+</div>
+
+
+<a href="/notes/blog.html">返回上一层</a>
+<h1 class="post-title" tabindex="-1">第二章：物理层</h1>
+
+<p class="post-date text-bold">
+  
+  
+    <span class="text-upcase">2026-09-04</span>
+  
+
+
+  <span class="post-reading-time" data-post-reading-time data-post-body-reader>
+    <span data-post-reading-text>计算中…</span>
+    <span data-post-reading-count></span>
+  </span>
+
+</p>
+
+
+  <div class="">
+    
+  </div>
+
+
+
+
+<div class="post-reading-layout">
+  <aside class="post-toc" aria-label="本文目录">
+    <div class="post-toc-title">目录</div>
+    <nav class="post-toc-nav" data-post-toc></nav>
+  </aside>
+
+  <article class="post-body" data-post-body>
+    <h1 id="物理层的基本概念">物理层的基本概念</h1>
+
+<p><strong>物理层负责在传输媒体上传输原始比特流 <code class="language-plaintext highlighter-rouge">0/1</code></strong>。它不关心这些比特具体表示什么，只负责解决“比特怎样真正从一台设备传到另一台设备”。</p>
+
+<p>物理层的核心任务是规定设备与传输媒体之间如何连接和通信，包括接口形状、信号电平、各引脚作用以及通信过程等，通常概括为<strong>机械特性、电气特性、功能特性和过程特性</strong>。</p>
+
+<p>例如发送一个 <code class="language-plaintext highlighter-rouge">1</code>，物理层需要规定这个 <code class="language-plaintext highlighter-rouge">1</code> 到底用什么物理信号表示，可能是某个电压、电流、光脉冲或无线电波。</p>
+
+<p>需要注意：</p>
+
+<p><strong>传输媒体本身不属于物理层，而位于物理层之下。</strong>
+物理层规定如何利用传输媒体传输比特，传输媒体则真正承载电磁信号。</p>
+
+<p>可以简单理解为：</p>
+
+<div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code>数据链路层
+   ↓
+物理层：规定怎么发送 0 和 1
+   ↓
+传输媒体：真正承载信号
+</code></pre></div></div>
+
+<h1 id="传输媒体">传输媒体</h1>
+
+<p>传输媒体<strong>是发送设备和接收设备之间传输电磁信号的物理通道，主要分为</strong>导引型传输媒体<strong>和</strong>非导引型传输媒体。</p>
+
+<h2 id="导引型传输媒体">导引型传输媒体</h2>
+
+<p>导引型传输媒体中，信号沿着实体线路传播，常见的有双绞线、同轴电缆和光纤。</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>传输媒体</th>
+      <th>特点</th>
+      <th>常见场景</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>双绞线</td>
+      <td>便宜、布线方便、距离较短</td>
+      <td>以太网、电话线</td>
+    </tr>
+    <tr>
+      <td>同轴电缆</td>
+      <td>抗干扰能力较强</td>
+      <td>有线电视、早期以太网</td>
+    </tr>
+    <tr>
+      <td>光纤</td>
+      <td>带宽大、距离远、抗电磁干扰</td>
+      <td>骨干网、宽带接入</td>
+    </tr>
+  </tbody>
+</table>
+
+<p><strong>双绞线</strong>由两根绝缘铜线相互缠绕，通过绞合减少外界电磁干扰和线间串扰。常见网线如 Cat5e、Cat6 都属于双绞线。</p>
+
+<p><strong>同轴电缆</strong>由中心导体、绝缘层、屏蔽层等组成，屏蔽性能比普通双绞线更好，但在现代局域网中已经较少使用。</p>
+
+<p><strong>光纤</strong>利用光信号传输数据，主要由纤芯和包层组成。光在纤芯内部利用全反射向前传播，因此损耗低、传输距离远，同时不会受到电磁干扰。</p>
+
+<h2 id="非导引型传输媒体">非导引型传输媒体</h2>
+
+<p>非导引型传输媒体没有实体导线，信号通过空间中的<strong>电磁波</strong>传播，例如无线电波、微波、红外线等。</p>
+
+<div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code>注意电磁波传播理论速度上是比光纤快，
+但由于无线电这种方式携带数据的频率和带宽有限，实际传输速率通常比光纤慢很多。
+</code></pre></div></div>
+
+<p>无线通信本质上都是利用不同频率的电磁波，例如 Wi-Fi、蓝牙、4G/5G、卫星通信等。</p>
+
+<p>无线传输的优点是移动方便、部署灵活，但更容易受到干扰、衰减和窃听，因此可靠性和安全性通常比有线环境更复杂。</p>
+
+<h1 id="编码与调制">编码与调制</h1>
+
+<p>编码与调制的目的都是把数据转换成适合信道传输的物理信号。 一般来说，数字数据直接变成数字信号称为<strong>编码</strong>，数字数据加载到模拟载波上称为<strong>调制</strong>。</p>
+
+<div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code>数字数据 → 编码 → 数字信号
+数字数据 → 调制 → 模拟信号
+</code></pre></div></div>
+
+<p>基带信号是数据直接形成、尚未调制到高频载波上的原始信号。数字信号中，每一种表示离散数值的基本波形称为<strong>码元（Symbol）</strong>。</p>
+
+<p>如果一种编码或调制方案规定每个码元有 (M) 种可区分的信号状态，那么每个码元最多可携带 (\log_2 M) bit 信息。</p>
+
+<div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code>比如一个码元有 4 种电平，分别表示 +3V、+1V、-1V、-3V，则可以表示 2 bit：
++3V → 00
++1V → 01
+-1V → 10
+-3V → 11 
+</code></pre></div></div>
+
+<p>又例如模拟载波中的16-QAM 有 16 种码元，因此一个码元可以携带 (4bit)。</p>
+
+<h2 id="常见数字编码">常见数字编码</h2>
+
+<h3 id="不归零编码-nrz">不归零编码 NRZ</h3>
+
+<p>在一个比特周期内持续保持高电平或低电平表示 <code class="language-plaintext highlighter-rouge">0/1</code>。</p>
+
+<p>优点是简单、所需带宽较小，但如果连续出现很多相同的比特，信号长时间不发生变化，接收端难以从信号中恢复时钟，因此存在<strong>同步问题</strong>。</p>
+
+<h3 id="归零编码-rz">归零编码 RZ</h3>
+
+<p>每个比特周期内信号都会回到零电平，因此能提供一定的时钟信息，但信号变化频繁，占用带宽较大，编码效率较低。</p>
+
+<h3 id="曼彻斯特编码">曼彻斯特编码</h3>
+
+<p><strong>每个比特中间必然发生一次电平跳变</strong>，这个跳变既用于表示数据，也可以帮助接收端同步时钟，因此具有自同步能力。</p>
+
+<div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code>每个 bit 中间一定跳变 → 可以提取时钟
+</code></pre></div></div>
+
+<p>缺点是信号变化频率较高，同样的比特率下需要比 NRZ 更大的带宽。传统以太网曾采用曼彻斯特编码。</p>
+
+<h3 id="差分曼彻斯特编码">差分曼彻斯特编码</h3>
+
+<p>每个比特中间同样一定发生跳变，用于时钟同步；<strong>数据由比特开始位置是否发生跳变来表示</strong>。</p>
+
+<p>它的优势是接收端主要判断“有没有变化”，而不是判断绝对高低电平，因此即使线路极性接反也不容易造成数据整体翻转。</p>
+
+<blockquote>
+  <p>差分曼彻斯特并不是比普通曼彻斯特更节省带宽，两者都需要频繁跳变；主要优势是抗极性反转能力更强。</p>
+</blockquote>
+
+<table>
+  <thead>
+    <tr>
+      <th>编码</th>
+      <th>核心特点</th>
+      <th>主要问题</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>NRZ</td>
+      <td>高低电平直接表示数据</td>
+      <td>连续相同比特时难同步</td>
+    </tr>
+    <tr>
+      <td>RZ</td>
+      <td>每个比特内回到零电平</td>
+      <td>带宽利用率低</td>
+    </tr>
+    <tr>
+      <td>曼彻斯特</td>
+      <td>bit 中间必跳变，自同步</td>
+      <td>占用带宽较大</td>
+    </tr>
+    <tr>
+      <td>差分曼彻斯特</td>
+      <td>中间跳变同步，起始跳变表示数据</td>
+      <td>同样需要较大带宽</td>
+    </tr>
+  </tbody>
+</table>
+
+<h2 id="基本调制方法">基本调制方法</h2>
+
+<p>调制是在一个高频<strong>载波</strong>上改变某些参数来表示 <code class="language-plaintext highlighter-rouge">0/1</code>。载波可以写成：</p>
+
+\[s(t)=A\cos(2\pi ft+\varphi)\]
+
+<p>因此可以改变三个量：振幅 (A)、频率 (f)、相位 (\varphi)。</p>
+
+<p><strong>调幅 AM</strong>通过改变振幅表示数据，<strong>调频 FM</strong>通过改变频率表示数据，<strong>调相 PM</strong>通过改变相位表示数据。</p>
+
+<div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code>AM：振幅变
+FM：频率变
+PM：相位变
+</code></pre></div></div>
+
+<p>实际数字通信中通常称为 ASK、FSK、PSK，本质上分别对应对载波振幅、频率和相位进行数字调制。</p>
+
+<div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code>注意即使调整幅、频、相位，载波本身仍然是连续的模拟信号， 因为在调整之后他们会进行平滑处理。
+</code></pre></div></div>
+
+<h3 id="qam-正交振幅调制">QAM 正交振幅调制</h3>
+
+<p>QAM（Quadrature Amplitude Modulation）同时改变载波的振幅和相位，因此一个码元可以表示多个 bit，比单纯只改变振幅或相位能携带更多数据。</p>
+
+<p>例如 <strong>16-QAM</strong> 有 16 种不同码元：</p>
+
+\[\log_2 16=4bit/码元\]
+
+<p>所以一次发送一个码元，就相当于传输了 4 bit。</p>
+
+<p>这些码元通常表示在<strong>星座图</strong>上，每个点对应一种振幅和相位组合。实际系统通常采用<strong>格雷码</strong>排列相邻码元，使相邻两个点只相差 1 bit，这样即使噪声导致码元误判到附近位置，产生的比特错误也更少。</p>
+
+<p>QAM 阶数越高，一个码元携带的 bit 越多，例如：</p>
+
+\[16QAM=4bit/码元,\quad 64QAM=6bit/码元,\quad 256QAM=8bit/码元\]
+
+<p>但阶数越高，星座点越密集，对信噪比要求也越高，更容易受到噪声影响。</p>
+
+<p><img src="/notes/assets/2026-09-4-%E7%AC%AC%E4%BA%8C%E7%AB%A0%EF%BC%9A%E7%89%A9%E7%90%86%E5%B1%82/2026-09-05-09-07-00.png" alt="2026-09-05-09-07-00" loading="lazy" decoding="async" /></p>
+
+<h2 id="总结">总结</h2>
+
+<p><img src="/notes/assets/2026-09-4-%E7%AC%AC%E4%BA%8C%E7%AB%A0%EF%BC%9A%E7%89%A9%E7%90%86%E5%B1%82/2026-09-05-08-49-54.png" alt="2026-09-05-08-49-54" loading="lazy" decoding="async" /></p>
+
+<h1 id="信道的极限容量">信道的极限容量</h1>
+
+<h2 id="奈氏准则">奈氏准则</h2>
+
+<p><strong>奈氏准则描述理想无噪声、带宽受限信道中，为避免码间串扰，码元传输速率存在上限。</strong></p>
+
+\[R_s^{max}=2W\quad \text{Baud}\]
+
+<p>其中 (W) 为信道带宽（Hz），(R_s) 为码元速率（Baud）。</p>
+
+<p>如果一种传输方案有 (M) 种可区分的码元状态，则每个码元最多携带：</p>
+
+\[\log_2 M\ bit\]
+
+<p>因此理想信道的最高数据率为：</p>
+
+\[R_b^{max}=2W\log_2M \quad bit/s\]
+
+<p>例如带宽 (W=3kHz)，采用 4 种码元状态：</p>
+
+\[R_b^{max}=2\times3000\times\log_2 4=12kb/s\]
+
+<p>奈氏准则说明：<strong>带宽一定时，不能无限提高码元速率；想继续提高比特率，可以让一个码元携带更多 bit，即采用多进制编码或调制。</strong></p>
+
+<h2 id="香农公式">香农公式</h2>
+
+<p>真实信道存在噪声，即使不断增加码元状态数，也不可能无限提高速率，因为码元越密集，接收端越难区分。</p>
+
+<p>香农公式给出了有噪声信道能够可靠传输信息的理论最大速率：</p>
+
+\[C=W\log_2(1+\frac{S}{N})\]
+
+<p>其中 (C) 为信道容量（bit/s），(W) 为带宽，(S/N) 为信噪比。</p>
+
+<p>信噪比常用 dB 表示：</p>
+
+\[SNR_{dB}=10\log_{10}\frac{S}{N}\]
+
+<div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code>注意一个奈氏准则是无噪下的理论极限，香农公式是有噪声下的理论极限。
+</code></pre></div></div>
+
+<p>因此提高信道容量主要有两个方向：增加带宽 (W) 或 提高信噪比 (S/N)。但信噪比提高带来的收益是对数增长，并不是成比例增长。</p>
+
+<h2 id="总结-1">总结</h2>
+
+<table>
+  <thead>
+    <tr>
+      <th> </th>
+      <th>奈氏准则</th>
+      <th>香农公式</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>考虑噪声</td>
+      <td>否</td>
+      <td>是</td>
+    </tr>
+    <tr>
+      <td>限制对象</td>
+      <td>码元速率 / 数据率</td>
+      <td>信息传输速率</td>
+    </tr>
+    <tr>
+      <td>核心限制</td>
+      <td>带宽导致的码间串扰</td>
+      <td>带宽 + 噪声</td>
+    </tr>
+    <tr>
+      <td>提高速率</td>
+      <td>增大带宽、增加码元状态数</td>
+      <td>增大带宽、提高信噪比</td>
+    </tr>
+  </tbody>
+</table>
+
+<ul>
+  <li>奈氏准则：码元不能发得无限快</li>
+  <li>香农公式：即使增加码元状态数，真实信道的数据率也不可能无限提高。</li>
+</ul>
+
+<p><img src="/notes/assets/2026-09-4-%E7%AC%AC%E4%BA%8C%E7%AB%A0%EF%BC%9A%E7%89%A9%E7%90%86%E5%B1%82/2026-09-05-10-01-25.png" alt="2026-09-05-10-01-25" loading="lazy" decoding="async" /></p>
+
+  </article>
+</div>
+
+<button class="back-to-top" type="button" data-back-to-top aria-label="返回页面顶部" aria-hidden="true" tabindex="-1">
+  <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false">
+    <path d="M12 19V5m-6 6 6-6 6 6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+  </svg>
+  <span class="back-to-top-label">顶部</span>
+</button>
+
+<script src="https://giscus.app/client.js"
+        data-repo="aleaf-s/notes"
+        data-repo-id="R_kgDOWpy_2A"
+        data-category="Announcements"
+        data-category-id="DIC_kwDOWpy_2M4DO5VZ"
+        data-mapping="pathname"
+        data-strict="0"
+        data-reactions-enabled="1"
+        data-emit-metadata="0"
+        data-input-position="top"
+        data-theme="preferred_color_scheme"
+        data-lang="zh-CN"
+        crossorigin="anonymous"
+        async>
+</script>
+<script src="/notes/assets/js/post-toc.js" defer></script>
+<script src="/notes/assets/js/reading-tools.js" defer></script>
+
+<script>
+(function () {
+  var body = document.querySelector("[data-post-body]");
+  var readingTime = document.querySelector("[data-post-reading-time]");
+  if (!body || !readingTime) {
+    return;
+  }
+
+  var text = body.innerText || body.textContent || "";
+
+  // 移除空白字符，统计「有效字符」数
+  var compact = text.replace(/\s+/g, "");
+
+  // 统计中文字符数
+  var cjk = (compact.match(/[\u4e00-\u9fff\u3400-\u4dbf\uf900-\ufaff]/g) || []).length;
+
+  // 统计英文单词数（连续的字母）
+  var latinWords = (text.match(/[A-Za-z]{2,}/g) || []).length;
+
+  // 统计数字（连续的数字串算1个单位）
+  var digits = (text.match(/\d+/g) || []).length;
+
+  // 有效字数 = 中文字符 + 英文字数 + 数字串；其余符号（如标点）不计
+  var total = cjk + latinWords + digits;
+
+  var countEl = readingTime.querySelector("[data-post-reading-count]");
+  var textEl = readingTime.querySelector("[data-post-reading-text]");
+  if (countEl) {
+    countEl.textContent = "约 " + total + " 字, ";
+  }
+  if (textEl) {
+    // 按每分钟 300 字估算阅读时间
+    var minutes = Math.max(1, Math.round(total / 300));
+    textEl.textContent = minutes + " 分钟阅读，";
+  }
+})();
+</script>
+
+        
+          <button title="Toggle Theme" class="theme-toggle">
+  <svg viewBox="0 0 32 32" width="24" height="24" fill="currentcolor">
+    <circle cx="16" cy="16" r="14" fill="none" stroke="currentcolor" stroke-width="4"></circle>
+    <path d="
+             M 16 0
+             A 16 16 0 0 0 16 32
+             z">
+    </path>
+  </svg>
+</button>
+
+        
+        <div class="credits">&copy;&nbsp;2027&nbsp;aleaf
+            &nbsp;&middot;&nbsp;Theme&nbsp;<a href="https://github.com/abhinavs/moonwalk" target="_blank" rel="noreferrer">Moonwalk</a>
+        </div>
+      </div>
+    </main>
+    <script src="/notes/assets/js/tables.js" defer></script>
+    <script src="/notes/assets/js/ambient-starfield.js" defer></script>
+  </body>
+</html>

@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="html" data-theme="light"><head>
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <title>
+    
+      小米显示算法面经
+    
+  </title>
+
+  <!-- Begin Jekyll SEO tag v2.7.3 -->
+<meta name="generator" content="Jekyll v4.2.2" />
+<meta property="og:title" content="小米显示算法面经" />
+<meta name="author" content="aleaf" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="面试模拟" />
+<meta property="og:description" content="面试模拟" />
+<link rel="canonical" href="https://aleaf-s.github.io/notes/%E5%B0%8F%E7%B1%B3%E6%98%BE%E7%A4%BA%E7%AE%97%E6%B3%95" />
+<meta property="og:url" content="https://aleaf-s.github.io/notes/%E5%B0%8F%E7%B1%B3%E6%98%BE%E7%A4%BA%E7%AE%97%E6%B3%95" />
+<meta property="og:site_name" content="光色手记" />
+<meta property="og:type" content="article" />
+<meta property="article:published_time" content="2025-11-11T00:00:00+08:00" />
+<meta name="twitter:card" content="summary" />
+<meta property="twitter:title" content="小米显示算法面经" />
+<script type="application/ld+json">
+{"url":"https://aleaf-s.github.io/notes/%E5%B0%8F%E7%B1%B3%E6%98%BE%E7%A4%BA%E7%AE%97%E6%B3%95","author":{"@type":"Person","name":"aleaf"},"@type":"BlogPosting","description":"面试模拟","headline":"小米显示算法面经","dateModified":"2025-11-11T00:00:00+08:00","datePublished":"2025-11-11T00:00:00+08:00","mainEntityOfPage":{"@type":"WebPage","@id":"https://aleaf-s.github.io/notes/%E5%B0%8F%E7%B1%B3%E6%98%BE%E7%A4%BA%E7%AE%97%E6%B3%95"},"@context":"https://schema.org"}</script>
+<!-- End Jekyll SEO tag -->
+
+  <link type="application/atom+xml" rel="alternate" href="https://aleaf-s.github.io/notes/feed.xml" title="光色手记" />
+
+  <!-- Favicon -->
+  <link rel="apple-touch-icon" sizes="180x180" href="/notes/assets/images/favicon/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/notes/assets/images/favicon/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/notes/assets/images/favicon/favicon-16x16.png">
+  <link rel="manifest" href="/notes/assets/images/favicon/site.webmanifest">
+  <link rel="mask-icon" href="/notes/assets/images/favicon/safari-pinned-tab.svg" color="#5bbad5">
+  <link rel="shortcut icon" href="/notes/assets/images/favicon/favicon.ico">
+  <meta name="msapplication-TileColor" content="#00aba9">
+  <meta name="msapplication-config" content="/notes/assets/images/favicon/browserconfig.xml">
+  <meta name="theme-color" content="#ffffff">
+  <!-- Favicon -->
+
+  <link rel="stylesheet" href="/notes/assets/css/main.css" />
+  
+    <script type="text/javascript">
+  window.addEventListener('load', themeChange);
+  const currentTheme = localStorage.getItem('theme') ? localStorage.getItem('theme') : null;
+  if (currentTheme)
+    document.documentElement.setAttribute('data-theme', currentTheme);
+
+  function themeChange() {
+    let button = document.querySelector('.theme-toggle');
+
+    button.addEventListener('click', function (e) {
+      let currentTheme = document.documentElement.getAttribute('data-theme');
+      if (currentTheme === 'dark') {
+        transition();
+        document.documentElement.setAttribute('data-theme', 'light');
+        localStorage.setItem('theme', 'light');
+      } else {
+        transition();
+        document.documentElement.setAttribute('data-theme', 'dark');
+        localStorage.setItem('theme', 'dark');
+      }
+    });
+
+    let transition = () => {
+      document.documentElement.classList.add('transition');
+      window.setTimeout(() => {
+        document.documentElement.classList.remove('transition');
+      }, 1000);
+    }
+  }
+</script>
+
+
+  <script type="text/x-mathjax-config">
+  MathJax.Hub.Config({
+    messageStyle: "none",
+    tex2jax: {
+      inlineMath: [['$', '$'], ['\\(', '\\)']],
+      displayMath: [['$$', '$$'], ['\\[', '\\]']],
+      processEscapes: true,
+      processEnvironments: true,
+      skipTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+    },
+    TeX: {
+      extensions: ["AMSmath.js", "AMSsymbols.js"]
+    }
+  });
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.9/MathJax.js?config=TeX-AMS-MML_HTMLorMML" type="text/javascript"></script>
+
+<link rel="stylesheet" href="/notes/assets/css/custom.css">
+</head>
+<body>
+    <div class="ambient-starfield" data-ambient-starfield aria-hidden="true">
+      <canvas class="ambient-starfield-canvas" data-ambient-starfield-canvas></canvas>
+    </div>
+    <main class="page-content page-post" aria-label="Content">
+      <div class="w">
+        <div class="reading-progress" aria-hidden="true">
+  <div class="reading-progress-bar" data-reading-progress></div>
+</div>
+
+
+<a href="/notes/blog.html">返回上一层</a>
+<h1 class="post-title" tabindex="-1">小米显示算法面经</h1>
+
+<p class="post-date text-bold">
+  
+  
+    <span class="text-upcase">2025-11-11</span>
+  
+
+
+  <span class="post-reading-time" data-post-reading-time data-post-body-reader>
+    <span data-post-reading-text>计算中…</span>
+    <span data-post-reading-count></span>
+  </span>
+
+</p>
+
+
+  <div class="">
+    
+  </div>
+
+
+
+
+<div class="post-reading-layout">
+  <aside class="post-toc" aria-label="本文目录">
+    <div class="post-toc-title">目录</div>
+    <nav class="post-toc-nav" data-post-toc></nav>
+  </aside>
+
+  <article class="post-body" data-post-body>
+    <h1 id="面试模拟">面试模拟</h1>
+
+<p>以下按<strong>专业知识、算法编程、项目经验、端侧优化、产品适配</strong>五大核心模块，整理小米显示算法岗位技术面试中面试官高频提问的问题，贴合岗位特性与小米产品场景：</p>
+<h3 id="一-显示与图像处理专业知识">一、 显示与图像处理专业知识</h3>
+<ol>
+  <li>为什么显示领域常需要进行RGB与YUV、CIELAB的色彩空间转换？各自的适用场景是什么？</li>
+</ol>
+
+<p>我们转换是因为RGB将亮度和色彩“捆绑”在了一起，不方便处理。而YUV和CIELAB将它们分开了，各有用途：</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>转 YUV (Y'CbCr)：核心目的是压缩。它利用人眼对色彩不如对亮度敏感的特性，通过“色度采样”（如YUV 4:2:0）来大幅压缩视频数据，是视频编码和传输（如H.264, HDMI）的基础。
+
+转 CIELAB：核心目的是测量和感知调整。它是一个“感知均匀”空间，即空间中的几何距离等于人眼感知到的色差。因此，它主要用于客观地计算色差（ΔE），以及执行色域映射等高级色彩调整。
+</code></pre></div></div>
+
+<ol>
+  <li>
+    <p>Gamma校正的核心作用是什么？sRGB标准中Gamma值通常是多少，编码和解码的公式分别是什么？</p>
+
+    <p>感知效率（Perceptual Efficiency）：人眼对暗部变化更敏感。Gamma编码将有限的数据位（如8-bit）更多地分配给暗部，这恰好匹配人眼特性，能最大化地避免在视觉敏感区域出现色阶断层（Banding）。
+兼容与一致性（Compatibility）：为了兼容早期CRT显示器（其物理响应的Gamma约为2.2）而诞生的标准，确保了图像在不同设备上能被一致地、正确地显示。</p>
+  </li>
+  <li>
+    <p>小米很多产品支持DCI - P3色域，它和sRGB色域有什么区别？超色域图像映射到DCI - P3屏幕时，怎么兼顾色彩准确性和细节？</p>
+  </li>
+  <li>
+    <p>HDR10、HDR10+和Dolby Vision的核心差异是什么？实现HDR10+算法时，动态元数据该如何解析和应用？</p>
+  </li>
+  <li>
+    <p>图像降噪的中值滤波、高斯滤波、双边滤波有什么区别？分别适合处理哪种类型的噪点？</p>
+  </li>
+</ol>
+
+<p>滤波器,核心原理,适合的噪点,是否保留边缘
+中值滤波,排序取中位数,椒盐噪声,是
+高斯滤波,空间加权平均,高斯噪声,否 (会模糊边缘)
+双边滤波,空间+像素值 双重加权平均,高斯噪声,是 (核心优势)</p>
+
+<ol>
+  <li>LCD和OLED屏幕的显示原理差异，会导致算法优化的侧重点有什么不同？比如背光控制、色彩校准方面。</li>
+</ol>
+
+<p>优化领域,LCD (液晶),OLED (自发光)
+亮度/功耗,局部调光 (Local Dimming)  (目标：提升对比度，解决光晕),功耗限制 (ABL) &amp; 烧屏防护  (目标：保护屏幕，防止老化)
+色彩校准,静态3DLUT  (目标：出厂时一次性校准),静态3DLUT + 动态实时补偿  (目标：实时对抗像素老化和色偏)</p>
+
+<h3 id="二-算法与编程相关">二、 算法与编程相关</h3>
+<ol>
+  <li>用C++实现单通道灰度图的中值滤波，滤波核为奇数，边缘用镜像补边的方式处理。</li>
+  <li>请编写函数完成RGB到YUV420的色彩空间转换，说明转换公式的依据。</li>
+  <li>如何用动态规划解决图像中最大连通区域的面积计算问题？</li>
+  <li>实现快速排序算法，并说明其时间复杂度，最坏情况下如何优化？</li>
+  <li>给定一幅图像，如何用C++实现Canny边缘检测的核心步骤？</li>
+  <li>你写的中值滤波代码如果在嵌入式端运行卡顿，有哪些优化方向可以提升运行速度？</li>
+  <li>如何设计一个函数，判断图像中是否存在指定形状的目标区域（如矩形），兼顾效率和准确率？</li>
+  <li>用Python实现简单的图像直方图均衡化，说明该算法对暗部图像的优化原理。</li>
+</ol>
+
+<h3 id="三-项目经验深挖">三、 项目经验深挖</h3>
+<ol>
+  <li>你做的色彩校准/降噪/超分项目，是用哪些指标评估效果的？这些指标具体提升了多少？</li>
+  <li>若你负责的显示算法上线后，用户反馈部分场景下画面偏色，你会如何定位和排查问题？</li>
+  <li>你在项目中有没有对现有算法做过改进？改进的创新点在哪里，如何验证改进有效？</li>
+</ol>
+
+<h1 id="一面技术面">一面：技术面</h1>
+
+<p>豆包生成的什么烂破面经，一个没问</p>
+
+<p>主要还是深挖实习和项目了，回答的很不好，因为面试官好像没听太懂</p>
+
+<p>不过后面有个可SB的问题，非得说随着亮度升高彩度会下降，根据人眼的Hunt效应应该是升高的！这都不知道吗，Tone Mapping里不应该经常出现这个词吗？这都不知道 哎~</p>
+
+<p><strong>面试官：讲一下什么是色域映射</strong></p>
+
+<p>巴拉巴拉</p>
+
+<p><strong>讲讲矩阵色域映射</strong></p>
+
+<p>这种“矩阵裁剪”方法是色域映射中最基础、计算最快的方式。</p>
+
+<p>它主要分为两步：</p>
+
+<ol>
+  <li><strong>矩阵变换 (Matrix Transformation)</strong>
+    <ul>
+      <li>使用一个 $3 \times 3$ 的转换矩阵，将源色域（例如 DCI-P3）的 RGB 坐标，线性变换到目标色域（例如 sRGB）的 RGB 坐标系下。</li>
+    </ul>
+  </li>
+  <li><strong>硬裁剪 (Hard Clip)</strong>
+    <ul>
+      <li>矩阵变换后，如果源颜色超出了目标色域，计算出的 RGB 值会“溢出”（即大于 1.0 或小于 0）。</li>
+      <li>“裁剪”操作会强制将这些溢出的值拉回有效范围：<strong>所有大于 1.0 的值被设为 1.0，所有小于 0 的值被设为 0</strong>。</li>
+    </ul>
+  </li>
+</ol>
+
+<p><strong>具体讲下怎么进行的矩阵变换</strong></p>
+
+<p>这个 $3 \times 3$ 矩阵是由两个矩阵组成的。它的推导方法：首先分别计算出‘源色域到 CIEXYZ’的矩阵 $M_1$，和‘CIEXYZ 到目标色域’的矩阵 $M_2$（它是目标色域 to XYZ 矩阵的逆）。我们最终使用的矩阵 $M$ 就是这两个矩阵 $M_1$ 和 $M_2$ 的乘积。</p>
+
+<p><strong>那请问其中会有白点的影响吗，具体怎么做的</strong></p>
+
+<p>白点约束的作用，就是帮我们唯一确定了三个基色在 CIEXYZ 空间中的绝对亮度，从而最终确定了整个转换矩阵 $M_1$ 的 9 个具体数值。</p>
+
+<p><strong>我的项目比你们公司的这个项目nb</strong></p>
+
+<p>贵公司的专利方案是通过增加图像色彩的彩度信息来抵消环境光带来的褪色。</p>
+
+<p>我的算法目标是为了尽可能的保证与原图一致“一致性”，也就说会在亮度色调和彩度上都有一定的改变。我通过物理建模（屏幕光+环境反射光），计算出人眼在强光下实际感知到的那个被压缩的目标色域，然后将标准图像保真地映射进去。简而言之，专利是让颜色“失真地变艳”，而我是让颜色“准确地再现”。</p>
+
+  </article>
+</div>
+
+<button class="back-to-top" type="button" data-back-to-top aria-label="返回页面顶部" aria-hidden="true" tabindex="-1">
+  <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false">
+    <path d="M12 19V5m-6 6 6-6 6 6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+  </svg>
+  <span class="back-to-top-label">顶部</span>
+</button>
+
+<script src="https://giscus.app/client.js"
+        data-repo="aleaf-s/notes"
+        data-repo-id="R_kgDOWpy_2A"
+        data-category="Announcements"
+        data-category-id="DIC_kwDOWpy_2M4DO5VZ"
+        data-mapping="pathname"
+        data-strict="0"
+        data-reactions-enabled="1"
+        data-emit-metadata="0"
+        data-input-position="top"
+        data-theme="preferred_color_scheme"
+        data-lang="zh-CN"
+        crossorigin="anonymous"
+        async>
+</script>
+<script src="/notes/assets/js/post-toc.js" defer></script>
+<script src="/notes/assets/js/reading-tools.js" defer></script>
+
+<script>
+(function () {
+  var body = document.querySelector("[data-post-body]");
+  var readingTime = document.querySelector("[data-post-reading-time]");
+  if (!body || !readingTime) {
+    return;
+  }
+
+  var text = body.innerText || body.textContent || "";
+
+  // 移除空白字符，统计「有效字符」数
+  var compact = text.replace(/\s+/g, "");
+
+  // 统计中文字符数
+  var cjk = (compact.match(/[\u4e00-\u9fff\u3400-\u4dbf\uf900-\ufaff]/g) || []).length;
+
+  // 统计英文单词数（连续的字母）
+  var latinWords = (text.match(/[A-Za-z]{2,}/g) || []).length;
+
+  // 统计数字（连续的数字串算1个单位）
+  var digits = (text.match(/\d+/g) || []).length;
+
+  // 有效字数 = 中文字符 + 英文字数 + 数字串；其余符号（如标点）不计
+  var total = cjk + latinWords + digits;
+
+  var countEl = readingTime.querySelector("[data-post-reading-count]");
+  var textEl = readingTime.querySelector("[data-post-reading-text]");
+  if (countEl) {
+    countEl.textContent = "约 " + total + " 字, ";
+  }
+  if (textEl) {
+    // 按每分钟 300 字估算阅读时间
+    var minutes = Math.max(1, Math.round(total / 300));
+    textEl.textContent = minutes + " 分钟阅读，";
+  }
+})();
+</script>
+
+        
+          <button title="Toggle Theme" class="theme-toggle">
+  <svg viewBox="0 0 32 32" width="24" height="24" fill="currentcolor">
+    <circle cx="16" cy="16" r="14" fill="none" stroke="currentcolor" stroke-width="4"></circle>
+    <path d="
+             M 16 0
+             A 16 16 0 0 0 16 32
+             z">
+    </path>
+  </svg>
+</button>
+
+        
+        <div class="credits">&copy;&nbsp;2027&nbsp;aleaf
+            &nbsp;&middot;&nbsp;Theme&nbsp;<a href="https://github.com/abhinavs/moonwalk" target="_blank" rel="noreferrer">Moonwalk</a>
+        </div>
+      </div>
+    </main>
+    <script src="/notes/assets/js/tables.js" defer></script>
+    <script src="/notes/assets/js/ambient-starfield.js" defer></script>
+  </body>
+</html>

@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="html" data-theme="light"><head>
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <title>
+    
+      相机 ISO：双增益输出（DGO）与双转换增益（DCG）
+    
+  </title>
+
+  <!-- Begin Jekyll SEO tag v2.7.3 -->
+<meta name="generator" content="Jekyll v4.2.2" />
+<meta property="og:title" content="相机 ISO：双增益输出（DGO）与双转换增益（DCG）" />
+<meta name="author" content="aleaf" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="视频笔记 · 范金子、致远 Neon 《相机 ISO，从 CMOS 结构到双增益技术原理》。从约 08:15 回看双增益部分。ISO 800 的例子来自视频，噪声计算和具体电路实现为补充。" />
+<meta property="og:description" content="视频笔记 · 范金子、致远 Neon 《相机 ISO，从 CMOS 结构到双增益技术原理》。从约 08:15 回看双增益部分。ISO 800 的例子来自视频，噪声计算和具体电路实现为补充。" />
+<link rel="canonical" href="https://aleaf-s.github.io/notes/%E5%8F%8C%E5%A2%9E%E7%9B%8A%E8%BE%93%E5%87%BA%E4%B8%8E%E5%8F%8C%E8%BD%AC%E6%8D%A2%E5%A2%9E%E7%9B%8A" />
+<meta property="og:url" content="https://aleaf-s.github.io/notes/%E5%8F%8C%E5%A2%9E%E7%9B%8A%E8%BE%93%E5%87%BA%E4%B8%8E%E5%8F%8C%E8%BD%AC%E6%8D%A2%E5%A2%9E%E7%9B%8A" />
+<meta property="og:site_name" content="光色手记" />
+<meta property="og:type" content="article" />
+<meta property="article:published_time" content="2026-12-13T00:00:00+08:00" />
+<meta name="twitter:card" content="summary" />
+<meta property="twitter:title" content="相机 ISO：双增益输出（DGO）与双转换增益（DCG）" />
+<script type="application/ld+json">
+{"url":"https://aleaf-s.github.io/notes/%E5%8F%8C%E5%A2%9E%E7%9B%8A%E8%BE%93%E5%87%BA%E4%B8%8E%E5%8F%8C%E8%BD%AC%E6%8D%A2%E5%A2%9E%E7%9B%8A","author":{"@type":"Person","name":"aleaf"},"@type":"BlogPosting","description":"视频笔记 · 范金子、致远 Neon 《相机 ISO，从 CMOS 结构到双增益技术原理》。从约 08:15 回看双增益部分。ISO 800 的例子来自视频，噪声计算和具体电路实现为补充。","headline":"相机 ISO：双增益输出（DGO）与双转换增益（DCG）","dateModified":"2026-12-13T00:00:00+08:00","datePublished":"2026-12-13T00:00:00+08:00","mainEntityOfPage":{"@type":"WebPage","@id":"https://aleaf-s.github.io/notes/%E5%8F%8C%E5%A2%9E%E7%9B%8A%E8%BE%93%E5%87%BA%E4%B8%8E%E5%8F%8C%E8%BD%AC%E6%8D%A2%E5%A2%9E%E7%9B%8A"},"@context":"https://schema.org"}</script>
+<!-- End Jekyll SEO tag -->
+
+  <link type="application/atom+xml" rel="alternate" href="https://aleaf-s.github.io/notes/feed.xml" title="光色手记" />
+
+  <!-- Favicon -->
+  <link rel="apple-touch-icon" sizes="180x180" href="/notes/assets/images/favicon/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/notes/assets/images/favicon/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/notes/assets/images/favicon/favicon-16x16.png">
+  <link rel="manifest" href="/notes/assets/images/favicon/site.webmanifest">
+  <link rel="mask-icon" href="/notes/assets/images/favicon/safari-pinned-tab.svg" color="#5bbad5">
+  <link rel="shortcut icon" href="/notes/assets/images/favicon/favicon.ico">
+  <meta name="msapplication-TileColor" content="#00aba9">
+  <meta name="msapplication-config" content="/notes/assets/images/favicon/browserconfig.xml">
+  <meta name="theme-color" content="#ffffff">
+  <!-- Favicon -->
+
+  <link rel="stylesheet" href="/notes/assets/css/main.css" />
+  
+    <script type="text/javascript">
+  window.addEventListener('load', themeChange);
+  const currentTheme = localStorage.getItem('theme') ? localStorage.getItem('theme') : null;
+  if (currentTheme)
+    document.documentElement.setAttribute('data-theme', currentTheme);
+
+  function themeChange() {
+    let button = document.querySelector('.theme-toggle');
+
+    button.addEventListener('click', function (e) {
+      let currentTheme = document.documentElement.getAttribute('data-theme');
+      if (currentTheme === 'dark') {
+        transition();
+        document.documentElement.setAttribute('data-theme', 'light');
+        localStorage.setItem('theme', 'light');
+      } else {
+        transition();
+        document.documentElement.setAttribute('data-theme', 'dark');
+        localStorage.setItem('theme', 'dark');
+      }
+    });
+
+    let transition = () => {
+      document.documentElement.classList.add('transition');
+      window.setTimeout(() => {
+        document.documentElement.classList.remove('transition');
+      }, 1000);
+    }
+  }
+</script>
+
+
+  <script type="text/x-mathjax-config">
+  MathJax.Hub.Config({
+    messageStyle: "none",
+    tex2jax: {
+      inlineMath: [['$', '$'], ['\\(', '\\)']],
+      displayMath: [['$$', '$$'], ['\\[', '\\]']],
+      processEscapes: true,
+      processEnvironments: true,
+      skipTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+    },
+    TeX: {
+      extensions: ["AMSmath.js", "AMSsymbols.js"]
+    }
+  });
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.9/MathJax.js?config=TeX-AMS-MML_HTMLorMML" type="text/javascript"></script>
+
+<link rel="stylesheet" href="/notes/assets/css/custom.css">
+</head>
+<body>
+    <div class="ambient-starfield" data-ambient-starfield aria-hidden="true">
+      <canvas class="ambient-starfield-canvas" data-ambient-starfield-canvas></canvas>
+    </div>
+    <main class="page-content page-post" aria-label="Content">
+      <div class="w">
+        <div class="reading-progress" aria-hidden="true">
+  <div class="reading-progress-bar" data-reading-progress></div>
+</div>
+
+
+<a href="/notes/blog.html">返回上一层</a>
+<h1 class="post-title" tabindex="-1">相机 ISO：双增益输出（DGO）与双转换增益（DCG）</h1>
+
+<p class="post-date text-bold">
+  
+  
+    <span class="text-upcase">2026-12-13</span>
+  
+
+
+  <span class="post-reading-time" data-post-reading-time data-post-body-reader>
+    <span data-post-reading-text>计算中…</span>
+    <span data-post-reading-count></span>
+  </span>
+
+</p>
+
+
+  <div class="">
+    
+    <span class="tag">ISP</span>
+    
+    <span class="tag">CMOS</span>
+    
+    <span class="tag">ISO</span>
+    
+    <span class="tag">DGO</span>
+    
+    <span class="tag">DCG</span>
+    
+    <span class="tag">动态范围</span>
+    
+  </div>
+
+
+
+
+<div class="post-reading-layout">
+  <aside class="post-toc" aria-label="本文目录">
+    <div class="post-toc-title">目录</div>
+    <nav class="post-toc-nav" data-post-toc></nav>
+  </aside>
+
+  <article class="post-body" data-post-body>
+    <blockquote>
+  <p>视频笔记 · 范金子、致远 Neon <a href="https://www.bilibili.com/video/BV1CK7pzbEpM/?t=495">《相机 ISO，从 CMOS 结构到双增益技术原理》</a>。从约 08:15 回看双增益部分。ISO 800 的例子来自视频，噪声计算和具体电路实现为补充。</p>
+</blockquote>
+
+<p>同一个像素收集到相同数量的电子，为什么有的相机调高一档 ISO，暗部反而更干净？又为什么有些相机拍一次，就能同时保住窗外的云和室内的人脸？</p>
+
+<p>看懂这两个问题，先找出增益发生在读出链路的哪一步。</p>
+
+<p><strong>光电二极管积累电子 → 浮动扩散节点（FD）把电荷转成电压 → 模拟放大 → 模数转换（ADC）→ RAW 码值</strong></p>
+
+<table>
+  <thead>
+    <tr>
+      <th>对比项</th>
+      <th>双转换增益 DCG</th>
+      <th>双增益输出 DGO</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>英文</td>
+      <td>Dual Conversion Gain</td>
+      <td>Dual Gain Output</td>
+    </tr>
+    <tr>
+      <td>改变哪一步</td>
+      <td>电荷转电压时，每个电子产生多少电压</td>
+      <td>电压读出时，同一信号用高、低两种增益分别放大</td>
+    </tr>
+    <tr>
+      <td>视频中的典型用法</td>
+      <td>随 ISO 档位切换高、低转换增益</td>
+      <td>同一次曝光取得两路读数，再合成一帧</td>
+    </tr>
+    <tr>
+      <td>主要取舍</td>
+      <td>弱信号分辨能力与饱和电荷量</td>
+      <td>用高增益读暗部，用低增益保高光</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>光线充足时：保证动态范围、提升画质</p>
+
+<h2 id="一双转换增益-dcg">一、双转换增益 DCG</h2>
+
+<h3 id="为什么小电容更适合读暗部">为什么小电容更适合读暗部？</h3>
+
+<p>曝光结束后，像素把收集到的电子转移到 FD。若电子数为 \(N_e\)，元电荷为 \(q\)，FD 节点的有效电容为 \(C_{\mathrm{FD}}\)，则电压变化量的绝对值为</p>
+
+\[\lvert\Delta V\rvert=\frac{N_e q}{C_{\mathrm{FD}}},\qquad
+\mathrm{CG}=\frac{\lvert\Delta V\rvert}{N_e}=\frac{q}{C_{\mathrm{FD}}}.\]
+
+<p>转换增益 CG 的常用单位是微伏每电子（μV/e⁻）。可以把电容想象成量筒的横截面积。同样一滴水落进细量筒，水位变化更明显，但量筒也更容易装满。</p>
+
+<p>常见的 <a href="https://wandell.github.io/FISE-git/chapters/sensors-03-parameters.html">DCG 像素</a> 用开关控制一只附加电容。</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>开关状态</th>
+      <th>转换增益</th>
+      <th>同样数量的电子</th>
+      <th>在相同可用电压摆幅下</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>接入附加电容</td>
+      <td>低转换增益 LCG</td>
+      <td>电压变化小</td>
+      <td>FD 可容纳更多电子，高光余量大</td>
+    </tr>
+    <tr>
+      <td>断开附加电容</td>
+      <td>高转换增益 HCG</td>
+      <td>电压变化大</td>
+      <td>微弱信号更容易读出，FD 更早饱和</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>若 FD 可用的电压摆幅是 \(V_{\max}\)，它能表示的最大电子数约为 \(V_{\max}/\mathrm{CG}\)。这里说的是 <strong>FD 的读出上限</strong>。整颗像素何时饱和，还要看光电二极管的满阱容量和后级电路的量程。</p>
+
+<h3 id="视频里的-iso-800为什么同样放大-8-倍噪声却不同">视频里的 ISO 800，为什么同样放大 8 倍，噪声却不同？</h3>
+
+<p>沿用视频的简化例子，假设第一档基准 ISO 为 100，转换增益为 10 μV/e⁻。到 ISO 800 时，希望每个电子在可编程增益放大器（PGA）输出端对应 80 μV。两种方案都能做到。</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>方案</th>
+      <th style="text-align: right">FD 转换增益</th>
+      <th style="text-align: right">PGA 倍率</th>
+      <th style="text-align: right">10 个电子在 PGA 输出端产生的信号</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>保持 LCG，靠 PGA 放大</td>
+      <td style="text-align: right">10 μV/e⁻</td>
+      <td style="text-align: right">8×</td>
+      <td style="text-align: right">800 μV</td>
+    </tr>
+    <tr>
+      <td>切到 HCG，PGA 保持单位增益</td>
+      <td style="text-align: right">80 μV/e⁻</td>
+      <td style="text-align: right">1×</td>
+      <td style="text-align: right">800 μV</td>
+    </tr>
+  </tbody>
+</table>
+
+<p><strong>差别出在噪声加入的位置。</strong> 假设电荷转成电压之后、进入 PGA 之前，读出电路引入了均方根值为 40 μV 的电压噪声，且两种模式下这项噪声相同。</p>
+
+<ul>
+  <li><strong>LCG + 8×</strong> 时，PGA 将这项噪声也放大到 320 μV。折算到输入端，相当于 320 ÷ 80 = <strong>4 个电子</strong>。</li>
+  <li><strong>HCG + 1×</strong> 时，这项噪声保持在 40 μV。折算到输入端，相当于 40 ÷ 80 = <strong>0.5 个电子</strong>。</li>
+</ul>
+
+<p>两路的有用信号都是 800 μV，后者受这项噪声的影响更小。这解释了为什么固定光圈、快门和照明，把 RAW 调到相同亮度比较时，跨过第二档基准 ISO，暗部可能突然变干净。</p>
+
+<p>40 μV 是为说明原理假设的数值。降低 8 倍的只是这一项等效读出噪声。光子散粒噪声仍然存在，整张照片的噪声也不会按同一比例下降。ISO 800 是示例，具体切换点取决于机型和拍摄模式。</p>
+
+<h2 id="二双增益输出-dgo">二、双增益输出 DGO</h2>
+
+<h3 id="拍一次为什么能得到两路读数">拍一次，为什么能得到两路读数？</h3>
+
+<p>以窗边逆光人像为例。室内人脸偏暗，窗外云层很亮。像素完成一次曝光后，同一个像素的电压信号按两种增益读出。</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>                        ┌─ 高增益 → ADC → 暗部读数 ─┐
+同一次曝光 → 电荷转电压 ─┤                          ├→ 对齐亮度尺度 → 融合
+                        └─ 低增益 → ADC → 高光读数 ─┘
+</code></pre></div></div>
+
+<ul>
+  <li><strong>室内人脸</strong>的信号很弱。高增益让它在进入 ADC 前占用更多码值，减小后级噪声和量化误差折算到输入端的影响。</li>
+  <li><strong>窗外云层</strong>的信号很强。高增益一路可能已经到顶，低增益一路还保留着云层的明暗层次。</li>
+  <li><strong>亮暗交界</strong>处，两路都有可用信息。先扣除各自的黑电平，再按增益比例换算到同一尺度，最后在重叠区平滑过渡。</li>
+</ul>
+
+<p>举个简化的融合例子。假设 ADC 上限为 4095，两路增益比为 8∶1，表中读数都已扣除黑电平。</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>场景</th>
+      <th style="text-align: right">低增益读数</th>
+      <th style="text-align: right">高增益读数</th>
+      <th>换算到低增益尺度</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>暗处人脸</td>
+      <td style="text-align: right">20</td>
+      <td style="text-align: right">160</td>
+      <td>取高增益路，160 ÷ 8 = 20</td>
+    </tr>
+    <tr>
+      <td>窗外云层</td>
+      <td style="text-align: right">1000</td>
+      <td style="text-align: right">4095（已截断）</td>
+      <td>取低增益路，保留 1000</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>若把云层的高增益读数直接除以 8，只能得到约 512。超过 4095 的那部分已经丢失，低增益路保留下来的 1000 才能反映原有亮度。反过来，如果光电二极管在曝光时就已饱和，两路都无法恢复云层纹理。</p>
+
+<h3 id="两路读数一定需要两套放大器吗">两路读数一定需要两套放大器吗？</h3>
+
+<p>上图表示信号如何处理。具体电路有不同做法。<a href="https://downloads.canon.com/cinemaeos/DGO-Sensor-White-Paper.pdf#page=7">佳能 C300 Mark III 的 DGO 白皮书，第 7 页图 5</a> 展示了先在列存储器中保存像素信号，再用同一个放大器按两种增益读出的方案。<a href="https://www.arri.com/en/learn/arri-camera-technology/alev-sensors">ARRI ALEV 的双增益架构</a> 则为每个像素提供两条并行读出路径。</p>
+
+<p>两种做法都利用同一次曝光，因此没有长短两次曝光之间的运动错位。高、低增益两路共享这次曝光产生的光子散粒噪声，也无法靠融合消除它。</p>
+
+<h2 id="三双原生-isodcg-和-dgo-怎么区分">三、双原生 ISO、DCG 和 DGO 怎么区分？</h2>
+
+<p>读相机规格时，可以分开问三个问题。</p>
+
+<ol>
+  <li><strong>相机标了几个基准 ISO？</strong> 双原生 ISO 描述机身提供的两档基准感光度。仅凭两个 ISO 数字，无法判断内部电路或是否有双路融合。</li>
+  <li><strong>每个电子产生的电压能不能变？</strong> 如果通过改变 FD 有效电容来切换 μV/e⁻，这就是典型的 DCG。</li>
+  <li><strong>一帧里有没有同时利用两种增益的读数？</strong> DGO 利用同一次曝光的两路读数做融合。部分 <a href="https://oro.open.ac.uk/88670/1/88670AAM.pdf">DCG 像素设计</a> 也能在一次曝光后依次得到两种转换增益的读数，用于 HDR。</li>
+</ol>
+
+<p>因此，看到 ISO 曲线上的读出噪声突然下降，可以进一步检查转换增益的切换点。看到单曝光 HDR，则要再看高、低两路信号是怎样取得和融合的。</p>
+
+  </article>
+</div>
+
+<button class="back-to-top" type="button" data-back-to-top aria-label="返回页面顶部" aria-hidden="true" tabindex="-1">
+  <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false">
+    <path d="M12 19V5m-6 6 6-6 6 6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+  </svg>
+  <span class="back-to-top-label">顶部</span>
+</button>
+
+<script src="https://giscus.app/client.js"
+        data-repo="aleaf-s/notes"
+        data-repo-id="R_kgDOWpy_2A"
+        data-category="Announcements"
+        data-category-id="DIC_kwDOWpy_2M4DO5VZ"
+        data-mapping="pathname"
+        data-strict="0"
+        data-reactions-enabled="1"
+        data-emit-metadata="0"
+        data-input-position="top"
+        data-theme="preferred_color_scheme"
+        data-lang="zh-CN"
+        crossorigin="anonymous"
+        async>
+</script>
+<script src="/notes/assets/js/post-toc.js" defer></script>
+<script src="/notes/assets/js/reading-tools.js" defer></script>
+
+<script>
+(function () {
+  var body = document.querySelector("[data-post-body]");
+  var readingTime = document.querySelector("[data-post-reading-time]");
+  if (!body || !readingTime) {
+    return;
+  }
+
+  var text = body.innerText || body.textContent || "";
+
+  // 移除空白字符，统计「有效字符」数
+  var compact = text.replace(/\s+/g, "");
+
+  // 统计中文字符数
+  var cjk = (compact.match(/[\u4e00-\u9fff\u3400-\u4dbf\uf900-\ufaff]/g) || []).length;
+
+  // 统计英文单词数（连续的字母）
+  var latinWords = (text.match(/[A-Za-z]{2,}/g) || []).length;
+
+  // 统计数字（连续的数字串算1个单位）
+  var digits = (text.match(/\d+/g) || []).length;
+
+  // 有效字数 = 中文字符 + 英文字数 + 数字串；其余符号（如标点）不计
+  var total = cjk + latinWords + digits;
+
+  var countEl = readingTime.querySelector("[data-post-reading-count]");
+  var textEl = readingTime.querySelector("[data-post-reading-text]");
+  if (countEl) {
+    countEl.textContent = "约 " + total + " 字, ";
+  }
+  if (textEl) {
+    // 按每分钟 300 字估算阅读时间
+    var minutes = Math.max(1, Math.round(total / 300));
+    textEl.textContent = minutes + " 分钟阅读，";
+  }
+})();
+</script>
+
+        
+          <button title="Toggle Theme" class="theme-toggle">
+  <svg viewBox="0 0 32 32" width="24" height="24" fill="currentcolor">
+    <circle cx="16" cy="16" r="14" fill="none" stroke="currentcolor" stroke-width="4"></circle>
+    <path d="
+             M 16 0
+             A 16 16 0 0 0 16 32
+             z">
+    </path>
+  </svg>
+</button>
+
+        
+        <div class="credits">&copy;&nbsp;2027&nbsp;aleaf
+            &nbsp;&middot;&nbsp;Theme&nbsp;<a href="https://github.com/abhinavs/moonwalk" target="_blank" rel="noreferrer">Moonwalk</a>
+        </div>
+      </div>
+    </main>
+    <script src="/notes/assets/js/tables.js" defer></script>
+    <script src="/notes/assets/js/ambient-starfield.js" defer></script>
+  </body>
+</html>

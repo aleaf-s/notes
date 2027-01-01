@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="html" data-theme="light"><head>
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <title>
+    
+      豪威面经
+    
+  </title>
+
+  <!-- Begin Jekyll SEO tag v2.7.3 -->
+<meta name="generator" content="Jekyll v4.2.2" />
+<meta property="og:title" content="豪威面经" />
+<meta name="author" content="aleaf" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="目录 提问 回答 问题1：raw图如何存储 问题2：isp pipeline有哪些模块，其中dpc、lsc用的什么方法，gamma矫正参数怎么调的 问题3：说一个数字图像处理中熟悉的图像算法。中值滤波如何实现，还有哪些滤波方法，双边滤波的原理" />
+<meta property="og:description" content="目录 提问 回答 问题1：raw图如何存储 问题2：isp pipeline有哪些模块，其中dpc、lsc用的什么方法，gamma矫正参数怎么调的 问题3：说一个数字图像处理中熟悉的图像算法。中值滤波如何实现，还有哪些滤波方法，双边滤波的原理" />
+<link rel="canonical" href="https://aleaf-s.github.io/notes/%E8%B1%AA%E5%A8%81%E9%9D%A2%E7%BB%8F" />
+<meta property="og:url" content="https://aleaf-s.github.io/notes/%E8%B1%AA%E5%A8%81%E9%9D%A2%E7%BB%8F" />
+<meta property="og:site_name" content="光色手记" />
+<meta property="og:type" content="article" />
+<meta property="article:published_time" content="2025-09-12T00:00:00+08:00" />
+<meta name="twitter:card" content="summary" />
+<meta property="twitter:title" content="豪威面经" />
+<script type="application/ld+json">
+{"url":"https://aleaf-s.github.io/notes/%E8%B1%AA%E5%A8%81%E9%9D%A2%E7%BB%8F","author":{"@type":"Person","name":"aleaf"},"@type":"BlogPosting","description":"目录 提问 回答 问题1：raw图如何存储 问题2：isp pipeline有哪些模块，其中dpc、lsc用的什么方法，gamma矫正参数怎么调的 问题3：说一个数字图像处理中熟悉的图像算法。中值滤波如何实现，还有哪些滤波方法，双边滤波的原理","headline":"豪威面经","dateModified":"2025-09-12T00:00:00+08:00","datePublished":"2025-09-12T00:00:00+08:00","mainEntityOfPage":{"@type":"WebPage","@id":"https://aleaf-s.github.io/notes/%E8%B1%AA%E5%A8%81%E9%9D%A2%E7%BB%8F"},"@context":"https://schema.org"}</script>
+<!-- End Jekyll SEO tag -->
+
+  <link type="application/atom+xml" rel="alternate" href="https://aleaf-s.github.io/notes/feed.xml" title="光色手记" />
+
+  <!-- Favicon -->
+  <link rel="apple-touch-icon" sizes="180x180" href="/notes/assets/images/favicon/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/notes/assets/images/favicon/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/notes/assets/images/favicon/favicon-16x16.png">
+  <link rel="manifest" href="/notes/assets/images/favicon/site.webmanifest">
+  <link rel="mask-icon" href="/notes/assets/images/favicon/safari-pinned-tab.svg" color="#5bbad5">
+  <link rel="shortcut icon" href="/notes/assets/images/favicon/favicon.ico">
+  <meta name="msapplication-TileColor" content="#00aba9">
+  <meta name="msapplication-config" content="/notes/assets/images/favicon/browserconfig.xml">
+  <meta name="theme-color" content="#ffffff">
+  <!-- Favicon -->
+
+  <link rel="stylesheet" href="/notes/assets/css/main.css" />
+  
+    <script type="text/javascript">
+  window.addEventListener('load', themeChange);
+  const currentTheme = localStorage.getItem('theme') ? localStorage.getItem('theme') : null;
+  if (currentTheme)
+    document.documentElement.setAttribute('data-theme', currentTheme);
+
+  function themeChange() {
+    let button = document.querySelector('.theme-toggle');
+
+    button.addEventListener('click', function (e) {
+      let currentTheme = document.documentElement.getAttribute('data-theme');
+      if (currentTheme === 'dark') {
+        transition();
+        document.documentElement.setAttribute('data-theme', 'light');
+        localStorage.setItem('theme', 'light');
+      } else {
+        transition();
+        document.documentElement.setAttribute('data-theme', 'dark');
+        localStorage.setItem('theme', 'dark');
+      }
+    });
+
+    let transition = () => {
+      document.documentElement.classList.add('transition');
+      window.setTimeout(() => {
+        document.documentElement.classList.remove('transition');
+      }, 1000);
+    }
+  }
+</script>
+
+
+  <script type="text/x-mathjax-config">
+  MathJax.Hub.Config({
+    messageStyle: "none",
+    tex2jax: {
+      inlineMath: [['$', '$'], ['\\(', '\\)']],
+      displayMath: [['$$', '$$'], ['\\[', '\\]']],
+      processEscapes: true,
+      processEnvironments: true,
+      skipTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+    },
+    TeX: {
+      extensions: ["AMSmath.js", "AMSsymbols.js"]
+    }
+  });
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.9/MathJax.js?config=TeX-AMS-MML_HTMLorMML" type="text/javascript"></script>
+
+<link rel="stylesheet" href="/notes/assets/css/custom.css">
+</head>
+<body>
+    <div class="ambient-starfield" data-ambient-starfield aria-hidden="true">
+      <canvas class="ambient-starfield-canvas" data-ambient-starfield-canvas></canvas>
+    </div>
+    <main class="page-content page-post" aria-label="Content">
+      <div class="w">
+        <div class="reading-progress" aria-hidden="true">
+  <div class="reading-progress-bar" data-reading-progress></div>
+</div>
+
+
+<a href="/notes/blog.html">返回上一层</a>
+<h1 class="post-title" tabindex="-1">豪威面经</h1>
+
+<p class="post-date text-bold">
+  
+  
+    <span class="text-upcase">2025-09-12</span>
+  
+
+
+  <span class="post-reading-time" data-post-reading-time data-post-body-reader>
+    <span data-post-reading-text>计算中…</span>
+    <span data-post-reading-count></span>
+  </span>
+
+</p>
+
+
+  <div class="">
+    
+  </div>
+
+
+
+
+<div class="post-reading-layout">
+  <aside class="post-toc" aria-label="本文目录">
+    <div class="post-toc-title">目录</div>
+    <nav class="post-toc-nav" data-post-toc></nav>
+  </aside>
+
+  <article class="post-body" data-post-body>
+    <p><strong>目录</strong></p>
+<ul>
+  <li><a href="#提问">提问</a></li>
+  <li><a href="#回答">回答</a>
+    <ul>
+      <li><a href="#问题1raw图如何存储">问题1：raw图如何存储</a></li>
+      <li><a href="#问题2isp-pipeline有哪些模块其中dpclsc用的什么方法gamma矫正参数怎么调的">问题2：isp pipeline有哪些模块，其中dpc、lsc用的什么方法，gamma矫正参数怎么调的</a></li>
+      <li><a href="#问题3说一个数字图像处理中熟悉的图像算法中值滤波如何实现还有哪些滤波方法双边滤波的原理">问题3：说一个数字图像处理中熟悉的图像算法。中值滤波如何实现，还有哪些滤波方法，双边滤波的原理</a></li>
+    </ul>
+  </li>
+</ul>
+
+<blockquote>
+  <p>找自小红书</p>
+</blockquote>
+
+<h2 id="提问">提问</h2>
+
+<p>豪威没发笔试直接电话面试，全程无手撕，拷打项目和实习，问了传统图像算法，下面是面经</p>
+
+<p>面试官上来先介绍了公司和部门的业务：sensor端算法、pipeline评估；cmodel效果和功能测试、芯片验证；图像质量相关指标的研究。问我需不需要展开讲</p>
+<ul>
+  <li>自我介绍</li>
+  <li>问毕设：raw图如何存储的，光场相机如何标定。看我用了isp，问isp pipeline有哪些模块，其中dpc、lsc用的什么方法，gamma矫正参数怎么调的。问光场重聚焦如何实现，拓展讲了一堆光场技术balabala</li>
+  <li>说一个数字图像处理中熟悉的图像算法。中值滤波如何实现，还有哪些滤波方法，双边滤波的原理</li>
+  <li>问jg项目：负责了哪些部分，其中的图像处理流程是怎样的，如何优化算法</li>
+  <li>问实习：了解sensor的哪些知识，答了用到的通信协议和sensor常见参数，提了一嘴pd像素，于是追问其作用以及pdaf如何实现</li>
+</ul>
+
+<p>反问环节</p>
+<ul>
+  <li>面试流程：两轮技术面，一轮经理面，可能最后有笔试</li>
+  <li>没笔试意味着对编程要求不高吗：有要求，常用c/python。追问使用场景：python写自动化测试工具，c写cmodel</li>
+  <li>算法、软件/驱动开发、调试之间的区别</li>
+  <li>如何评估图像质量</li>
+  <li>该岗位的前景以及被ai替代的可能性</li>
+</ul>
+
+<h2 id="回答">回答</h2>
+<h3 id="问题1raw图如何存储">问题1：raw图如何存储</h3>
+
+<p>1.raw图存储格式一般是bayer pattern，2. 此时存储的是经过光电转换后得到的数据，还经过处理。3. 还会包括一些额外元数据比如光圈大小、ISO、快门速度等信息</p>
+
+<h3 id="问题2isp-pipeline有哪些模块其中dpclsc用的什么方法gamma矫正参数怎么调的">问题2：isp pipeline有哪些模块，其中dpc、lsc用的什么方法，gamma矫正参数怎么调的</h3>
+
+<p>面试官您好，关于您提的这个问题，我将核心要点进行说明。</p>
+
+<p>首先，ISP Pipeline的主要模块可以分为三大块：</p>
+
+<p>RAW域处理： 核心是在去马赛克之前，对原始数据进行修正。主要包括黑电平校正 (BLC)、坏点校正 (DPC) 和 镜头阴影校正 (LSC)。</p>
+
+<p>RGB域处理： 在去马赛克 (Demosaic) 将图像转为RGB后，进行色彩和色调的调整。核心是白平衡校正、色彩校正矩阵 (CCM) 和 Gamma校正。</p>
+
+<p>YUV域处理： 将图像转换到YUV空间，主要做一些细节和风格处理，比如锐化 (Sharpening)、降噪 (Denoise) 和对比度调整。</p>
+
+<p>其次，关于您重点提到的 DPC 和 LSC 的方法：</p>
+
+<p>DPC (坏点校正):</p>
+
+<p>静态DPC： 通过出厂前的标定，生成一张固定的“坏点地图”。处理时，直接按图索骥，用周围像素的中值或均值替换坏点。优点是精准且快速。</p>
+
+<p>动态DPC： 实时检测。通过比较一个像素与它邻域像素的差异，如果差异超过阈值，就判断为坏点并进行插值修复。优点是能去除随机产生的噪点。实际项目中，通常是两者结合使用。</p>
+
+<p>LSC (镜头阴影校正):</p>
+
+<p>核心方法是增益补偿。通过拍摄均匀的灰板或白板，得到一张有“暗角”的图像。然后以画面中心亮度为基准，计算出一个增益图 (Gain Map)。这张图中心区域的增益接近1，越往边缘越大。在处理图像时，将这张增益图乘上去，就把边缘的亮度“抬”起来了，实现整个画面亮度均匀。</p>
+
+<p>最后，关于 Gamma校正参数的调试：</p>
+
+<p>Gamma调试的核心不是调整一个单一数值，而是调整一条Gamma曲线，它以LUT（查找表）的形式存在。</p>
+
+<p>调试方法是：</p>
+
+<p>目标： Gamma曲线主要有两个目的，一是补偿人眼和显示器的非线性，二是调整图像的对比度和风格。</p>
+
+<p>工具： 我们会在一个校准过的专业监视器上，观察标准的灰阶测试卡。</p>
+
+<p>手法： 通过拉动曲线上的关键点来调整。简单来说：</p>
+
+<p>拉高曲线前半段：可以提亮暗部细节。</p>
+
+<p>改变曲线中段的斜率：可以调整画面的整体对比度。</p>
+
+<p>压低曲线后半段：可以防止高光部分过曝，保留更多高光细节。</p>
+
+<p>最终，我们会根据不同场景（如低光、逆光、人像等）来优化和选择最合适的Gamma曲线，以达到产品预期的图像风格。</p>
+
+<h3 id="问题3说一个数字图像处理中熟悉的图像算法中值滤波如何实现还有哪些滤波方法双边滤波的原理">问题3：说一个数字图像处理中熟悉的图像算法。中值滤波如何实现，还有哪些滤波方法，双边滤波的原理</h3>
+
+<p>好的，面试官您好。</p>
+
+<p>对于数字图像处理算法，我比较熟悉的是<strong>中值滤波</strong>，这是一个非常经典的非线性滤波算法。</p>
+
+<hr />
+
+<p><strong>中值滤波的实现</strong></p>
+
+<p>它的实现原理很简单，核心思想就是用一个像素邻域内的<strong>中值</strong>来代替该像素的值。具体步骤如下：</p>
+
+<ol>
+  <li>首先，定义一个奇数尺寸的<strong>滑动窗口</strong>，比如3x3或5x5。</li>
+  <li>然后，将这个窗口在图像上从左到右、从上到下滑动，遍历每一个像素。</li>
+  <li>在每一个位置，提取窗口内所有像素的灰度值，并将这些值进行<strong>排序</strong>。</li>
+  <li>最后，取出排序后位于<strong>最中间的那个值（中值）</strong>，用它来<strong>替换</strong>窗口中心像素原来的值。</li>
+</ol>
+
+<p>这个算法对<strong>椒盐噪声</strong>（图像中随机的黑白噪点）的抑制效果特别好，而且相比均值滤波，它能更好地保护图像的<strong>边缘细节</strong>。</p>
+
+<hr />
+
+<p><strong>其他的滤波方法</strong></p>
+
+<p>除了中值滤波，常见的滤波方法还有：</p>
+
+<ol>
+  <li><strong>均值滤波 (Mean Filter):</strong> 这是一种线性滤波，它用邻域内所有像素的<strong>平均值</strong>来替换中心像素。它的优点是速度快，但缺点是会使图像边缘变得模糊。</li>
+  <li><strong>高斯滤波 (Gaussian Filter):</strong> 这也是一种线性滤波，可以看作是均值滤波的升级版。它计算邻域像素的<strong>加权平均</strong>，权重遵循高斯分布，即离中心越近的像素权重越高。这使得它产生的模糊效果更平滑、更自然。</li>
+  <li><strong>双边滤波 (Bilateral Filter):</strong> 这是一种高级的非线性滤波，也是我接下来要介绍的。</li>
+</ol>
+
+<hr />
+
+<p><strong>双边滤波的原理</strong></p>
+
+<p>双边滤波之所以强大，是因为它是一种<strong>保边降噪 (Edge-Preserving)</strong> 的滤波器。</p>
+
+<p>普通的高斯滤波只考虑了像素间的<strong>空间距离</strong>，所以它在平滑噪声的同时，也会把边缘模糊掉。</p>
+
+<p>而双边滤波巧妙地结合了两个维度的信息：</p>
+
+<ol>
+  <li><strong>空间域 (Spatial Domain):</strong> 和高斯滤波一样，它会给<strong>空间距离</strong>越近的像素越高的权重。</li>
+  <li><strong>值域 (Range Domain):</strong> 这是它的精髓。它还会给与中心像素<strong>灰度值</strong>越相似的像素越高的权重。</li>
+</ol>
+
+<p>在计算一个像素的最终值时，它邻域内某个像素的<strong>总权重</strong>，是它的<strong>“空间权重”</strong>和<strong>“值域权重”</strong>的<strong>乘积</strong>。</p>
+
+<p>这会带来一个关键效果：</p>
+
+<ul>
+  <li><strong>在平滑区域：</strong> 邻域像素和中心点的值很接近，值域权重很高，所以双边滤波就等同于高斯滤波，正常地进行降噪。</li>
+  <li><strong>在边缘区域：</strong> 边缘另一侧的像素，虽然离中心点很近（空间权重高），但灰度值差异巨大（值域权重会变得极低）。这导致它的总权重非常低，在计算平均值时几乎不起作用。</li>
+</ul>
+
+<p><strong>简单来说，双边滤波通过同时考量“距离远近”和“长得像不像”，实现了在平滑区域内降噪，同时在边缘区域“刹车”，从而保护了图像的清晰轮廓。</strong></p>
+
+<p>以上是我的回答。</p>
+
+<blockquote>
+  <p>滤波就是通过一种数学运算，来筛选出我们感兴趣的特征，同时抑制或去除我们不感兴趣的特征。</p>
+</blockquote>
+
+  </article>
+</div>
+
+<button class="back-to-top" type="button" data-back-to-top aria-label="返回页面顶部" aria-hidden="true" tabindex="-1">
+  <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false">
+    <path d="M12 19V5m-6 6 6-6 6 6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+  </svg>
+  <span class="back-to-top-label">顶部</span>
+</button>
+
+<script src="https://giscus.app/client.js"
+        data-repo="aleaf-s/notes"
+        data-repo-id="R_kgDOWpy_2A"
+        data-category="Announcements"
+        data-category-id="DIC_kwDOWpy_2M4DO5VZ"
+        data-mapping="pathname"
+        data-strict="0"
+        data-reactions-enabled="1"
+        data-emit-metadata="0"
+        data-input-position="top"
+        data-theme="preferred_color_scheme"
+        data-lang="zh-CN"
+        crossorigin="anonymous"
+        async>
+</script>
+<script src="/notes/assets/js/post-toc.js" defer></script>
+<script src="/notes/assets/js/reading-tools.js" defer></script>
+
+<script>
+(function () {
+  var body = document.querySelector("[data-post-body]");
+  var readingTime = document.querySelector("[data-post-reading-time]");
+  if (!body || !readingTime) {
+    return;
+  }
+
+  var text = body.innerText || body.textContent || "";
+
+  // 移除空白字符，统计「有效字符」数
+  var compact = text.replace(/\s+/g, "");
+
+  // 统计中文字符数
+  var cjk = (compact.match(/[\u4e00-\u9fff\u3400-\u4dbf\uf900-\ufaff]/g) || []).length;
+
+  // 统计英文单词数（连续的字母）
+  var latinWords = (text.match(/[A-Za-z]{2,}/g) || []).length;
+
+  // 统计数字（连续的数字串算1个单位）
+  var digits = (text.match(/\d+/g) || []).length;
+
+  // 有效字数 = 中文字符 + 英文字数 + 数字串；其余符号（如标点）不计
+  var total = cjk + latinWords + digits;
+
+  var countEl = readingTime.querySelector("[data-post-reading-count]");
+  var textEl = readingTime.querySelector("[data-post-reading-text]");
+  if (countEl) {
+    countEl.textContent = "约 " + total + " 字, ";
+  }
+  if (textEl) {
+    // 按每分钟 300 字估算阅读时间
+    var minutes = Math.max(1, Math.round(total / 300));
+    textEl.textContent = minutes + " 分钟阅读，";
+  }
+})();
+</script>
+
+        
+          <button title="Toggle Theme" class="theme-toggle">
+  <svg viewBox="0 0 32 32" width="24" height="24" fill="currentcolor">
+    <circle cx="16" cy="16" r="14" fill="none" stroke="currentcolor" stroke-width="4"></circle>
+    <path d="
+             M 16 0
+             A 16 16 0 0 0 16 32
+             z">
+    </path>
+  </svg>
+</button>
+
+        
+        <div class="credits">&copy;&nbsp;2027&nbsp;aleaf
+            &nbsp;&middot;&nbsp;Theme&nbsp;<a href="https://github.com/abhinavs/moonwalk" target="_blank" rel="noreferrer">Moonwalk</a>
+        </div>
+      </div>
+    </main>
+    <script src="/notes/assets/js/tables.js" defer></script>
+    <script src="/notes/assets/js/ambient-starfield.js" defer></script>
+  </body>
+</html>

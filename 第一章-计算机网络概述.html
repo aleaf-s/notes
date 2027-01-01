@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="html" data-theme="light"><head>
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <title>
+    
+      第一章：计算机网络概述
+    
+  </title>
+
+  <!-- Begin Jekyll SEO tag v2.7.3 -->
+<meta name="generator" content="Jekyll v4.2.2" />
+<meta property="og:title" content="第一章：计算机网络概述" />
+<meta name="author" content="aleaf" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="因特网概述" />
+<meta property="og:description" content="因特网概述" />
+<link rel="canonical" href="https://aleaf-s.github.io/notes/%E7%AC%AC%E4%B8%80%E7%AB%A0-%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%BD%91%E7%BB%9C%E6%A6%82%E8%BF%B0" />
+<meta property="og:url" content="https://aleaf-s.github.io/notes/%E7%AC%AC%E4%B8%80%E7%AB%A0-%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%BD%91%E7%BB%9C%E6%A6%82%E8%BF%B0" />
+<meta property="og:site_name" content="光色手记" />
+<meta property="og:type" content="article" />
+<meta property="article:published_time" content="2026-08-30T00:00:00+08:00" />
+<meta name="twitter:card" content="summary" />
+<meta property="twitter:title" content="第一章：计算机网络概述" />
+<script type="application/ld+json">
+{"url":"https://aleaf-s.github.io/notes/%E7%AC%AC%E4%B8%80%E7%AB%A0-%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%BD%91%E7%BB%9C%E6%A6%82%E8%BF%B0","author":{"@type":"Person","name":"aleaf"},"@type":"BlogPosting","description":"因特网概述","headline":"第一章：计算机网络概述","dateModified":"2026-08-30T00:00:00+08:00","datePublished":"2026-08-30T00:00:00+08:00","mainEntityOfPage":{"@type":"WebPage","@id":"https://aleaf-s.github.io/notes/%E7%AC%AC%E4%B8%80%E7%AB%A0-%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%BD%91%E7%BB%9C%E6%A6%82%E8%BF%B0"},"@context":"https://schema.org"}</script>
+<!-- End Jekyll SEO tag -->
+
+  <link type="application/atom+xml" rel="alternate" href="https://aleaf-s.github.io/notes/feed.xml" title="光色手记" />
+
+  <!-- Favicon -->
+  <link rel="apple-touch-icon" sizes="180x180" href="/notes/assets/images/favicon/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/notes/assets/images/favicon/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/notes/assets/images/favicon/favicon-16x16.png">
+  <link rel="manifest" href="/notes/assets/images/favicon/site.webmanifest">
+  <link rel="mask-icon" href="/notes/assets/images/favicon/safari-pinned-tab.svg" color="#5bbad5">
+  <link rel="shortcut icon" href="/notes/assets/images/favicon/favicon.ico">
+  <meta name="msapplication-TileColor" content="#00aba9">
+  <meta name="msapplication-config" content="/notes/assets/images/favicon/browserconfig.xml">
+  <meta name="theme-color" content="#ffffff">
+  <!-- Favicon -->
+
+  <link rel="stylesheet" href="/notes/assets/css/main.css" />
+  
+    <script type="text/javascript">
+  window.addEventListener('load', themeChange);
+  const currentTheme = localStorage.getItem('theme') ? localStorage.getItem('theme') : null;
+  if (currentTheme)
+    document.documentElement.setAttribute('data-theme', currentTheme);
+
+  function themeChange() {
+    let button = document.querySelector('.theme-toggle');
+
+    button.addEventListener('click', function (e) {
+      let currentTheme = document.documentElement.getAttribute('data-theme');
+      if (currentTheme === 'dark') {
+        transition();
+        document.documentElement.setAttribute('data-theme', 'light');
+        localStorage.setItem('theme', 'light');
+      } else {
+        transition();
+        document.documentElement.setAttribute('data-theme', 'dark');
+        localStorage.setItem('theme', 'dark');
+      }
+    });
+
+    let transition = () => {
+      document.documentElement.classList.add('transition');
+      window.setTimeout(() => {
+        document.documentElement.classList.remove('transition');
+      }, 1000);
+    }
+  }
+</script>
+
+
+  <script type="text/x-mathjax-config">
+  MathJax.Hub.Config({
+    messageStyle: "none",
+    tex2jax: {
+      inlineMath: [['$', '$'], ['\\(', '\\)']],
+      displayMath: [['$$', '$$'], ['\\[', '\\]']],
+      processEscapes: true,
+      processEnvironments: true,
+      skipTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+    },
+    TeX: {
+      extensions: ["AMSmath.js", "AMSsymbols.js"]
+    }
+  });
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.9/MathJax.js?config=TeX-AMS-MML_HTMLorMML" type="text/javascript"></script>
+
+<link rel="stylesheet" href="/notes/assets/css/custom.css">
+</head>
+<body>
+    <div class="ambient-starfield" data-ambient-starfield aria-hidden="true">
+      <canvas class="ambient-starfield-canvas" data-ambient-starfield-canvas></canvas>
+    </div>
+    <main class="page-content page-post" aria-label="Content">
+      <div class="w">
+        <div class="reading-progress" aria-hidden="true">
+  <div class="reading-progress-bar" data-reading-progress></div>
+</div>
+
+
+<a href="/notes/blog.html">返回上一层</a>
+<h1 class="post-title" tabindex="-1">第一章：计算机网络概述</h1>
+
+<p class="post-date text-bold">
+  
+  
+    <span class="text-upcase">2026-08-30</span>
+  
+
+
+  <span class="post-reading-time" data-post-reading-time data-post-body-reader>
+    <span data-post-reading-text>计算中…</span>
+    <span data-post-reading-count></span>
+  </span>
+
+</p>
+
+
+  <div class="">
+    
+  </div>
+
+
+
+
+<div class="post-reading-layout">
+  <aside class="post-toc" aria-label="本文目录">
+    <div class="post-toc-title">目录</div>
+    <nav class="post-toc-nav" data-post-toc></nav>
+  </aside>
+
+  <article class="post-body" data-post-body>
+    <h1 id="因特网概述">因特网概述</h1>
+
+<p>因特网（Internet）是“网络的网络”，由大量计算机网络通过路由器互联形成。网络中的主机负责运行应用程序，交换机和路由器负责转发数据，通信链路负责传输数据，通信双方按照统一的<strong>网络协议</strong>进行通信。</p>
+
+<p><strong>协议（Protocol）</strong> 就是通信双方必须遵守的规则，主要规定数据的格式、发送顺序以及收到数据后如何处理。例如 TCP、IP、HTTP 都属于网络协议。</p>
+
+<h1 id="三种交换方式">三种交换方式</h1>
+
+<p><strong>电路交换</strong>：通信前先建立一条专用通信路径，通信过程中资源一直被占用，通信结束后释放。优点是速率和时延比较稳定，缺点是链路利用率低，传统电话网络主要采用这种方式。</p>
+
+<p><strong>报文交换</strong>：以完整报文为单位进行<strong>存储转发</strong>，中间节点收到完整报文后再向下一节点发送。不需要独占链路，但报文较大时需要较多缓存，并且等待时间较长。</p>
+
+<p><strong>分组交换</strong>：将报文拆成多个较小的<strong>分组（Packet）</strong>，每个分组都包含首部和数据，并逐个进行存储转发。多个用户可以共享链路，因此链路利用率高，但网络繁忙时会产生排队、时延甚至丢包。<strong>现代因特网主要采用分组交换。</strong></p>
+
+<table>
+  <thead>
+    <tr>
+      <th>交换方式</th>
+      <th>核心特点</th>
+      <th>主要缺点</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>电路交换</td>
+      <td>先建立连接，独占资源</td>
+      <td>利用率低</td>
+    </tr>
+    <tr>
+      <td>报文交换</td>
+      <td>整个报文存储转发</td>
+      <td>时延大、缓存需求大</td>
+    </tr>
+    <tr>
+      <td>分组交换</td>
+      <td>报文分组，共享链路</td>
+      <td>可能排队、丢包</td>
+    </tr>
+  </tbody>
+</table>
+
+<h1 id="计算机网络的定义和分类">计算机网络的定义和分类</h1>
+
+<p><strong>计算机网络</strong>是将多个独立的计算机系统通过通信链路和网络设备连接起来，并按照网络协议实现数据通信和资源共享的系统。</p>
+
+<p>按覆盖范围通常分为 <strong>PAN（个人区域网）、LAN（局域网）、MAN（城域网）、WAN（广域网）</strong>。LAN 常见于家庭、公司和校园；WAN 通常跨城市、跨国家。</p>
+
+<p>需要注意：<strong>LAN、WAN 描述的是网络覆盖范围，而 AS（自治系统）描述的是互联网中的路由管理范围</strong>，一个 AS 内部可以包含多个不同规模的网络。</p>
+
+<h1 id="网络性能指标">网络性能指标</h1>
+
+<h2 id="1-速率">1. 速率</h2>
+
+<p><strong>速率</strong>表示单位时间内传输的数据量，单位通常是 <code class="language-plaintext highlighter-rouge">bit/s</code>。</p>
+
+<div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code>1 kbit/s = 10³ bit/s
+1 Mbit/s = 10⁶ bit/s
+1 Gbit/s = 10⁹ bit/s
+</code></pre></div></div>
+
+<p>这里的速率是<strong>数据传输速率</strong>，不是信号在介质中的传播速度。</p>
+
+<p>另外需要注意啊，速率中使用的进制是 10 进制，而计算机存储容量中使用的进制是 2 进制。比如：1MB = 2²⁰ B = 1024 KB，而 1 Mbps = 10⁶ bps = 125 KB/s。</p>
+
+<h2 id="2-带宽与吞吐量">2. 带宽与吞吐量</h2>
+
+<p>在计算机网络中，<strong>带宽</strong>通常表示链路能够达到的最大数据传输速率；<strong>吞吐量</strong>表示实际单位时间内成功传输的数据量。</p>
+
+<p>例如一条链路带宽为 <code class="language-plaintext highlighter-rouge">100 Mbps</code>，实际只能达到 <code class="language-plaintext highlighter-rouge">70 Mbps</code>，则吞吐量约为 <code class="language-plaintext highlighter-rouge">70 Mbps</code>。通常：</p>
+
+\[吞吐量 \leq 瓶颈链路带宽\]
+
+<h2 id="3-时延">3. 时延</h2>
+
+<p>网络总时延主要由以下四部分组成：</p>
+
+\[总时延=发送时延+传播时延+处理时延+排队时延\]
+
+<p><strong>发送时延</strong>是把一个数据包全部送入链路所需的时间：</p>
+
+\[发送时延=\frac{数据长度}{发送速率}\]
+
+<p>注意可能会受到发送速率和信道带宽以及接口速率的影响。一般取他们中的最小值作为发送速率。</p>
+
+<p><strong>传播时延</strong>是信号从链路一端传播到另一端所需的时间：</p>
+
+\[传播时延=\frac{链路距离}{传播速度}\]
+
+<p><strong>处理时延</strong>主要来自路由器检查数据、查询路由表等操作；<strong>排队时延</strong>是分组等待出口链路空闲产生的时间，网络越拥塞通常越大。</p>
+
+<table>
+  <thead>
+    <tr>
+      <th> </th>
+      <th>发送时延</th>
+      <th>传播时延</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>主要取决于</td>
+      <td>数据大小、发送速率</td>
+      <td>距离、传播速度</td>
+    </tr>
+    <tr>
+      <td>数据变大</td>
+      <td>增大</td>
+      <td>基本不变</td>
+    </tr>
+    <tr>
+      <td>距离变长</td>
+      <td>基本不变</td>
+      <td>增大</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>因此，<strong>带宽提高主要降低发送时延，不会明显降低传播时延。</strong></p>
+
+<p>比如我们常说的网速一般就是指<strong>发送速率</strong>，而不是传播速度。即使光纤的传播速度接近光速，但如果带宽不够大，发送时延仍然会很长。</p>
+
+<p>最后还有排队时延，即分组在路由器等待转发的时间。排队时延与网络拥塞程度相关，网络越拥塞，排队时延越大。</p>
+
+<h2 id="4时延带宽积">4.时延带宽积</h2>
+
+\[时延带宽积=传播时延\times带宽\]
+
+<p>它表示某一时刻<strong>链路中正在传播的数据量</strong>。可以理解为水管容量：带宽类似水管粗细，传播时延类似水管长度。</p>
+
+<h2 id="5rtt">5.RTT</h2>
+
+<p><strong>RTT（Round-Trip Time，往返时间）</strong>表示数据从发送方到接收方，再返回发送方所需的时间。<code class="language-plaintext highlighter-rouge">ping</code> 测量的主要就是 RTT。</p>
+
+<h2 id="6利用率与丢包率">6.利用率与丢包率</h2>
+
+<p><strong>利用率</strong>表示链路被使用的程度。利用率越高不一定越好，当接近 <code class="language-plaintext highlighter-rouge">100%</code> 时，分组容易大量排队，使时延迅速增加。
+\(利用率 ≈ \frac{吞吐量}{带宽}\)</p>
+
+<p>利用率也不是越高越好，过高的利用率会导致网络拥塞，增加时延和丢包率。
+\(D = \frac{D_0}{1-U}\)	​
+其中：
+(D)：实际网络时延
+(D_0)：网络空闲时的时延
+(U)：利用率
+也就是说，当链路中数据过多时（利用率高），那么在链路中的分组就会大量排队，导致时延迅速增加。</p>
+
+<p><strong>丢包率</strong>表示发送的分组中有多少没有成功到达：</p>
+
+\[丢包率=\frac{丢失的分组数}{发送分组总数}\]
+
+<p>常见原因包括网络拥塞导致路由器缓存溢出，以及无线干扰等传输错误。</p>
+
+<h2 id="7性能指标速记">7.性能指标速记</h2>
+
+<table>
+  <thead>
+    <tr>
+      <th>指标</th>
+      <th>核心含义</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>速率</td>
+      <td>每秒传多少数据</td>
+    </tr>
+    <tr>
+      <td>带宽</td>
+      <td>最大传输能力</td>
+    </tr>
+    <tr>
+      <td>吞吐量</td>
+      <td>实际传输了多少</td>
+    </tr>
+    <tr>
+      <td>发送时延</td>
+      <td>数据进入链路需要多久</td>
+    </tr>
+    <tr>
+      <td>传播时延</td>
+      <td>信号走完链路需要多久</td>
+    </tr>
+    <tr>
+      <td>时延带宽积</td>
+      <td>链路中有多少数据正在传播</td>
+    </tr>
+    <tr>
+      <td>RTT</td>
+      <td>数据往返一次需要多久</td>
+    </tr>
+    <tr>
+      <td>利用率</td>
+      <td>链路有多忙</td>
+    </tr>
+    <tr>
+      <td>丢包率</td>
+      <td>有多少分组丢失</td>
+    </tr>
+  </tbody>
+</table>
+
+<h1 id="计算机网络体系结构">计算机网络体系结构</h1>
+
+<h2 id="1常见网络体系结构">1.常见网络体系结构</h2>
+
+<p><strong>计算机网络体系结构</strong>就是计算机网络各层及其协议的集合，用来规定网络通信系统如何分层、各层负责什么，以及各层之间如何协作。</p>
+
+<p>常见体系结构主要有 OSI、TCP/IP 和教学中常用的五层体系结构。</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>体系结构</th>
+      <th>分层</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>OSI 七层</td>
+      <td>应用层、表示层、会话层、运输层、网络层、数据链路层、物理层</td>
+    </tr>
+    <tr>
+      <td>TCP/IP 四层</td>
+      <td>应用层、运输层、网际层、网络接口层</td>
+    </tr>
+    <tr>
+      <td>五层体系结构</td>
+      <td>应用层、运输层、网络层、数据链路层、物理层</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>实际互联网使用的是 <strong>TCP/IP 体系结构</strong>；五层体系结构主要用于教学，因为它比 TCP/IP 划分更清楚，又比 OSI 更贴近实际网络。</p>
+
+<h2 id="2为什么需要分层">2.为什么需要分层</h2>
+
+<p>网络通信非常复杂，如果所有功能都放在一起实现，系统会难以设计、维护和升级，因此把整个通信过程拆分为多个层次。</p>
+
+<p>每一层只负责一类问题，并向上一层提供服务。例如应用层只关心应用之间如何交换数据，运输层负责端到端传输，网络层负责数据如何跨网络到达目标主机，数据链路层负责相邻设备之间传输，物理层负责真正传输比特。</p>
+
+<p>分层最大的好处是<strong>降低复杂度、明确职责、便于模块化设计和替换</strong>。只要层与层之间的接口不变，某一层内部实现发生变化，通常不会影响其他层。</p>
+
+<h2 id="3分层思想举例">3.分层思想举例</h2>
+
+<p>发送一条网络消息时，可以简单理解为：</p>
+
+<div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code>应用数据
+↓
+运输层：加入运输层控制信息
+↓
+网络层：加入 IP 等信息
+↓
+数据链路层：加入链路层信息
+↓
+物理层：转换为比特并发送
+</code></pre></div></div>
+
+<p>接收方则执行相反过程：</p>
+
+<div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code>物理层 → 数据链路层 → 网络层 → 运输层 → 应用层
+</code></pre></div></div>
+
+<p>这个过程称为<strong>封装与解封装</strong>。</p>
+
+<p>注意，分层并不是说数据真的先在某层停很久再进入下一层，而是协议栈按照层次快速处理数据。分层主要是<strong>逻辑上的功能划分</strong>。</p>
+
+<p><img src="/notes/assets/2026-08-30-%E7%AC%AC%E4%B8%80%E7%AB%A0%EF%BC%9A%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%BD%91%E7%BB%9C%E6%A6%82%E8%BF%B0/2026-09-04-21-33-18.png" alt="计算机网络各层的作用范围" loading="lazy" decoding="async" /></p>
+
+<h2 id="4专用术语">4.专用术语</h2>
+
+<p><strong>实体（Entity）</strong>是某一层中实现该层功能的软件或硬件，例如主机中的 TCP 模块可以看作运输层实体。</p>
+
+<p><strong>对等实体</strong>是通信双方处于同一层的实体。对等实体之间遵循相同的<strong>协议（Protocol）</strong>进行逻辑通信。</p>
+
+<div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code>主机 A                         主机 B
+运输层实体 ←—— TCP 协议 ——→ 运输层实体
+     ↓                            ↑
+   服务                          服务
+     ↓                            ↑
+网络层实体 ←—— IP 协议 ——→ 网络层实体
+</code></pre></div></div>
+
+<p><strong>协议</strong>规定同一层对等实体之间如何通信；<strong>服务</strong>则是下层向上层提供的功能。</p>
+
+<p>可以简单记为：</p>
+
+<blockquote>
+  <p><strong>协议是“同层之间的规则”，服务是“下层给上层的能力”。</strong></p>
+</blockquote>
+
+<p>每层处理的数据通常称为 <strong>PDU（Protocol Data Unit，协议数据单元）</strong>。在不同层中常见名称也不同：</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>层次</th>
+      <th>常见数据单位</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>应用层</td>
+      <td>报文</td>
+    </tr>
+    <tr>
+      <td>运输层</td>
+      <td>TCP 报文段 / UDP 用户数据报</td>
+    </tr>
+    <tr>
+      <td>网络层</td>
+      <td>IP 数据报 / 分组</td>
+    </tr>
+    <tr>
+      <td>数据链路层</td>
+      <td>帧</td>
+    </tr>
+    <tr>
+      <td>物理层</td>
+      <td>比特</td>
+    </tr>
+  </tbody>
+</table>
+
+  </article>
+</div>
+
+<button class="back-to-top" type="button" data-back-to-top aria-label="返回页面顶部" aria-hidden="true" tabindex="-1">
+  <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false">
+    <path d="M12 19V5m-6 6 6-6 6 6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+  </svg>
+  <span class="back-to-top-label">顶部</span>
+</button>
+
+<script src="https://giscus.app/client.js"
+        data-repo="aleaf-s/notes"
+        data-repo-id="R_kgDOWpy_2A"
+        data-category="Announcements"
+        data-category-id="DIC_kwDOWpy_2M4DO5VZ"
+        data-mapping="pathname"
+        data-strict="0"
+        data-reactions-enabled="1"
+        data-emit-metadata="0"
+        data-input-position="top"
+        data-theme="preferred_color_scheme"
+        data-lang="zh-CN"
+        crossorigin="anonymous"
+        async>
+</script>
+<script src="/notes/assets/js/post-toc.js" defer></script>
+<script src="/notes/assets/js/reading-tools.js" defer></script>
+
+<script>
+(function () {
+  var body = document.querySelector("[data-post-body]");
+  var readingTime = document.querySelector("[data-post-reading-time]");
+  if (!body || !readingTime) {
+    return;
+  }
+
+  var text = body.innerText || body.textContent || "";
+
+  // 移除空白字符，统计「有效字符」数
+  var compact = text.replace(/\s+/g, "");
+
+  // 统计中文字符数
+  var cjk = (compact.match(/[\u4e00-\u9fff\u3400-\u4dbf\uf900-\ufaff]/g) || []).length;
+
+  // 统计英文单词数（连续的字母）
+  var latinWords = (text.match(/[A-Za-z]{2,}/g) || []).length;
+
+  // 统计数字（连续的数字串算1个单位）
+  var digits = (text.match(/\d+/g) || []).length;
+
+  // 有效字数 = 中文字符 + 英文字数 + 数字串；其余符号（如标点）不计
+  var total = cjk + latinWords + digits;
+
+  var countEl = readingTime.querySelector("[data-post-reading-count]");
+  var textEl = readingTime.querySelector("[data-post-reading-text]");
+  if (countEl) {
+    countEl.textContent = "约 " + total + " 字, ";
+  }
+  if (textEl) {
+    // 按每分钟 300 字估算阅读时间
+    var minutes = Math.max(1, Math.round(total / 300));
+    textEl.textContent = minutes + " 分钟阅读，";
+  }
+})();
+</script>
+
+        
+          <button title="Toggle Theme" class="theme-toggle">
+  <svg viewBox="0 0 32 32" width="24" height="24" fill="currentcolor">
+    <circle cx="16" cy="16" r="14" fill="none" stroke="currentcolor" stroke-width="4"></circle>
+    <path d="
+             M 16 0
+             A 16 16 0 0 0 16 32
+             z">
+    </path>
+  </svg>
+</button>
+
+        
+        <div class="credits">&copy;&nbsp;2027&nbsp;aleaf
+            &nbsp;&middot;&nbsp;Theme&nbsp;<a href="https://github.com/abhinavs/moonwalk" target="_blank" rel="noreferrer">Moonwalk</a>
+        </div>
+      </div>
+    </main>
+    <script src="/notes/assets/js/tables.js" defer></script>
+    <script src="/notes/assets/js/ambient-starfield.js" defer></script>
+  </body>
+</html>

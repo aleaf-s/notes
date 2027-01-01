@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="html" data-theme="light"><head>
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <title>
+    
+      理解 CCM 矩阵调试
+    
+  </title>
+
+  <!-- Begin Jekyll SEO tag v2.7.3 -->
+<meta name="generator" content="Jekyll v4.2.2" />
+<meta property="og:title" content="理解 CCM 矩阵调试" />
+<meta name="author" content="aleaf" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="从 Sony IMX250 的光谱响应和 24 色卡出发，看懂 CCM 的行与列，再用同一套矩阵解释为什么只降蓝增益，灰块会偏黄绿。" />
+<meta property="og:description" content="从 Sony IMX250 的光谱响应和 24 色卡出发，看懂 CCM 的行与列，再用同一套矩阵解释为什么只降蓝增益，灰块会偏黄绿。" />
+<link rel="canonical" href="https://aleaf-s.github.io/notes/ccm-matrix-tuning/" />
+<meta property="og:url" content="https://aleaf-s.github.io/notes/ccm-matrix-tuning/" />
+<meta property="og:site_name" content="光色手记" />
+<meta property="og:type" content="article" />
+<meta property="article:published_time" content="2026-11-29T00:00:00+08:00" />
+<meta name="twitter:card" content="summary" />
+<meta property="twitter:title" content="理解 CCM 矩阵调试" />
+<script type="application/ld+json">
+{"url":"https://aleaf-s.github.io/notes/ccm-matrix-tuning/","author":{"@type":"Person","name":"aleaf"},"@type":"BlogPosting","description":"从 Sony IMX250 的光谱响应和 24 色卡出发，看懂 CCM 的行与列，再用同一套矩阵解释为什么只降蓝增益，灰块会偏黄绿。","headline":"理解 CCM 矩阵调试","dateModified":"2026-11-29T00:00:00+08:00","datePublished":"2026-11-29T00:00:00+08:00","mainEntityOfPage":{"@type":"WebPage","@id":"https://aleaf-s.github.io/notes/ccm-matrix-tuning/"},"@context":"https://schema.org"}</script>
+<!-- End Jekyll SEO tag -->
+
+  <link type="application/atom+xml" rel="alternate" href="https://aleaf-s.github.io/notes/feed.xml" title="光色手记" />
+
+  <!-- Favicon -->
+  <link rel="apple-touch-icon" sizes="180x180" href="/notes/assets/images/favicon/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/notes/assets/images/favicon/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/notes/assets/images/favicon/favicon-16x16.png">
+  <link rel="manifest" href="/notes/assets/images/favicon/site.webmanifest">
+  <link rel="mask-icon" href="/notes/assets/images/favicon/safari-pinned-tab.svg" color="#5bbad5">
+  <link rel="shortcut icon" href="/notes/assets/images/favicon/favicon.ico">
+  <meta name="msapplication-TileColor" content="#00aba9">
+  <meta name="msapplication-config" content="/notes/assets/images/favicon/browserconfig.xml">
+  <meta name="theme-color" content="#ffffff">
+  <!-- Favicon -->
+
+  <link rel="stylesheet" href="/notes/assets/css/main.css" />
+  
+    <script type="text/javascript">
+  window.addEventListener('load', themeChange);
+  const currentTheme = localStorage.getItem('theme') ? localStorage.getItem('theme') : null;
+  if (currentTheme)
+    document.documentElement.setAttribute('data-theme', currentTheme);
+
+  function themeChange() {
+    let button = document.querySelector('.theme-toggle');
+
+    button.addEventListener('click', function (e) {
+      let currentTheme = document.documentElement.getAttribute('data-theme');
+      if (currentTheme === 'dark') {
+        transition();
+        document.documentElement.setAttribute('data-theme', 'light');
+        localStorage.setItem('theme', 'light');
+      } else {
+        transition();
+        document.documentElement.setAttribute('data-theme', 'dark');
+        localStorage.setItem('theme', 'dark');
+      }
+    });
+
+    let transition = () => {
+      document.documentElement.classList.add('transition');
+      window.setTimeout(() => {
+        document.documentElement.classList.remove('transition');
+      }, 1000);
+    }
+  }
+</script>
+
+
+  <script type="text/x-mathjax-config">
+  MathJax.Hub.Config({
+    messageStyle: "none",
+    tex2jax: {
+      inlineMath: [['$', '$'], ['\\(', '\\)']],
+      displayMath: [['$$', '$$'], ['\\[', '\\]']],
+      processEscapes: true,
+      processEnvironments: true,
+      skipTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+    },
+    TeX: {
+      extensions: ["AMSmath.js", "AMSsymbols.js"]
+    }
+  });
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.9/MathJax.js?config=TeX-AMS-MML_HTMLorMML" type="text/javascript"></script>
+
+<link rel="stylesheet" href="/notes/assets/css/custom.css">
+</head>
+<body>
+    <div class="ambient-starfield" data-ambient-starfield aria-hidden="true">
+      <canvas class="ambient-starfield-canvas" data-ambient-starfield-canvas></canvas>
+    </div>
+    <main class="page-content page-post" aria-label="Content">
+      <div class="w">
+        <div class="reading-progress" aria-hidden="true">
+  <div class="reading-progress-bar" data-reading-progress></div>
+</div>
+
+
+<a href="/notes/blog.html">返回上一层</a>
+<h1 class="post-title" tabindex="-1">理解 CCM 矩阵调试</h1>
+
+<p class="post-date text-bold">
+  
+  
+    <span class="text-upcase">2026-11-29</span>
+  
+
+
+  <span class="post-reading-time" data-post-reading-time data-post-body-reader>
+    <span data-post-reading-text>计算中…</span>
+    <span data-post-reading-count></span>
+  </span>
+
+</p>
+
+
+  <div class="">
+    
+    <span class="tag">ISP</span>
+    
+    <span class="tag">CCM</span>
+    
+    <span class="tag">AWB</span>
+    
+    <span class="tag">色彩校正</span>
+    
+  </div>
+
+
+
+
+<div class="post-reading-layout">
+  <aside class="post-toc" aria-label="本文目录">
+    <div class="post-toc-title">目录</div>
+    <nav class="post-toc-nav" data-post-toc></nav>
+  </aside>
+
+  <article class="post-body" data-post-body>
+    <p>色卡上明明是红色，拍出来怎么有点偏橙？调自动白平衡（AWB）时，只降低蓝通道的增益，为什么灰块又会偏黄绿？这两个现象，都可以从 ISP 里的颜色校正矩阵（CCM）说起。</p>
+
+<h2 id="从光谱响应看红色块为什么偏橙">从光谱响应看红色块为什么偏橙</h2>
+
+<p>先看 Sony IMX250 的量子效率（QE）曲线。在横轴上找到 620 nm，往上看，R 通道的响应最强，G 通道也有明显响应，B 通道则很弱。即便照进来的是一束单色光，三个通道收到的信号也有大有小。</p>
+
+<div class="post-figure-pair">
+<figure class="post-figure">
+  <a href="/notes/assets/ISP/ccm-matrix-tuning/imx250-qe.png">
+    <img src="/notes/assets/ISP/ccm-matrix-tuning/imx250-qe.png" alt="Sony IMX250 的量子效率曲线，620 nm 处红通道响应最高，绿通道也有响应" width="1622" height="641" loading="lazy" decoding="async" />
+  </a>
+  <figcaption><p>图 1a　Sony IMX250 的 R、G、B 通道量子效率。</p></figcaption>
+</figure>
+
+<figure class="post-figure">
+  <a href="/notes/assets/ISP/ccm-matrix-tuning/cie-1931-rgb.png">
+    <img src="/notes/assets/ISP/ccm-matrix-tuning/cie-1931-rgb.png" alt="CIE 1931 RGB 颜色匹配函数，红色函数在部分波段取负值" width="1080" height="807" loading="lazy" decoding="async" />
+  </a>
+  <figcaption><p>图 1b　CIE 1931 RGB 标准观察者的颜色匹配函数。</p></figcaption>
+</figure>
+
+</div>
+
+<p>人眼的三类视锥细胞也有重叠的感光波段。图 1b 换了一个观察角度，它描述的是匹配各波长单色光所需的三原色量。对比两图可以看到，相机三通道对光谱的加权方式和标准观察者不同。把相机 RGB 直接当成显示用的 RGB，同一束光就可能呈现出不同的颜色。</p>
+
+<p>再看一组 24 色卡。图 2a 是我自己调的参考色卡，供这次对照用。图 2b 是用 Sony 的 QE 曲线生成、再经过 AWB 的结果。看红框里的第三行第三块，参考里的红色偏成了橙色。再看同一行第一块，蓝色也有点偏紫。回头看 QE 曲线，红光能给 G 通道带来信号，短波段的光也能给 R 通道带来信号。</p>
+
+<div class="post-figure-pair">
+<figure class="post-figure">
+  <a href="/notes/assets/ISP/ccm-matrix-tuning/reference-chart.png">
+    <img src="/notes/assets/ISP/ccm-matrix-tuning/reference-chart.png" alt="用于对照的 24 色卡，红框圈出第三行第三列的红色块" width="718" height="435" loading="lazy" decoding="async" />
+  </a>
+  <figcaption><p>图 2a　参考色卡，留意红框内的红色块。</p></figcaption>
+</figure>
+
+<figure class="post-figure">
+  <a href="/notes/assets/ISP/ccm-matrix-tuning/awb-chart.png">
+    <img src="/notes/assets/ISP/ccm-matrix-tuning/awb-chart.png" alt="按 Sony QE 生成并经过 AWB 的色卡，红框内的同一色块偏橙" width="655" height="433" loading="lazy" decoding="async" />
+  </a>
+  <figcaption><p>图 2b　用 Sony QE 生成的色卡，同一色块偏橙。</p></figcaption>
+</figure>
+
+</div>
+
+<p>CCM 的作用，就是把白平衡后的线性相机 RGB 重新组合，让输出更接近目标色彩空间里的参考值。</p>
+
+<h2 id="看懂矩阵的行与列">看懂矩阵的行与列</h2>
+
+<p>这里把 RGB 写成列向量，矩阵从左边乘。行和列都按 R、G、B 排列，下标从 0 开始。</p>
+
+\[\mathrm{CCM} = \begin{bmatrix}
+a_{00} &amp; a_{01} &amp; a_{02} \\
+a_{10} &amp; a_{11} &amp; a_{12} \\
+a_{20} &amp; a_{21} &amp; a_{22}
+\end{bmatrix}\]
+
+<p>经过 CCM 后，三个输出通道分别为</p>
+
+\[\begin{bmatrix} R^{\prime} \\ G^{\prime} \\ B^{\prime} \end{bmatrix}
+= \mathrm{CCM}\begin{bmatrix} R \\ G \\ B \end{bmatrix}
+= \begin{bmatrix}
+a_{00}R + a_{01}G + a_{02}B \\
+a_{10}R + a_{11}G + a_{12}B \\
+a_{20}R + a_{21}G + a_{22}B
+\end{bmatrix}.\]
+
+<p><strong>看行，读出某个输出通道怎么算。看列，读出某个输入通道会影响哪几个输出。</strong> 比如 \(a_{10}\) 在第二行、第一列，它乘的是输入 R，算进的是输出 G。旁路 CCM 时可以用单位矩阵，主对角线为 1，其余项为 0，三个通道原样通过。</p>
+
+\[\begin{bmatrix} R^{\prime} \\ G^{\prime} \\ B^{\prime} \end{bmatrix}
+= \begin{bmatrix} 1 &amp; 0 &amp; 0 \\ 0 &amp; 1 &amp; 0 \\ 0 &amp; 0 &amp; 1 \end{bmatrix}
+\begin{bmatrix} R \\ G \\ B \end{bmatrix}
+= \begin{bmatrix} R \\ G \\ B \end{bmatrix}.\]
+
+<h3 id="红块偏橙该动哪一项">红块偏橙，该动哪一项？</h3>
+
+<p>要让红块少一点黄，可以先降低它的 G 输出。这个色块的 R 输入较强，从第一列入手，调低 \(a_{10}\)，就能在计算 G 输出时多减去一点 R 信号。同理，想降低红块的 B 输出，可以看 \(a_{20}\)。</p>
+
+<p>再从光谱上看一次。图 3 取 \(a_{10}=-0.4\)，对比上下两幅图的绿色实线，长波段的绿色输出明显降低了。这是矩阵混合后的<strong>等效响应</strong>，传感器本身的 QE 保持原样。这个例子里，R、B 通道的重叠相对较少，矩阵中 \(a_{20}\) 和 \(a_{02}\) 的绝对值也较小。</p>
+
+<figure class="post-figure">
+  <a href="/notes/assets/ISP/ccm-matrix-tuning/green-response.png">
+    <img src="/notes/assets/ISP/ccm-matrix-tuning/green-response.png" alt="上图为 AWB 后的响应，下图为 CCM 后的等效响应，红框标出长波段绿色输出的变化" loading="lazy" decoding="async" />
+  </a>
+  <figcaption><p>图 3　对照红框里的绿色曲线，以及右侧矩阵中从 R 输入到 G 输出的系数。</p></figcaption>
+</figure>
+
+<h3 id="为什么主对角线常常大于-1">为什么主对角线常常大于 1？</h3>
+
+<p>拿一块中性灰来算。白平衡后三个输入都是 \(x\)，G 输出就是 \((a_{10}+a_{11}+a_{12})x\)。要让这块灰的三个输出都保持原值 \(x\)，矩阵每一行的系数和就要等于 1。如果一行里两个非对角项都是负数，主对角项自然要大于 1。</p>
+
+<p>这也给了调试时一个检查办法。比如把 \(a_{10}\) 从 0 调到 \(-0.4\)，其余项先固定，红块的绿色会减少，但灰块的绿色也会减少。如果希望保持原来的行和，就把同一行的 \(a_{11}\) 加回 0.4。这样 G 输出的净变化为 \(0.4(G-R)\)，对于中性灰恰好为零，对于 R 大于 G 的红块仍是负值。把非对角项调得更负、同时补回主对角项，往往能拉开通道差异，提高饱和度。调完还要回看其余色块的色相。</p>
+
+<h2 id="只降-b-gain为什么灰块会偏黄绿">只降 B Gain，为什么灰块会偏黄绿？</h2>
+
+<p>调 AWB 时，先固定 R 和 G 的增益，只降低 B Gain。图 4 里，灰块在 CCM 前的 R、G 均值都是 0.17628。经过 CCM，R 变成 0.18473，G 却升到了 0.20164。明明没动 G Gain，绿色是从哪里多出来的？</p>
+
+<figure class="post-figure">
+  <a href="/notes/assets/ISP/ccm-matrix-tuning/awb-lower-blue.png">
+    <img src="/notes/assets/ISP/ccm-matrix-tuning/awb-lower-blue.png" alt="只降低 B Gain 后的色卡和灰块取样，CCM 后的 G 均值高于 R 均值" loading="lazy" decoding="async" />
+  </a>
+  <figcaption><p>图 4　跟着红色箭头看，从 B Gain、选中的灰块，一直看到 CCM 后的通道比值。</p></figcaption>
+</figure>
+
+<p>还是用前面那张矩阵。在固定 CCM、调整 AWB 的 R Gain 和 B Gain 时，令 \(\Delta R\)、\(\Delta B\) 表示增益调整引起的 <strong>CCM 输入值变化</strong>。G 的输入变化为零，输出变化就是</p>
+
+\[\begin{bmatrix} \Delta R^{\prime} \\ \Delta G^{\prime} \\ \Delta B^{\prime} \end{bmatrix}
+= \mathrm{CCM}\begin{bmatrix} \Delta R \\ 0 \\ \Delta B \end{bmatrix}
+= \begin{bmatrix}
+a_{00}\,\Delta R + a_{02}\,\Delta B \\
+a_{10}\,\Delta R + a_{12}\,\Delta B \\
+a_{20}\,\Delta R + a_{22}\,\Delta B
+\end{bmatrix}.\]
+
+<p>现在只降低 B Gain，取样灰块的 \(\Delta R=0\)、\(\Delta B&lt;0\)，只需看矩阵最后一列。图 4 里的 \(a_{02}=-0.1\)，为了先看清 G、B 的变化，可以暂时略去它的贡献。</p>
+
+\[\begin{bmatrix} \Delta R^{\prime} \\ \Delta G^{\prime} \\ \Delta B^{\prime} \end{bmatrix}
+= \begin{bmatrix} a_{02}\,\Delta B \\ a_{12}\,\Delta B \\ a_{22}\,\Delta B \end{bmatrix}
+\approx \begin{bmatrix} 0 \\ a_{12}\,\Delta B \\ a_{22}\,\Delta B \end{bmatrix}.\]
+
+<p>这一列里，\(a_{12}=-0.3\)，所以 B 输入降低时，G 输出反而增加。\(a_{22}=1.6\)，所以 B 输出降低。把刚才略去的 \(a_{02}\) 算回来，R 输出其实也增加了，只是增量比 G 小。于是原本的灰块带上了黄绿色。</p>
+
+<p>如果想让这个灰块更偏黄，可以在降低 B Gain 的同时，再提高一点 R Gain。图 5 保持 B Gain 与图 4 相同，只提高 R Gain。看图中并排的两个取样色块，就能看到这一步带来的色调变化。</p>
+
+<figure class="post-figure">
+  <a href="/notes/assets/ISP/ccm-matrix-tuning/awb-adjust-red.png">
+    <img src="/notes/assets/ISP/ccm-matrix-tuning/awb-adjust-red.png" alt="相同 B Gain 下提高 R Gain，两块取样色并排显示灰块由偏黄绿向偏黄移动" loading="lazy" decoding="async" />
+  </a>
+  <figcaption><p>图 5　左侧取样色只降了 B Gain，右侧在此基础上又提高了 R Gain。</p></figcaption>
+</figure>
+
+
+  </article>
+</div>
+
+<button class="back-to-top" type="button" data-back-to-top aria-label="返回页面顶部" aria-hidden="true" tabindex="-1">
+  <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false">
+    <path d="M12 19V5m-6 6 6-6 6 6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+  </svg>
+  <span class="back-to-top-label">顶部</span>
+</button>
+
+<script src="https://giscus.app/client.js"
+        data-repo="aleaf-s/notes"
+        data-repo-id="R_kgDOWpy_2A"
+        data-category="Announcements"
+        data-category-id="DIC_kwDOWpy_2M4DO5VZ"
+        data-mapping="pathname"
+        data-strict="0"
+        data-reactions-enabled="1"
+        data-emit-metadata="0"
+        data-input-position="top"
+        data-theme="preferred_color_scheme"
+        data-lang="zh-CN"
+        crossorigin="anonymous"
+        async>
+</script>
+<script src="/notes/assets/js/post-toc.js" defer></script>
+<script src="/notes/assets/js/reading-tools.js" defer></script>
+
+<script>
+(function () {
+  var body = document.querySelector("[data-post-body]");
+  var readingTime = document.querySelector("[data-post-reading-time]");
+  if (!body || !readingTime) {
+    return;
+  }
+
+  var text = body.innerText || body.textContent || "";
+
+  // 移除空白字符，统计「有效字符」数
+  var compact = text.replace(/\s+/g, "");
+
+  // 统计中文字符数
+  var cjk = (compact.match(/[\u4e00-\u9fff\u3400-\u4dbf\uf900-\ufaff]/g) || []).length;
+
+  // 统计英文单词数（连续的字母）
+  var latinWords = (text.match(/[A-Za-z]{2,}/g) || []).length;
+
+  // 统计数字（连续的数字串算1个单位）
+  var digits = (text.match(/\d+/g) || []).length;
+
+  // 有效字数 = 中文字符 + 英文字数 + 数字串；其余符号（如标点）不计
+  var total = cjk + latinWords + digits;
+
+  var countEl = readingTime.querySelector("[data-post-reading-count]");
+  var textEl = readingTime.querySelector("[data-post-reading-text]");
+  if (countEl) {
+    countEl.textContent = "约 " + total + " 字, ";
+  }
+  if (textEl) {
+    // 按每分钟 300 字估算阅读时间
+    var minutes = Math.max(1, Math.round(total / 300));
+    textEl.textContent = minutes + " 分钟阅读，";
+  }
+})();
+</script>
+
+        
+          <button title="Toggle Theme" class="theme-toggle">
+  <svg viewBox="0 0 32 32" width="24" height="24" fill="currentcolor">
+    <circle cx="16" cy="16" r="14" fill="none" stroke="currentcolor" stroke-width="4"></circle>
+    <path d="
+             M 16 0
+             A 16 16 0 0 0 16 32
+             z">
+    </path>
+  </svg>
+</button>
+
+        
+        <div class="credits">&copy;&nbsp;2027&nbsp;aleaf
+            &nbsp;&middot;&nbsp;Theme&nbsp;<a href="https://github.com/abhinavs/moonwalk" target="_blank" rel="noreferrer">Moonwalk</a>
+        </div>
+      </div>
+    </main>
+    <script src="/notes/assets/js/tables.js" defer></script>
+    <script src="/notes/assets/js/ambient-starfield.js" defer></script>
+  </body>
+</html>

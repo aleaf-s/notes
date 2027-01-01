@@ -1,0 +1,966 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="html" data-theme="light"><head>
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <title>
+    
+      第四章：网络层
+    
+  </title>
+
+  <!-- Begin Jekyll SEO tag v2.7.3 -->
+<meta name="generator" content="Jekyll v4.2.2" />
+<meta property="og:title" content="第四章：网络层" />
+<meta name="author" content="aleaf" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="用一句话概括网络层的使命：数据链路层只负责把数据安全地送到“下一跳”，而网络层负责把数据从源主机“端到端（Host-to-Host）”跨越千万个异构网络送到目标主机。" />
+<meta property="og:description" content="用一句话概括网络层的使命：数据链路层只负责把数据安全地送到“下一跳”，而网络层负责把数据从源主机“端到端（Host-to-Host）”跨越千万个异构网络送到目标主机。" />
+<link rel="canonical" href="https://aleaf-s.github.io/notes/%E7%AC%AC%E5%9B%9B%E7%AB%A0-%E7%BD%91%E7%BB%9C%E5%B1%82" />
+<meta property="og:url" content="https://aleaf-s.github.io/notes/%E7%AC%AC%E5%9B%9B%E7%AB%A0-%E7%BD%91%E7%BB%9C%E5%B1%82" />
+<meta property="og:site_name" content="光色手记" />
+<meta property="og:type" content="article" />
+<meta property="article:published_time" content="2026-12-06T00:00:00+08:00" />
+<meta name="twitter:card" content="summary" />
+<meta property="twitter:title" content="第四章：网络层" />
+<script type="application/ld+json">
+{"url":"https://aleaf-s.github.io/notes/%E7%AC%AC%E5%9B%9B%E7%AB%A0-%E7%BD%91%E7%BB%9C%E5%B1%82","author":{"@type":"Person","name":"aleaf"},"@type":"BlogPosting","description":"用一句话概括网络层的使命：数据链路层只负责把数据安全地送到“下一跳”，而网络层负责把数据从源主机“端到端（Host-to-Host）”跨越千万个异构网络送到目标主机。","headline":"第四章：网络层","dateModified":"2026-12-06T00:00:00+08:00","datePublished":"2026-12-06T00:00:00+08:00","mainEntityOfPage":{"@type":"WebPage","@id":"https://aleaf-s.github.io/notes/%E7%AC%AC%E5%9B%9B%E7%AB%A0-%E7%BD%91%E7%BB%9C%E5%B1%82"},"@context":"https://schema.org"}</script>
+<!-- End Jekyll SEO tag -->
+
+  <link type="application/atom+xml" rel="alternate" href="https://aleaf-s.github.io/notes/feed.xml" title="光色手记" />
+
+  <!-- Favicon -->
+  <link rel="apple-touch-icon" sizes="180x180" href="/notes/assets/images/favicon/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/notes/assets/images/favicon/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/notes/assets/images/favicon/favicon-16x16.png">
+  <link rel="manifest" href="/notes/assets/images/favicon/site.webmanifest">
+  <link rel="mask-icon" href="/notes/assets/images/favicon/safari-pinned-tab.svg" color="#5bbad5">
+  <link rel="shortcut icon" href="/notes/assets/images/favicon/favicon.ico">
+  <meta name="msapplication-TileColor" content="#00aba9">
+  <meta name="msapplication-config" content="/notes/assets/images/favicon/browserconfig.xml">
+  <meta name="theme-color" content="#ffffff">
+  <!-- Favicon -->
+
+  <link rel="stylesheet" href="/notes/assets/css/main.css" />
+  
+    <script type="text/javascript">
+  window.addEventListener('load', themeChange);
+  const currentTheme = localStorage.getItem('theme') ? localStorage.getItem('theme') : null;
+  if (currentTheme)
+    document.documentElement.setAttribute('data-theme', currentTheme);
+
+  function themeChange() {
+    let button = document.querySelector('.theme-toggle');
+
+    button.addEventListener('click', function (e) {
+      let currentTheme = document.documentElement.getAttribute('data-theme');
+      if (currentTheme === 'dark') {
+        transition();
+        document.documentElement.setAttribute('data-theme', 'light');
+        localStorage.setItem('theme', 'light');
+      } else {
+        transition();
+        document.documentElement.setAttribute('data-theme', 'dark');
+        localStorage.setItem('theme', 'dark');
+      }
+    });
+
+    let transition = () => {
+      document.documentElement.classList.add('transition');
+      window.setTimeout(() => {
+        document.documentElement.classList.remove('transition');
+      }, 1000);
+    }
+  }
+</script>
+
+
+  <script type="text/x-mathjax-config">
+  MathJax.Hub.Config({
+    messageStyle: "none",
+    tex2jax: {
+      inlineMath: [['$', '$'], ['\\(', '\\)']],
+      displayMath: [['$$', '$$'], ['\\[', '\\]']],
+      processEscapes: true,
+      processEnvironments: true,
+      skipTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+    },
+    TeX: {
+      extensions: ["AMSmath.js", "AMSsymbols.js"]
+    }
+  });
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.9/MathJax.js?config=TeX-AMS-MML_HTMLorMML" type="text/javascript"></script>
+
+<link rel="stylesheet" href="/notes/assets/css/custom.css">
+</head>
+<body>
+    <div class="ambient-starfield" data-ambient-starfield aria-hidden="true">
+      <canvas class="ambient-starfield-canvas" data-ambient-starfield-canvas></canvas>
+    </div>
+    <main class="page-content page-post" aria-label="Content">
+      <div class="w">
+        <div class="reading-progress" aria-hidden="true">
+  <div class="reading-progress-bar" data-reading-progress></div>
+</div>
+
+
+<a href="/notes/blog.html">返回上一层</a>
+<h1 class="post-title" tabindex="-1">第四章：网络层</h1>
+
+<p class="post-date text-bold">
+  
+  
+    <span class="text-upcase">2026-12-06</span>
+  
+
+
+  <span class="post-reading-time" data-post-reading-time data-post-body-reader>
+    <span data-post-reading-text>计算中…</span>
+    <span data-post-reading-count></span>
+  </span>
+
+</p>
+
+
+  <div class="">
+    
+  </div>
+
+
+
+
+<div class="post-reading-layout">
+  <aside class="post-toc" aria-label="本文目录">
+    <div class="post-toc-title">目录</div>
+    <nav class="post-toc-nav" data-post-toc></nav>
+  </aside>
+
+  <article class="post-body" data-post-body>
+    <p>用一句话概括网络层的使命：<strong>数据链路层只负责把数据安全地送到“下一跳”，而网络层负责把数据从源主机“端到端（Host-to-Host）”跨越千万个异构网络送到目标主机。</strong></p>
+
+<h1 id="41-网络层概述">4.1 网络层概述</h1>
+
+<h3 id="1-为什么有了数据链路层还需要网络层">1. 为什么有了数据链路层，还需要网络层？</h3>
+<p>在第三章中，局域网靠交换机转发帧，依靠 MAC 地址寻址。但全球互联网由成千上万个不同类型的物理网络（以太网、Wi-Fi、光纤专线、蜂窝移动网等）组成，直接用数据链路层互联存在致命问题：</p>
+<ul>
+  <li><strong>异构性</strong>：Wi-Fi 帧和以太网帧格式不同、最大传输单元（MTU）不同、寻址机制各异，无法直接在链路层无缝拼接。</li>
+  <li><strong>扩展性</strong>：全球有数十亿台设备，交换机的 MAC 地址表没有层次结构（MAC 地址是平坦地址），如果全球都靠 MAC 寻址，交换机内存将彻底崩溃，全网广播更会造成毁灭性的广播风暴。</li>
+</ul>
+
+<p><strong>网络层的核心作用</strong>：在复杂的异构物理网络之上，抽象出一层统一的、逻辑上的虚拟互联网络（IP 网），让所有设备使用统一的逻辑地址（IP 地址），掩盖底层硬件的差异。</p>
+
+<div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code> 终端 A                                                    终端 B
+┌─────────┐                                              ┌─────────┐
+│ 应用层  │ ──────────────── 报文 ─────────────────────── │ 应用层  │
+│ 传输层  │ ────────────── 报文段/用户数据报 ────────────── │ 传输层  │
+│ 网络层  │ ── 数据报 (IP) ────── 路由器 ────── 数据报 ──→ │ 网络层  │
+│ 链路层  │ ── 帧 (以太网) ──→    ┌────┐   ── 帧 (PPP) ─→ │ 链路层  │
+│ 物理层  │ ── 比特/信号 ────→    │    │   ── 比特/信号 ─→ │ 物理层  │
+└─────────┘                      └────┘                  └─────────┘
+</code></pre></div></div>
+
+<h3 id="2-网络层的两大核心功能">2. 网络层的两大核心功能</h3>
+<ol>
+  <li><strong>路由选择（Routing - 控制平面）</strong>：全网所有路由器通过路由协议互相通信，根据全网拓扑动态计算出“从 A 到 B 应该走哪条最优路径”，并据此生成<strong>路由表（Routing Table）</strong>。</li>
+  <li><strong>分组转发（Forwarding - 数据平面）</strong>：当路由器某个接口收到一个 IP 分组时，查找转发表，将该分组从恰当的输出接口投递出去。</li>
+</ol>
+
+<hr />
+
+<h1 id="42-网络层提供的两种服务">4.2 网络层提供的两种服务</h1>
+
+<p>在计算机网络发展史上，关于“网络层应该提供什么样的服务”，曾有过两种完全不同的哲学争论：</p>
+
+<div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code>    面向连接：虚电路服务 (ATM/电信理念)          无连接：数据报服务 (因特网理念)
+       [源主机] 建立连接 [目标主机]                     [源主机] 自由发送 [目标主机]
+          ↓                                                ↓
+     网络核心负责可靠传输                             网络核心只负责简单转发
+   （路由器维护状态、开销大）                       （尽最大努力交付、端系统负责可靠）
+</code></pre></div></div>
+
+<table>
+  <thead>
+    <tr>
+      <th>对比维度</th>
+      <th>虚电路服务（Virtual Circuit, VC）</th>
+      <th>数据报服务（Datagram，因特网所采用）</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>核心思想</strong></td>
+      <td>借鉴传统电信电话网，强调网络核心的控制力</td>
+      <td>强调网络核心极简，让端系统（主机）更智能</td>
+    </tr>
+    <tr>
+      <td><strong>连接建立</strong></td>
+      <td>通信前必须先发送呼叫请求建立一条逻辑虚电路</td>
+      <td><strong>无须建立连接</strong>，随时可发</td>
+    </tr>
+    <tr>
+      <td><strong>分组寻址</strong></td>
+      <td>分组只需携带一条短的<strong>虚电路号（VC ID）</strong></td>
+      <td>每个分组携带完整的<strong>源 IP 和目的 IP</strong></td>
+    </tr>
+    <tr>
+      <td><strong>路由器状态</strong></td>
+      <td>路由器必须为每一条经过的虚电路维持连接状态</td>
+      <td><strong>无状态</strong>，路由器不记录分组之间的上下文</td>
+    </tr>
+    <tr>
+      <td><strong>节点故障影响</strong></td>
+      <td>某台路由器宕机，所有经过它的虚电路瞬间瘫痪中断</td>
+      <td>路由器宕机后，路由协议会自动重新寻径，分组绕行</td>
+    </tr>
+    <tr>
+      <td><strong>可靠性保证</strong></td>
+      <td>由网络层自身保证不丢包、不失序、定时交付</td>
+      <td>网络层仅提供<strong>尽最大努力交付（Best Effort）</strong>，可靠性由传输层（如 TCP）保证</td>
+    </tr>
+  </tbody>
+</table>
+
+<p><strong>因特网选择数据报的原因</strong>：这种设计使得路由器结构简单、成本低廉、鲁棒性极高（局部断线不影响全局通信），并且各种底层网络无论好坏都可以轻易接入 IP 网。</p>
+
+<hr />
+
+<h1 id="43-ipv4-地址系统">4.3 IPv4 地址系统</h1>
+
+<h2 id="431-ipv4-地址概述">4.3.1 IPv4 地址概述</h2>
+<ul>
+  <li><strong>长度</strong>：32 位二进制，总容量为 $2^{32} \approx 42.9$ 亿个。</li>
+  <li><strong>表示法</strong>：<strong>点分十进制（Dotted Decimal）</strong>。把 32 位按每 8 位（1 字节）分成 4 组，每组转为 0~255 的十进制，用点分隔。
+    <ul>
+      <li>例：<code class="language-plaintext highlighter-rouge">11000000 10101000 00000001 00000001</code> $\rightarrow$ <code class="language-plaintext highlighter-rouge">192.168.1.1</code></li>
+    </ul>
+  </li>
+  <li><strong>层次结构</strong>：任何一个 IPv4 地址都必须包含两部分：
+\(\text{IPv4 地址} = \{\text{网络号（NetID）}, \text{主机号（HostID）}\}\)
+    <ul>
+      <li><strong>网络号</strong>：标志主机所连接到的物理网络。同一个局域网内的所有接口，其网络号必须相同。</li>
+      <li><strong>主机号</strong>：标志该特定网络下的具体某台设备/接口。</li>
+    </ul>
+  </li>
+</ul>
+
+<hr />
+
+<h2 id="432-分类编址的-ipv4-地址历史标准面试与理论必考">4.3.2 分类编址的 IPv4 地址（历史标准，面试与理论必考）</h2>
+<p>早期为了划分网络号与主机号的边界，将 IP 地址空间硬性划分为 A、B、C、D、E 五大类：</p>
+
+<div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code>A类: 0   [ 7位网络号 ] [            24位主机号            ]  (0.0.0.0 ~ 127.255.255.255)
+B类: 10  [   14位网络号   ] [        16位主机号        ]      (128.0.0.0 ~ 191.255.255.255)
+C类: 110 [     21位网络号     ] [     8位主机号     ]          (192.0.0.0 ~ 223.255.255.255)
+D类: 1110 [              28位多播组播地址              ]      (224.0.0.0 ~ 239.255.255.255)
+E类: 1111 [                  保留科研使用              ]      (240.0.0.0 ~ 255.255.255.255)
+</code></pre></div></div>
+
+<table>
+  <thead>
+    <tr>
+      <th>类别</th>
+      <th>首字节高位</th>
+      <th>第一个字节范围</th>
+      <th>默认掩码</th>
+      <th>每个网络最大主机数</th>
+      <th>适用场景</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>A 类</strong></td>
+      <td><code class="language-plaintext highlighter-rouge">0</code></td>
+      <td><code class="language-plaintext highlighter-rouge">1 ~ 126</code></td>
+      <td><code class="language-plaintext highlighter-rouge">255.0.0.0</code></td>
+      <td>$2^{24}-2 = 16777214$</td>
+      <td>超大型国家级网络</td>
+    </tr>
+    <tr>
+      <td><strong>B 类</strong></td>
+      <td><code class="language-plaintext highlighter-rouge">10</code></td>
+      <td><code class="language-plaintext highlighter-rouge">128 ~ 191</code></td>
+      <td><code class="language-plaintext highlighter-rouge">255.255.0.0</code></td>
+      <td>$2^{16}-2 = 65534$</td>
+      <td>大中型企业、大学校园网</td>
+    </tr>
+    <tr>
+      <td><strong>C 类</strong></td>
+      <td><code class="language-plaintext highlighter-rouge">110</code></td>
+      <td><code class="language-plaintext highlighter-rouge">192 ~ 223</code></td>
+      <td><code class="language-plaintext highlighter-rouge">255.255.255.0</code></td>
+      <td>$2^8-2 = 254$</td>
+      <td>小型局域网、公司办公室</td>
+    </tr>
+    <tr>
+      <td><strong>D 类</strong></td>
+      <td><code class="language-plaintext highlighter-rouge">1110</code></td>
+      <td><code class="language-plaintext highlighter-rouge">224 ~ 239</code></td>
+      <td>无</td>
+      <td>多播地址，不能分配给单个主机</td>
+      <td>多播/组播通信</td>
+    </tr>
+    <tr>
+      <td><strong>E 类</strong></td>
+      <td><code class="language-plaintext highlighter-rouge">1111</code></td>
+      <td><code class="language-plaintext highlighter-rouge">240 ~ 255</code></td>
+      <td>无</td>
+      <td>保留地址，用于科学实验</td>
+      <td>实验保留</td>
+    </tr>
+  </tbody>
+</table>
+
+<h3 id="必须掌握的特殊-ip-地址">必须掌握的特殊 IP 地址：</h3>
+<ol>
+  <li><strong>网络地址</strong>：主机号全为 <code class="language-plaintext highlighter-rouge">0</code> 的地址（如 <code class="language-plaintext highlighter-rouge">192.168.1.0</code>）。它代表整个网络本身，<strong>不能分配给具体的计算机网卡</strong>。</li>
+  <li><strong>广播地址（定向广播）</strong>：主机号全为 <code class="language-plaintext highlighter-rouge">1</code> 的地址（如 <code class="language-plaintext highlighter-rouge">192.168.1.255</code>）。向该地址发送报文，本网络内的所有主机都会接收，<strong>不能分配给网卡</strong>。
+    <ul>
+      <li><em>这也是为什么计算“最大可用主机数”时必须减 2（扣除网络号和广播地址）！</em></li>
+    </ul>
+  </li>
+  <li><strong>受限广播地址</strong>：<code class="language-plaintext highlighter-rouge">255.255.255.255</code>。用于在不知道自己网络号时在本局域网内广播（如 DHCP 请求），路由器严禁转发该报文。</li>
+  <li><strong>本网络本主机</strong>：<code class="language-plaintext highlighter-rouge">0.0.0.0</code>。表示“本网络上的本主机”，常用于主机开机还未分配到 IP 时的源地址，或路由表中的“默认路由”。</li>
+  <li><strong>环回回环地址（Loopback）</strong>：<code class="language-plaintext highlighter-rouge">127.0.0.0/8</code>（最常用的是 <code class="language-plaintext highlighter-rouge">127.0.0.1</code>）。用于本机内部进程间测试通信。凡发送到 127 开头的数据包，绝不上任何网线，操作系统协议栈直接在内核环回返回。</li>
+</ol>
+
+<hr />
+
+<h2 id="433-划分子网的-ipv4-地址">4.3.3 划分子网的 IPv4 地址</h2>
+
+<h3 id="为什么需要划分子网">为什么需要划分子网？</h3>
+<p>分类编址存在巨大浪费。例如一家公司有 300 台电脑，申请 C 类地址（最多 254 台）不够用；如果申请 B 类地址（可容纳 65534 台），剩下的 65000 多个地址全部闲置浪费。</p>
+
+<p>为此引入<strong>三级地址结构</strong>与<strong>子网掩码（Subnet Mask）</strong>：
+\(\text{IPv4 地址} = \{\text{网络号（NetID）}, \text{子网号（SubnetID）}, \text{主机号（HostID）}\}\)
+通过<strong>向主机号借位</strong>作为子网号。对外，整个网络仍然表现为一个统一的网络号；对内，被切分为多个较小的广播域。</p>
+
+<div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code>未划分子网的 B 类地址:  [  16位网络号  ] [       16位主机号       ]
+划分子网后:             [  16位网络号  ] [ 8位子网号 ] [ 8位主机号 ]
+子网掩码:               11111111 11111111 11111111 00000000  (255.255.255.0)
+</code></pre></div></div>
+
+<h3 id="子网掩码的逻辑运算机制">子网掩码的逻辑运算机制：</h3>
+<p><strong>将主机的 IP 地址与子网掩码进行“按位与运算（AND）”，得到的结果就是该接口所在的子网网络地址！</strong></p>
+<ul>
+  <li>凡是子网掩码中为 <code class="language-plaintext highlighter-rouge">1</code> 的位，保留原 IP 对应的位；</li>
+  <li>凡是子网掩码中为 <code class="language-plaintext highlighter-rouge">0</code> 的位，原 IP 对应位全部置 <code class="language-plaintext highlighter-rouge">0</code>。</li>
+</ul>
+
+<hr />
+
+<h2 id="434-无分类编址的-ipv4-地址cidr">4.3.4 无分类编址的 IPv4 地址（CIDR）</h2>
+
+<p>子网划分依然受限于 ABC 分类边界。1993 年因特网彻底废弃了固定分类，全面推行<strong>无分类域间路由选择（CIDR, Classless Inter-Domain Routing）</strong>。</p>
+
+<h3 id="1-斜线记法cidr-记法">1. 斜线记法（CIDR 记法）</h3>
+<p>消除了 ABC 类概念，统一表达为：<code class="language-plaintext highlighter-rouge">IP地址 / 网络前缀长度</code>。
+例如：<code class="language-plaintext highlighter-rouge">192.168.1.130/26</code></p>
+<ul>
+  <li><code class="language-plaintext highlighter-rouge">/26</code> 代表前 26 位全为 <code class="language-plaintext highlighter-rouge">1</code>（网络前缀），后 $32 - 26 = 6$ 位为 <code class="language-plaintext highlighter-rouge">0</code>（主机号）。</li>
+  <li>对应子网掩码：<code class="language-plaintext highlighter-rouge">11111111.11111111.11111111.11000000</code> = <code class="language-plaintext highlighter-rouge">255.255.255.192</code>。</li>
+  <li>主机号有 6 位，该地址块包含地址总数：$2^6 = 64$ 个。</li>
+  <li>可用主机地址数：$2^6 - 2 = 62$ 个。</li>
+</ul>
+
+<h3 id="2-路由聚合超网-supernetting">2. 路由聚合（超网 Supernetting）</h3>
+<p>CIDR 不仅可以“把大网切成小网”，还能<strong>“把许多分散的小网络聚合成一个大前缀”</strong>，极大地缩减了骨干网路由器的路由表项。</p>
+
+<div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code>网络 1:  192.168.0.0/24   -&gt; 192.168.000000 00.0
+网络 2:  192.168.1.0/24   -&gt; 192.168.000000 01.0
+网络 3:  192.168.2.0/24   -&gt; 192.168.000000 10.0
+网络 4:  192.168.3.0/24   -&gt; 192.168.000000 11.0
+------------------------------------------------------
+聚合后:  192.168.0.0/22   -&gt; 提取共同前缀 22 位！
+</code></pre></div></div>
+<p>外界路由器只需一条 <code class="language-plaintext highlighter-rouge">192.168.0.0/22</code> 路由记录，就能同时涵盖这 4 个子网。</p>
+
+<h3 id="3-最长前缀匹配longest-prefix-match">3. 最长前缀匹配（Longest Prefix Match）</h3>
+<p>当路由表中有多条路由都能匹配目标 IP 时，路由器<strong>必须选择前缀最长（掩码最长、划分最具体）的那一条</strong>进行转发。</p>
+
+<hr />
+
+<h2 id="435-ipv4-地址的应用规划实战计算">4.3.5 IPv4 地址的应用规划（实战计算）</h2>
+
+<p>网络规划分为两类方法：</p>
+<ol>
+  <li><strong>定长子网掩码（FLSM）</strong>：所有子网大小均相等。易于规划，但需求差异大时会造成浪费。</li>
+  <li><strong>变长子网掩码（VLSM）</strong>：根据各部门实际所需主机数，按“从大到小”的顺序按需切割分配。</li>
+</ol>
+
+<h3 id="经典规划案例">经典规划案例：</h3>
+<blockquote>
+  <p>现分配到一个网络地址块 <code class="language-plaintext highlighter-rouge">192.168.1.0/24</code>（共 256 个地址），要为三个部门规划网络：</p>
+  <ul>
+    <li>研发部：需要 100 台主机</li>
+    <li>财务部：需要 50 台主机</li>
+    <li>市场部：需要 20 台主机</li>
+  </ul>
+</blockquote>
+
+<p><strong>规划步骤（必须先满足大需求）：</strong></p>
+<ol>
+  <li><strong>研发部（需 100 台）</strong>：
+    <ul>
+      <li>需满足 $2^h - 2 \ge 100 \implies h = 7$ 位主机号。网络前缀长度 $= 32 - 7 = 25$。</li>
+      <li>分配子网：<code class="language-plaintext highlighter-rouge">192.168.1.0/25</code>（包含地址 <code class="language-plaintext highlighter-rouge">192.168.1.0 ~ 192.168.1.127</code>，共 128 个）。</li>
+      <li>可用主机地址范围：<code class="language-plaintext highlighter-rouge">192.168.1.1 ~ 192.168.1.126</code>。</li>
+    </ul>
+  </li>
+  <li><strong>财务部（需 50 台）</strong>：
+    <ul>
+      <li>从剩余的后半段 <code class="language-plaintext highlighter-rouge">192.168.1.128/25</code> 中切分。</li>
+      <li>需满足 $2^h - 2 \ge 50 \implies h = 6$ 位主机号。前缀长度 $= 32 - 6 = 26$。</li>
+      <li>分配子网：<code class="language-plaintext highlighter-rouge">192.168.1.128/26</code>（包含 <code class="language-plaintext highlighter-rouge">192.168.1.128 ~ 192.168.1.191</code>，共 64 个）。</li>
+      <li>可用主机地址范围：<code class="language-plaintext highlighter-rouge">192.168.1.129 ~ 192.168.1.190</code>。</li>
+    </ul>
+  </li>
+  <li><strong>市场部（需 20 台）</strong>：
+    <ul>
+      <li>从剩余的 <code class="language-plaintext highlighter-rouge">192.168.1.192/26</code> 继续切分。</li>
+      <li>需满足 $2^h - 2 \ge 20 \implies h = 5$ 位主机号。前缀长度 $= 32 - 5 = 27$。</li>
+      <li>分配子网：<code class="language-plaintext highlighter-rouge">192.168.1.192/27</code>（包含 <code class="language-plaintext highlighter-rouge">192.168.1.192 ~ 192.168.1.223</code>，共 32 个）。</li>
+      <li>可用主机地址范围：<code class="language-plaintext highlighter-rouge">192.168.1.193 ~ 192.168.1.222</code>。</li>
+    </ul>
+  </li>
+  <li><strong>剩余空间</strong>：<code class="language-plaintext highlighter-rouge">192.168.1.224/27</code> 留作后续备用。</li>
+</ol>
+
+<hr />
+
+<h1 id="44-ip-数据报的发送和转发过程">4.4 IP 数据报的发送和转发过程</h1>
+
+<p>这个过程把第三章学习的 ARP、MAC 与第四章的 IP 路由表完整串联起来。</p>
+
+<div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code>                    [ 电脑 A ] (192.168.1.10/24)
+                        │
+                  同一局域网以太网
+                        │
+                ┌───────┴───────┐ (接口 1: 192.168.1.1/24)
+                │    路由器     │
+                └───────┬───────┘ (接口 2: 192.168.2.1/24)
+                        │
+                  另一局域网以太网
+                        │
+                    [ 服务器 B ] (192.168.2.80/24)
+</code></pre></div></div>
+
+<h3 id="步骤一源主机判断是同网交付还是跨网转发">步骤一：源主机判断是“同网交付”还是“跨网转发”</h3>
+<p>电脑 A 要给目的 IP 发送数据报，A 会用<strong>自己的子网掩码</strong>去与<strong>目的 IP</strong> 进行按位与运算：</p>
+<ul>
+  <li><strong>情况 1：直接交付（同子网通信）</strong>
+    <ul>
+      <li>如果运算出的网络号与 A 自身相同，说明对方就在同一个局域网。</li>
+      <li>A 直接通过 ARP 广播查询目标主机的 MAC，随后在链路层直接将帧发往目标主机。</li>
+    </ul>
+  </li>
+  <li><strong>情况 2：间接交付（跨网络通信）</strong>
+    <ul>
+      <li>如果运算出的网络号与 A 不同，A 知道自己无法直接送达。</li>
+      <li>A 将 IP 数据报封装在发往<strong>默认网关（Default Gateway，即本地路由器接口）</strong>的以太网帧中。</li>
+    </ul>
+  </li>
+</ul>
+
+<h3 id="步骤二路由器逐跳转发过程">步骤二：路由器逐跳转发过程</h3>
+<p>当路由器接口收到 IP 数据报后：</p>
+<ol>
+  <li><strong>校验帧完整性</strong>：链路层校验 FCS，若出错直接丢弃；若正确，剥去以太网帧头尾，将 IP 数据报递交给网络层。</li>
+  <li><strong>检查生存时间 TTL</strong>：TTL 减 1。如果 TTL 变成 0，路由器丢弃该包，并向源主机发送 ICMP 超时差错报文。</li>
+  <li><strong>查路由表匹配下一跳</strong>：
+    <ul>
+      <li>提取目的 IP 地址 $D$。</li>
+      <li>用路由表中每一条目的掩码去与 $D$ 相“与”，看是否与目标网络匹配。</li>
+      <li>若匹配多项，执行<strong>最长前缀匹配原则</strong>。</li>
+      <li>找到对应的下一跳 IP 地址及出接口。</li>
+    </ul>
+  </li>
+  <li><strong>重算校验和</strong>：由于 TTL 变了，路由器更新 IPv4 首部校验和。</li>
+  <li><strong>下一跳成帧并发送</strong>：根据下一跳 IP 地址，用 ARP 查询下一跳的 MAC，封装成新的数据链路层帧，从指定物理接口发射出去。</li>
+</ol>
+
+<hr />
+
+<h1 id="45-静态路由配置及其可能产生的路由环路问题">4.5 静态路由配置及其可能产生的路由环路问题</h1>
+
+<h3 id="1-静态路由与默认路由">1. 静态路由与默认路由</h3>
+<ul>
+  <li><strong>静态路由（Static Route）</strong>：网络管理员手工配置的固定路由。开销小、简单安全，但缺乏自适应能力，网络拓扑改变时需人工修改。</li>
+  <li><strong>默认路由（Default Route）</strong>：形如 <code class="language-plaintext highlighter-rouge">0.0.0.0/0</code>（掩码为 0）。所有无法在路由表中匹配到更精确条目的数据包，都会统统发往默认路由（下一跳通常指向 ISP 网关）。</li>
+  <li><strong>特定主机路由</strong>：掩码为 <code class="language-plaintext highlighter-rouge">/32</code>（如 <code class="language-plaintext highlighter-rouge">192.168.1.5/32</code>），优先级最高，用于指定对某个特定 IP 的特殊走法。</li>
+</ul>
+
+<h3 id="2-路由环路routing-loop是怎样形成的">2. 路由环路（Routing Loop）是怎样形成的？</h3>
+<p>如果多台路由器的配置出现矛盾，数据包可能在两台或多台路由器之间“打乒乓球”无休止兜圈，导致链路带宽耗尽、网络瘫痪。</p>
+
+<div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code>           [ 数据报 D ] ───→
+   路由器 R1 ─────────────── 路由器 R2
+             ←───────────────
+      (R1 的路由表写着：找 D 请走 R2)
+      (R2 的路由表写着：找 D 请走 R1)
+</code></pre></div></div>
+
+<p><strong>常见引发原因：</strong></p>
+<ol>
+  <li><strong>人为配置错误</strong>：相互将对方设为下一跳。</li>
+  <li><strong>路由聚合产生的黑洞</strong>：例如把 <code class="language-plaintext highlighter-rouge">192.168.0.0/22</code> 聚合指向 R2，但其中 <code class="language-plaintext highlighter-rouge">192.168.3.0/24</code> 子网实际并不存在。当外部访问 <code class="language-plaintext highlighter-rouge">192.168.3.1</code> 时，R2 找不到该子网，又将它丢回默认网关 R1，引发恶性环路。</li>
+  <li><strong>网络故障与动态路由慢收敛</strong>。</li>
+</ol>
+
+<h3 id="3-防范机制">3. 防范机制：</h3>
+<ul>
+  <li><strong>TTL 机制（底线保障）</strong>：IP 首部中的 TTL 每过一跳减 1，减至 0 丢弃，防止环路中的数据包永久存在。</li>
+  <li><strong>黑洞路由（Null0 接口）</strong>：在做路由聚合的路由器上，配置一条指向虚拟接口 <code class="language-plaintext highlighter-rouge">Null0</code> 的路由条目。只要找不到具体子网的分组，直接被静默丢弃吞没，避免甩给默认路由造成环路。</li>
+</ul>
+
+<hr />
+
+<h1 id="46-动态路由选择协议">4.6 动态路由选择协议</h1>
+
+<p>当网络规模变大时，人工维护静态路由不可行，必须使用动态路由协议让路由器之间自动交换拓扑信息。</p>
+
+<h2 id="461-路由选择协议概述">4.6.1 路由选择协议概述</h2>
+<p>因特网采用分层次的路由体系，将整个互联网划分为无数个<strong>自治系统（Autonomous System, AS）</strong>：</p>
+<ul>
+  <li><strong>内部网关协议（IGP）</strong>：在一个 AS 内部使用的路由协议，追求高效率、快速收敛。典型如 <strong>RIP、OSPF</strong>。</li>
+  <li><strong>外部网关协议（EGP）</strong>：用于不同 AS 之间交换路由信息的协议，主要考虑政治、商业策略和跨国访问规则。典型如 <strong>BGP</strong>。</li>
+</ul>
+
+<div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code>       自治系统 AS 1 (内部运行 OSPF)                自治系统 AS 2 (内部运行 RIP)
+    ┌───────────────────────────────┐           ┌───────────────────────────────┐
+    │   路由器 A ────── 路由器 B     │           │   路由器 D ────── 路由器 E     │
+    └──────┬────────────────────────┘           └──────┬────────────────────────┘
+           │ (ASBR)                                    │ (ASBR)
+           └─────────────── BGP-4 (跨自治系统交换) ──────┘
+</code></pre></div></div>
+
+<hr />
+
+<h2 id="462-路由信息协议-rip距离-向量算法">4.6.2 路由信息协议 RIP（距离-向量算法）</h2>
+<ul>
+  <li><strong>核心思想</strong>：分布式的<strong>距离向量（Distance-Vector）</strong>协议。每个路由器维护一张到全网各网络的“距离（跳数）表”。</li>
+  <li><strong>度量衡（Metric）</strong>：<strong>跳数（Hop Count）</strong>。直连网络跳数为 1，每经过一个路由器跳数加 1。</li>
+  <li><strong>协议限制</strong>：<strong>最大跳数为 15，跳数达到 16 即代表不可达！</strong> 因此 RIP 只适用于小型网络。</li>
+  <li><strong>工作机制</strong>：
+    <ul>
+      <li>每隔 <strong>30 秒</strong>，周期性地向所有直连邻居广播/组播发送自己整张路由表。</li>
+      <li>基于 <strong>Bellman-Ford 算法</strong>：若收到邻居发来的新路由或更短跳数的路由，更新自身路由表。</li>
+      <li>运输层承载：封装在 <strong>UDP 数据报</strong> 中（端口 520）。</li>
+    </ul>
+  </li>
+  <li><strong>RIP 致命弱点：“好消息传得快，坏消息传得慢”（计数到无穷问题）</strong>
+    <ul>
+      <li>当某个子网断开时，故障消息需要多次在相邻路由器之间循环递增（跳数从 2 一直加到 16）才能确认不可达，收敛极其迟缓。</li>
+      <li><strong>防范机制</strong>：水平分割（Split Horizon，不向出接口倒灌学到的路由）、毒性逆转（Poison Reverse）、触发更新。</li>
+    </ul>
+  </li>
+</ul>
+
+<hr />
+
+<h2 id="463-开放最短路径优先-ospf链路状态算法">4.6.3 开放最短路径优先 OSPF（链路状态算法）</h2>
+<ul>
+  <li><strong>核心思想</strong>：<strong>链路状态（Link-State）</strong>协议。每个路由器不是向邻居抄路由表，而是绘制全局拓扑图。</li>
+  <li><strong>度量衡</strong>：<strong>开销（Cost）</strong>。基于链路带宽计算（$\text{Cost} = \frac{100 \text{ Mbps}}{\text{接口带宽}}$），带宽越高速率越快，Cost 越低。</li>
+  <li><strong>工作三部曲</strong>：
+    <ol>
+      <li><strong>广播 LSA</strong>：每个路由器定期产生<strong>链路状态通告（LSA）</strong>，向全网泛洪。LSA 包含：“我是谁，我直连了哪些网络，度量开销是多少”。</li>
+      <li><strong>同步 LSDB</strong>：所有路由器收集全网的 LSA，最终每台路由器都在内存中建立起完全一致的<strong>链路状态数据库（LSDB）</strong>。LSDB 就是全网完整的拓扑地图。</li>
+      <li><strong>SPF 算法计算路由</strong>：每台路由器以自己为根，独立运行 <strong>Dijkstra 最短路径树（SPF）算法</strong>，算出通往所有网络的最优下一跳，填入路由表。</li>
+    </ol>
+  </li>
+  <li><strong>运输层承载</strong>：不经过传输层，<strong>直接封装在 IP 数据报中</strong>（IP 首部协议号为 89）。</li>
+  <li><strong>区域划分（Area）</strong>：
+    <ul>
+      <li>为应对大型网络，OSPF 将 AS 划分为多个区域。核心区域必须是<strong>主干区域 Area 0</strong>，其他区域（Area 1, 2…）都必须挂载在 Area 0 上。</li>
+      <li>划分区域后，LSA 泛洪被限制在单个区域内，极大地减轻了路由器的运算压力。</li>
+    </ul>
+  </li>
+</ul>
+
+<hr />
+
+<h2 id="464-边界网关协议-bgp路径-向量协议">4.6.4 边界网关协议 BGP（路径-向量协议）</h2>
+<ul>
+  <li><strong>定位</strong>：跨自治系统（AS 间）的外部路由协议。</li>
+  <li><strong>为什么 AS 间不用 OSPF？</strong>
+    <ul>
+      <li>全球 AS 成千上万，运行 SPF 算法消耗算力过大；</li>
+      <li>跨国通信核心考虑的是<strong>策略控制</strong>（如“中国电信的数据绝对不能绕道某些不可信节点的 AS”），而非单纯追求最短路径。</li>
+    </ul>
+  </li>
+  <li><strong>运行特征</strong>：
+    <ul>
+      <li>基于 <strong>TCP 连接</strong>（端口 179）保证高可靠交换。</li>
+      <li>采用<strong>路径向量（Path-Vector）</strong>算法。路由信息中包含完整的 <strong>AS-Path 序列</strong>（例如：经过 AS100 $\rightarrow$ AS200 $\rightarrow$ AS300）。</li>
+      <li><strong>防环机制极简</strong>：路由器检查收到的 AS-Path 列表中是否有自己的 AS 号，如果有，说明已经兜了一圈，直接丢弃该条路由，天然杜绝跨自治系统环路！</li>
+    </ul>
+  </li>
+</ul>
+
+<hr />
+
+<h1 id="47-ipv4-数据报的首部格式">4.7 IPv4 数据报的首部格式</h1>
+
+<p>一个标准的 IPv4 数据报首部固定长度为 <strong>20 字节</strong>，加上可选字段最多可扩展至 60 字节。</p>
+
+<div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code> 0                   1                   2                   3
+ 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1
++-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
+| 版本(4) |首部长(4)| 区分服务 (8)  |          总长度 (16)          |
++-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
+|          标识 (16)            |标志(3)|       片偏移 (13)      |
++-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
+| 生存时间TTL(8)|   协议号 (8)  |        首部检验和 (16)         |
++-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
+|                         源 IP 地址 (32)                       |
++-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
+|                        目的 IP 地址 (32)                      |
++-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
+|                    可选字段 (0 ~ 40 字节, 很少使用)            |
++-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
+</code></pre></div></div>
+
+<h3 id="关键字段深度剖析">关键字段深度剖析：</h3>
+<ol>
+  <li><strong>版本（Version - 4 位）</strong>：IP 协议版本，IPv4 为 <code class="language-plaintext highlighter-rouge">4</code>（二进制 <code class="language-plaintext highlighter-rouge">0100</code>）。</li>
+  <li><strong>首部长度（IHL - 4 位）</strong>：<strong>单位是 4 字节</strong>。4 位二进制最大表示 15，故首部最大为 $15 \times 4 = 60$ 字节。无可选字段时值为 5（即 $5 \times 4 = 20$ 字节）。</li>
+  <li><strong>总长度（Total Length - 16 位）</strong>：首部 + 数据载荷的总字节数。最大值为 $2^{16}-1 = 65535$ 字节。</li>
+  <li><strong>TTL（Time to Live - 8 位）</strong>：经过路由器的最大跳数，每经过一个路由器减 1，防环死循环。</li>
+  <li><strong>协议（Protocol - 8 位）</strong>：指出高层使用什么协议：
+    <ul>
+      <li><code class="language-plaintext highlighter-rouge">1</code> $\rightarrow$ <strong>ICMP</strong></li>
+      <li><code class="language-plaintext highlighter-rouge">6</code> $\rightarrow$ <strong>TCP</strong></li>
+      <li><code class="language-plaintext highlighter-rouge">17</code> $\rightarrow$ <strong>UDP</strong></li>
+      <li><code class="language-plaintext highlighter-rouge">89</code> $\rightarrow$ <strong>OSPF</strong></li>
+    </ul>
+  </li>
+  <li><strong>首部检验和（Header Checksum - 16 位）</strong>：<strong>只检验 IP 首部</strong>，不检验数据字段（提高转发速度）。</li>
+</ol>
+
+<hr />
+
+<h3 id="分片与重组机制期末与考研高频大题">分片与重组机制（期末与考研高频大题！）</h3>
+<p>当 IP 数据报总长度超过链路层的 <strong>MTU（最大传输单元，以太网通常为 1500 字节）</strong> 时，路由器必须将数据报切片发送。</p>
+
+<p>涉及到 3 个协同工作的字段：</p>
+<ul>
+  <li><strong>标识（Identification - 16 位）</strong>：属于同一个原始大 IP 包的所有分片具有相同的标识号。</li>
+  <li><strong>标志（Flags - 3 位）</strong>：
+    <ul>
+      <li>保留位（第 1 位）：恒为 0。</li>
+      <li><strong>DF（Don’t Fragment）</strong>：若为 1，禁止分片（超 MTU 则直接丢包并报错）。</li>
+      <li><strong>MF（More Fragments）</strong>：<code class="language-plaintext highlighter-rouge">MF = 1</code> 表示后面还有分片；<code class="language-plaintext highlighter-rouge">MF = 0</code> 表示这是最后一个分片。</li>
+    </ul>
+  </li>
+  <li><strong>片偏移（Fragment Offset - 13 位）</strong>：指出本片数据载荷在原始数据报载荷中的相对位置。<strong>以 8 字节为计算单位！</strong>（因此每个分片的数据载荷长度必须是 8 字节的整数倍，除最后一个分片外）。</li>
+</ul>
+
+<h4 id="实战分片计算例题">实战分片计算例题：</h4>
+<blockquote>
+  <p>一个长为 3820 字节的 IP 数据报（20 字节首部 + 3800 字节数据载荷），要经过 MTU = 1420 字节的链路，计算各分片参数。</p>
+</blockquote>
+
+<div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code>链路 MTU = 1420 字节。
+减去每个分片必须自带的 20 字节 IP 首部，每个分片最多可携带的数据量 = 1400 字节。
+1400 / 8 = 175（正好是 8 字节的整数倍，符合要求！）。
+</code></pre></div></div>
+
+<table>
+  <thead>
+    <tr>
+      <th>分片序号</th>
+      <th>数据载荷范围（字节）</th>
+      <th>数据长</th>
+      <th>首部总长</th>
+      <th>标识</th>
+      <th>MF 标志</th>
+      <th>片偏移（Offset）计算</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>第 1 片</strong></td>
+      <td><code class="language-plaintext highlighter-rouge">0 ~ 1399</code></td>
+      <td>1400</td>
+      <td>1420</td>
+      <td>相同</td>
+      <td><strong>1</strong></td>
+      <td>$0 / 8 = \mathbf{0}$</td>
+    </tr>
+    <tr>
+      <td><strong>第 2 片</strong></td>
+      <td><code class="language-plaintext highlighter-rouge">1400 ~ 2799</code></td>
+      <td>1400</td>
+      <td>1420</td>
+      <td>相同</td>
+      <td><strong>1</strong></td>
+      <td>$1400 / 8 = \mathbf{175}$</td>
+    </tr>
+    <tr>
+      <td><strong>第 3 片</strong></td>
+      <td><code class="language-plaintext highlighter-rouge">2800 ~ 3799</code></td>
+      <td>1000</td>
+      <td>1020</td>
+      <td>相同</td>
+      <td><strong>0</strong></td>
+      <td>$2800 / 8 = \mathbf{350}$</td>
+    </tr>
+  </tbody>
+</table>
+
+<p><em>注意：分片是在路由器可能发生，但<strong>分片的重组只在最终的目标主机进行</strong>（中间路由器不重组分片，以降低路由器负担）。</em></p>
+
+<hr />
+
+<h1 id="48-网际控制报文协议-icmp">4.8 网际控制报文协议 ICMP</h1>
+
+<p>IP 协议本身是“尽最大努力交付”的不可靠、无连接协议。为了更有效地转发 IP 数据报和提高交付成功的机会，网络层设计了辅助协议：<strong>ICMP（Internet Control Message Protocol）</strong>。</p>
+<ul>
+  <li>ICMP 报文不是高层应用，它<strong>直接装在 IP 数据报中传输</strong>（IP 首部协议号为 1）。</li>
+</ul>
+
+<div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code>┌─────────────────┬──────────────────────────────────────────┐
+│   IP 数据报首部  │                ICMP 报文                 │
+│  (协议号 = 1)   ├────────┬────────┬────────┬───────────────┤
+│                 │ 类型(8)│ 代码(8)│校验和16│   ICMP 数据   │
+└─────────────────┴────────┴────────┴────────┴───────────────┘
+</code></pre></div></div>
+
+<h3 id="1-icmp-报文的两大分类">1. ICMP 报文的两大分类：</h3>
+<ol>
+  <li><strong>差错报告报文</strong>：
+    <ul>
+      <li><strong>终点不可达（Type 3）</strong>：网络/主机/端口不可达（例如对端主机没有开启对应的端口程序）。</li>
+      <li><strong>时间超过（Type 11）</strong>：路由器的 TTL 减到 0 时，丢弃报文并返回此差错报文。</li>
+      <li><strong>参数问题（Type 12）</strong>：IP 首部某些字段非法。</li>
+      <li><strong>改变路由 / 重定向（Redirect, Type 5）</strong>：路由器提示源主机“下一次发给该目的地，换一台更优的路由器发”。</li>
+    </ul>
+  </li>
+  <li><strong>询问报文</strong>：
+    <ul>
+      <li><strong>回送请求与回答（Echo Request / Reply, Type 8 / 0）</strong>：用于测试连通性。</li>
+      <li><strong>时间戳请求与回答（Timestamp Request / Reply）</strong>：用于时钟同步和时延测量。</li>
+    </ul>
+  </li>
+</ol>
+
+<h3 id="2-icmp-的两大经典网络排障应用">2. ICMP 的两大经典网络排障应用：</h3>
+<ul>
+  <li><strong><code class="language-plaintext highlighter-rouge">ping</code> 实用程序</strong>：
+    <ul>
+      <li>基于 ICMP <strong>回送请求与回送回答（Echo）</strong> 报文。</li>
+      <li>直接在网络层工作，不经过运输层（不使用 TCP/UDP）。用于测量连通性及往返往返时间 RTT。</li>
+    </ul>
+  </li>
+  <li><strong><code class="language-plaintext highlighter-rouge">traceroute</code>（Linux）/ <code class="language-plaintext highlighter-rouge">tracert</code>（Windows）路径追踪</strong>：
+    <ul>
+      <li>巧妙利用了 <strong>TTL 耗尽机制</strong>！</li>
+      <li>第 1 组包发 <code class="language-plaintext highlighter-rouge">TTL = 1</code>，途经的第一台路由器将 TTL 减为 0 报错，返回 ICMP <strong>时间超过（Time Exceeded）</strong>，记录第一跳 IP；</li>
+      <li>第 2 组包发 <code class="language-plaintext highlighter-rouge">TTL = 2</code>，记录第二跳 IP；</li>
+      <li>依次类推递增 TTL，直到最终到达目的地，打印出沿途所有的路由器接口 IP 和时延。</li>
+    </ul>
+  </li>
+</ul>
+
+<hr />
+
+<h1 id="49-虚拟专用网-vpn-与网络地址转换-nat">4.9 虚拟专用网 VPN 与网络地址转换 NAT</h1>
+
+<p>随着互联网爆炸式增长，IPv4 的 43 亿地址早在 2011 年就已耗尽。VPN 与 NAT 是延续 IPv4 生命、保障企业私有通信的两大关键基石。</p>
+
+<h2 id="1-私有-ip-地址空间private-ip---rfc-1918">1. 私有 IP 地址空间（Private IP - RFC 1918）</h2>
+<p>国际标准规定了三大段保留地址，<strong>公共互联网上的路由器严禁转发任何目的地址为私有 IP 的数据报</strong>（内部局域网可自由免费使用，互不冲突）：</p>
+<ul>
+  <li><strong>A 类私网</strong>：<code class="language-plaintext highlighter-rouge">10.0.0.0 ~ 10.255.255.255</code>（前缀 <code class="language-plaintext highlighter-rouge">/8</code>，共 1677 万个）</li>
+  <li><strong>B 类私网</strong>：<code class="language-plaintext highlighter-rouge">172.16.0.0 ~ 172.31.255.255</code>（前缀 <code class="language-plaintext highlighter-rouge">/12</code>，共 104 万个）</li>
+  <li><strong>C 类私网</strong>：<code class="language-plaintext highlighter-rouge">192.168.0.0 ~ 192.168.255.255</code>（前缀 <code class="language-plaintext highlighter-rouge">/16</code>，共 65536 个）</li>
+</ul>
+
+<hr />
+
+<h2 id="2-虚拟专用网-vpnvirtual-private-network">2. 虚拟专用网 VPN（Virtual Private Network）</h2>
+<p>企业在不同城市的分支机构内部使用的都是私有 IP，无法直接跨公网通信。</p>
+
+<p><strong>VPN 的工作原理：隧道技术（Tunneling）与数据加密</strong></p>
+
+<div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code> 北京总部 (10.1.0.0/16)                             上海分部 (10.2.0.0/16)
+[ 主机 A ] ── 内部帧 ──→ [ VPN 路由器 R1 ] =======隧道======= [ VPN 路由器 R2 ] ── 内部帧 ──→ [ 主机 B ]
+(10.1.0.5)               (公网IP: 202.1.1.1)    因特网公网    (公网IP: 211.2.2.2)               (10.2.0.8)
+                              │                                     ▲
+                              └─ 封装新首部 [源:202.1.1.1 目的:211.2.2.2] ─┘
+                                 内部载荷为已加密的原私网数据报
+</code></pre></div></div>
+
+<p>R1 将内网数据报整个<strong>加密</strong>，并在外面套上一层合法的公网 IP 首部，像走“隧道”一样穿过因特网；R2 收到后解密并剥除外层公网首部，将还原的数据报送入上海内网。</p>
+
+<hr />
+
+<h2 id="3-网络地址转换-natnetwork-address-translation">3. 网络地址转换 NAT（Network Address Translation）</h2>
+<p>家里的电脑、手机分配的都是 <code class="language-plaintext highlighter-rouge">192.168.x.x</code> 私网 IP，为什么能同时刷外网视频？靠的就是家用路由器或防火墙中的 <strong>NAT 技术</strong>（更确切地说是带端口转换的 <strong>NAPT / PAT</strong>）。</p>
+
+<h3 id="napt-转换表工作流程实录">NAPT 转换表工作流程实录：</h3>
+<p>假设你家路由器的外网接口拥有一个公网 IP：<code class="language-plaintext highlighter-rouge">120.240.10.2</code>。</p>
+
+<div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code>            私有内网                             公网互联网
+       电脑 A: 192.168.1.100:5000                   
+             \                     NAT 路由器
+              ── (私网包发给公网) ──→ [ WAN 口 ] ── (伪装成公网 IP 发出) ──→ 百度服务器
+             /                   120.240.10.2                              180.101.50.188:80
+       手机 B: 192.168.1.105:6000
+</code></pre></div></div>
+
+<p><strong>NAT 路由器的内部转换表（NAPT Table）：</strong></p>
+
+<table>
+  <thead>
+    <tr>
+      <th>内网 IP + 端口号 (Private)</th>
+      <th>外网映射 IP + 端口号 (Public)</th>
+      <th>访问的外网目的地址</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">192.168.1.100 : 5000</code></td>
+      <td><code class="language-plaintext highlighter-rouge">120.240.10.2 : 40001</code></td>
+      <td><code class="language-plaintext highlighter-rouge">180.101.50.188:80</code></td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">192.168.1.105 : 6000</code></td>
+      <td><code class="language-plaintext highlighter-rouge">120.240.10.2 : 40002</code></td>
+      <td><code class="language-plaintext highlighter-rouge">180.101.50.188:80</code></td>
+    </tr>
+  </tbody>
+</table>
+
+<ol>
+  <li><strong>发出时（SNAT，源地址转换）</strong>：
+    <ul>
+      <li>电脑 A 发出的包是：<code class="language-plaintext highlighter-rouge">源 192.168.1.100:5000</code> $\rightarrow$ <code class="language-plaintext highlighter-rouge">目的 180.101.50.188:80</code>。</li>
+      <li>路由器将<strong>源 IP:端口</strong>偷换成自己的公网地址 <code class="language-plaintext highlighter-rouge">120.240.10.2:40001</code> 发向公网。</li>
+    </ul>
+  </li>
+  <li><strong>回包时（DNAT，目的地址转换）</strong>：
+    <ul>
+      <li>百度回包：<code class="language-plaintext highlighter-rouge">源 180.101.50.188:80</code> $\rightarrow$ <code class="language-plaintext highlighter-rouge">目的 120.240.10.2:40001</code>。</li>
+      <li>路由器查 NAT 转换表，发现 <code class="language-plaintext highlighter-rouge">40001</code> 对应的是电脑 A 的 <code class="language-plaintext highlighter-rouge">5000</code> 端口，把<strong>目的 IP:端口</strong>还原改写为 <code class="language-plaintext highlighter-rouge">192.168.1.100:5000</code>，转发给内网电脑 A。</li>
+    </ul>
+  </li>
+</ol>
+
+<p><strong>NAT 的价值与代价</strong>：</p>
+<ul>
+  <li><strong>收益</strong>：几百台内网设备共用 1 个公网 IP，极大缓解了 IPv4 枯竭；对内网起到了天然的防火墙屏蔽保护作用。</li>
+  <li><strong>代价</strong>：违背了 IP 端到端通信原则（外网无法主动向未备案的内网发起连接，P2P 联机变得复杂，需借助打洞技术 STUN 等）。</li>
+</ul>
+
+<hr />
+
+<h3 id="知识串联总结一张图理清网络层全貌">知识串联总结：一张图理清网络层全貌</h3>
+<div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code>┌────────────────────────────────────────────────────────────────────────┐
+│                              网络层总体架构                             │
+├──────────────────────────────────┬─────────────────────────────────────┤
+│            控制平面 (计算路径)      │            数据平面 (物理转发)       │
+├──────────────────────────────────┼─────────────────────────────────────┤
+│ 静态路由 (人工、默认路由、防环Null0) │ 4.7 IPv4 数据报首部 (TTL、分片三要素) │
+│ 动态路由:                        │ 4.4 逐跳转发 (最长前缀匹配、TTL递减) │
+│   - IGP (AS内部):                │ 4.8 ICMP 协议 (Ping、Tracert排障)   │
+│       * RIP: 距离向量、跳数≤15    │ 4.9 扩充与防护:                      │
+│       * OSPF: 链路状态、SPF算法  │   - VPN (隧道加密跨公网)            │
+│   - EGP (AS间):                  │   - NAT (私有IP转公网IP，借端口复用) │
+│       * BGP: 路径向量、AS-Path防环│                                     │
+├──────────────────────────────────┴─────────────────────────────────────┤
+│ 基础支撑：4.3 IPv4 编址演进 (分类编址 -&gt; 子网划分 -&gt; CIDR无类编址)      │
+└────────────────────────────────────────────────────────────────────────┘
+</code></pre></div></div>
+
+  </article>
+</div>
+
+<button class="back-to-top" type="button" data-back-to-top aria-label="返回页面顶部" aria-hidden="true" tabindex="-1">
+  <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false">
+    <path d="M12 19V5m-6 6 6-6 6 6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+  </svg>
+  <span class="back-to-top-label">顶部</span>
+</button>
+
+<script src="https://giscus.app/client.js"
+        data-repo="aleaf-s/notes"
+        data-repo-id="R_kgDOWpy_2A"
+        data-category="Announcements"
+        data-category-id="DIC_kwDOWpy_2M4DO5VZ"
+        data-mapping="pathname"
+        data-strict="0"
+        data-reactions-enabled="1"
+        data-emit-metadata="0"
+        data-input-position="top"
+        data-theme="preferred_color_scheme"
+        data-lang="zh-CN"
+        crossorigin="anonymous"
+        async>
+</script>
+<script src="/notes/assets/js/post-toc.js" defer></script>
+<script src="/notes/assets/js/reading-tools.js" defer></script>
+
+<script>
+(function () {
+  var body = document.querySelector("[data-post-body]");
+  var readingTime = document.querySelector("[data-post-reading-time]");
+  if (!body || !readingTime) {
+    return;
+  }
+
+  var text = body.innerText || body.textContent || "";
+
+  // 移除空白字符，统计「有效字符」数
+  var compact = text.replace(/\s+/g, "");
+
+  // 统计中文字符数
+  var cjk = (compact.match(/[\u4e00-\u9fff\u3400-\u4dbf\uf900-\ufaff]/g) || []).length;
+
+  // 统计英文单词数（连续的字母）
+  var latinWords = (text.match(/[A-Za-z]{2,}/g) || []).length;
+
+  // 统计数字（连续的数字串算1个单位）
+  var digits = (text.match(/\d+/g) || []).length;
+
+  // 有效字数 = 中文字符 + 英文字数 + 数字串；其余符号（如标点）不计
+  var total = cjk + latinWords + digits;
+
+  var countEl = readingTime.querySelector("[data-post-reading-count]");
+  var textEl = readingTime.querySelector("[data-post-reading-text]");
+  if (countEl) {
+    countEl.textContent = "约 " + total + " 字, ";
+  }
+  if (textEl) {
+    // 按每分钟 300 字估算阅读时间
+    var minutes = Math.max(1, Math.round(total / 300));
+    textEl.textContent = minutes + " 分钟阅读，";
+  }
+})();
+</script>
+
+        
+          <button title="Toggle Theme" class="theme-toggle">
+  <svg viewBox="0 0 32 32" width="24" height="24" fill="currentcolor">
+    <circle cx="16" cy="16" r="14" fill="none" stroke="currentcolor" stroke-width="4"></circle>
+    <path d="
+             M 16 0
+             A 16 16 0 0 0 16 32
+             z">
+    </path>
+  </svg>
+</button>
+
+        
+        <div class="credits">&copy;&nbsp;2027&nbsp;aleaf
+            &nbsp;&middot;&nbsp;Theme&nbsp;<a href="https://github.com/abhinavs/moonwalk" target="_blank" rel="noreferrer">Moonwalk</a>
+        </div>
+      </div>
+    </main>
+    <script src="/notes/assets/js/tables.js" defer></script>
+    <script src="/notes/assets/js/ambient-starfield.js" defer></script>
+  </body>
+</html>

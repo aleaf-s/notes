@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="html" data-theme="light"><head>
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <title>
+    
+      AI AWB：用单像素平均光谱做白平衡
+    
+  </title>
+
+  <!-- Begin Jekyll SEO tag v2.7.3 -->
+<meta name="generator" content="Jekyll v4.2.2" />
+<meta property="og:title" content="AI AWB：用单像素平均光谱做白平衡" />
+<meta name="author" content="aleaf" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="一、前言" />
+<meta property="og:description" content="一、前言" />
+<link rel="canonical" href="https://aleaf-s.github.io/notes/ai-awb-%E7%94%A8%E5%8D%95%E5%83%8F%E7%B4%A0%E5%B9%B3%E5%9D%87%E5%85%89%E8%B0%B1%E5%81%9A%E7%99%BD%E5%B9%B3%E8%A1%A1" />
+<meta property="og:url" content="https://aleaf-s.github.io/notes/ai-awb-%E7%94%A8%E5%8D%95%E5%83%8F%E7%B4%A0%E5%B9%B3%E5%9D%87%E5%85%89%E8%B0%B1%E5%81%9A%E7%99%BD%E5%B9%B3%E8%A1%A1" />
+<meta property="og:site_name" content="光色手记" />
+<meta property="og:type" content="article" />
+<meta property="article:published_time" content="2026-12-27T00:00:00+08:00" />
+<meta name="twitter:card" content="summary" />
+<meta property="twitter:title" content="AI AWB：用单像素平均光谱做白平衡" />
+<script type="application/ld+json">
+{"url":"https://aleaf-s.github.io/notes/ai-awb-%E7%94%A8%E5%8D%95%E5%83%8F%E7%B4%A0%E5%B9%B3%E5%9D%87%E5%85%89%E8%B0%B1%E5%81%9A%E7%99%BD%E5%B9%B3%E8%A1%A1","author":{"@type":"Person","name":"aleaf"},"@type":"BlogPosting","description":"一、前言","headline":"AI AWB：用单像素平均光谱做白平衡","dateModified":"2026-12-27T00:00:00+08:00","datePublished":"2026-12-27T00:00:00+08:00","mainEntityOfPage":{"@type":"WebPage","@id":"https://aleaf-s.github.io/notes/ai-awb-%E7%94%A8%E5%8D%95%E5%83%8F%E7%B4%A0%E5%B9%B3%E5%9D%87%E5%85%89%E8%B0%B1%E5%81%9A%E7%99%BD%E5%B9%B3%E8%A1%A1"},"@context":"https://schema.org"}</script>
+<!-- End Jekyll SEO tag -->
+
+  <link type="application/atom+xml" rel="alternate" href="https://aleaf-s.github.io/notes/feed.xml" title="光色手记" />
+
+  <!-- Favicon -->
+  <link rel="apple-touch-icon" sizes="180x180" href="/notes/assets/images/favicon/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/notes/assets/images/favicon/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/notes/assets/images/favicon/favicon-16x16.png">
+  <link rel="manifest" href="/notes/assets/images/favicon/site.webmanifest">
+  <link rel="mask-icon" href="/notes/assets/images/favicon/safari-pinned-tab.svg" color="#5bbad5">
+  <link rel="shortcut icon" href="/notes/assets/images/favicon/favicon.ico">
+  <meta name="msapplication-TileColor" content="#00aba9">
+  <meta name="msapplication-config" content="/notes/assets/images/favicon/browserconfig.xml">
+  <meta name="theme-color" content="#ffffff">
+  <!-- Favicon -->
+
+  <link rel="stylesheet" href="/notes/assets/css/main.css" />
+  
+    <script type="text/javascript">
+  window.addEventListener('load', themeChange);
+  const currentTheme = localStorage.getItem('theme') ? localStorage.getItem('theme') : null;
+  if (currentTheme)
+    document.documentElement.setAttribute('data-theme', currentTheme);
+
+  function themeChange() {
+    let button = document.querySelector('.theme-toggle');
+
+    button.addEventListener('click', function (e) {
+      let currentTheme = document.documentElement.getAttribute('data-theme');
+      if (currentTheme === 'dark') {
+        transition();
+        document.documentElement.setAttribute('data-theme', 'light');
+        localStorage.setItem('theme', 'light');
+      } else {
+        transition();
+        document.documentElement.setAttribute('data-theme', 'dark');
+        localStorage.setItem('theme', 'dark');
+      }
+    });
+
+    let transition = () => {
+      document.documentElement.classList.add('transition');
+      window.setTimeout(() => {
+        document.documentElement.classList.remove('transition');
+      }, 1000);
+    }
+  }
+</script>
+
+
+  <script type="text/x-mathjax-config">
+  MathJax.Hub.Config({
+    messageStyle: "none",
+    tex2jax: {
+      inlineMath: [['$', '$'], ['\\(', '\\)']],
+      displayMath: [['$$', '$$'], ['\\[', '\\]']],
+      processEscapes: true,
+      processEnvironments: true,
+      skipTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+    },
+    TeX: {
+      extensions: ["AMSmath.js", "AMSsymbols.js"]
+    }
+  });
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.9/MathJax.js?config=TeX-AMS-MML_HTMLorMML" type="text/javascript"></script>
+
+<link rel="stylesheet" href="/notes/assets/css/custom.css">
+</head>
+<body>
+    <div class="ambient-starfield" data-ambient-starfield aria-hidden="true">
+      <canvas class="ambient-starfield-canvas" data-ambient-starfield-canvas></canvas>
+    </div>
+    <main class="page-content page-post" aria-label="Content">
+      <div class="w">
+        <div class="reading-progress" aria-hidden="true">
+  <div class="reading-progress-bar" data-reading-progress></div>
+</div>
+
+
+<a href="/notes/blog.html">返回上一层</a>
+<h1 class="post-title" tabindex="-1">AI AWB：用单像素平均光谱做白平衡</h1>
+
+<p class="post-date text-bold">
+  
+  
+    <span class="text-upcase">2026-12-27</span>
+  
+
+
+  <span class="post-reading-time" data-post-reading-time data-post-body-reader>
+    <span data-post-reading-text>计算中…</span>
+    <span data-post-reading-count></span>
+  </span>
+
+</p>
+
+
+  <div class="">
+    
+  </div>
+
+
+
+
+<div class="post-reading-layout">
+  <aside class="post-toc" aria-label="本文目录">
+    <div class="post-toc-title">目录</div>
+    <nav class="post-toc-nav" data-post-toc></nav>
+  </aside>
+
+  <article class="post-body" data-post-body>
+    <h1 id="一前言">一、前言</h1>
+
+<p>常规计算色彩恒常性（AWB）算法都以 RAW RGB 图像作为输入。但宽带 RGB 只有红、绿、蓝三个通道，成像时把一整段可见光光谱压成三个数，光源颜色和物体本色很容易耦合在一起。一旦遇到大面积纯色、缺少中性灰参考区的场景（如红墙、蓝车、铺满黄叶的地面），无论是传统统计方法还是深度网络都容易猜偏。</p>
+
+<p>华为芬兰研究所与坦佩雷大学团队发在 BMVC 2021 的 <strong>《Single Pixel Spectral Color Constancy》</strong> 换了一个维度来解这个问题：<strong>彻底放弃空间分辨率，改用一个 10–14 通道的广角点式光谱传感器，只测场景的“单个平均光谱像素”，直接回归光源白点</strong>。</p>
+
+<p>这种点式光谱传感器的形态在手机上已经具备量产条件（文中提到华为 P40 Pro 已搭载 8 通道光谱传感器）。输入向量的数据量比千万像素 RAW 图像小 5 个数量级，用一个普通的轻量回归器即可运行，在纯色主导的困难场景上比主流 RGB 方法带来 40%–70% 的角误差下降。</p>
+
+<hr />
+
+<h1 id="二论文内容">二、论文内容</h1>
+
+<h2 id="1-采集模型与光谱指纹">1. 采集模型与光谱指纹</h2>
+
+<p>在常规相机中，位置 $(x, y)$ 处通道 $i \in {R, G, B}$ 的响应可以写成全局光源光谱 $L(\lambda)$、相机光谱灵敏度 $S_i(\lambda)$ 与物体表面反射率 $R(x, y, \lambda)$ 的积分：</p>
+
+\[I_i(x, y) = \int L(\lambda) S_i(x, y, \lambda) R(x, y, \lambda)\,d\lambda\]
+
+<p>如果放弃空间维度，只保留光谱维度，就不再需要结构复杂的高分辨率光谱相机。只需要一个视角不小于主摄的广角镜头或漫射片（diffuser），后面接 $N$ 个窄带滤光光电单元 $S_i(\lambda)$，直接对整个视野做空间积分：</p>
+
+\[\bar{I}_i = \int_x \int_y I_i(x, y)\,dx\,dy = \int L(\lambda) S_i(\lambda) R(\lambda)\,d\lambda, \quad i = 1, \dots, N\]
+
+<p>传感器最终只输出一个 $N$ 维向量 $\vec{s} = (\bar{I}_1, \bar{I}_2, \dots, \bar{I}_N)$。宽视场角的设计相当于在光学层面做了一次大范围平均，减少局部高饱和小物体对整体反射光光谱的过度影响。</p>
+
+<p>这里有一个很自然的疑问：单点平均测到的依然是反射光 $L(\lambda)R(\lambda)$，没有画面内容和灰块参考，凭什么能把光源和物体颜色分开？</p>
+
+<p>关键在于<strong>物体反射率与光源光谱在波长域的形态差异</strong>。自然界大多数表面的反射率曲线比较平滑，平均后更趋近于平缓的斜坡；而常见光源在光谱上带有各自鲜明的特征峰或波段比例，也就是作者所说的<strong>“光源光谱指纹”</strong>。物体颜色会让反射光光谱整体倾斜，但很难把光源本身的局部尖峰和特征拐点抹平。</p>
+
+<p>下图展示了论文实采数据集中的四个纯色困难场景。图中黑色实线是真实光源光谱，黑色虚线是实测的场景平均反射光光谱（即光源与场景反射率相乘后的光谱），灰色虚线是 14 个传感器的高斯通道响应；作者对训练好的 MLP 回归器逐个关闭通道做留一法（leave-one-out）测试，标出影响最大的前三个通道（彩色曲线）以及最关键的单个通道（红色星号，括号外百分比为去掉该通道后的角误差涨幅）。</p>
+
+<p><img src="/notes/assets/2026-12-27-single-pixel-spectral-cc/01-%E5%85%89%E6%BA%90%E5%85%89%E8%B0%B1%E6%8C%87%E7%BA%B9%E7%A4%BA%E4%BE%8B.png" alt="真实光谱数据集的四个代表性场景及留一法通道重要性分析" loading="lazy" decoding="async" /></p>
+
+<p>从图中可以很直观地看出模型确实在抓光源指纹：</p>
+<ul>
+  <li><strong>日光场景（图 a 阴天红木墙、图 b 晴天蓝车身）</strong>：两个场景的主色调完全相反，反射光光谱整体斜率也相反，但最重要的通道都落在 <strong>415 nm</strong> 附近，正好对应日光光谱的特征隆起，去掉后误差分别上升 38% 和 35%；</li>
+  <li><strong>钨丝卤素灯（图 c 黄木地板）</strong>：最关键的通道集中在红端及近红外边缘，反映钨丝灯在长波段能量远高于可见光短波的特性，去掉最关键通道后角误差暴涨 518%；</li>
+  <li><strong>白光 LED（图 d 粉红背景与红色玩具车）</strong>：尽管场景偏红，反射光光谱在蓝光波段依然清晰保留了白光 LED 的<strong>蓝光芯片尖峰</strong>与<strong>荧光粉隆起</strong>，最关键的三个通道正好卡在这两个特征位置上。</li>
+</ul>
+
+<h2 id="2-传感器设计与白点回归">2. 传感器设计与白点回归</h2>
+
+<p>为了给小型化硬件选型提供依据，作者用高斯函数 $\text{Gauss}(\mu_i, \sigma_i)$ 近似窄带滤光片的光谱响应（峰值量子效率设为 1.0），中心波长 $\mu_i$ 均匀覆盖 <strong>380 nm–700 nm</strong> 可见光波段。实验中排列组合测试了 <strong>21 种配置</strong>：</p>
+<ul>
+  <li>通道数 $N \in {4, 6, 8, 10, 12, 14, 16}$；</li>
+  <li>半高全宽（FWHM）$\in {10\text{ nm}, 20\text{ nm}, 30\text{ nm}}$。</li>
+</ul>
+
+<p>拿到传感器输出向量 $\vec{s}_{N \times 1}$ 后，白点估计被直接建模为从光谱向量到目标相机 RGB 白点的回归问题：</p>
+
+\[\vec{l} = (l_R, l_G, l_B)^T = f(\vec{s}_{N \times 1})\]
+
+<p>对于映射函数 $f(\cdot)$，作者对比了三种常见回归器，没有设计专用网络结构：</p>
+<ul>
+  <li><strong>核岭回归（KR）</strong>：基于 Scikit-Learn，按各传感器配置在训练集上用网格搜索与交叉验证选超参数；</li>
+  <li><strong>随机森林回归（RF）</strong>：同样用 Scikit-Learn 加网格搜索与交叉验证；</li>
+  <li><strong>多层感知机（MLP）</strong>：基于 TensorFlow，包含三层全连接隐藏层（宽度 <strong>512–1024–512</strong>），使用标准 Adam 优化器。</li>
+</ul>
+
+<p>三种模型在后续实验中的差距很小，说明起决定作用的是光谱输入本身，任意常规回归器都能胜任。</p>
+
+<h2 id="3-光谱训练数据合成">3. 光谱训练数据合成</h2>
+
+<p>训练回归器需要大量带真实白点标注的自然场景光谱数据，但现有高光谱数据集样本量偏小且自然场景不足。为了解决数据瓶颈，作者改造了自己前一年（BMVC 2020）的 Sensor-to-Sensor Transfer（SST）框架，设计了一套 <strong>RGB-to-Spectral 数据合成流程</strong>，将现有的公开 RGB 数据集 <strong>Cube+</strong> 转换为模拟的多光谱测量数据。</p>
+
+<p>整个转换分为四个步骤，数据流如下图所示：</p>
+
+<p><img src="/notes/assets/2026-12-27-single-pixel-spectral-cc/02-RGB%E8%BD%AC%E5%85%89%E8%B0%B1%E6%95%B0%E6%8D%AE%E5%90%88%E6%88%90%E6%B5%81%E7%A8%8B.png" alt="基于 Cube+ 数据集的 RGB-to-Spectral 光谱训练数据生成流程" loading="lazy" decoding="async" /></p>
+
+<p>在执行转换前，作者先找来拍摄 Cube+ 的同款相机，用 Labsphere QES-1000 实测了它的 RGB 光谱灵敏度曲线 $S_i(\lambda)$，并准备了光源与反射率两个先验数据库。随后对每张图像 $(I_{\text{raw}}, \vec{l})$ 依次执行：</p>
+
+<p><strong>第一步，光源光谱估计（$\vec{l} \to \hat{L}^{\prime}_{\text{spec}}$）</strong>：构建包含 100 条真实光源的光谱库（70 条 2500 K–9400 K 的 CIE 日光、13 条实测现代 LED、8 条 CIE 荧光灯、9 条普朗克黑体公式生成的钨丝卤素灯）。先把反射率设为完美白板，从库里找出与真值白点 $\vec{l}$ 积分误差最小的光谱 $\hat{L}_{\text{spec}}$：</p>
+
+\[\hat{L}_{\text{spec}} = \arg\min_{L_d} \left\| \int L_d(\lambda) S_i(\lambda)\,d\lambda - \vec{l} \right\|^2, \quad i \in \{R, G, B\}\]
+
+<p>为了在保持光源自然光谱形状的前提下精确对齐白点，作者以 <strong>530 nm</strong>（绿通道中心附近）为枢轴，构造在 530 nm 处取值为 1 的线性权重 $w(\lambda)$，对红蓝两端斜率进行迭代微调 $\hat{L}^{\prime (t+1)}_{\text{spec}}(\lambda) = \hat{L}^{\prime (t)}_{\text{spec}}(\lambda) w(\lambda)$，直到积分出的 RGB 完全匹配 $\vec{l}$。</p>
+
+<p><strong>第二步，RAW 转初始反射率光谱（$I_{\text{raw}} \to \hat{R}_{\text{spec}}$）</strong>：光源确定后，改用 <strong>Munsell Glossy（1600 个平滑色块）</strong> 作为反射率库。将库中反射率在估计光源下积分并转换到 CIE $L^{\ast}a^{\ast}b^{\ast}$ 空间，忽略亮度 $L^{\ast}$，仅在 $(a^{\ast}, b^{\ast})$ 平面按欧氏距离找 $k=2$ 个最近邻色块，用它们的加权和估计每个像素的反射率光谱 $\hat{R}_{\text{spec}}(x, y)$。</p>
+
+<p><strong>第三步，反射率光谱精修（$\hat{R}_{\text{spec}} \to \hat{R}^{\prime}_{\text{spec}}$）</strong>：为了消除上一步忽略亮度及色块近似带来的偏差，将相机响应按每个波长处三通道之和归一化得到权重 $\bar{S}_i(\lambda)$，按各通道目标值 $e_i$（原图 RAW）与当前积分估计值 $\hat{e}_i$ 的比值逐像素迭代修正：</p>
+
+\[\hat{R}'^{(t+1)}_{\text{spec}}(x, y, \lambda) = \hat{R}'^{(t)}_{\text{spec}}(x, y, \lambda) + \left(\frac{e_i + \varepsilon}{\hat{e}_i} - 1\right)\left(\hat{R}'^{(t)}_{\text{spec}}(x, y, \lambda)\cdot \bar{S}_i(\lambda)\right)\]
+
+<p>其中 $\varepsilon = 10^{-6}$ 用于保证光谱非负，迭代直至 $\hat{e}_i = e_i$。</p>
+
+<blockquote>
+  <p>作者用 PR-670 分光光度计实测了 X-Rite 24 色卡的反射光谱，按 Mate 20 Pro 响应转成 RGB 再用这套管线还原回光谱做验证。结果还原后的 RGB 误差可忽略，光谱残差仅源于同色异谱，且在低饱和度色块（更接近自然场景平均光谱）上还原非常贴合。</p>
+</blockquote>
+
+<p><strong>第四步，平均光谱采样与噪声建模（$\bar{R}^{\prime}_{\text{spec}} \cdot \hat{L}^{\prime}_{\text{spec}} \to \vec{s}$）</strong>：对整张精修光谱图求像素平均得到 $\bar{R}^{\prime}_{\text{spec}}(\lambda)$，再与估计光源和前文定义的虚拟多光谱传感器高斯响应 $S^{\text{spec}}_i(\lambda) = \text{Gauss}(\mu_i, \sigma_i)$ 积分（区别于前 3 步实测的 Cube+ 相机 RGB 响应 $S_i(\lambda)$）：</p>
+
+\[s_i = \int \hat{L}'_{\text{spec}}(\lambda) S^{\text{spec}}_i(\lambda) \bar{R}'_{\text{spec}}(\lambda)\,d\lambda\]
+
+<p>考虑到实际硬件在暗光下会面临“带宽越窄、进光量越少”的权衡，作者还在仿真中加入了信号相关的光子散粒噪声（泊松近似高斯噪声，忽略硬件相关的读出和 ADC 噪声）。假设各传感器配置曝光时间一致，令极低照度下最敏感通道接收的光子数为 $20 \times W$（$W$ 为通道 FWHM，单位 nm），以此体现宽带滤光片更高的信噪比。</p>
+
+<blockquote>
+  <p>注：原文第 7 页给出的归一化加噪公式写为 $\vec{s} = \vec{s} + \sqrt{20W\vec{s}}X$（$X \sim \mathcal{N}(0, 20W)$），从泊松归一化量纲看这里疑似排版笔误（光子数 $P=20W s$ 归一化回 $[0,1]$ 后标准差应与 $\sqrt{s/(20W)}$ 成正比），工程复现时按实际光子数直接采样泊松噪声再归一化即可。</p>
+</blockquote>
+
+<h2 id="4-实验与边界">4. 实验与边界</h2>
+
+<p>实采验证集（Real Spectral Dataset）用华为 Mate 20 Pro 拍 RAW、用柯尼卡美能达 CL-70F 分光光度计采集 235 个含大量纯色的困难场景，分别测得<strong>场景平均反射光光谱</strong>（$L(\lambda)\bar{R}(\lambda)$，再乘模拟高斯滤光片得到输入 $\vec{s}$）和直面环境光的真实入射光源光谱 $L(\lambda)$（换算为 GT 白点）。21 组传感器仿真显示通道数在 $N \ge 10$ 后趋于饱和，低照度下 20–30 nm 宽带比 10 nm 窄带更稳健，主对比固定采用 $N=14$、FWHM = 20 nm。</p>
+
+<p>单数据集 3 折交叉验证中，本文方法在 Cube+ 上均值低至 <strong>$0.46^\circ$</strong>（95% 分位 <strong>$1.20^\circ$</strong>），实采数据集均值 <strong>$2.22^\circ$–$2.27^\circ$</strong>（95% 分位 <strong>$6.24^\circ$</strong>），均显著优于 GI、FFCC 和 FC⁴。下表列出更具挑战性的<strong>跨数据集盲测</strong>结果（除静态方法 GI 外，均仅用 Cube+ 训练；数值为均值 / 95% 分位角误差，单位度）：</p>
+
+<table>
+  <thead>
+    <tr>
+      <th style="text-align: left">方法</th>
+      <th style="text-align: right">NUS</th>
+      <th style="text-align: right">Intel-TUT</th>
+      <th style="text-align: right">Shi-Gehler</th>
+      <th style="text-align: right">Real Spectral</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="text-align: left">GI</td>
+      <td style="text-align: right">2.96 / 7.93</td>
+      <td style="text-align: right">3.97 / 13.78</td>
+      <td style="text-align: right">3.08 / 9.12</td>
+      <td style="text-align: right">7.58 / 21.42</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">FFCC</td>
+      <td style="text-align: right">2.47 / 8.46</td>
+      <td style="text-align: right">3.30 / 13.04</td>
+      <td style="text-align: right">2.15 / 9.05</td>
+      <td style="text-align: right">6.14 / 22.33</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">FC⁴</td>
+      <td style="text-align: right">2.23 / 5.58</td>
+      <td style="text-align: right">2.92 / 8.42</td>
+      <td style="text-align: right">2.42 / 8.33</td>
+      <td style="text-align: right">4.80 / 14.60</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Spectral (KR)</td>
+      <td style="text-align: right">1.45 / 3.34</td>
+      <td style="text-align: right"><strong>1.58 / 4.21</strong></td>
+      <td style="text-align: right">1.21 / <strong>3.97</strong></td>
+      <td style="text-align: right">5.04 / 10.24</td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Spectral (RF)</td>
+      <td style="text-align: right">1.46 / 4.18</td>
+      <td style="text-align: right">2.33 / 7.66</td>
+      <td style="text-align: right">1.28 / 5.61</td>
+      <td style="text-align: right"><strong>3.96 / 9.06</strong></td>
+    </tr>
+    <tr>
+      <td style="text-align: left">Spectral (MLP)</td>
+      <td style="text-align: right"><strong>1.01 / 2.59</strong></td>
+      <td style="text-align: right">1.65 / 5.22</td>
+      <td style="text-align: right"><strong>1.01</strong> / 4.37</td>
+      <td style="text-align: right">4.59 / 10.63</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>四个测试集的 95% 尾部误差降幅达到 <strong>38%–54%</strong>。下图对比三个跨数据集场景的效果（从左至右为 GT、FC⁴、FFCC、GI 与本文 MLP），最底行满地黄叶的纯色场景中三种 RGB 方法均拉灰偏紫（$6.64^\circ$–$14.60^\circ$），本文方法仍稳定在 $2.65^\circ$。</p>
+
+<p><img src="/notes/assets/2026-12-27-single-pixel-spectral-cc/04-%E8%B7%A8%E6%95%B0%E6%8D%AE%E9%9B%86%E6%95%88%E6%9E%9C%E5%AE%9A%E6%80%A7%E5%AF%B9%E6%AF%94.png" alt="跨数据集场景下不同白平衡方法的视觉效果与角误差对比" loading="lazy" decoding="async" /></p>
+
+<p>实验边界方面，实采数据集的传感器输入仍是分光光度计连续光谱乘理想高斯滤光片的模拟结果，而非量产芯片原始读数；跨数据集仅选取了可实测响应曲线的相机；此外，合成 Cube+ 训练去测实采数据时误差约 $3.96^\circ$–$5.04^\circ$，相比实采内部交叉验证（约 $2.2^\circ$）仍有接近 $2^\circ$ 的域差距。</p>
+
+<hr />
+
+<h1 id="三个人总结">三、个人总结</h1>
+
+<ol>
+  <li><strong>丢掉空间维度换取光谱分辨率，在纯色全局光源场景上收益极高，但也天然放弃了多光源处理能力</strong>。面对室内暖灯叠加窗外日光的混合光照，单像素平均光谱只能给出全局折中解；在实际手机 ISP 中，更合理的形态是把多光谱传感器作为先验分支与主摄 RGB 融合，或者进一步向带空间分区的多通道光谱传感器演进。</li>
+  <li><strong>独立传感器的视场角（FOV）失配是落地时绕不开的工程问题</strong>。点式光谱传感器通常采用广角封装，当用户切到长焦镜头或拍摄微距特写时，广角传感器感受到的环境平均光与主摄窄视野内的局部照明可能并不一致；同时回归器直接输出目标相机 RGB 白点，换用不同主摄模组时也需要结合新模组的光谱响应重新标定或迁移。</li>
+  <li><strong>用 RGB 数据集反推光谱来造训练集的思路很有工程价值，但边界取决于先验光谱库的覆盖度</strong>。100 条光源库和 Munsell 反射率库能覆盖主流日光、钨丝灯和常见白光 LED，若遇到非典型窄带商用灯、舞台彩灯或高饱和人工材质，合成数据的 Sim-to-Real 偏差就会被放大，这也是实采数据跨库测试误差抬升的重要原因。</li>
+</ol>
+
+<hr />
+
+<h1 id="参考论文">参考论文</h1>
+
+<ul>
+  <li>Samu Koskinen, Erman Acar, Joni-Kristian Kämäräinen, BMVC 2021. <a href="https://www.bmva.org/bmvc/2021/papers/326.pdf">Single Pixel Spectral Color Constancy</a></li>
+</ul>
+
+  </article>
+</div>
+
+<button class="back-to-top" type="button" data-back-to-top aria-label="返回页面顶部" aria-hidden="true" tabindex="-1">
+  <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false">
+    <path d="M12 19V5m-6 6 6-6 6 6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+  </svg>
+  <span class="back-to-top-label">顶部</span>
+</button>
+
+<script src="https://giscus.app/client.js"
+        data-repo="aleaf-s/notes"
+        data-repo-id="R_kgDOWpy_2A"
+        data-category="Announcements"
+        data-category-id="DIC_kwDOWpy_2M4DO5VZ"
+        data-mapping="pathname"
+        data-strict="0"
+        data-reactions-enabled="1"
+        data-emit-metadata="0"
+        data-input-position="top"
+        data-theme="preferred_color_scheme"
+        data-lang="zh-CN"
+        crossorigin="anonymous"
+        async>
+</script>
+<script src="/notes/assets/js/post-toc.js" defer></script>
+<script src="/notes/assets/js/reading-tools.js" defer></script>
+
+<script>
+(function () {
+  var body = document.querySelector("[data-post-body]");
+  var readingTime = document.querySelector("[data-post-reading-time]");
+  if (!body || !readingTime) {
+    return;
+  }
+
+  var text = body.innerText || body.textContent || "";
+
+  // 移除空白字符，统计「有效字符」数
+  var compact = text.replace(/\s+/g, "");
+
+  // 统计中文字符数
+  var cjk = (compact.match(/[\u4e00-\u9fff\u3400-\u4dbf\uf900-\ufaff]/g) || []).length;
+
+  // 统计英文单词数（连续的字母）
+  var latinWords = (text.match(/[A-Za-z]{2,}/g) || []).length;
+
+  // 统计数字（连续的数字串算1个单位）
+  var digits = (text.match(/\d+/g) || []).length;
+
+  // 有效字数 = 中文字符 + 英文字数 + 数字串；其余符号（如标点）不计
+  var total = cjk + latinWords + digits;
+
+  var countEl = readingTime.querySelector("[data-post-reading-count]");
+  var textEl = readingTime.querySelector("[data-post-reading-text]");
+  if (countEl) {
+    countEl.textContent = "约 " + total + " 字, ";
+  }
+  if (textEl) {
+    // 按每分钟 300 字估算阅读时间
+    var minutes = Math.max(1, Math.round(total / 300));
+    textEl.textContent = minutes + " 分钟阅读，";
+  }
+})();
+</script>
+
+        
+          <button title="Toggle Theme" class="theme-toggle">
+  <svg viewBox="0 0 32 32" width="24" height="24" fill="currentcolor">
+    <circle cx="16" cy="16" r="14" fill="none" stroke="currentcolor" stroke-width="4"></circle>
+    <path d="
+             M 16 0
+             A 16 16 0 0 0 16 32
+             z">
+    </path>
+  </svg>
+</button>
+
+        
+        <div class="credits">&copy;&nbsp;2027&nbsp;aleaf
+            &nbsp;&middot;&nbsp;Theme&nbsp;<a href="https://github.com/abhinavs/moonwalk" target="_blank" rel="noreferrer">Moonwalk</a>
+        </div>
+      </div>
+    </main>
+    <script src="/notes/assets/js/tables.js" defer></script>
+    <script src="/notes/assets/js/ambient-starfield.js" defer></script>
+  </body>
+</html>

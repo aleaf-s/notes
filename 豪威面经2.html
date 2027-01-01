@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="html" data-theme="light"><head>
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <title>
+    
+      豪威面经2
+    
+  </title>
+
+  <!-- Begin Jekyll SEO tag v2.7.3 -->
+<meta name="generator" content="Jekyll v4.2.2" />
+<meta property="og:title" content="豪威面经2" />
+<meta name="author" content="aleaf" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="目录 拷打 回答 问题1：说说为什么做AWB 问题2：数组中有了解过new/ delte吗？ 他和普通数组创建int a[n]有什么本质区别？ 问题3：讲一下内存泄漏和野指针的区别 问题4：讲一下智能指针" />
+<meta property="og:description" content="目录 拷打 回答 问题1：说说为什么做AWB 问题2：数组中有了解过new/ delte吗？ 他和普通数组创建int a[n]有什么本质区别？ 问题3：讲一下内存泄漏和野指针的区别 问题4：讲一下智能指针" />
+<link rel="canonical" href="https://aleaf-s.github.io/notes/%E8%B1%AA%E5%A8%81%E9%9D%A2%E7%BB%8F2" />
+<meta property="og:url" content="https://aleaf-s.github.io/notes/%E8%B1%AA%E5%A8%81%E9%9D%A2%E7%BB%8F2" />
+<meta property="og:site_name" content="光色手记" />
+<meta property="og:type" content="article" />
+<meta property="article:published_time" content="2025-09-12T00:00:00+08:00" />
+<meta name="twitter:card" content="summary" />
+<meta property="twitter:title" content="豪威面经2" />
+<script type="application/ld+json">
+{"url":"https://aleaf-s.github.io/notes/%E8%B1%AA%E5%A8%81%E9%9D%A2%E7%BB%8F2","author":{"@type":"Person","name":"aleaf"},"@type":"BlogPosting","description":"目录 拷打 回答 问题1：说说为什么做AWB 问题2：数组中有了解过new/ delte吗？ 他和普通数组创建int a[n]有什么本质区别？ 问题3：讲一下内存泄漏和野指针的区别 问题4：讲一下智能指针","headline":"豪威面经2","dateModified":"2025-09-12T00:00:00+08:00","datePublished":"2025-09-12T00:00:00+08:00","mainEntityOfPage":{"@type":"WebPage","@id":"https://aleaf-s.github.io/notes/%E8%B1%AA%E5%A8%81%E9%9D%A2%E7%BB%8F2"},"@context":"https://schema.org"}</script>
+<!-- End Jekyll SEO tag -->
+
+  <link type="application/atom+xml" rel="alternate" href="https://aleaf-s.github.io/notes/feed.xml" title="光色手记" />
+
+  <!-- Favicon -->
+  <link rel="apple-touch-icon" sizes="180x180" href="/notes/assets/images/favicon/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/notes/assets/images/favicon/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/notes/assets/images/favicon/favicon-16x16.png">
+  <link rel="manifest" href="/notes/assets/images/favicon/site.webmanifest">
+  <link rel="mask-icon" href="/notes/assets/images/favicon/safari-pinned-tab.svg" color="#5bbad5">
+  <link rel="shortcut icon" href="/notes/assets/images/favicon/favicon.ico">
+  <meta name="msapplication-TileColor" content="#00aba9">
+  <meta name="msapplication-config" content="/notes/assets/images/favicon/browserconfig.xml">
+  <meta name="theme-color" content="#ffffff">
+  <!-- Favicon -->
+
+  <link rel="stylesheet" href="/notes/assets/css/main.css" />
+  
+    <script type="text/javascript">
+  window.addEventListener('load', themeChange);
+  const currentTheme = localStorage.getItem('theme') ? localStorage.getItem('theme') : null;
+  if (currentTheme)
+    document.documentElement.setAttribute('data-theme', currentTheme);
+
+  function themeChange() {
+    let button = document.querySelector('.theme-toggle');
+
+    button.addEventListener('click', function (e) {
+      let currentTheme = document.documentElement.getAttribute('data-theme');
+      if (currentTheme === 'dark') {
+        transition();
+        document.documentElement.setAttribute('data-theme', 'light');
+        localStorage.setItem('theme', 'light');
+      } else {
+        transition();
+        document.documentElement.setAttribute('data-theme', 'dark');
+        localStorage.setItem('theme', 'dark');
+      }
+    });
+
+    let transition = () => {
+      document.documentElement.classList.add('transition');
+      window.setTimeout(() => {
+        document.documentElement.classList.remove('transition');
+      }, 1000);
+    }
+  }
+</script>
+
+
+  <script type="text/x-mathjax-config">
+  MathJax.Hub.Config({
+    messageStyle: "none",
+    tex2jax: {
+      inlineMath: [['$', '$'], ['\\(', '\\)']],
+      displayMath: [['$$', '$$'], ['\\[', '\\]']],
+      processEscapes: true,
+      processEnvironments: true,
+      skipTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+    },
+    TeX: {
+      extensions: ["AMSmath.js", "AMSsymbols.js"]
+    }
+  });
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.9/MathJax.js?config=TeX-AMS-MML_HTMLorMML" type="text/javascript"></script>
+
+<link rel="stylesheet" href="/notes/assets/css/custom.css">
+</head>
+<body>
+    <div class="ambient-starfield" data-ambient-starfield aria-hidden="true">
+      <canvas class="ambient-starfield-canvas" data-ambient-starfield-canvas></canvas>
+    </div>
+    <main class="page-content page-post" aria-label="Content">
+      <div class="w">
+        <div class="reading-progress" aria-hidden="true">
+  <div class="reading-progress-bar" data-reading-progress></div>
+</div>
+
+
+<a href="/notes/blog.html">返回上一层</a>
+<h1 class="post-title" tabindex="-1">豪威面经2</h1>
+
+<p class="post-date text-bold">
+  
+  
+    <span class="text-upcase">2025-09-12</span>
+  
+
+
+  <span class="post-reading-time" data-post-reading-time data-post-body-reader>
+    <span data-post-reading-text>计算中…</span>
+    <span data-post-reading-count></span>
+  </span>
+
+</p>
+
+
+  <div class="">
+    
+  </div>
+
+
+
+
+<div class="post-reading-layout">
+  <aside class="post-toc" aria-label="本文目录">
+    <div class="post-toc-title">目录</div>
+    <nav class="post-toc-nav" data-post-toc></nav>
+  </aside>
+
+  <article class="post-body" data-post-body>
+    <p><strong>目录</strong></p>
+<ul>
+  <li><a href="#拷打">拷打</a></li>
+  <li><a href="#回答">回答</a>
+    <ul>
+      <li><a href="#问题1说说为什么做awb">问题1：说说为什么做AWB</a></li>
+      <li><a href="#问题2数组中有了解过new-delte吗-他和普通数组创建int-an有什么本质区别">问题2：数组中有了解过new/ delte吗？ 他和普通数组创建int a[n]有什么本质区别？</a></li>
+      <li><a href="#问题3讲一下内存泄漏和野指针的区别">问题3：讲一下内存泄漏和野指针的区别</a></li>
+      <li><a href="#问题4讲一下智能指针">问题4：讲一下智能指针</a></li>
+    </ul>
+  </li>
+</ul>
+
+<blockquote>
+  <p>来自另一个秋招朋友的面试经历</p>
+</blockquote>
+
+<h2 id="拷打">拷打</h2>
+
+<ol>
+  <li>先进性1分钟的自我介绍</li>
+  <li>深挖两个研究项目
+    <ol>
+      <li>项目背景</li>
+      <li>担任角色</li>
+      <li>实现平台，落地？</li>
+      <li>深挖技术难点、细节、难点（结合ISP问）</li>
+      <li>精度效果和什么benchmark比的？</li>
+    </ol>
+  </li>
+  <li>ISP相关问题（实习经历）
+    <ol>
+      <li>实习期间是自己实现的每个模块还是调用的现成的？</li>
+      <li>说说为什么做AWB</li>
+      <li>你实现的AWB用的是什么算法？是基于全局统计的吗？</li>
+      <li>有调研过其他AWB算法吗？目前这个领域在解决什么难点？</li>
+      <li>CMOS成像中噪声来源是什么？</li>
+      <li>RAW域去噪有了解吗？</li>
+      <li>GAMMA校正是为什么？</li>
+      <li>有了解过HDR模块吗？有自己实现吗？</li>
+      <li>3A算法中其他两个有了解吗？</li>
+    </ol>
+  </li>
+  <li>编程语言
+    <ol>
+      <li>项目中一般用什么编程语言</li>
+      <li>用C做过什么项目？</li>
+      <li>python如何调用C？</li>
+      <li>C++指针传参和普通变量的传参有什么区别？
+        <ul>
+          <li>为什么会有这个区别（地址和值传递的区别）</li>
+        </ul>
+      </li>
+      <li>数组中有了解过new/ delte吗？ 他和普通数组创建int a[n]有什么本质区别？</li>
+    </ol>
+  </li>
+  <li>企业文化
+    <ol>
+      <li>对我们（垃圾，开玩笑）公司/部门有什么了解吗？</li>
+    </ol>
+  </li>
+  <li>反问环节
+    <blockquote>
+      <p>可千万别问薪资和加班什么的东西啊~<br />
+问一些技术上和发展上的问题</p>
+    </blockquote>
+  </li>
+</ol>
+
+<h2 id="回答">回答</h2>
+<h3 id="问题1说说为什么做awb">问题1：说说为什么做AWB</h3>
+
+<p>面试官您好。</p>
+
+<p>我们之所以要做AWB（自动白平衡），其核心目的简单来说，就是为了消除不同光源带来的“偏色”问题，还原物体本来的色彩。</p>
+
+<p>具体来说，主要有两个原因：</p>
+
+<p>第一，是物理原因:
+不同色温下的光源颜色也是不同的，随着色温的升高光源的颜色会从黄到蓝变化</p>
+
+<p>第二，是感知差异：
+我们的大脑有一个非常厉害的功能叫<strong>“色彩恒常性”</strong>。无论是在日光下还是在黄色灯光下，我们看到一张白纸，都会自动感知它是“白色”的。但相机传感器是个“诚实”的记录设备，在黄色灯光下，它接收到的反射光就是黄色的，所以会把白纸拍成黄色。</p>
+
+<p>因此，AWB算法的作用，就是模仿人眼的这种“色彩恒ter恒常性”能力。</p>
+
+<p>它的工作流程可以概括为两步：</p>
+
+<p>估算光源： AWB算法会分析当前图像的色彩统计信息，来判断当前场景的光源大概是什么颜色（比如是偏黄还是偏蓝）。</p>
+
+<p>进行补偿： 在估算出光源的颜色后，它会计算出一个补偿性的增益值，分别施加在图像的R、G、B三个通道上，把由光源带来的色偏给“拉”回来。</p>
+
+<p>最终的目标就是：让图像中的白色物体，无论在什么光源下，都能被准确地还原成中性的白色。 一旦白色被校准了，画面中的其他所有颜色也就自然而然地恢复了它们的真实面貌。</p>
+
+<h3 id="问题2数组中有了解过new-delte吗-他和普通数组创建int-an有什么本质区别">问题2：数组中有了解过new/ delte吗？ 他和普通数组创建int a[n]有什么本质区别？</h3>
+<p>特性	int a[n]; (普通数组创建)	int* p = new int[n]; (new创建)
+内存区域	栈 (Stack)	堆 (Heap / Free Store)
+生命周期	自动管理。数组的生命周期与它所在的作用域（如函数体）绑定，作用域结束时，内存自动释放，无需程序员干预。	手动管理。通过new分配的内存会一直存在，直到程序员手动调用delete[]来释放它。如果忘记delete[]，就会造成内存泄漏。
+大小限制	栈空间通常较小且固定（一般为几MB），不适合创建非常大的数组，否则可能导致栈溢出 (Stack Overflow)。	堆空间是程序可用的主要内存区域，非常大（GB级别），可以用来创建非常大或大小不确定的数组。
+灵活性	在C++标准中，数组大小n必须是在编译时就确定的常量。	数组大小n可以在程序运行时动态确定，比如根据用户的输入来决定数组大小。
+返回值	a是数组名，直接使用。	<br />
+释放方式	无需手动释放。	必须使用与new[]配对的delete[]来释放，如果只用delete会导致未定义行为。</p>
+
+<h3 id="问题3讲一下内存泄漏和野指针的区别">问题3：讲一下内存泄漏和野指针的区别</h3>
+
+<p>内存泄漏：</p>
+<ul>
+  <li>你用 new 在堆上申请了一块内存，但随后丢失了所有指向这块内存的指针。</li>
+  <li>成因： 最常见的就是 new 和 delete / new[] 和 delete[] 没有配对使用。</li>
+</ul>
+
+<p>野指针</p>
+<ul>
+  <li>指针指向的内存已经被释放，它指向一个未知的、不合法的内存区域。</li>
+</ul>
+
+<h3 id="问题4讲一下智能指针">问题4：讲一下智能指针</h3>
+
+<p>智能指针是C++中一个模拟指针行为的对象，它最核心的作用是实现了内存的<strong>自动化管理</strong>，从而从根本上解决了传统裸指针（raw pointer）带来的<strong>内存泄漏和野指针</strong>等问题。</p>
+
+<p>它的实现原理是利用了C++的 RAII (Resource Acquisition Is Initialization) 思想，即在对象构造时获取资源（分配内存），在对象析构时释放资源（释放内存）。</p>
+
+<p>C++11标准库里主要有三种智能指针：</p>
+
+<p>std::unique_ptr (独占指针):
+它实现独占式所有权。同一时间内，<strong>只有一个unique_ptr可以指向一个给定的对象</strong>。当这个unique_ptr被销毁时（比如离开作用域），它所指向的对象也会被自动删除。它无法被复制，但可以被移动（std::move），用以转移所有权。</p>
+
+<p>std::shared_ptr (共享指针):
+它实现共享式所有权。<strong>多个shared_ptr可以指向同一个对象</strong>。<strong>内部通过一个引用计数器</strong>来跟踪有多少个shared_ptr共同指向该对象。每当有一个新的shared_ptr指向它，计数器加一；每当有一个shared_ptr被销毁，计数器减一。当计数器归零时，对象被自动删除。</p>
+
+<p>std::weak_ptr (弱指针):
+它是一种非拥有型的智能指针，用于监视一个由shared_ptr管理的对象，但不会增加其引用计数。它最大的作用是解决shared_ptr可能带来的循环引用问题，从而避免内存泄漏。它不能直接访问对象，需要先转换（lock）成一个shared_ptr。</p>
+
+<p><strong>总结来说，</strong>在现代C++编程中，应该优先使用智能指针来管理动态分配的内存，以保证代码的异常安全和简洁性。</p>
+
+  </article>
+</div>
+
+<button class="back-to-top" type="button" data-back-to-top aria-label="返回页面顶部" aria-hidden="true" tabindex="-1">
+  <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false">
+    <path d="M12 19V5m-6 6 6-6 6 6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+  </svg>
+  <span class="back-to-top-label">顶部</span>
+</button>
+
+<script src="https://giscus.app/client.js"
+        data-repo="aleaf-s/notes"
+        data-repo-id="R_kgDOWpy_2A"
+        data-category="Announcements"
+        data-category-id="DIC_kwDOWpy_2M4DO5VZ"
+        data-mapping="pathname"
+        data-strict="0"
+        data-reactions-enabled="1"
+        data-emit-metadata="0"
+        data-input-position="top"
+        data-theme="preferred_color_scheme"
+        data-lang="zh-CN"
+        crossorigin="anonymous"
+        async>
+</script>
+<script src="/notes/assets/js/post-toc.js" defer></script>
+<script src="/notes/assets/js/reading-tools.js" defer></script>
+
+<script>
+(function () {
+  var body = document.querySelector("[data-post-body]");
+  var readingTime = document.querySelector("[data-post-reading-time]");
+  if (!body || !readingTime) {
+    return;
+  }
+
+  var text = body.innerText || body.textContent || "";
+
+  // 移除空白字符，统计「有效字符」数
+  var compact = text.replace(/\s+/g, "");
+
+  // 统计中文字符数
+  var cjk = (compact.match(/[\u4e00-\u9fff\u3400-\u4dbf\uf900-\ufaff]/g) || []).length;
+
+  // 统计英文单词数（连续的字母）
+  var latinWords = (text.match(/[A-Za-z]{2,}/g) || []).length;
+
+  // 统计数字（连续的数字串算1个单位）
+  var digits = (text.match(/\d+/g) || []).length;
+
+  // 有效字数 = 中文字符 + 英文字数 + 数字串；其余符号（如标点）不计
+  var total = cjk + latinWords + digits;
+
+  var countEl = readingTime.querySelector("[data-post-reading-count]");
+  var textEl = readingTime.querySelector("[data-post-reading-text]");
+  if (countEl) {
+    countEl.textContent = "约 " + total + " 字, ";
+  }
+  if (textEl) {
+    // 按每分钟 300 字估算阅读时间
+    var minutes = Math.max(1, Math.round(total / 300));
+    textEl.textContent = minutes + " 分钟阅读，";
+  }
+})();
+</script>
+
+        
+          <button title="Toggle Theme" class="theme-toggle">
+  <svg viewBox="0 0 32 32" width="24" height="24" fill="currentcolor">
+    <circle cx="16" cy="16" r="14" fill="none" stroke="currentcolor" stroke-width="4"></circle>
+    <path d="
+             M 16 0
+             A 16 16 0 0 0 16 32
+             z">
+    </path>
+  </svg>
+</button>
+
+        
+        <div class="credits">&copy;&nbsp;2027&nbsp;aleaf
+            &nbsp;&middot;&nbsp;Theme&nbsp;<a href="https://github.com/abhinavs/moonwalk" target="_blank" rel="noreferrer">Moonwalk</a>
+        </div>
+      </div>
+    </main>
+    <script src="/notes/assets/js/tables.js" defer></script>
+    <script src="/notes/assets/js/ambient-starfield.js" defer></script>
+  </body>
+</html>
