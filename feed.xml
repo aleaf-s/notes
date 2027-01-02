@@ -1,4 +1,111 @@
-<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom" ><generator uri="https://jekyllrb.com/" version="4.2.2">Jekyll</generator><link href="https://aleaf-s.github.io/notes/feed.xml" rel="self" type="application/atom+xml" /><link href="https://aleaf-s.github.io/notes/" rel="alternate" type="text/html" /><updated>2027-01-01T11:45:12+00:00</updated><id>https://aleaf-s.github.io/notes/feed.xml</id><title type="html">光色手记</title><subtitle>记录每一次的探索，静待知识生根发芽。</subtitle><author><name>aleaf</name></author><entry><title type="html">SVD：从几何变换到图像压缩</title><link href="https://aleaf-s.github.io/notes/svd-%E4%BB%8E%E5%87%A0%E4%BD%95%E5%8F%98%E6%8D%A2%E5%88%B0%E5%9B%BE%E5%83%8F%E5%8E%8B%E7%BC%A9" rel="alternate" type="text/html" title="SVD：从几何变换到图像压缩" /><published>2027-01-01T00:00:00+00:00</published><updated>2027-01-01T00:00:00+00:00</updated><id>https://aleaf-s.github.io/notes/SVD:%E4%BB%8E%E5%87%A0%E4%BD%95%E5%8F%98%E6%8D%A2%E5%88%B0%E5%9B%BE%E5%83%8F%E5%8E%8B%E7%BC%A9</id><content type="html" xml:base="https://aleaf-s.github.io/notes/svd-%E4%BB%8E%E5%87%A0%E4%BD%95%E5%8F%98%E6%8D%A2%E5%88%B0%E5%9B%BE%E5%83%8F%E5%8E%8B%E7%BC%A9">&lt;h1 id=&quot;一前言&quot;&gt;一、前言&lt;/h1&gt;
+<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom" ><generator uri="https://jekyllrb.com/" version="4.2.2">Jekyll</generator><link href="https://aleaf-s.github.io/notes/feed.xml" rel="self" type="application/atom+xml" /><link href="https://aleaf-s.github.io/notes/" rel="alternate" type="text/html" /><updated>2027-01-02T03:57:33+00:00</updated><id>https://aleaf-s.github.io/notes/feed.xml</id><title type="html">光色手记</title><subtitle>记录每一次的探索，静待知识生根发芽。</subtitle><author><name>aleaf</name></author><entry><title type="html">光谱 AWB：从反射率子空间反推光源光谱</title><link href="https://aleaf-s.github.io/notes/%E5%85%89%E8%B0%B1-awb-%E4%BB%8E%E5%8F%8D%E5%B0%84%E7%8E%87%E5%AD%90%E7%A9%BA%E9%97%B4%E5%8F%8D%E6%8E%A8%E5%85%89%E6%BA%90%E5%85%89%E8%B0%B1" rel="alternate" type="text/html" title="光谱 AWB：从反射率子空间反推光源光谱" /><published>2027-01-02T00:00:00+00:00</published><updated>2027-01-02T00:00:00+00:00</updated><id>https://aleaf-s.github.io/notes/%E5%85%89%E8%B0%B1%20AWB:%E4%BB%8E%E5%8F%8D%E5%B0%84%E7%8E%87%E5%AD%90%E7%A9%BA%E9%97%B4%E5%8F%8D%E6%8E%A8%E5%85%89%E6%BA%90%E5%85%89%E8%B0%B1</id><content type="html" xml:base="https://aleaf-s.github.io/notes/%E5%85%89%E8%B0%B1-awb-%E4%BB%8E%E5%8F%8D%E5%B0%84%E7%8E%87%E5%AD%90%E7%A9%BA%E9%97%B4%E5%8F%8D%E6%8E%A8%E5%85%89%E6%BA%90%E5%85%89%E8%B0%B1">&lt;h1 id=&quot;一前言&quot;&gt;一、前言&lt;/h1&gt;
+
+&lt;p&gt;前面聊过&lt;a href=&quot;/notes/%E5%85%89%E8%B0%B1-awb-%E5%9C%A8%E5%AF%B9%E6%95%B0%E5%9F%9F%E8%A7%A3%E6%9E%90%E5%88%86%E7%A6%BB%E5%85%89%E6%BA%90%E4%B8%8E%E5%8F%8D%E5%B0%84%E7%8E%87&quot;&gt;在对数域分离光源与反射率&lt;/a&gt;。手里只有一条反射光光谱时，光源和反射率都要靠一组基函数来约束。遇到带尖峰的荧光灯，光源基选得合不合适就很关键。&lt;/p&gt;
+
+&lt;p&gt;如果手里有一整张高光谱图像呢？同一盏灯照在红纸和绿纸上，变的是纸的反射率，各个波段受到的光源调制却相同。Zheng 等人在 CVPR 2015 这篇论文里利用这一点，&lt;strong&gt;只给反射率预先选好一组基，从不同物体的观测光谱中反推光源的相对光谱功率分布（SPD）&lt;/strong&gt;。&lt;/p&gt;
+
+&lt;hr /&gt;
+
+&lt;h1 id=&quot;二论文内容&quot;&gt;二、论文内容&lt;/h1&gt;
+
+&lt;h2 id=&quot;1-一张图里的共同约束&quot;&gt;1. 一张图里的共同约束&lt;/h2&gt;
+
+&lt;p&gt;假设场景光照均匀，物体表面为理想漫反射，相机已做光谱响应校正。省去曝光时间、增益等公共比例因子，第 $j$ 个像素在第 $i$ 个波段的观测值为&lt;/p&gt;
+
+\[d_{ij}=l_i r_{ij}\]
+
+&lt;p&gt;把每个像素的光谱排成一列，得到观测矩阵 $D$。论文实拍覆盖 420～700 nm，每隔 5 nm 采样一次，所以 $D$ 有 57 行，每一行都是同一波段下整幅图的像素值。&lt;/p&gt;
+
+\[D=LR,\qquad L=\operatorname{diag}(l_1,\ldots,l_{57})\]
+
+&lt;p&gt;光源矩阵 $L$ 左乘反射率矩阵 $R$，相当于给 $R$ 的每一行乘上一个系数。只看这个式子，哪怕再多拍一百万个像素，把某一行的反射率减半、对应波段的光源强度翻倍，观测值依然不变。&lt;/p&gt;
+
+&lt;p&gt;作者用实测反射率数据做 PCA，事先提取 $s$ 条基光谱，组成矩阵 $B$。每个像素的反射率都用这组基的线性组合近似表示，不同像素只需调整各自的系数。于是有了论文的公式（4）：&lt;/p&gt;
+
+\[\underbrace{D}_{57\times n}
+\approx
+\underbrace{L}_{57\times57}
+\underbrace{B}_{57\times s}
+\underbrace{C}_{s\times n}\]
+
+&lt;p&gt;这里 $n$ 是像素数，$C$ 的每一列存放一个像素的 $s$ 个系数。现在再单独改动某个波段，改完的反射率通常就没法用同一组基表示了。&lt;strong&gt;光源估计的约束就来自反射率各波段之间的关系。&lt;/strong&gt;&lt;/p&gt;
+
+&lt;h2 id=&quot;2-三个波段的例子&quot;&gt;2. 三个波段的例子&lt;/h2&gt;
+
+&lt;p&gt;举个简化的例子。假设只采三个波段，已知所有材料的反射率都满足 $r_3=(r_1+r_2)/2$。在三维空间里，这些反射率向量就落在同一个过原点的平面上。&lt;/p&gt;
+
+&lt;p&gt;光源沿三个坐标轴分别缩放这个平面。将 $r_i=d_i/l_i$ 代入上式，得到观测光谱所在的平面：&lt;/p&gt;
+
+\[d_3=\frac{l_3}{2l_1}d_1+\frac{l_3}{2l_2}d_2\]
+
+&lt;p&gt;假设用不同色块的观测数据拟合出 $d_3=2d_1+d_2$，对比两个系数，就能算出 $l_1:l_2:l_3=1:2:4$。整个过程都不需要知道哪块纸的反射率具体是多少。&lt;/p&gt;
+
+&lt;p&gt;这也解释了为什么场景颜色要足够丰富。如果整张图只拍一面红墙，像素之间仅有明暗差异，这些光谱向量就挤在同一条直线上。穿过这条线的平面有无数个，观测平面的朝向也就定不下来。&lt;/p&gt;
+
+&lt;h2 id=&quot;3-用-svd-找到观测子空间&quot;&gt;3. 用 SVD 找到观测子空间&lt;/h2&gt;
+
+&lt;p&gt;推广到 57 个波段，刚才的平面就换成了 $s$ 维子空间。对 $D$ 做&lt;a href=&quot;/notes/svd-%E4%BB%8E%E5%87%A0%E4%BD%95%E5%8F%98%E6%8D%A2%E5%88%B0%E5%9B%BE%E5%83%8F%E5%8E%8B%E7%BC%A9&quot;&gt;奇异值分解&lt;/a&gt;，保留前 $s$ 个左奇异向量组成 $U$。把物理模型和 SVD 放在一起看：&lt;/p&gt;
+
+\[D\approx (LB)C,\qquad D\approx U(\Sigma V^T)\]
+
+&lt;p&gt;在理想模型下，只要场景中的反射率变化足以让 $D$ 达到秩 $s$，$LB$ 和 $U$ 就张成同一个列空间。$U$ 的列向量彼此正交，$LB$ 的列向量却未必正交，所以两组基之间还差一个可逆的换基矩阵 $Q$。&lt;/p&gt;
+
+\[UQ=LB\]
+
+&lt;p&gt;两边左乘 $U^T$，利用 $U^TU=I$ 得到 $Q=U^TLB$。代回去就能消掉 $Q$，得到论文公式（7）的等价形式：&lt;/p&gt;
+
+\[(I-UU^T)LB=0\]
+
+&lt;p&gt;$UU^T$ 会把向量投影到观测子空间。合适的光源 $L$ 应当让每条基光谱经过调制后都落在这个子空间里，投影前后没有差值。&lt;/p&gt;
+
+&lt;p&gt;到这里，$U$ 从当前图像得到，$B$ 由反射率库提前学好，&lt;strong&gt;方程里只剩下光源的 57 个波段强度，所有像素各自的系数 $C$ 都消掉了&lt;/strong&gt;。&lt;/p&gt;
+
+&lt;blockquote&gt;
+  &lt;p&gt;这个方程只能确定相对尺度。把光源整体乘以 2，反射率整体除以 2，得到的图像完全一样。论文讨论的唯一性还要求反射率基已知、场景提供足够的独立光谱信息，且方程能约束住各波段的相对比例。&lt;/p&gt;
+&lt;/blockquote&gt;
+
+&lt;h2 id=&quot;4-实际求解&quot;&gt;4. 实际求解&lt;/h2&gt;
+
+&lt;p&gt;直接解上面的线性方程对模型误差很敏感。论文图 1 做了一个对照实验，把色块反射率先投影到 8 维子空间，再用 8 维模型求解，无噪声时光源误差为零。换回色块实测光谱，仅仅是反射率偏离了这个子空间，误差就明显增大。&lt;/p&gt;
+
+&lt;p&gt;作者在实际求解时做了四步处理。&lt;/p&gt;
+
+&lt;ol&gt;
+  &lt;li&gt;&lt;strong&gt;处理异常值&lt;/strong&gt;。屏蔽已饱和的采样点，再用 L1 损失拟合非负低秩矩阵 $\tilde D$，秩上限设为 8，降低部分高光等异常值的影响。&lt;/li&gt;
+  &lt;li&gt;&lt;strong&gt;提取观测子空间&lt;/strong&gt;。对 $\tilde D$ 做截断 SVD，取前 $s$ 个左奇异向量组成 $U$。&lt;/li&gt;
+  &lt;li&gt;&lt;strong&gt;估计初始光源&lt;/strong&gt;。允许两组基之间存在拟合误差，用二次规划最小化 $\lVert UQ-LB\rVert_F^2$。由于反射率不超过 1，每个波段的光源强度至少要达到该波段的最大观测值。作者再将全图最亮采样点所在波段的光源强度固定为该观测值，选定整体尺度。&lt;/li&gt;
+  &lt;li&gt;&lt;strong&gt;交替优化&lt;/strong&gt;。回到 $D\approx LBC$，固定光源，用伪逆求每个像素的系数，并将反射率限制到 0～1。再固定反射率，逐波段用最小二乘更新光源并施加上述约束。论文中迭代 20 次。&lt;/li&gt;
+&lt;/ol&gt;
+
+&lt;p&gt;第三步和白世界假设有个有意思的联系。白世界直接取每个波段的最大观测值作为光源估计，作者只把它当作下界，除固定尺度的那个波段外，其余波段都还有调整余地。&lt;/p&gt;
+
+&lt;h2 id=&quot;5-光源与反射率的恢复效果&quot;&gt;5. 光源与反射率的恢复效果&lt;/h2&gt;
+
+&lt;p&gt;作者用 Macbeth 色卡的 18 个彩色色块做仿真，加入 5% 的相对高斯噪声，重复 100 次，比较光谱的均方根误差。图 2 里，&lt;strong&gt;估计光源时用 3 维反射率基反而更合适&lt;/strong&gt;。作者推测，约束收紧后，光源和反射率之间互相补偿误差的余地也变小了。后续实验用 3 维估光源，为公平比较各方法，再统一用 8 维基重建反射率。&lt;/p&gt;
+
+&lt;p&gt;实拍结果里，最值得对照的是原文图 4 的第三列（荧光灯）和最后一列（蓝光）。色卡下方第一排曲线是光源光谱，下面三排是不同色块的反射率。绿色实线为估计值，黑色虚线为实测参考值。&lt;/p&gt;
+
+&lt;p&gt;&lt;img src=&quot;/notes/assets/2027-01-02-spectral-awb-irss/01-colorchecker.png&quot; alt=&quot;原文图 4，六种照明下的 Macbeth 色卡、光源光谱和第 6、8、12 号色块的反射率估计结果&quot; /&gt;&lt;/p&gt;
+
+&lt;p&gt;荧光灯的几个尖峰基本都找到了。蓝光下，光源曲线也吻合得很好，但第 6 号色块在红光波段的反射率明显偏低。原因很直接，光源在这里几乎没有能量，物体反射率高低对观测值的影响都很小，只能靠反射率基去推测。&lt;/p&gt;
+
+&lt;hr /&gt;
+
+&lt;h1 id=&quot;三个人总结&quot;&gt;三、个人总结&lt;/h1&gt;
+
+&lt;ol&gt;
+  &lt;li&gt;&lt;strong&gt;做光谱 AWB，采样时可以多留意材质的多样性&lt;/strong&gt;。同一面墙上取一千个点，能帮忙降噪，却很难补足缺失的光谱方向。算力有限时，我会优先比较保留不同光谱形状的样本和均匀抽点这两种方案。&lt;/li&gt;
+  &lt;li&gt;&lt;strong&gt;换到宽带传感器上，要重新看成像模型&lt;/strong&gt;。普通 RGB 通道对一段波长内的光源、反射率和传感器响应的乘积做积分。同一盏灯换一种材质，通道内各波长的贡献也会变，很难再给这一整行像素共用一个精确的缩放系数。&lt;/li&gt;
+  &lt;li&gt;&lt;strong&gt;光源估得准，换灯后的颜色也可能不准&lt;/strong&gt;。做光谱重打光时，我会单独检查原光源能量很低、目标光源能量却很高的波段。原来几乎看不出来的反射率误差，换灯后就可能变成明显的色差。&lt;/li&gt;
+&lt;/ol&gt;
+
+&lt;hr /&gt;
+
+&lt;h1 id=&quot;参考论文&quot;&gt;参考论文&lt;/h1&gt;
+
+&lt;ul&gt;
+  &lt;li&gt;Yinqiang Zheng, Imari Sato, Yoichi Sato, CVPR 2015, pp. 1779–1787. &lt;a href=&quot;https://www.cv-foundation.org/openaccess/content_cvpr_2015/html/Zheng_Illumination_and_Reflectance_2015_CVPR_paper.html&quot;&gt;Illumination and Reflectance Spectra Separation of a Hyperspectral Image Meets Low-Rank Matrix Factorization&lt;/a&gt;（&lt;a href=&quot;https://www.cv-foundation.org/openaccess/content_cvpr_2015/papers/Zheng_Illumination_and_Reflectance_2015_CVPR_paper.pdf&quot;&gt;论文 PDF&lt;/a&gt;）。&lt;/li&gt;
+&lt;/ul&gt;</content><author><name>aleaf</name></author><category term="公众号" /><summary type="html">一、前言</summary></entry><entry><title type="html">SVD：从几何变换到图像压缩</title><link href="https://aleaf-s.github.io/notes/svd-%E4%BB%8E%E5%87%A0%E4%BD%95%E5%8F%98%E6%8D%A2%E5%88%B0%E5%9B%BE%E5%83%8F%E5%8E%8B%E7%BC%A9" rel="alternate" type="text/html" title="SVD：从几何变换到图像压缩" /><published>2027-01-01T00:00:00+00:00</published><updated>2027-01-01T00:00:00+00:00</updated><id>https://aleaf-s.github.io/notes/SVD:%E4%BB%8E%E5%87%A0%E4%BD%95%E5%8F%98%E6%8D%A2%E5%88%B0%E5%9B%BE%E5%83%8F%E5%8E%8B%E7%BC%A9</id><content type="html" xml:base="https://aleaf-s.github.io/notes/svd-%E4%BB%8E%E5%87%A0%E4%BD%95%E5%8F%98%E6%8D%A2%E5%88%B0%E5%9B%BE%E5%83%8F%E5%8E%8B%E7%BC%A9">&lt;h1 id=&quot;一前言&quot;&gt;一、前言&lt;/h1&gt;
 
 &lt;p&gt;用奇异值分解（Singular Value Decomposition，SVD）压缩一张猫的照片，只保留第一项就能保留原图 94.59% 的能量，结果连猫脸都很难看清。这里的「能量」到底衡量了什么？&lt;/p&gt;
 
@@ -2647,134 +2754,4 @@ VPSS
 
 &lt;h3 id=&quot;ini-文件中的静态-clut-配置&quot;&gt;INI 文件中的静态 CLUT 配置&lt;/h3&gt;
 
-&lt;p&gt;原配置中，&lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;[static_clut]&lt;/code&gt; 段的 &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;enable=1&lt;/code&gt;。排查时需要区分 &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;bStaticClut&lt;/code&gt; 与 &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;Static&lt;/code&gt; 段中的 &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;enable&lt;/code&gt;。&lt;/p&gt;</content><author><name>aleaf</name></author><category term="ISP" /><category term="ISP" /><category term="色彩科学" /><category term="AWB" /><category term="CCM" /><category term="视频编码" /><summary type="html">一、色彩科学</summary></entry><entry><title type="html">颜色管理：色彩空间与色适应</title><link href="https://aleaf-s.github.io/notes/%E9%A2%9C%E8%89%B2%E7%AE%A1%E7%90%86-%E8%89%B2%E9%80%82%E5%BA%94%E4%B8%8E%E5%B8%B8%E7%94%A8%E8%89%B2%E5%BD%A9%E7%A9%BA%E9%97%B4" rel="alternate" type="text/html" title="颜色管理：色彩空间与色适应" /><published>2026-12-12T00:00:00+00:00</published><updated>2026-12-12T00:00:00+00:00</updated><id>https://aleaf-s.github.io/notes/%E9%A2%9C%E8%89%B2%E7%AE%A1%E7%90%86:%E8%89%B2%E9%80%82%E5%BA%94%E4%B8%8E%E5%B8%B8%E7%94%A8%E8%89%B2%E5%BD%A9%E7%A9%BA%E9%97%B4</id><content type="html" xml:base="https://aleaf-s.github.io/notes/%E9%A2%9C%E8%89%B2%E7%AE%A1%E7%90%86-%E8%89%B2%E9%80%82%E5%BA%94%E4%B8%8E%E5%B8%B8%E7%94%A8%E8%89%B2%E5%BD%A9%E7%A9%BA%E9%97%B4">&lt;h1 id=&quot;一前言&quot;&gt;一、前言&lt;/h1&gt;
-
-&lt;p&gt;上篇色域映射文章看的人还挺多的，接着上一篇继续聊聊颜色管理中的色彩空间和色适应是怎么个事。&lt;/p&gt;
-
-&lt;h1 id=&quot;二cie-xyz&quot;&gt;二、CIE XYZ&lt;/h1&gt;
-
-&lt;p&gt;这个空间应该是最常见的了，该空间是在 1931 年 CIE 通过颜色匹配实验推导出的一个标准颜色空间。如常见的马蹄图，下图，就是该空间的投影图。很多常见标准色域，比如 sRGB、Adobe RGB、DCI-P3 等，都是在该空间下定义的。&lt;/p&gt;
-
-&lt;p&gt;那为什么一些常见色彩算法，一般很少在该空间下进行呢？&lt;/p&gt;
-
-&lt;p&gt;原因很简单，XYZ 空间并不是一个均匀空间。均匀空间简单来说就是在该空间中，两个颜色之间差异变化应该保持和人眼感知一致。&lt;/p&gt;
-
-&lt;p&gt;&lt;img src=&quot;https://fastly.jsdelivr.net/gh/bucketio/img8@main/2026/12/12/1797070371124-c6f6e02b-3905-4457-9fda-c140f943138a.png&quot; alt=&quot;CIE 1931 xy 色度图（马蹄图）&quot; /&gt;&lt;/p&gt;
-
-&lt;p&gt;以下面两个不同空间下的灰阶为例。上下分别在 CIE XYZ 和 CIELAB 色彩空间下均匀采样的亮度值，可以看到 CIE XYZ 视觉上并不均匀。&lt;/p&gt;
-
-&lt;p&gt;比如在 CIE XYZ 空间下我要将亮度 100，做 50% 的缩放，在人眼看起来可能就没有多大变化。同理色度也是一样。&lt;/p&gt;
-
-&lt;p&gt;&lt;img src=&quot;https://fastly.jsdelivr.net/gh/bucketio/img1@main/2026/12/12/1797070507038-cb8a1d37-c388-4247-8606-e26c4eed64d0.png&quot; alt=&quot;CIE XYZ 与 CIELAB 等间隔采样的灰阶对比&quot; /&gt;&lt;/p&gt;
-
-&lt;h1 id=&quot;三cielab&quot;&gt;三、CIELAB&lt;/h1&gt;
-
-&lt;p&gt;再看上图的第二排，灰阶之间的变化就均匀多了。这就是目前最常见一种均匀颜色空间 CIELAB。它是基于人眼感知均匀性设计的颜色空间。&lt;/p&gt;
-
-&lt;p&gt;L 表示明度，a 表示绿-红，b 表示蓝-黄。&lt;/p&gt;
-
-&lt;p&gt;该空间其实是从 CIE 1931 XYZ 空间，期间经过几十年的修修改改，最终在 1976 年 CIE 发布的一个均匀颜色空间。&lt;/p&gt;
-
-&lt;p&gt;&lt;img src=&quot;https://fastly.jsdelivr.net/gh/bucketio/img8@main/2026/12/12/1797070595094-e1145efa-c362-4cfb-8672-b9d1df6744e1.png&quot; alt=&quot;CIELAB 色彩空间示意图&quot; /&gt;&lt;/p&gt;
-
-&lt;p&gt;先来简单看一下他是如何从 XYZ 空间转换过来的。&lt;/p&gt;
-
-\[\begin{aligned}
-L^\ast &amp;amp;=116f(Y/Y_n)-16\\
-a^\ast &amp;amp;=500[f(X/X_n)-f(Y/Y_n)]\\
-b^\ast &amp;amp;=200[f(Y/Y_n)-f(Z/Z_n)]
-\end{aligned}\]
-
-&lt;p&gt;令 $\delta=6/29$，则&lt;/p&gt;
-
-\[f(t)=
-\begin{cases}
-\sqrt[3]{t}, &amp;amp; t&amp;gt;\delta^3\\
-\dfrac{t}{3\delta^2}+\dfrac{4}{29}, &amp;amp; t\leq\delta^3
-\end{cases}\]
-
-&lt;p&gt;&lt;strong&gt;下标 n 表示参考白。比如显示器的参考白是 D65，那么 $(X_n,Y_n,Z_n)$ 就是 D65 的 XYZ 值。&lt;/strong&gt;&lt;/p&gt;
-
-&lt;p&gt;下图是 CIE XYZ 和 CIELAB 在色度上对应的麦克亚当椭圆。&lt;/p&gt;
-
-&lt;p&gt;色度学上一般用椭圆的长轴和短轴来表示人眼对不同方向的颜色差异敏感度。最理想的是每个椭圆都呈现一个等圆形，说明在每个维度上变化都是均匀的。&lt;/p&gt;
-
-&lt;p&gt;如果不看蓝紫色区域，LAB 空间均匀性相比 CIE XYZ 还是有比较大的改善的。但尽管如此，仍不是一个很均匀的空间。&lt;/p&gt;
-
-&lt;p&gt;&lt;img src=&quot;https://fastly.jsdelivr.net/gh/bucketio/img11@main/2026/12/12/1797070698610-04645688-ef16-412a-bf15-c8665ff12935.png&quot; alt=&quot;xy 色度图与 CIELAB 平面上的麦克亚当椭圆&quot; /&gt;&lt;/p&gt;
-
-&lt;p&gt;色彩空间还有很多，介绍不完的。但常用的认识前面这两个就足够了。遇到新的再查阅资料，比如 ITP、OkLAB（上篇介绍的）、CAM02-UCS，还有用于 HDR 的 ICtCp 等等。&lt;/p&gt;
-
-&lt;p&gt;下面介绍色彩空间中另一个很重要的东西，色适应。&lt;/p&gt;
-
-&lt;h1 id=&quot;四色适应与-cat02&quot;&gt;四、色适应与 CAT02&lt;/h1&gt;
-
-&lt;p&gt;前面算 Lab 时一直有个前提，得先选一个参考白，在计算时输入再除以这个参考白。这个白点有什么用？其实就是人眼适应白点，完成人眼的色适应。&lt;/p&gt;
-
-&lt;p&gt;从室外走进开着暖灯的房间，刚进去觉得桌上的纸有点黄，待一会儿再看，纸看起来就相对白了不少（不是完全白）。此时适应白点就暖灯的颜色。&lt;/p&gt;
-
-&lt;p&gt;举个栗子。把标准 sRGB 图像的白色转到 XYZ，得到约 $(95.05,100,108.88)$。以 D65 为参考白，算出来的 Lab 就是 $(100,0,0)$，色度分量全是 0。&lt;/p&gt;
-
-&lt;p&gt;&lt;img src=&quot;https://fastly.jsdelivr.net/gh/bucketio/img6@main/2026/12/12/1797070797450-0c3593e0-ceaa-46c6-9e3a-1bc1d0a418dc.png&quot; alt=&quot;不同色适应条件下的白色示例&quot; /&gt;&lt;/p&gt;
-
-&lt;p&gt;回到一开始说的人眼色适应是不完全的（保留一定的光源色）。所以说，直接除以参考白的方式，并不能完全模拟人眼的色适应。于是就有了更高级的色适应模型，比如 CAT02。&lt;/p&gt;
-
-&lt;hr /&gt;
-
-&lt;p&gt;首先大概了解一下人眼是如何做色适应的。人眼有三种不同类型的视锥细胞，分别对长波（L）、中波（M）、短波（S）段的光线最为敏感。&lt;/p&gt;
-
-&lt;p&gt;当光源变化时，比如换了个偏暖的光源，长、中波段的光相对增强了，人眼就会自动降低 L、M 视锥细胞的敏感度，从而使得人眼感知到的颜色相对稳定，如下图。&lt;/p&gt;
-
-&lt;p&gt;&lt;img src=&quot;https://fastly.jsdelivr.net/gh/bucketio/img17@main/2026/12/12/1797070842365-c54aba53-6f3a-4a25-a097-627931942076.png&quot; alt=&quot;L、M、S 通道响应变化示意图&quot; /&gt;&lt;/p&gt;
-
-&lt;p&gt;CAT02 就是基于这个原理，研究人员通过大量的对应色实验数据，优化出一个矩阵 $M_{\mathrm{CAT02}}$ 来将 XYZ 转换到一个类似 LMS 的空间（这里把三个通道记为 R、G、B），如下图。其中 HPE 可以简单理解为对人眼 LMS 视锥细胞响应的近似。&lt;/p&gt;
-
-&lt;p&gt;&lt;img src=&quot;https://fastly.jsdelivr.net/gh/bucketio/img19@main/2026/12/12/1797070880174-47e51e2c-2a9a-426a-8644-6e7c7ea5b2b1.png&quot; alt=&quot;CAT02 与 HPE 光谱响应曲线对比&quot; /&gt;&lt;/p&gt;
-
-&lt;p&gt;然后在该空间内通过 von Kries 模型来处理色适应。这里多了个适应因子 D 来控制适应程度，表达式：&lt;/p&gt;
-
-\[\begin{aligned}
-R_c &amp;amp;= \left[(1-D)+D\frac{100}{R_w}\right]R \\
-G_c &amp;amp;= \left[(1-D)+D\frac{100}{G_w}\right]G \\
-B_c &amp;amp;= \left[(1-D)+D\frac{100}{B_w}\right]B
-\end{aligned}\]
-
-&lt;p&gt;其中 $R_w$、$G_w$、$B_w$ 分别表示参考白在 CAT02 空间中的三个通道响应。比如 sRGB 图像中的白点 $(255,255,255)$，先转成 XYZ，再乘上面的 CAT02 矩阵。&lt;/p&gt;
-
-&lt;p&gt;当 D = 1 时，表示完全适应，D = 0 时表示不适应。&lt;/p&gt;
-
-&lt;blockquote&gt;
-  &lt;p&gt;其中适应因子 D 的计算也较为繁琐，可以简单理解为场景亮度越高，D 越大，即适应程度越高&lt;/p&gt;
-&lt;/blockquote&gt;
-
-&lt;p&gt;仔细看一下该公式，可以发现，如果输入颜色 RGB 正好是纯白点且 D = 1 时，此时 $R_c=G_c=B_c=100$，这是 CIECAM02 的一个规定，代表此时适应到了等能白点（就是光源的各个波段能量都一样）。&lt;/p&gt;
-
-&lt;p&gt;一般像我们实际使用时，比如颜色管理中，这个等能白点一般可以换为 D65、D50 等标准光源，具体取决于你想要的效果。&lt;/p&gt;
-
-&lt;p&gt;最后再通过 $M_{\mathrm{CAT02}}$ 的逆矩阵将适应后的三个通道响应转换回 XYZ 空间。把三个通道的增益（就是上面的色适应）写成对角矩阵 $K$，整个色适应过程可以写为：&lt;/p&gt;
-
-\[\mathbf{XYZ}_{\mathrm{out}}=M_{\mathrm{CAT02}}^{-1}K M_{\mathrm{CAT02}}\mathbf{XYZ}_{\mathrm{in}}\]
-
-\[K = \begin{bmatrix}
-k_R &amp;amp; 0 &amp;amp; 0 \\
-0 &amp;amp; k_G &amp;amp; 0 \\
-0 &amp;amp; 0 &amp;amp; k_B
-\end{bmatrix}\]
-
-&lt;p&gt;其中，$k_R$、$k_G$、$k_B$ 就是前面三个公式中方括号里的增益，统一写成&lt;/p&gt;
-
-\[k_q=(1-D)+D\frac{100}{q_w},\quad q\in\{R,G,B\}\]
-
-&lt;h1 id=&quot;五ciecam02--ciecam16&quot;&gt;五、CIECAM02 &amp;amp; CIECAM16&lt;/h1&gt;
-
-&lt;p&gt;那么哪些色彩模型使用了 CAT02 了呢？答：CIECAM02。&lt;/p&gt;
-
-&lt;p&gt;这是 CIE 在 2002 年发布的一个相对比较先进的色貌模型。除了使用了 CAT02 来处理色适应，还加入了并优化了很多人眼对亮度、色调、彩度等感知的计算。&lt;/p&gt;
-
-&lt;p&gt;计算较为复杂就暂且不展开了，主要是为了更准确的预测人眼对颜色的感知，比如上篇介绍的 Windows 的颜色管理就是基于 CIECAM02 的。&lt;/p&gt;
-
-&lt;p&gt;CIECAM02 虽说已经比较先进了，但仍然存在一些问题，比如在做色适应和响应压缩时，使用了两套不同的空间，导致需要进行两次矩阵变换，计算量大，并且在某些颜色计算上不稳定。&lt;/p&gt;
-
-&lt;p&gt;所以 CIE 在 2022 年又发布了 CIECAM16，解决了这些问题。&lt;/p&gt;
-
-&lt;p&gt;总的来说这些模型虽然比较完善，但是输入的条件变量也很多，计算较为复杂，所以很多时候在做颜色管理时，仍然会选择使用 CIELAB 空间来进行色彩计算。毕竟 CIELAB 空间计算简单，且在大部分情况下，预测的结果和人眼感知还是比较接近的。&lt;/p&gt;</content><author><name>aleaf</name></author><category term="公众号" /><summary type="html">一、前言</summary></entry></feed>
+&lt;p&gt;原配置中，&lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;[static_clut]&lt;/code&gt; 段的 &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;enable=1&lt;/code&gt;。排查时需要区分 &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;bStaticClut&lt;/code&gt; 与 &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;Static&lt;/code&gt; 段中的 &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;enable&lt;/code&gt;。&lt;/p&gt;</content><author><name>aleaf</name></author><category term="ISP" /><category term="ISP" /><category term="色彩科学" /><category term="AWB" /><category term="CCM" /><category term="视频编码" /><summary type="html">一、色彩科学</summary></entry></feed>

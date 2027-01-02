@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="html" data-theme="light"><head>
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <title>
+    
+      光谱 AWB：从反射率子空间反推光源光谱
+    
+  </title>
+
+  <!-- Begin Jekyll SEO tag v2.7.3 -->
+<meta name="generator" content="Jekyll v4.2.2" />
+<meta property="og:title" content="光谱 AWB：从反射率子空间反推光源光谱" />
+<meta name="author" content="aleaf" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="一、前言" />
+<meta property="og:description" content="一、前言" />
+<link rel="canonical" href="https://aleaf-s.github.io/notes/%E5%85%89%E8%B0%B1-awb-%E4%BB%8E%E5%8F%8D%E5%B0%84%E7%8E%87%E5%AD%90%E7%A9%BA%E9%97%B4%E5%8F%8D%E6%8E%A8%E5%85%89%E6%BA%90%E5%85%89%E8%B0%B1" />
+<meta property="og:url" content="https://aleaf-s.github.io/notes/%E5%85%89%E8%B0%B1-awb-%E4%BB%8E%E5%8F%8D%E5%B0%84%E7%8E%87%E5%AD%90%E7%A9%BA%E9%97%B4%E5%8F%8D%E6%8E%A8%E5%85%89%E6%BA%90%E5%85%89%E8%B0%B1" />
+<meta property="og:site_name" content="光色手记" />
+<meta property="og:type" content="article" />
+<meta property="article:published_time" content="2027-01-02T00:00:00+00:00" />
+<meta name="twitter:card" content="summary" />
+<meta property="twitter:title" content="光谱 AWB：从反射率子空间反推光源光谱" />
+<script type="application/ld+json">
+{"description":"一、前言","author":{"@type":"Person","name":"aleaf"},"headline":"光谱 AWB：从反射率子空间反推光源光谱","dateModified":"2027-01-02T00:00:00+00:00","datePublished":"2027-01-02T00:00:00+00:00","mainEntityOfPage":{"@type":"WebPage","@id":"https://aleaf-s.github.io/notes/%E5%85%89%E8%B0%B1-awb-%E4%BB%8E%E5%8F%8D%E5%B0%84%E7%8E%87%E5%AD%90%E7%A9%BA%E9%97%B4%E5%8F%8D%E6%8E%A8%E5%85%89%E6%BA%90%E5%85%89%E8%B0%B1"},"url":"https://aleaf-s.github.io/notes/%E5%85%89%E8%B0%B1-awb-%E4%BB%8E%E5%8F%8D%E5%B0%84%E7%8E%87%E5%AD%90%E7%A9%BA%E9%97%B4%E5%8F%8D%E6%8E%A8%E5%85%89%E6%BA%90%E5%85%89%E8%B0%B1","@type":"BlogPosting","@context":"https://schema.org"}</script>
+<!-- End Jekyll SEO tag -->
+
+  <link type="application/atom+xml" rel="alternate" href="https://aleaf-s.github.io/notes/feed.xml" title="光色手记" />
+
+  <!-- Favicon -->
+  <link rel="apple-touch-icon" sizes="180x180" href="/notes/assets/images/favicon/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/notes/assets/images/favicon/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/notes/assets/images/favicon/favicon-16x16.png">
+  <link rel="manifest" href="/notes/assets/images/favicon/site.webmanifest">
+  <link rel="mask-icon" href="/notes/assets/images/favicon/safari-pinned-tab.svg" color="#5bbad5">
+  <link rel="shortcut icon" href="/notes/assets/images/favicon/favicon.ico">
+  <meta name="msapplication-TileColor" content="#00aba9">
+  <meta name="msapplication-config" content="/notes/assets/images/favicon/browserconfig.xml">
+  <meta name="theme-color" content="#ffffff">
+  <!-- Favicon -->
+
+  <link rel="stylesheet" href="/notes/assets/css/main.css" />
+  
+    <script type="text/javascript">
+  (function () {
+    var savedTheme = null;
+    try {
+      savedTheme = localStorage.getItem('theme');
+    } catch (_) {}
+    if (savedTheme === 'dark' || savedTheme === 'light') {
+      document.documentElement.setAttribute('data-theme', savedTheme);
+    }
+
+    window.__getResolvedTheme = function () {
+      var attr = document.documentElement.getAttribute('data-theme');
+      if (attr === 'dark' || attr === 'light') {
+        return attr;
+      }
+      if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        return 'dark';
+      }
+      return 'light';
+    };
+
+    window.__syncGiscusTheme = function (theme) {
+      var resolved = theme === 'dark' || theme === 'light' ? theme : window.__getResolvedTheme();
+      var giscusTheme = resolved === 'dark' ? 'dark_dimmed' : 'light';
+      var iframe = document.querySelector('iframe.giscus-frame');
+      if (iframe && iframe.contentWindow) {
+        iframe.contentWindow.postMessage(
+          { giscus: { setConfig: { theme: giscusTheme } } },
+          'https://giscus.app'
+        );
+      }
+    };
+
+    function bindThemeToggle() {
+      var buttons = document.querySelectorAll('.theme-toggle');
+      if (!buttons.length) {
+        return;
+      }
+
+      var transition = function () {
+        document.documentElement.classList.add('transition');
+        window.setTimeout(function () {
+          document.documentElement.classList.remove('transition');
+        }, 1000);
+      };
+
+      buttons.forEach(function (button) {
+        button.addEventListener('click', function () {
+          var nextTheme = window.__getResolvedTheme() === 'dark' ? 'light' : 'dark';
+          transition();
+          document.documentElement.setAttribute('data-theme', nextTheme);
+          try {
+            localStorage.setItem('theme', nextTheme);
+          } catch (_) {}
+          window.__syncGiscusTheme(nextTheme);
+        });
+      });
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', bindThemeToggle);
+    } else {
+      bindThemeToggle();
+    }
+  })();
+</script>
+
+  <link rel="stylesheet" href="/notes/assets/css/custom.css?v=32c97590d179">
+
+
+
+
+
+<script type="text/x-mathjax-config">
+  MathJax.Hub.Config({
+    messageStyle: "none",
+    tex2jax: {
+      inlineMath: [['$', '$'], ['\\(', '\\)']],
+      displayMath: [['$$', '$$'], ['\\[', '\\]']],
+      processEscapes: true,
+      processEnvironments: true,
+      skipTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+    },
+    TeX: {
+      extensions: ["AMSmath.js", "AMSsymbols.js"]
+    }
+  });
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.9/MathJax.js?config=TeX-AMS-MML_HTMLorMML" type="text/javascript" defer></script>
+
+</head>
+<body>
+    <div class="ambient-starfield" data-ambient-starfield aria-hidden="true">
+      <canvas class="ambient-starfield-canvas" data-ambient-starfield-canvas></canvas>
+    </div>
+    <main class="page-content page-post" aria-label="Content">
+      <div class="w">
+        <header class="site-header">
+  <nav class="site-nav" aria-label="主导航">
+    <a class="site-brand" href="/notes/">光色手记</a>
+
+    <div class="site-nav-links">
+      <a
+        href="/notes/"
+        
+      >首页</a>
+      <a
+        href="/notes/blog.html"
+        
+      >专栏</a>
+      <a
+        href="/notes/about"
+        
+      >关于我</a>
+    </div>
+
+    <div class="site-nav-actions">
+      <button type="button" class="nav-search-button" data-search-open aria-label="搜索笔记" title="搜索笔记 (/)">
+        <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false">
+          <circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"></circle>
+          <path d="m20 20-3.5-3.5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path>
+        </svg>
+        <span class="nav-search-label">搜索</span>
+        <kbd class="nav-search-kbd" aria-hidden="true">/</kbd>
+      </button>
+      
+        <button type="button" title="切换亮色或暗色主题" aria-label="切换亮色或暗色主题" class="theme-toggle">
+  <svg viewBox="0 0 32 32" width="20" height="20" fill="currentcolor" aria-hidden="true" focusable="false">
+    <circle cx="16" cy="16" r="14" fill="none" stroke="currentcolor" stroke-width="3.5"></circle>
+    <path d="M 16 0 A 16 16 0 0 0 16 32 z"></path>
+  </svg>
+</button>
+
+      
+    </div>
+  </nav>
+</header>
+
+        <div class="reading-progress" aria-hidden="true">
+  <div class="reading-progress-bar" data-reading-progress></div>
+</div>
+
+<nav class="post-breadcrumb" aria-label="位置">
+  <a href="/notes/">首页</a>
+  <span class="breadcrumb-sep" aria-hidden="true">/</span>
+  <a href="/notes/blog.html">专栏</a>
+  
+    <span class="breadcrumb-sep" aria-hidden="true">/</span>
+    <a href="/notes/blog.html#%E5%85%AC%E4%BC%97%E5%8F%B7">公众号</a>
+  
+</nav>
+
+<h1 class="post-title" tabindex="-1">光谱 AWB：从反射率子空间反推光源光谱</h1>
+
+<p class="post-meta">
+  
+  
+    
+    <span class="post-meta-item post-date-value">2027-01-02</span>
+  
+  
+    <span class="meta-sep" aria-hidden="true">·</span>
+    <a class="post-meta-category" href="/notes/blog.html#%E5%85%AC%E4%BC%97%E5%8F%B7">公众号</a>
+  
+  
+    <span class="meta-sep" aria-hidden="true">·</span>
+    <span class="post-reading-time" data-post-reading-time data-post-body-reader>
+      <span data-post-reading-count>计算中…</span>
+      <span class="meta-sep" aria-hidden="true">·</span>
+      <span data-post-reading-text>预计 1 分钟</span>
+    </span>
+  
+</p>
+
+
+
+
+<div class="post-reading-layout">
+  <aside class="post-toc" aria-label="本文目录">
+    <button class="post-toc-toggle" type="button" data-post-toc-toggle aria-expanded="false" aria-controls="post-toc-nav">
+      <span class="post-toc-title">本文目录</span>
+      <span class="post-toc-count" data-post-toc-count></span>
+    </button>
+    <nav class="post-toc-nav" id="post-toc-nav" data-post-toc></nav>
+  </aside>
+
+  <div class="post-main">
+    <article class="post-body" data-post-body>
+      <h1 id="一前言">一、前言</h1>
+
+<p>前面聊过<a href="/notes/%E5%85%89%E8%B0%B1-awb-%E5%9C%A8%E5%AF%B9%E6%95%B0%E5%9F%9F%E8%A7%A3%E6%9E%90%E5%88%86%E7%A6%BB%E5%85%89%E6%BA%90%E4%B8%8E%E5%8F%8D%E5%B0%84%E7%8E%87">在对数域分离光源与反射率</a>。手里只有一条反射光光谱时，光源和反射率都要靠一组基函数来约束。遇到带尖峰的荧光灯，光源基选得合不合适就很关键。</p>
+
+<p>如果手里有一整张高光谱图像呢？同一盏灯照在红纸和绿纸上，变的是纸的反射率，各个波段受到的光源调制却相同。Zheng 等人在 CVPR 2015 这篇论文里利用这一点，<strong>只给反射率预先选好一组基，从不同物体的观测光谱中反推光源的相对光谱功率分布（SPD）</strong>。</p>
+
+<hr />
+
+<h1 id="二论文内容">二、论文内容</h1>
+
+<h2 id="1-一张图里的共同约束">1. 一张图里的共同约束</h2>
+
+<p>假设场景光照均匀，物体表面为理想漫反射，相机已做光谱响应校正。省去曝光时间、增益等公共比例因子，第 $j$ 个像素在第 $i$ 个波段的观测值为</p>
+
+\[d_{ij}=l_i r_{ij}\]
+
+<p>把每个像素的光谱排成一列，得到观测矩阵 $D$。论文实拍覆盖 420～700 nm，每隔 5 nm 采样一次，所以 $D$ 有 57 行，每一行都是同一波段下整幅图的像素值。</p>
+
+\[D=LR,\qquad L=\operatorname{diag}(l_1,\ldots,l_{57})\]
+
+<p>光源矩阵 $L$ 左乘反射率矩阵 $R$，相当于给 $R$ 的每一行乘上一个系数。只看这个式子，哪怕再多拍一百万个像素，把某一行的反射率减半、对应波段的光源强度翻倍，观测值依然不变。</p>
+
+<p>作者用实测反射率数据做 PCA，事先提取 $s$ 条基光谱，组成矩阵 $B$。每个像素的反射率都用这组基的线性组合近似表示，不同像素只需调整各自的系数。于是有了论文的公式（4）：</p>
+
+\[\underbrace{D}_{57\times n}
+\approx
+\underbrace{L}_{57\times57}
+\underbrace{B}_{57\times s}
+\underbrace{C}_{s\times n}\]
+
+<p>这里 $n$ 是像素数，$C$ 的每一列存放一个像素的 $s$ 个系数。现在再单独改动某个波段，改完的反射率通常就没法用同一组基表示了。<strong>光源估计的约束就来自反射率各波段之间的关系。</strong></p>
+
+<h2 id="2-三个波段的例子">2. 三个波段的例子</h2>
+
+<p>举个简化的例子。假设只采三个波段，已知所有材料的反射率都满足 $r_3=(r_1+r_2)/2$。在三维空间里，这些反射率向量就落在同一个过原点的平面上。</p>
+
+<p>光源沿三个坐标轴分别缩放这个平面。将 $r_i=d_i/l_i$ 代入上式，得到观测光谱所在的平面：</p>
+
+\[d_3=\frac{l_3}{2l_1}d_1+\frac{l_3}{2l_2}d_2\]
+
+<p>假设用不同色块的观测数据拟合出 $d_3=2d_1+d_2$，对比两个系数，就能算出 $l_1:l_2:l_3=1:2:4$。整个过程都不需要知道哪块纸的反射率具体是多少。</p>
+
+<p>这也解释了为什么场景颜色要足够丰富。如果整张图只拍一面红墙，像素之间仅有明暗差异，这些光谱向量就挤在同一条直线上。穿过这条线的平面有无数个，观测平面的朝向也就定不下来。</p>
+
+<h2 id="3-用-svd-找到观测子空间">3. 用 SVD 找到观测子空间</h2>
+
+<p>推广到 57 个波段，刚才的平面就换成了 $s$ 维子空间。对 $D$ 做<a href="/notes/svd-%E4%BB%8E%E5%87%A0%E4%BD%95%E5%8F%98%E6%8D%A2%E5%88%B0%E5%9B%BE%E5%83%8F%E5%8E%8B%E7%BC%A9">奇异值分解</a>，保留前 $s$ 个左奇异向量组成 $U$。把物理模型和 SVD 放在一起看：</p>
+
+\[D\approx (LB)C,\qquad D\approx U(\Sigma V^T)\]
+
+<p>在理想模型下，只要场景中的反射率变化足以让 $D$ 达到秩 $s$，$LB$ 和 $U$ 就张成同一个列空间。$U$ 的列向量彼此正交，$LB$ 的列向量却未必正交，所以两组基之间还差一个可逆的换基矩阵 $Q$。</p>
+
+\[UQ=LB\]
+
+<p>两边左乘 $U^T$，利用 $U^TU=I$ 得到 $Q=U^TLB$。代回去就能消掉 $Q$，得到论文公式（7）的等价形式：</p>
+
+\[(I-UU^T)LB=0\]
+
+<p>$UU^T$ 会把向量投影到观测子空间。合适的光源 $L$ 应当让每条基光谱经过调制后都落在这个子空间里，投影前后没有差值。</p>
+
+<p>到这里，$U$ 从当前图像得到，$B$ 由反射率库提前学好，<strong>方程里只剩下光源的 57 个波段强度，所有像素各自的系数 $C$ 都消掉了</strong>。</p>
+
+<blockquote>
+  <p>这个方程只能确定相对尺度。把光源整体乘以 2，反射率整体除以 2，得到的图像完全一样。论文讨论的唯一性还要求反射率基已知、场景提供足够的独立光谱信息，且方程能约束住各波段的相对比例。</p>
+</blockquote>
+
+<h2 id="4-实际求解">4. 实际求解</h2>
+
+<p>直接解上面的线性方程对模型误差很敏感。论文图 1 做了一个对照实验，把色块反射率先投影到 8 维子空间，再用 8 维模型求解，无噪声时光源误差为零。换回色块实测光谱，仅仅是反射率偏离了这个子空间，误差就明显增大。</p>
+
+<p>作者在实际求解时做了四步处理。</p>
+
+<ol>
+  <li><strong>处理异常值</strong>。屏蔽已饱和的采样点，再用 L1 损失拟合非负低秩矩阵 $\tilde D$，秩上限设为 8，降低部分高光等异常值的影响。</li>
+  <li><strong>提取观测子空间</strong>。对 $\tilde D$ 做截断 SVD，取前 $s$ 个左奇异向量组成 $U$。</li>
+  <li><strong>估计初始光源</strong>。允许两组基之间存在拟合误差，用二次规划最小化 $\lVert UQ-LB\rVert_F^2$。由于反射率不超过 1，每个波段的光源强度至少要达到该波段的最大观测值。作者再将全图最亮采样点所在波段的光源强度固定为该观测值，选定整体尺度。</li>
+  <li><strong>交替优化</strong>。回到 $D\approx LBC$，固定光源，用伪逆求每个像素的系数，并将反射率限制到 0～1。再固定反射率，逐波段用最小二乘更新光源并施加上述约束。论文中迭代 20 次。</li>
+</ol>
+
+<p>第三步和白世界假设有个有意思的联系。白世界直接取每个波段的最大观测值作为光源估计，作者只把它当作下界，除固定尺度的那个波段外，其余波段都还有调整余地。</p>
+
+<h2 id="5-光源与反射率的恢复效果">5. 光源与反射率的恢复效果</h2>
+
+<p>作者用 Macbeth 色卡的 18 个彩色色块做仿真，加入 5% 的相对高斯噪声，重复 100 次，比较光谱的均方根误差。图 2 里，<strong>估计光源时用 3 维反射率基反而更合适</strong>。作者推测，约束收紧后，光源和反射率之间互相补偿误差的余地也变小了。后续实验用 3 维估光源，为公平比较各方法，再统一用 8 维基重建反射率。</p>
+
+<p>实拍结果里，最值得对照的是原文图 4 的第三列（荧光灯）和最后一列（蓝光）。色卡下方第一排曲线是光源光谱，下面三排是不同色块的反射率。绿色实线为估计值，黑色虚线为实测参考值。</p>
+
+<p><img src="/notes/assets/2027-01-02-spectral-awb-irss/01-colorchecker.png" alt="原文图 4，六种照明下的 Macbeth 色卡、光源光谱和第 6、8、12 号色块的反射率估计结果" loading="lazy" decoding="async" /></p>
+
+<p>荧光灯的几个尖峰基本都找到了。蓝光下，光源曲线也吻合得很好，但第 6 号色块在红光波段的反射率明显偏低。原因很直接，光源在这里几乎没有能量，物体反射率高低对观测值的影响都很小，只能靠反射率基去推测。</p>
+
+<hr />
+
+<h1 id="三个人总结">三、个人总结</h1>
+
+<ol>
+  <li><strong>做光谱 AWB，采样时可以多留意材质的多样性</strong>。同一面墙上取一千个点，能帮忙降噪，却很难补足缺失的光谱方向。算力有限时，我会优先比较保留不同光谱形状的样本和均匀抽点这两种方案。</li>
+  <li><strong>换到宽带传感器上，要重新看成像模型</strong>。普通 RGB 通道对一段波长内的光源、反射率和传感器响应的乘积做积分。同一盏灯换一种材质，通道内各波长的贡献也会变，很难再给这一整行像素共用一个精确的缩放系数。</li>
+  <li><strong>光源估得准，换灯后的颜色也可能不准</strong>。做光谱重打光时，我会单独检查原光源能量很低、目标光源能量却很高的波段。原来几乎看不出来的反射率误差，换灯后就可能变成明显的色差。</li>
+</ol>
+
+<hr />
+
+<h1 id="参考论文">参考论文</h1>
+
+<ul>
+  <li>Yinqiang Zheng, Imari Sato, Yoichi Sato, CVPR 2015, pp. 1779–1787. <a href="https://www.cv-foundation.org/openaccess/content_cvpr_2015/html/Zheng_Illumination_and_Reflectance_2015_CVPR_paper.html">Illumination and Reflectance Spectra Separation of a Hyperspectral Image Meets Low-Rank Matrix Factorization</a>（<a href="https://www.cv-foundation.org/openaccess/content_cvpr_2015/papers/Zheng_Illumination_and_Reflectance_2015_CVPR_paper.pdf">论文 PDF</a>）。</li>
+</ul>
+
+    </article>
+
+    
+      
+      
+        
+        
+          
+            
+            
+        
+          
+          
+          
+          
+          
+          
+          
+            <nav class="post-series-nav" aria-label="同分类连读">
+              <div class="post-series-header">
+                <span class="post-series-title">同分类：公众号</span>
+                <a class="post-series-all" href="/notes/blog.html#%E5%85%AC%E4%BC%97%E5%8F%B7">查看全部 15 篇 &rarr;</a>
+              </div>
+              <div class="post-series-grid">
+                
+                  <a class="post-series-card post-series-prev" href="/notes/%E5%85%89%E8%B0%B1-awb-%E5%9C%A8%E5%AF%B9%E6%95%B0%E5%9F%9F%E8%A7%A3%E6%9E%90%E5%88%86%E7%A6%BB%E5%85%89%E6%BA%90%E4%B8%8E%E5%8F%8D%E5%B0%84%E7%8E%87">
+                    <span class="post-series-label">&larr; 上一篇</span>
+                    <span class="post-series-post-title">光谱 AWB：在对数域解析分离光源与反射率</span>
+                  </a>
+                
+                
+              </div>
+            </nav>
+          
+        
+      
+    
+
+    <section class="post-comments" aria-label="评论区">
+      <div data-giscus-container></div>
+    </section>
+  </div>
+</div>
+
+<button class="back-to-top" type="button" data-back-to-top aria-label="返回页面顶部" aria-hidden="true" tabindex="-1">
+  <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false">
+    <path d="M12 19V5m-6 6 6-6 6 6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+  </svg>
+  <span class="back-to-top-label">顶部</span>
+</button>
+
+<script>
+(function () {
+  var container = document.querySelector("[data-giscus-container]");
+  if (!container) {
+    return;
+  }
+
+  function getGiscusTheme() {
+    var resolved = window.__getResolvedTheme ? window.__getResolvedTheme() : "light";
+    return resolved === "dark" ? "dark_dimmed" : "light";
+  }
+
+  var script = document.createElement("script");
+  script.src = "https://giscus.app/client.js";
+  script.setAttribute("data-repo", "aleaf-s/notes");
+  script.setAttribute("data-repo-id", "R_kgDOWpy_2A");
+  script.setAttribute("data-category", "Announcements");
+  script.setAttribute("data-category-id", "DIC_kwDOWpy_2M4DO5VZ");
+  script.setAttribute("data-mapping", "pathname");
+  script.setAttribute("data-strict", "0");
+  script.setAttribute("data-reactions-enabled", "1");
+  script.setAttribute("data-emit-metadata", "0");
+  script.setAttribute("data-input-position", "top");
+  script.setAttribute("data-theme", getGiscusTheme());
+  script.setAttribute("data-lang", "zh-CN");
+  script.crossOrigin = "anonymous";
+  script.async = true;
+  container.appendChild(script);
+
+  var syncedOnce = false;
+  window.addEventListener("message", function (event) {
+    if (event.origin !== "https://giscus.app" || syncedOnce) {
+      return;
+    }
+    if (event.data && event.data.giscus) {
+      syncedOnce = true;
+      if (window.__syncGiscusTheme) {
+        window.__syncGiscusTheme();
+      }
+    }
+  });
+})();
+</script>
+<script src="/notes/assets/js/post-toc.js" defer></script>
+<script src="/notes/assets/js/reading-tools.js" defer></script>
+
+<script>
+(function () {
+  var body = document.querySelector("[data-post-body]");
+  var readingTime = document.querySelector("[data-post-reading-time]");
+  if (!body || !readingTime) {
+    return;
+  }
+
+  var text = body.innerText || body.textContent || "";
+
+  // 移除空白字符，统计「有效字符」数
+  var compact = text.replace(/\s+/g, "");
+
+  // 统计中文字符数
+  var cjk = (compact.match(/[\u4e00-\u9fff\u3400-\u4dbf\uf900-\ufaff]/g) || []).length;
+
+  // 统计英文单词数（连续的字母）
+  var latinWords = (text.match(/[A-Za-z]{2,}/g) || []).length;
+
+  // 统计数字（连续的数字串算1个单位）
+  var digits = (text.match(/\d+/g) || []).length;
+
+  // 有效字数 = 中文字符 + 英文字数 + 数字串；其余符号（如标点）不计
+  var total = cjk + latinWords + digits;
+
+  var countEl = readingTime.querySelector("[data-post-reading-count]");
+  var textEl = readingTime.querySelector("[data-post-reading-text]");
+  if (countEl) {
+    countEl.textContent = "约 " + total.toLocaleString("zh-CN") + " 字";
+  }
+  if (textEl) {
+    // 按每分钟 300 字估算阅读时间
+    var minutes = Math.max(1, Math.round(total / 300));
+    textEl.textContent = "预计 " + minutes + " 分钟";
+  }
+})();
+</script>
+
+        <div class="credits">&copy;&nbsp;2027&nbsp;aleaf
+            &nbsp;&middot;&nbsp;Theme&nbsp;<a href="https://github.com/abhinavs/moonwalk" target="_blank" rel="noreferrer">Moonwalk</a>
+        </div>
+      </div>
+    </main>
+    <div
+  class="search-modal"
+  data-search-modal
+  data-search-url="/notes/assets/search.json"
+  hidden
+  role="dialog"
+  aria-modal="true"
+  aria-label="站内搜索"
+>
+  <div class="search-modal-backdrop" data-search-close></div>
+  <div class="search-modal-panel" role="document">
+    <div class="search-modal-header">
+      <svg class="search-modal-icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false">
+        <circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"></circle>
+        <path d="m20 20-3.5-3.5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path>
+      </svg>
+      <input
+        type="search"
+        class="search-modal-input"
+        data-search-input
+        placeholder="搜索标题、分类、标签或正文关键词…"
+        autocomplete="off"
+        spellcheck="false"
+        aria-label="输入搜索关键词"
+      >
+      <button type="button" class="search-modal-close" data-search-close aria-label="关闭搜索">Esc</button>
+    </div>
+    <div class="search-modal-status" data-search-status aria-live="polite">输入关键词开始检索笔记</div>
+    <ul class="search-modal-results" data-search-results role="listbox"></ul>
+  </div>
+</div>
+
+    <script src="/notes/assets/js/tables.js" defer></script>
+    <script src="/notes/assets/js/site-search.js" defer></script>
+    <script src="/notes/assets/js/ambient-starfield.js" defer></script>
+  </body>
+</html>
